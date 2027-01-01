@@ -1,0 +1,229 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "yours-or-mine",
+  "title": "Yours or mine?",
+  "summary": "Tell a thing that you own from a thing that you borrow.",
+  "skills": ["social-studies.economics.borrow-and-return"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-volunteer",
+        "type": "choice",
+        "skills": ["social-studies.economics.needs-and-giving"],
+        "prompt": "You have no money. How can you still help?",
+        "options": [
+          {
+            "id": "a",
+            "text": "You can not help.",
+            "feedback": "You have time and hands."
+          },
+          {
+            "id": "b",
+            "text": "You can sleep.",
+            "feedback": "Who does that help?"
+          },
+          {
+            "id": "c",
+            "text": "You can pick up trash in the park."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Think of time.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You can give your time.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Two books",
+      "transcript": "Ana has two books about bears. One is hers for good. One must go back on Friday. How can this be?"
+    },
+    {
+      "id": "two",
+      "type": "image",
+      "title": "Buy or borrow",
+      "image": {
+        "src": "media/buy-or-borrow.svg",
+        "alt": "Two pictures. Buy: a book and a coin, it is yours. Borrow: a book, it goes back."
+      },
+      "body": "You buy a book. Now you **own** it. It is yours. You **borrow** a book. You can use it for some time. But it is not yours. It goes back.",
+      "sources": ["own", "lend"]
+    },
+    {
+      "id": "may",
+      "type": "text",
+      "title": "What may you do?",
+      "body": "Is it yours? Then you may keep it. You may give it away. You may draw in it. Is it borrowed? Then you may not.",
+      "sources": ["own"]
+    },
+    {
+      "id": "job",
+      "type": "text",
+      "title": "The job of a borrower",
+      "body": "You borrow a thing. Now you have a job. Keep it clean. Do not lose it. Bring it back on time.",
+      "sources": ["library"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "May Ana draw in it?",
+      "problem": "Ana wants to draw a hat on the bear. Which book may she use?",
+      "work": ["Look in the book. One says “Library”.", "That one is borrowed.", "The other one is hers."],
+      "answer": "She may draw in her own book."
+    },
+    {
+      "id": "try-own",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "who-owns",
+        "type": "choice",
+        "skills": ["social-studies.economics.borrow-and-return"],
+        "prompt": "Jo borrows a ball from Mia. Whose ball is it now?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is Jo’s ball for good.",
+            "feedback": "He may just use it."
+          },
+          {
+            "id": "b",
+            "text": "It is still Mia’s ball."
+          },
+          {
+            "id": "c",
+            "text": "No one owns it.",
+            "feedback": "It still belongs to Mia."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Did Mia give it away for good?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Jo can play with it. But it is Mia’s.",
+        "difficulty": -3.1
+      },
+      "others": [
+        {
+          "id": "buy-means",
+          "type": "choice",
+          "skills": ["social-studies.economics.borrow-and-return"],
+          "prompt": "You buy a hat. What is true?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The hat is yours."
+            },
+            {
+              "id": "b",
+              "text": "You must bring it back.",
+              "feedback": "You paid for it."
+            },
+            {
+              "id": "c",
+              "text": "It still belongs to the shop.",
+              "feedback": "You paid for it."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What did you give the shop?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You pay, and then you own it.",
+          "difficulty": -3.6
+        },
+        {
+          "id": "may-give",
+          "type": "choice",
+          "skills": ["social-studies.economics.borrow-and-return"],
+          "prompt": "Which thing may you give away?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a book from the library",
+              "feedback": "The library owns it."
+            },
+            {
+              "id": "b",
+              "text": "a sled you borrowed",
+              "feedback": "It goes back."
+            },
+            {
+              "id": "c",
+              "text": "a car that you got as a gift"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one do you own?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A gift is yours. You may give it away.",
+          "difficulty": -2.6
+        }
+      ]
+    },
+    {
+      "id": "try-borrower",
+      "type": "check",
+      "title": "What does a borrower do?",
+      "item": {
+        "id": "do-or-not",
+        "type": "match",
+        "skills": ["social-studies.economics.borrow-and-return"],
+        "prompt": "You borrow a book. What should you do?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "keep it dry",
+            "right": "Yes, do it!"
+          },
+          {
+            "id": "b",
+            "left": "tear out a page",
+            "right": "No, do not!"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is it your book?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Give it back as good as you got it.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "think",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Look at five things near you. Which are yours? Which belong to a friend, or to the school?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “May I use it?” Whom can you ask?"
+    }
+  ]
+}

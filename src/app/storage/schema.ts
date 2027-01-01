@@ -60,6 +60,8 @@ export const preferencesSchema = z.strictObject({
   sound: z._default(z.enum(['off', 'quiet', 'normal', 'loud']), 'off'),
   /** Shows what a voice says, and names sounds. */
   captions: z._default(z.boolean(), true),
+  /** Shows the room around the things of a lab. Off leaves a plain wall. */
+  background: z._default(z.boolean(), true),
   /** How the page about fields and industries lays them out. */
   fieldsAs: z._default(z.enum(['map', 'list']), 'map'),
   /** Picked by an adult, for their working years. Null is "not given". docs/privacy.md, P13. */
@@ -247,6 +249,7 @@ export const engineRecordsSchema = z.strictObject({
   routes: z.optional(z.record(id, z.strictObject({ answer: z.enum(ROUTE_ANSWERS), time }))),
   plan: z.optional(planSchema),
   finished: z.optional(z.record(finishedKey, time)),
+  leftOut: z.optional(z.array(finishedKey)),
 }) satisfies z.ZodMiniType<Partial<EngineRecords>>
 
 const share = z.number().check(z.minimum(0), z.maximum(1))
@@ -282,9 +285,16 @@ export const eventSchema = z.discriminatedUnion('verb', [
     seconds,
     score: z.optional(share),
     floorMissed: z.optional(z.literal(true)),
+    leftOut: z.optional(z.literal(true)),
     modality: z.optional(modality),
   }),
-  z.strictObject({ time, verb: z.literal('left'), ...placeFields, seconds }),
+  z.strictObject({
+    time,
+    verb: z.literal('left'),
+    ...placeFields,
+    seconds,
+    waiting: z.optional(z.literal(true)),
+  }),
   z.strictObject({
     time,
     verb: z.literal('answered'),
@@ -292,6 +302,7 @@ export const eventSchema = z.discriminatedUnion('verb', [
     ...scoredFields,
     guess: share,
     notLearned: z.optional(z.boolean()),
+    helper: z.optional(z.literal(true)),
   }),
   z.strictObject({ time, verb: z.literal('performed'), ...placeFields, ...scoredFields }),
   z.strictObject({ time, verb: z.literal('skipped'), ...placeFields, object: id, skills, seconds }),
@@ -396,6 +407,7 @@ export const bookmarkSchema = z.strictObject({
           readAloud: z.optional(z.boolean()),
         }),
       ),
+      helper: z.optional(z.strictObject({ step: id, seen: idList, tries: count, seconds })),
       noOffers: z.optional(z.boolean()),
       run: z.optional(z.strictObject({ misses: count, streak: count })),
     }),

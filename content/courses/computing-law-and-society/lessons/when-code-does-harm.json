@@ -1,0 +1,333 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "when-code-does-harm",
+  "title": "When code does harm",
+  "summary": "Trace the social and economic effects of malware, hacking, piracy and cyberterrorism.",
+  "skills": ["computing.design.legal-and-ethical"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-permission",
+        "type": "choice",
+        "skills": ["computing.design.legal-and-ethical"],
+        "prompt": "Two people enter the same bank computer. One commits a crime, and one does not. What decides?",
+        "options": [
+          {
+            "id": "a",
+            "text": "which of them is faster",
+            "feedback": "Speed is no matter of law."
+          },
+          {
+            "id": "b",
+            "text": "which of them takes less money out of the bank in the end",
+            "feedback": "To enter without permission is enough."
+          },
+          {
+            "id": "c",
+            "text": "which of them has the permission of the bank"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Who agreed?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With permission it is a test, and without it is a crime.",
+        "difficulty": 2,
+        "sources": ["law-computers"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Empty pumps",
+      "body": "In May 2021, drivers in the southeastern US lined up at empty gas stations. No pipe had burst. A group of criminals had locked some files. How can locked files empty a gas station?"
+    },
+    {
+      "id": "pipeline",
+      "type": "text",
+      "title": "What happened",
+      "body": "The group had put **malware**, a harmful program, into the network of Colonial Pipeline, the largest fuel pipeline in the country. It locked files for billing and asked for money. That is *ransomware*. To be safe, the firm shut the pipeline for about five days. People bought fuel in a panic, and prices rose. The firm paid 4.4 million dollars. The police got back 2.3 million.",
+      "sources": ["georgetown-pipeline"]
+    },
+    {
+      "id": "effects",
+      "type": "text",
+      "title": "Two kinds of effects",
+      "body": "Sort the effects. *Economic*: the ransom, lost sales, higher prices, the cost of new protection. *Social*: fear, long lines, less trust, and people who could not get to work. The damage hit thousands who had nothing to do with the firm. And after it, new rules came: some firms must now report such attacks.",
+      "sources": ["georgetown-pipeline"]
+    },
+    {
+      "id": "others",
+      "type": "text",
+      "title": "Three more kinds",
+      "body": "Three more kinds. **Hacking** into a clinic can lay open the records of patients. **Piracy** takes pay from makers, and copied programs can carry malware. **Cyberterrorism** uses attacks by computer to spread fear for a *political* goal, for example against power or water. The difference to crime is the motive: criminals mostly want money. Experts do not agree on one definition.",
+      "sources": ["westpoint", "tulane-piracy", "wku-sharing"]
+    },
+    {
+      "id": "policy",
+      "type": "text",
+      "title": "The rules at school",
+      "body": "That is one reason why a school has an **acceptable use policy**. Its purpose is to protect people, data and the network, to keep to the law, and to keep the network free for learning. A typical one says: use your own account and share no password. No hacking, no malware, no going around the filter. Do not install programs without permission. No insults. The school may read what is on its devices. Whoever breaks the rules can lose access.",
+      "sources": ["dc-policy"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A student installs a copied game on a school laptop. A program in it locks the files of two classes. Trace the effects.",
+      "work": [
+        "Economic: hours of repair, and maybe new laptops.",
+        "Social: 60 students lose their work, and trust in each other suffers.",
+        "The policy: programs only with permission. The rule was made for this case."
+      ],
+      "answer": "One copied game led to costs for the school and a loss for 60 people. He loses his access, and the makers of the game got no pay."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "try-effects",
+        "type": "match",
+        "skills": ["computing.design.legal-and-ethical"],
+        "prompt": "What is it?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "ransomware",
+            "right": "It locks the files of a city and asks for money."
+          },
+          {
+            "id": "p2",
+            "left": "piracy",
+            "right": "Programs worth 300 dollars are sold for 5."
+          },
+          {
+            "id": "p3",
+            "left": "cyberterrorism",
+            "right": "A group cuts the power of a region to force a vote."
+          },
+          {
+            "id": "p4",
+            "left": "hacking into data",
+            "right": "Someone copies patient records from a clinic."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does the attacker want?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Look at what is done and why: money, copies, politics or data.",
+        "difficulty": 2,
+        "sources": ["georgetown-pipeline", "tulane-piracy", "westpoint"]
+      },
+      "others": [
+        {
+          "id": "try-policy-easy",
+          "type": "choice",
+          "skills": ["computing.design.legal-and-ethical"],
+          "prompt": "What is the **purpose** of an acceptable use policy?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It protects people, data and the network."
+            },
+            {
+              "id": "b",
+              "text": "It helps the school to sell its old devices.",
+              "feedback": "It is about use."
+            },
+            {
+              "id": "c",
+              "text": "It lists all apps in the world.",
+              "feedback": "No policy could do that."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Whom does it help?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It says how to use the network, so that it is safe and works for all.",
+          "difficulty": 1.5,
+          "sources": ["dc-policy"]
+        },
+        {
+          "id": "try-social-hard",
+          "type": "choice",
+          "skills": ["computing.design.legal-and-ethical"],
+          "prompt": "A clinic’s computers are locked for a week. Which effect is **social** and not economic?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The clinic pays for new computers.",
+              "feedback": "That is money."
+            },
+            {
+              "id": "b",
+              "text": "It loses the income of a week, and a second one follows.",
+              "feedback": "That is money."
+            },
+            {
+              "id": "c",
+              "text": "Patients no longer dare to tell it all they should."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one is about people and trust?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Lost trust cannot be paid back like a bill, and it can harm health.",
+          "difficulty": 2.5
+        }
+      ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "Follow the rules",
+      "item": {
+        "id": "follow-policy",
+        "type": "choice",
+        "skills": ["computing.design.legal-and-ethical"],
+        "prompt": "The filter at school blocks a site that Priya needs for a project. What does she do under the policy?",
+        "options": [
+          {
+            "id": "a",
+            "text": "She uses a friend’s trick to go around the filter.",
+            "feedback": "That breaks the policy, even for a good reason."
+          },
+          {
+            "id": "b",
+            "text": "She asks a teacher to have the site opened."
+          },
+          {
+            "id": "c",
+            "text": "She logs in with the account of a teacher.",
+            "feedback": "That is entering without permission."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who may change the filter?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The rule stays, and the site can be opened for all who need it.",
+        "difficulty": 2,
+        "sources": ["dc-policy"]
+      }
+    },
+    {
+      "id": "also-effects",
+      "type": "check",
+      "title": "Trace the effects",
+      "item": {
+        "id": "two-effects",
+        "type": "match",
+        "skills": ["computing.design.legal-and-ethical"],
+        "prompt": "Each attack has more than one effect. Which one is it?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "hacking, economic",
+            "right": "A shop whose customer data were taken has to pay for a new system."
+          },
+          {
+            "id": "p2",
+            "left": "hacking, social",
+            "right": "A man moves to another town, since his private letters were put on the web."
+          },
+          {
+            "id": "p3",
+            "left": "cyberterrorism, economic",
+            "right": "A group wants to force a new law and cuts the power. Factories stand still for two days."
+          },
+          {
+            "id": "p4",
+            "left": "cyberterrorism, social",
+            "right": "After an attack on the signals of the trains, people do not dare to travel, just as the group wanted."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is there a political goal? Is the harm about money?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Money, or people and trust. And look at the aim: cyberterrorism wants to spread fear for a political goal.",
+        "difficulty": 2,
+        "sources": ["westpoint", "tulane-piracy"]
+      }
+    },
+    {
+      "id": "also-policy",
+      "type": "check",
+      "title": "Why such a rule?",
+      "item": {
+        "id": "why-policy",
+        "type": "choice",
+        "skills": ["computing.design.legal-and-ethical"],
+        "prompt": "Mia asks, “Why may I not install a game on the school laptop? It hurts no one.” Which answer gives the **purpose** of this rule?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Because it says so on page 3, and you have signed it.”",
+            "feedback": "That is the rule once more, and not its purpose."
+          },
+          {
+            "id": "b",
+            "text": "“It can bring in malware that locks the files of your whole class.”"
+          },
+          {
+            "id": "c",
+            "text": "“Because the school would like to earn money with games of its own.”",
+            "feedback": "The rule is there to keep harm away."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What could the game do to others?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each rule in the policy has a reason like this one. Whoever knows the reason can also keep to it where no rule is written.",
+        "difficulty": 2,
+        "sources": ["dc-policy", "tulane-piracy"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Your school",
+      "problem": "Read the policy of your own school. Which rule would you explain to a sixth grader, and how?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What does it forbid?", "What could happen without it?"],
+      "answer": "“Do not share your password. If someone writes insults with your account, it looks as if you did it.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you argue for or against a law."
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "sign-here",
+  "title": "Sign here",
+  "summary": "Explain what makes a contract binding, and read phone, loan and lease contracts for duties and exits.",
+  "skills": ["social-studies.economics.check-before-you-sign"],
+  "modalities": ["read", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The phone that was “free”",
+      "body": "Bea signed for a “free” phone. Eight months later, she wants to leave the company. The bill: \\$480. “But it was free!” Was it? (The numbers are made up.)"
+    },
+    {
+      "id": "binding",
+      "type": "text",
+      "title": "What makes it binding",
+      "body": "A **contract** is a promise that a court can enforce. It needs four things:\n\n- *offer and acceptance*: one side offers, and the other says yes\n- **consideration**: each side gives something of value\n- *capacity*: both are old enough and of sound mind\n- *a legal purpose*\n\nIt doesn’t need paper. A click or a spoken yes can count, though some contracts, such as those for land, must be in writing. In most states you are an adult at 18. A younger person can often cancel a contract. That is why firms ask a parent to sign.",
+      "sources": ["contract", "minor", "voidable"]
+    },
+    {
+      "id": "try-binding",
+      "type": "check",
+      "title": "Is it a contract?",
+      "item": {
+        "id": "is-contract",
+        "type": "match",
+        "skills": ["social-studies.economics.check-before-you-sign"],
+        "prompt": "Match each case with what is missing.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "“I give you my bike.” Nothing is asked for it.",
+            "right": "consideration"
+          },
+          {
+            "id": "b",
+            "left": "A sells stolen phones to B.",
+            "right": "a legal purpose"
+          },
+          {
+            "id": "c",
+            "left": "A 12-year-old signs for a car.",
+            "right": "capacity"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Check the four things.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If one of the four is missing, a court will usually not enforce it.",
+        "difficulty": 2.3,
+        "sources": ["contract"]
+      },
+      "others": [
+        {
+          "id": "click",
+          "type": "choice",
+          "skills": ["social-studies.economics.check-before-you-sign"],
+          "prompt": "You click “I agree” without reading. Does it count?",
+          "options": [
+            {
+              "id": "a",
+              "text": "No, because there is no paper.",
+              "feedback": "A contract does not need paper."
+            },
+            {
+              "id": "b",
+              "text": "Usually yes"
+            },
+            {
+              "id": "c",
+              "text": "No, because you did not read it.",
+              "feedback": "Not reading is no excuse."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What did you do when you clicked?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You accepted an offer. So read at least the price, the time, and how to get out.",
+          "difficulty": 1.8,
+          "sources": ["contract"]
+        },
+        {
+          "id": "minor-signs",
+          "type": "choice",
+          "skills": ["social-studies.economics.check-before-you-sign"],
+          "prompt": "Nils, 16, signs a two-year gym contract on his own. What is most likely true?",
+          "options": [
+            {
+              "id": "a",
+              "text": "He is bound until he turns 18, and then free.",
+              "feedback": "It is the other way: he can cancel because he is young."
+            },
+            {
+              "id": "b",
+              "text": "The gym can choose if the contract counts or not.",
+              "feedback": "The law protects the young person, and not the gym."
+            },
+            {
+              "id": "c",
+              "text": "He can cancel it, but the gym can’t."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Whom does the rule protect?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Such a contract is *voidable*: the young person may keep it or reject it. Rules differ by state.",
+          "difficulty": 2.75,
+          "sources": ["voidable", "minor"]
+        }
+      ]
+    },
+    {
+      "id": "three",
+      "type": "text",
+      "title": "Three contracts, taken apart",
+      "body": "**Phone plan.** You pay each month for a set time. They give service and maybe a phone. *If you leave early*, you owe the rest of the phone or a fee.\n\n**Car loan.** The lender pays the dealer, and you pay back with interest. The car is *collateral*. *If you stop paying*, the lender can take the car, and you may still owe money.\n\n**Car lease.** You rent the car for some years. The payment is lower, but the car is never yours. *You pay extra* for more miles than agreed and for damage beyond normal wear.",
+      "sources": ["car-lease", "collateral"]
+    },
+    {
+      "id": "try-both",
+      "type": "check",
+      "title": "Rights and duties on both sides",
+      "item": {
+        "id": "both-sides",
+        "type": "match",
+        "skills": ["social-studies.economics.check-before-you-sign"],
+        "prompt": "Each contract gives both sides something to do. Match each sentence with the one who has this duty or right.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "may take the car if the payments stop",
+            "right": "the lender of a car loan"
+          },
+          {
+            "id": "b",
+            "left": "has to give the service that the plan promises",
+            "right": "the phone company"
+          },
+          {
+            "id": "c",
+            "left": "has to bring the car back in good shape",
+            "right": "the one who leases a car"
+          },
+          {
+            "id": "d",
+            "left": "owns the car once the last payment is made",
+            "right": "the one who took the car loan"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who gives what in each contract?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A contract binds both sides. If the phone company gives no service, you may have the right to leave. Write down what each side owes before you sign.",
+        "difficulty": 2.3,
+        "sources": ["collateral", "car-lease"]
+      }
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "What does it cost to leave?",
+      "problem": "Bea’s phone costs \\$720. The company takes off \\$30 a month for 24 months, but only while she stays.",
+      "work": [
+        "After 8 months: 8 × 30 = \\$240 taken off.",
+        "Left: 720 − 240 = \\$480.",
+        "She has to pay it at once if she leaves."
+      ],
+      "answer": "The phone was not free. She paid by staying. This stood in the contract, under “If you cancel”."
+    },
+    {
+      "id": "try-lease",
+      "type": "check",
+      "title": "Buy or lease?",
+      "item": {
+        "id": "lease-cost",
+        "type": "numeric",
+        "skills": ["social-studies.economics.check-before-you-sign"],
+        "prompt": "A lease costs \\$2,000 at the start and \\$280 a month for 36 months. It allows 30,000 miles. Each further mile costs \\$0.20. Sam drives 36,000 miles. How many dollars does he pay in all?",
+        "answer": 13280,
+        "mistakes": [
+          {
+            "answer": 12080,
+            "feedback": "He drives 6,000 miles too many."
+          },
+          {
+            "answer": 10080,
+            "feedback": "Add the start and the miles."
+          },
+          {
+            "answer": 11280,
+            "feedback": "Add the payment at the start."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Start + months + extra miles.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2,000 + 10,080 + 1,200 = 13,280. After this, he has no car.",
+        "difficulty": 2.3,
+        "unit": "dollars",
+        "sources": ["car-lease"]
+      }
+    },
+    {
+      "id": "breach",
+      "type": "text",
+      "title": "If somebody breaks it",
+      "body": "A **breach** means that one side does not do what it promised. The other side can ask for money to make up for the loss. It must also try to keep the loss small. A court can sometimes order a person to do what was promised.\n\n*Before you sign:*\n\n- Read all of it, or ask for time to do so.\n- Is every promise in writing? If not, it is hard to prove.\n- Never sign a form with blanks.\n- Look for the price, the length, the fees, and the way out.\n- A used car at a dealer has a form in its window. “As is” means: no promise at all.\n- Many people think that they can return a car within three days. For a car bought at a dealer, they mostly can’t.",
+      "sources": ["breach", "buying-tips", "buyers-guide"]
+    },
+    {
+      "id": "try-breach",
+      "type": "check",
+      "title": "Who owes what?",
+      "item": {
+        "id": "breach",
+        "type": "choice",
+        "skills": ["social-studies.economics.check-before-you-sign"],
+        "prompt": "Ola pays \\$900 for a garage door. The firm takes the money and never comes. Another firm does it for \\$1,150. For what can Ola most likely ask?",
+        "options": [
+          {
+            "id": "a",
+            "text": "\\$1,150"
+          },
+          {
+            "id": "b",
+            "text": "\\$900 only, because this is what she paid",
+            "feedback": "Then she is still worse off by \\$250."
+          },
+          {
+            "id": "c",
+            "text": "\\$2,050, which is both prices together",
+            "feedback": "Then she would have a door for free, and \\$900 more."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What puts her where she would be if the firm had kept its promise?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "She should have a door for \\$900. She paid 900, and now needs 1,150. So she gets 1,150 back, and has paid 900 in the end.",
+        "difficulty": 2.75,
+        "sources": ["breach"]
+      }
+    },
+    {
+      "id": "try-duties",
+      "type": "check",
+      "title": "Rights and duties",
+      "item": {
+        "id": "duties",
+        "type": "match",
+        "skills": ["social-studies.economics.check-before-you-sign"],
+        "prompt": "Match each contract with what happens if you stop paying.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "car loan",
+            "right": "the car is taken and sold"
+          },
+          {
+            "id": "b",
+            "left": "phone plan",
+            "right": "service ends, and the rest of the phone is due"
+          },
+          {
+            "id": "c",
+            "left": "car lease",
+            "right": "the car goes back, and fees are due"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does the other side still own?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Look for the part called “default”. It says what counts as a breach, and what follows.",
+        "difficulty": 2.75,
+        "sources": ["collateral", "car-lease"]
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Give with your head, too”. A caller asks for \\$50 for children in need. What do you say?"
+    }
+  ]
+}

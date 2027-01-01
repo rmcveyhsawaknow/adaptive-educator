@@ -1,0 +1,280 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "the-month-that-adds-up",
+  "minutes": 15,
+  "title": "The month that adds up",
+  "summary": "Fill in a register, find a check that is still out, and sort a pile of papers.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["social-studies.economics.bills-and-records"],
+  "difficulty": 1.75,
+  "goal": "Milo wants to know what he really has. All numbers are made up. Do the parts in order.\n\n1. *His register.* He starts with \\$300. Set the four bars of the chart “Balance” to his balance after each line, in dollars. Bar 1: pay of \\$450 comes in. Bar 2: check 21 for rent, \\$380, goes out. Bar 3: food by card, \\$60, goes out. Bar 4: the bank takes a fee of \\$10.\n2. *The bank’s list.* The statement ends with \\$680. Set the line “Difference” to how much more the bank shows than his register. Then bring the paper that explains the difference to the target “Still out”.\n3. *The pile.* Five papers lie on the desk. Bring what he will need again to the cabinet, “Keep”. Bring old papers with his numbers on them to the shredder, “Shred”. Bring what has no numbers of his to the wastebasket, “Trash”.",
+  "materials": [
+    {
+      "id": "bal",
+      "name": "Chart “Balance”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 4,
+        "most": 800,
+        "step": 10
+      }
+    },
+    {
+      "id": "diff",
+      "name": "Line “Difference”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 500,
+        "step": 10,
+        "start": 0,
+        "label-every": 5
+      }
+    },
+    {
+      "id": "still",
+      "name": "Target “Still out”",
+      "equipment": "scene-target",
+      "only": true
+    },
+    {
+      "id": "p-rent",
+      "name": "Building “Check 21, rent”",
+      "equipment": "thing-building"
+    },
+    {
+      "id": "p-food",
+      "name": "Trays “Food by card”",
+      "equipment": "thing-food-trays"
+    },
+    {
+      "id": "keep",
+      "name": "Cabinet “Keep”",
+      "equipment": "place-cabinet",
+      "only": true
+    },
+    {
+      "id": "shred",
+      "name": "Shredder “Shred”",
+      "equipment": "place-shredder",
+      "only": true
+    },
+    {
+      "id": "trash",
+      "name": "Wastebasket “Trash”",
+      "equipment": "place-trash",
+      "only": true
+    },
+    {
+      "id": "d-lease",
+      "name": "Clipboard “Lease, runs until next May”",
+      "equipment": "thing-clipboard"
+    },
+    {
+      "id": "d-w2",
+      "name": "Invoice “W-2 of last year”",
+      "equipment": "thing-invoice"
+    },
+    {
+      "id": "d-card",
+      "name": "Card “Old bank card, no longer valid”",
+      "equipment": "thing-id-card"
+    },
+    {
+      "id": "d-ad",
+      "name": "Newspaper “Ad for a carpet sale”",
+      "equipment": "thing-newspaper"
+    },
+    {
+      "id": "d-offer",
+      "name": "Calendar “Bank statement from ten years ago”",
+      "equipment": "thing-calendar"
+    }
+  ],
+  "stages": [
+    {
+      "id": "reg-stage",
+      "title": "His register",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-1",
+          "instruction": "He starts with \\$300, and pay of \\$450 comes in. Set bar 1 to the new balance.",
+          "action": "set",
+          "target": "bal",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 750
+          },
+          "hint": "Does money come in or go out?",
+          "feedback": "300 + 450."
+        },
+        {
+          "id": "set-2",
+          "instruction": "Check 21 for rent, \\$380, goes out. Set bar 2.",
+          "action": "set",
+          "target": "bal",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 370
+          },
+          "hint": "Go on from bar 1.",
+          "feedback": "750 − 380."
+        },
+        {
+          "id": "set-3",
+          "instruction": "Food by card, \\$60, goes out. Set bar 3.",
+          "action": "set",
+          "target": "bal",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 310
+          },
+          "hint": "Go on from bar 2.",
+          "feedback": "370 − 60."
+        },
+        {
+          "id": "set-4",
+          "instruction": "The bank takes a fee of \\$10. Set bar 4.",
+          "action": "set",
+          "target": "bal",
+          "check": {
+            "type": "equals",
+            "property": "bar-4",
+            "value": 300
+          },
+          "hint": "Go on from bar 3.",
+          "feedback": "310 − 10."
+        }
+      ]
+    },
+    {
+      "id": "bank-stage",
+      "title": "The bank’s list",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-diff",
+          "instruction": "The statement ends with \\$680. Set the line “Difference” to how much more the bank shows than his register.",
+          "action": "set",
+          "target": "diff",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 380
+          },
+          "hint": "Compare with bar 4.",
+          "feedback": "680 − 300.",
+          "stays": true
+        },
+        {
+          "id": "find-out",
+          "instruction": "Bring the paper that explains the difference to the target “Still out”.",
+          "action": "place",
+          "target": "p-rent",
+          "to": "still",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Which line has exactly this sum?",
+          "hint": "Look for the same sum in part 1.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "pile-stage",
+      "title": "The pile",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-lease",
+          "instruction": "“Lease, runs until next May”. Bring it to “Keep”, “Shred” or “Trash”.",
+          "action": "place",
+          "target": "d-lease",
+          "to": "keep",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Will he need it? Does it show his numbers?",
+          "feedback": "A contract stays as long as it runs."
+        },
+        {
+          "id": "put-w2",
+          "instruction": "“W-2 of last year”. Bring it to “Keep”, “Shred” or “Trash”.",
+          "action": "place",
+          "target": "d-w2",
+          "to": "keep",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Will he need it? Does it show his numbers?",
+          "feedback": "Tax papers stay for some years."
+        },
+        {
+          "id": "put-card",
+          "instruction": "“Old bank card, no longer valid”. Bring it to “Keep”, “Shred” or “Trash”.",
+          "action": "place",
+          "target": "d-card",
+          "to": "shred",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Will he need it? Does it show his numbers?",
+          "feedback": "He does not need it, but his name and number stand on it."
+        },
+        {
+          "id": "put-ad",
+          "instruction": "“Ad for a carpet sale”. Bring it to “Keep”, “Shred” or “Trash”.",
+          "action": "place",
+          "target": "d-ad",
+          "to": "trash",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Will he need it? Does it show his numbers?",
+          "feedback": "Nothing on it is about him."
+        },
+        {
+          "id": "put-old",
+          "instruction": "“Bank statement from ten years ago”. Bring it to “Keep”, “Shred” or “Trash”.",
+          "action": "place",
+          "target": "d-offer",
+          "to": "shred",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Will he need it? Does it show his numbers?",
+          "feedback": "It is too old to need, but it shows his account."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 15,
+    "passScore": 0.7
+  },
+  "sources": ["check-it-out"]
+}

@@ -1,0 +1,233 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "set-it-on-the-line",
+  "minutes": 12,
+  "title": "Set it on the line",
+  "summary": "Put large numbers, a weight and a drink in their place on a number line.",
+  "skills": ["math.place-value.large-numbers", "math.measurement.convert-stories"],
+  "difficulty": -0.3,
+  "guidance": ["guided", "hinted", "independent"],
+  "goal": "There are four number lines. Each has a red marker. First set the marker of each line in any order.\n\n- **City line**, in millions: a country has 283,000,000 people.\n- **Town line**: a town has 4,630 people.\n- **Weight line**, in kilograms: a box of books weighs 3 kg and 500 g. Raj takes out books that weigh 1,250 g. Set the weight that is left.\n- **Jug line**, in liters: a jug holds 1.5 L of tea. Ada pours in 1,250 mL more. Set how much is in it now.\n\nLook closely at each line when it is done.",
+  "materials": [
+    {
+      "id": "city-line",
+      "name": "City line, in millions",
+      "equipment": "number-line",
+      "values": {
+        "from": 200,
+        "to": 300,
+        "step": 1,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "town-line",
+      "name": "Town line",
+      "equipment": "number-line",
+      "values": {
+        "from": 4000,
+        "to": 5000,
+        "step": 10,
+        "label-every": 200
+      }
+    },
+    {
+      "id": "weight-line",
+      "name": "Weight line, in kilograms",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 5,
+        "step": 0.25,
+        "label-every": 1
+      }
+    },
+    {
+      "id": "jug-line",
+      "name": "Jug line, in liters",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 3,
+        "step": 0.25,
+        "label-every": 1
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "numbers-stage",
+      "title": "Set the lines",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "set-city",
+          "instruction": "A country has 283,000,000 people. Set the marker of the city line there. The line counts in millions.",
+          "action": "set",
+          "target": "city-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 283,
+            "max": 283
+          },
+          "feedback": "How many millions are in 283,000,000? Find the two numbers on the line that it lies between.",
+          "hint": "It is a little more than 280 million. Each small step is 1 million."
+        },
+        {
+          "id": "look-city",
+          "instruction": "Look closely at the city line. Is the marker between 280 and 290?",
+          "action": "inspect",
+          "target": "city-line",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Count the small steps after 280.",
+          "feedback": "The marker is not at 283 million now. Set it again. Then look closely.",
+          "given": [
+            {
+              "target": "city-line",
+              "check": {
+                "type": "range",
+                "property": "at",
+                "min": 283,
+                "max": 283
+              },
+              "feedback": "The marker is not at 283 million now. Set it again. Then look closely."
+            }
+          ],
+          "until": ["city-line"],
+          "stays": true
+        },
+        {
+          "id": "set-town",
+          "instruction": "A town has 4,630 people. Set the marker of the town line there.",
+          "action": "set",
+          "target": "town-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 4630,
+            "max": 4630
+          },
+          "feedback": "4,630 lies between 4,600 and 4,800. Each small step is 10.",
+          "hint": "Go to 4,600. Then go 3 small steps more."
+        },
+        {
+          "id": "look-town",
+          "instruction": "Look closely at the town line. Is the marker nearer to 4,600 or to 4,800?",
+          "action": "inspect",
+          "target": "town-line",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Compare it with both numbers on the line.",
+          "feedback": "The marker is not at 4,630 now. Set it again. Then look closely.",
+          "given": [
+            {
+              "target": "town-line",
+              "check": {
+                "type": "range",
+                "property": "at",
+                "min": 4630,
+                "max": 4630
+              },
+              "feedback": "The marker is not at 4,630 now. Set it again. Then look closely."
+            }
+          ],
+          "until": ["town-line"],
+          "stays": true
+        },
+        {
+          "id": "set-weight",
+          "instruction": "A box of books weighs 3 kg and 500 g. Raj takes out 1,250 g. Set the marker of the weight line to the weight that is left.",
+          "action": "set",
+          "target": "weight-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 2.25,
+            "max": 2.25
+          },
+          "feedback": "3 kg and 500 g are 3,500 g. Take away 1,250 g. Then find it on the line in kilograms.",
+          "hint": "Each small step is 250 g. Start at 3.5 kg. How many steps do you go back?"
+        },
+        {
+          "id": "look-weight",
+          "instruction": "Look closely at the weight line. How many grams is it?",
+          "action": "inspect",
+          "target": "weight-line",
+          "check": {
+            "type": "done"
+          },
+          "hint": "1 kg is 1,000 g, and one small step is 250 g.",
+          "feedback": "The marker does not show the weight that is left. Set it again. Then look closely.",
+          "given": [
+            {
+              "target": "weight-line",
+              "check": {
+                "type": "range",
+                "property": "at",
+                "min": 2.25,
+                "max": 2.25
+              },
+              "feedback": "The marker does not show the weight that is left. Set it again. Then look closely."
+            }
+          ],
+          "until": ["weight-line"],
+          "stays": true
+        },
+        {
+          "id": "set-jug",
+          "instruction": "A jug holds 1.5 L of tea. Ada pours in 1,250 mL more. Set the marker of the jug line to what is in it now.",
+          "action": "set",
+          "target": "jug-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 2.75,
+            "max": 2.75
+          },
+          "feedback": "1,250 mL are 5 small steps of 250 mL. Start at 1.5 L.",
+          "hint": "1 L is 1,000 mL, so each small step is 250 mL."
+        },
+        {
+          "id": "look-jug",
+          "instruction": "Look closely at the jug line. Is there more than 2 L in the jug?",
+          "action": "inspect",
+          "target": "jug-line",
+          "check": {
+            "type": "done"
+          },
+          "hint": "2 L are 2,000 mL.",
+          "feedback": "The marker does not show how much is in the jug. Set it again. Then look closely.",
+          "given": [
+            {
+              "target": "jug-line",
+              "check": {
+                "type": "range",
+                "property": "at",
+                "min": 2.75,
+                "max": 2.75
+              },
+              "feedback": "The marker does not show how much is in the jug. Set it again. Then look closely."
+            }
+          ],
+          "until": ["jug-line"],
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 12,
+    "passScore": 0.7
+  }
+}

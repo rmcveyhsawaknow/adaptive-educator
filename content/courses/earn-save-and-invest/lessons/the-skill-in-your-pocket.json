@@ -1,0 +1,292 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-skill-in-your-pocket",
+  "title": "The skill in your pocket",
+  "summary": "See how training raises pay, and count what it costs in time, effort and money.",
+  "skills": ["social-studies.economics.work-and-take-home"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Same age, twice the pay",
+      "body": "Two boys of 16 watch children. Theo gets \\$10 an hour. Max gets \\$18. The parents say: “Max knows first aid.” What did Max really sell? (The numbers are made up.)"
+    },
+    {
+      "id": "capital",
+      "type": "text",
+      "title": "You carry it with you",
+      "body": "What you know and can do is your **human capital**. Nobody can steal it. School, training, practice and good health make it grow.\n\nWith more of it, you can do more in one hour. This is why somebody pays you more for the hour."
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "More schooling, more pay",
+      "image": {
+        "src": "media/school.svg",
+        "alt": "US, 2025: pay a week, part without a job. High school 966 dollars, 4.3 percent. Two years more 1,135, 3.0. Four years 1,578, 2.8. Master’s 1,876, 2.6."
+      },
+      "body": "These are people in the middle of each group in the US in 2025. Why do they earn more? They have skills that fewer people have. But single people differ: many electricians earn more than some people with a degree.",
+      "sources": ["bls-pays"]
+    },
+    {
+      "id": "cost",
+      "type": "text",
+      "title": "Nothing is quite free",
+      "body": "What you give up when you choose is the **opportunity cost**. A free class on Saturdays costs you Saturday’s pay, sleep or soccer. It also takes effort.\n\nTraining for teens: babysitting, lifeguard, first aid, or a job class at your high school. Some high schools let you learn a trade."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Is the lifeguard course worth it?",
+      "problem": "The course costs \\$200 and takes 20 hours. Nia would earn \\$10 an hour in that time. As a lifeguard, she gets \\$4 more an hour.",
+      "work": ["Fee: \\$200.", "Lost pay: 20 × 10 = \\$200.", "Full cost: \\$400.", "400 ÷ 4 = 100 hours."],
+      "answer": "After 100 hours at the pool, she is ahead. In one summer, she can work 300 hours. Yes, it is worth it."
+    },
+    {
+      "id": "try-program",
+      "type": "check",
+      "title": "Is the program worth it?",
+      "item": {
+        "id": "program-gain",
+        "type": "numeric",
+        "skills": ["social-studies.economics.work-and-take-home"],
+        "prompt": "A one-year program costs \\$9,000. In that year, Rob gives up \\$21,000 of pay. After it, he earns \\$6,000 more each year. After how many years of work has he gained back the full cost?",
+        "answer": 5,
+        "mistakes": [
+          {
+            "answer": 1.5,
+            "feedback": "Add the pay that he gives up."
+          },
+          {
+            "answer": 3.5,
+            "feedback": "Add the \\$9,000, too."
+          }
+        ],
+        "hints": [
+          {
+            "text": "The full cost has two parts.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "9,000 + 21,000 = 30,000, and 30,000 ÷ 6,000 = 5. If he works 40 more years, he is far ahead.",
+        "difficulty": 1.45,
+        "unit": "years"
+      }
+    },
+    {
+      "id": "try-cost",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "course-cost",
+        "type": "numeric",
+        "skills": ["social-studies.economics.work-and-take-home"],
+        "prompt": "A babysitting class costs \\$60 and takes 8 hours. You would earn \\$9 an hour in that time. What is the full cost in dollars?",
+        "answer": 132,
+        "mistakes": [
+          {
+            "answer": 60,
+            "feedback": "You also lose pay."
+          },
+          {
+            "answer": 72,
+            "feedback": "This is only the lost pay."
+          }
+        ],
+        "hints": [
+          {
+            "text": "The fee plus the lost pay.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "60 + 8 × 9 = 60 + 72 = 132.",
+        "difficulty": 0.95,
+        "unit": "dollars"
+      },
+      "others": [
+        {
+          "id": "capital-is",
+          "type": "choice",
+          "skills": ["social-studies.economics.work-and-take-home"],
+          "prompt": "Which of these is part of your human capital?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the money in your account",
+              "feedback": "This is money, not skill."
+            },
+            {
+              "id": "b",
+              "text": "You can speak Spanish."
+            },
+            {
+              "id": "c",
+              "text": "your new bike",
+              "feedback": "You own it, but it is no skill."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What do you carry in your head and hands?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Skills, knowledge and health belong to it.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "college-pays",
+          "type": "numeric",
+          "skills": ["social-studies.economics.work-and-take-home"],
+          "prompt": "A program costs \\$24,000 with fees and lost pay. After it, a person earns \\$6,000 more each year. After how many years is the cost back?",
+          "answer": 4,
+          "mistakes": [
+            {
+              "answer": 18000,
+              "feedback": "Divide the cost by the gain a year."
+            }
+          ],
+          "hints": [
+            {
+              "text": "24,000 ÷ 6,000.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "24,000 ÷ 6,000 = 4 years. After that, it is a gain for all the years of work.",
+          "difficulty": 1.45,
+          "unit": "years"
+        }
+      ]
+    },
+    {
+      "id": "try-why",
+      "type": "check",
+      "title": "Why does it pay?",
+      "item": {
+        "id": "why-pays",
+        "type": "multi",
+        "skills": ["social-studies.economics.work-and-take-home"],
+        "prompt": "Why do people with more training often earn more? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "They can do things that few others can."
+          },
+          {
+            "id": "b",
+            "text": "The law says that they must earn more.",
+            "feedback": "There is no such law."
+          },
+          {
+            "id": "c",
+            "text": "They get more done in an hour."
+          },
+          {
+            "id": "d",
+            "text": "Bosses trust a certificate."
+          }
+        ],
+        "answers": ["a", "c", "d"],
+        "hints": [
+          {
+            "text": "What does the boss get for the pay?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Pay follows what a person can do, and how many others can do it.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "family",
+      "type": "text",
+      "title": "Why a family may help pay",
+      "body": "Some families pay for a course or for college, if they can. Why? They want the child to have more choices. A child who earns well can later help the others. And some parents just never had the chance.\n\nOther families can’t pay, and this is no lack of love. There are grants, paid training and low-cost colleges."
+    },
+    {
+      "id": "try-family",
+      "type": "check",
+      "title": "Why do they pay?",
+      "item": {
+        "id": "family-help",
+        "type": "multi",
+        "skills": ["social-studies.economics.work-and-take-home"],
+        "prompt": "Why might a family help to pay for training? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "The child will have more jobs to choose from."
+          },
+          {
+            "id": "b",
+            "text": "The child will need less help later."
+          },
+          {
+            "id": "c",
+            "text": "The law says that parents must pay for college.",
+            "feedback": "No such law holds for all parents."
+          },
+          {
+            "id": "d",
+            "text": "It avoids a large loan."
+          }
+        ],
+        "answers": ["a", "b", "d"],
+        "hints": [
+          {
+            "text": "What does the family gain? What does the child gain?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "And if a family can’t pay, there are grants and paid training.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "try-pays-you",
+      "type": "check",
+      "title": "Training that pays you",
+      "item": {
+        "id": "paid-training",
+        "type": "choice",
+        "skills": ["social-studies.economics.work-and-take-home"],
+        "prompt": "Jon can’t pay for school. Which way gives him human capital *and* pay at the same time?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a four-year college far away",
+            "feedback": "It costs fees and lost pay."
+          },
+          {
+            "id": "b",
+            "text": "an apprenticeship"
+          },
+          {
+            "id": "c",
+            "text": "a job where he learns nothing new",
+            "feedback": "He has pay, but no new skill."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where do you earn while you learn?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Electricians often learn four or five years on the job. They are paid from the first day.",
+        "difficulty": 1.45,
+        "sources": ["ooh-electricians"]
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Where did my money go?” You earn \\$1,000, and get \\$820."
+    }
+  ]
+}

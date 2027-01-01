@@ -1,3 +1,4 @@
+import { keepWithoutRoom } from './interaction/backdrop'
 import type { PerspectiveCamera, Scene } from 'three'
 import { COLOR, Kit } from './look'
 import { Surface } from './surface'
@@ -23,7 +24,7 @@ export class Clipboard {
       part.raycast = () => {}
       part.castShadow = false
     })
-    scene.add(this.#object)
+    scene.add(keepWithoutRoom(this.#object))
   }
 
   show(card: HTMLCanvasElement | null): void {

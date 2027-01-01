@@ -1,33 +1,37 @@
 # Louisiana
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Louisiana. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Louisiana. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Louisiana Department of Education](https://doe.louisiana.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today           | With all courses |
-| -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 24 + 55 of 87   | 24 + 55 of 87    |
-| Math           | 3-5    | 60 + 58 of 129  | 60 + 58 of 129   |
-| Math           | 6-8    | 74 + 52 of 126  | 74 + 52 of 126   |
-| Math           | 9-12   | 52 + 91 of 159  | 52 + 91 of 159   |
-| English        | K-2    | 43 + 88 of 225  | 43 + 88 of 225   |
-| English        | 3-5    | 66 + 159 of 262 | 66 + 159 of 262  |
-| English        | 6-8    | 80 + 95 of 272  | 80 + 95 of 272   |
-| English        | 9-12   | 46 + 72 of 228  | 46 + 72 of 228   |
-| Science        | K-2    | 7 + 25 of 33    | 7 + 25 of 33     |
-| Science        | 3-5    | 20 + 23 of 44   | 20 + 23 of 44    |
-| Science        | 6-8    | 25 + 33 of 58   | 25 + 33 of 58    |
-| Science        | 9-12   | 27 + 34 of 73   | 27 + 34 of 73    |
-| Social studies | K-2    | 8 + 37 of 85    | 8 + 37 of 85     |
-| Social studies | 3-5    | 4 + 24 of 64    | 4 + 24 of 64     |
-| Social studies | 6-8    | 3 + 28 of 46    | 3 + 28 of 46     |
-| Social studies | 9-12   | 3 + 37 of 73    | 3 + 37 of 73     |
+| Subject        | Grades             | Today                                  | With all courses                       |
+| -------------- | ------------------ | -------------------------------------- | -------------------------------------- |
+| Math           | K-2                | 66 + 12 of 87, and 9 with a helper     | 66 + 12 of 87, and 9 with a helper     |
+| Math           | 3-5                | 126 + 3 of 129                         | 126 + 3 of 129                         |
+| Math           | 6-8                | 125 + 1 of 126                         | 125 + 1 of 126                         |
+| Math           | 9-12               | 152 + 4 of 159, and 3 with a helper    | 152 + 4 of 159, and 3 with a helper    |
+| English        | K-2                | 101 + 8 of 225, and 38 with a helper   | 101 + 8 of 225, and 38 with a helper   |
+| English        | 3-5                | 158 + 0 of 262, and 104 with a helper  | 158 + 0 of 262, and 104 with a helper  |
+| English        | 6-8                | 141 + 11 of 272, and 101 with a helper | 141 + 11 of 272, and 101 with a helper |
+| English        | 9-12               | 113 + 5 of 228, and 108 with a helper  | 113 + 5 of 228, and 108 with a helper  |
+| English        | More than one band | 0 + 0 of 1                             | 0 + 0 of 1                             |
+| Science        | K-2                | 23 + 2 of 33, and 7 with a helper      | 23 + 2 of 33, and 7 with a helper      |
+| Science        | 3-5                | 43 + 1 of 44                           | 43 + 1 of 44                           |
+| Science        | 6-8                | 54 + 4 of 58                           | 54 + 4 of 58                           |
+| Science        | 9-12               | 54 + 8 of 73, and 7 with a helper      | 54 + 8 of 73, and 7 with a helper      |
+| Social studies | K-2                | 15 + 50 of 85                          | 15 + 50 of 85                          |
+| Social studies | 3-5                | 4 + 28 of 64                           | 4 + 28 of 64                           |
+| Social studies | 6-8                | 3 + 32 of 46                           | 3 + 32 of 46                           |
+| Social studies | 9-12               | 9 + 49 of 73, and 4 with a helper      | 9 + 49 of 73, and 4 with a helper      |
+| Computing      | 6-8                | 6 + 23 of 37                           | 6 + 23 of 37                           |
+| Computing      | 9-12               | 3 + 35 of 49                           | 3 + 35 of 49                           |
+| Computing      | More than one band | 5 + 19 of 34, and 2 with a helper      | 5 + 19 of 34, and 2 with a helper      |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 88 of our courses with tests or program standards of Louisiana. What they found stands in the result of each course.
+Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 103 of our courses with tests or program standards of Louisiana. What they found stands in the result of each course.
 
 ## Standards
 
@@ -41,6 +45,7 @@ Not compared: Arts, Computing and Career and technical education. The reviewers 
 | Social studies                 | [2022 K-12 Louisiana Student Standards for Social Studies](https://doe.louisiana.gov/school-system-leaders/academic-strategy/louisiana-student-standards). Kindergarten to grade 12. Adopted in 2022. Schools have used it since fall 2023. A code looks like this: 1.10                                  | 2026-12-28 |
 | Arts                           | [Bulletin 1963: Louisiana Arts Content Standards](https://doe.louisiana.gov/school-system-leaders/academic-strategy/louisiana-student-standards). Kindergarten to grade 12. Adopted in 2004. A code looks like this: D-CE-M3                                                                              | 2026-12-28 |
 | Computing                      | [K-12 Louisiana Student Standards for Computer Science](https://doe.louisiana.gov/school-system-leaders/academic-strategy/louisiana-student-standards). Kindergarten to grade 12. Adopted in 2024. Schools start to use it in fall 2027. A code looks like this: E.CS.1A                                  | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                                                                            | 2026-12-31 |
 | Career and technical education | [Career and technical education content standards (Bulletins 106 to 110, 114, 115, 122, 128 and 1977)](https://bese.louisiana.gov/policy).                                                                                                                                                                | 2026-12-28 |
 
 ## Tests

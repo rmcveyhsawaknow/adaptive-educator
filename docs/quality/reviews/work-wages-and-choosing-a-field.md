@@ -1,8 +1,8 @@
 # Review of Work, wages and choosing a field
 
 - Verdict: passed
-- Fingerprint: 8c90509f8a286b05
-- Reviewed: 2026-12-30
+- Fingerprint: 688daa10a5105035
+- Reviewed: 2026-12-31
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -32,3 +32,5 @@ Nine bars and lines in the lab could be changed after their steps, and the lab s
 ## Later changes
 
 - 2026-12-30, [#1427](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1427), rechecked by the Quality team, not the author. In the lab `three-jobs-side-by-side`, small models go to a folder or a question mark. The right answers and the checks stayed the same. All new texts were read, and every loose piece was put on every wrong place in code. The lab was finished in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
+- 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. In the lab “Three jobs side by side”, the bars of parts 1 and 2 can be set and checked in any order. In code, each bar of part 1 was set wrong once among two right ones, with help and from the goal alone. The right bars counted, the reply named the numbers of the wrong one, and the lab went on when it was mended. The lab was finished with the keyboard, in 3D and in flat view on a desktop. No other words changed.
+- 2026-12-31, [#1551](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1551), rechecked by the Quality team, not the author. New: a lesson on judging the competition among buyers and sellers from facts, and a test. The lesson and the test were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and every answer and reply to a wrong answer was checked.

@@ -1,0 +1,243 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "tell-what-you-did",
+  "title": "Tell what you did",
+  "summary": "Tell how you made a program, and why.",
+  "skills": ["computing.programming.first-bugs"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-bug",
+        "type": "choice",
+        "skills": ["computing.programming.first-bugs"],
+        "prompt": "A robot must bring 3 cups. It brings 2. The program says: repeat 2, bring a cup, end. What do you change?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“cup” to “bowl”",
+            "feedback": "Then it brings bowls."
+          },
+          {
+            "id": "b",
+            "text": "“repeat 2” to “repeat 3”"
+          },
+          {
+            "id": "c",
+            "text": "nothing at all",
+            "feedback": "It brings only 2 cups."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How many times does it bring a cup?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It must do it one more time.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "How did you do it?",
+      "transcript": "“Your robot dance is great! How did you make it?” What do you say?"
+    },
+    {
+      "id": "wheel",
+      "type": "image",
+      "title": "Around and around",
+      "image": {
+        "src": "media/wheel.svg",
+        "alt": "Plan, build, test, fix. After the fix, an arrow goes back to test."
+      },
+      "body": "First you make a plan. You build it. You **test** it: you run it and look. You find a bug and fix it. Then you test again. You may go around many times.",
+      "sources": ["csta"]
+    },
+    {
+      "id": "choice",
+      "type": "text",
+      "title": "I picked it, because",
+      "body": "Tell what you picked, too, and why. “I used a repeat, because the step came four times.”",
+      "sources": ["csta"]
+    },
+    {
+      "id": "choice-why",
+      "type": "check",
+      "title": "What and why",
+      "item": {
+        "id": "pick-and-why",
+        "type": "choice",
+        "skills": ["computing.programming.first-bugs"],
+        "prompt": "Kai’s robot goes 4 squares. Kai used “repeat 4”. Which line tells what he picked **and** why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“I made a robot and it is a lot of fun.”",
+            "feedback": "It does not say what he picked for the program."
+          },
+          {
+            "id": "b",
+            "text": "“I used repeat 4.”",
+            "feedback": "That tells what he picked. It does not tell why."
+          },
+          {
+            "id": "c",
+            "text": "“I used repeat 4, because the step comes 4 times.”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Look for the word “because”.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It says what he picked, and the word “because” gives the reason.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Sol made a robot that goes to the door. What can Sol say?",
+      "work": [
+        "“My plan was: go to the door.”",
+        "“I built it with 3 forward blocks. In the test, it hit the wall.”",
+        "“The bug was one step too many. I took it out and did a new test.”"
+      ],
+      "answer": "Now we know what Sol did, step by step."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "tell-order",
+        "type": "order",
+        "skills": ["computing.programming.first-bugs"],
+        "prompt": "Joy tells how she made her program. Put what she says in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "I made a plan."
+          },
+          {
+            "id": "b",
+            "text": "I built the program."
+          },
+          {
+            "id": "c",
+            "text": "I did a test and saw a bug."
+          },
+          {
+            "id": "d",
+            "text": "I fixed the bug."
+          },
+          {
+            "id": "e",
+            "text": "I did a test again."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What must come before a test?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You cannot test before you build. You test again after the fix.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "word-test",
+          "type": "choice",
+          "skills": ["computing.programming.first-bugs"],
+          "prompt": "You run your program and look at what it does. What is the word for that?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a test"
+            },
+            {
+              "id": "b",
+              "text": "a bug",
+              "feedback": "A bug is a mistake."
+            },
+            {
+              "id": "c",
+              "text": "a plan",
+              "feedback": "You make a plan before you build."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "You look: does it work?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A test shows if the program works.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "say-why",
+          "type": "choice",
+          "skills": ["computing.programming.first-bugs"],
+          "prompt": "May took a turn out of her program. How can she tell **why**?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“I took out block 3.”",
+              "feedback": "That tells what she did. It does not tell why."
+            },
+            {
+              "id": "b",
+              "text": "“With the turn, it hit the wall.”"
+            },
+            {
+              "id": "c",
+              "text": "“I like it when it is short.”",
+              "feedback": "Does that tell what went wrong?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What did she see in the test?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It gives the reason: the test showed that the turn was wrong.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Why tell about the bugs, too? Say your own answer first. Then read on.",
+      "work": ["Others can learn from them.", "It shows how you got there."],
+      "answer": "Bugs are a part of the work. All who write programs have them."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Build a tower. Then tell: my plan was, I built, it fell, I fixed."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, whose idea was it?"
+    }
+  ]
+}

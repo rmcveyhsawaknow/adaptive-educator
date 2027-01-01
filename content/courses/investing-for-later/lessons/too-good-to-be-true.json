@@ -1,0 +1,322 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "too-good-to-be-true",
+  "title": "Too good to be true",
+  "summary": "Recognize investment fraud, know what to do, and see why gambling is no investment.",
+  "skills": ["social-studies.economics.investor-protection"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "“My cousin got paid!”",
+      "body": "A man at Sami’s church offers 10% a month. Sami’s cousin joined, and really got her first payment. Now half of the church wants in. Then the man is gone. How could it work at all?"
+    },
+    {
+      "id": "ponzi",
+      "type": "image",
+      "title": "Where the payments came from",
+      "image": {
+        "src": "media/ponzi.svg",
+        "alt": "Table. Month 1: 10,000 dollars new money, 0 paid out. Month 2: 20,000 and 1,000. Month 3: 40,000 and 3,000. Month 4: 5,000 and 7,000. Month 5: nothing."
+      },
+      "body": "In a **Ponzi scheme**, there is no real business. The first people are paid with the money of the next. The payments are the bait. When too few new people come, all falls down.",
+      "sources": ["ponzi"]
+    },
+    {
+      "id": "flags",
+      "type": "text",
+      "title": "Red flags",
+      "body": "- “Guaranteed” or “no risk”, with a high return\n- “Only today”, “only for you”, “tell nobody”\n- Your friends, your church or a famous face are the proof\n- You can’t find the person or the investment in any official list\n- They want cash, crypto, or a check in their own name\n- You can’t get your money out\n\nWhat you can do: say no, ask someone who does not profit, and check the registration.",
+      "sources": ["flags", "feel-good", "scams"]
+    },
+    {
+      "id": "try-flags",
+      "type": "check",
+      "title": "Find the flags",
+      "item": {
+        "id": "red-flags",
+        "type": "multi",
+        "skills": ["social-studies.economics.investor-protection"],
+        "prompt": "Which are red flags? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "8% a month, without risk"
+          },
+          {
+            "id": "b",
+            "text": "“Do not tell your bank about it.”"
+          },
+          {
+            "id": "c",
+            "text": "a thick document that lists many risks",
+            "feedback": "Honest offers have to do this."
+          },
+          {
+            "id": "d",
+            "text": "the check goes to the seller’s own name"
+          }
+        ],
+        "answers": ["a", "b", "d"],
+        "hints": [
+          {
+            "text": "What would an honest seller never do?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "An honest offer names its risks. A thief hides them, hurries you, and wants the money himself.",
+        "difficulty": 2.3,
+        "sources": ["flags", "feel-good"]
+      },
+      "others": [
+        {
+          "id": "early-paid",
+          "type": "choice",
+          "skills": ["social-studies.economics.investor-protection"],
+          "prompt": "Why does a Ponzi scheme pay the first people at all?",
+          "options": [
+            {
+              "id": "a",
+              "text": "because the business earned well at the start",
+              "feedback": "There is no business."
+            },
+            {
+              "id": "b",
+              "text": "so that they bring in others"
+            },
+            {
+              "id": "c",
+              "text": "because the law forces it to",
+              "feedback": "It breaks the law from the start."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Whom do they tell?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A happy cousin is better than any ad.",
+          "difficulty": 1.8,
+          "sources": ["ponzi"]
+        },
+        {
+          "id": "ponzi-need",
+          "type": "numeric",
+          "skills": ["social-studies.economics.investor-protection"],
+          "prompt": "A scheme promises 10% a month on all money. So far, people have put in \\$70,000. Nothing is invested. How many dollars of *new* money does it need each month just to pay out?",
+          "answer": 7000,
+          "mistakes": [
+            {
+              "answer": 700,
+              "feedback": "10% of 70,000."
+            },
+            {
+              "answer": 77000,
+              "feedback": "It has to pay the 10%, and not all."
+            }
+          ],
+          "hints": [
+            {
+              "text": "10% of 70,000.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It needs \\$7,000. But each new dollar raises the next payment, so it can never last.",
+          "difficulty": 2.75,
+          "unit": "dollars"
+        }
+      ]
+    },
+    {
+      "id": "victim",
+      "type": "text",
+      "title": "If it has happened",
+      "body": "1. Stop paying. Do not pay a “fee” to get your money back. This is the second trick.\n2. Save all messages, names and receipts.\n3. Call your bank at once.\n4. Report it to your state’s securities office, the SEC and the police.\n5. Talk about it. Shame is what the thieves count on.",
+      "sources": ["scams", "feel-good"]
+    },
+    {
+      "id": "try-report",
+      "type": "check",
+      "title": "Where to report it",
+      "item": {
+        "id": "report-where",
+        "type": "multi",
+        "skills": ["social-studies.economics.investor-protection"],
+        "prompt": "Sami’s cousin has lost \\$2,000 to a false fund. Where should he report it? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "to the state’s securities office"
+          },
+          {
+            "id": "b",
+            "text": "to the SEC"
+          },
+          {
+            "id": "c",
+            "text": "to the man who sold it to him",
+            "feedback": "He would only win time."
+          },
+          {
+            "id": "d",
+            "text": "to his bank"
+          },
+          {
+            "id": "e",
+            "text": "to nobody, because it is his own fault",
+            "feedback": "Thieves count on this shame."
+          }
+        ],
+        "answers": ["a", "b", "d"],
+        "hints": [
+          {
+            "text": "Who can stop a payment, and who can go after the thief?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The bank may stop a payment. The offices can warn others and take the case to court. The police take a report as well.",
+        "difficulty": 2.3,
+        "sources": ["scams"]
+      }
+    },
+    {
+      "id": "try-victim",
+      "type": "check",
+      "title": "The second bite",
+      "item": {
+        "id": "second-bite",
+        "type": "choice",
+        "skills": ["social-studies.economics.investor-protection"],
+        "prompt": "A month after the loss, a “lawyer” calls Sami’s cousin: “For \\$500, I will get all your money back.” What is this most likely?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a real chance, because lawyers know such cases",
+            "feedback": "A real one does not call strangers."
+          },
+          {
+            "id": "b",
+            "text": "a service of the police, which costs a fee",
+            "feedback": "The police take no fee."
+          },
+          {
+            "id": "c",
+            "text": "the same thieves, or friends of theirs"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How does the caller know about the loss?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Lists of victims are sold. Real offices do not ask for money in advance.",
+        "difficulty": 2.75,
+        "sources": ["feel-good"]
+      }
+    },
+    {
+      "id": "gamble",
+      "type": "text",
+      "title": "A bet is not an investment",
+      "body": "When you own a broad fund, you own firms that make goods, so all owners *together* can gain. In a lottery, a casino or a sports bet, no goods are made, and the house keeps a part. So all players together *must* lose.\n\nTo win one large US lottery, you need five numbers of 69 and one of 26. The chance is 1 in 292,201,338.\n\nBetting can become an **addiction**: people play longer than they meant to, borrow, lie, and chase what they lost. The costs go far beyond money: missed work and school, debts, broken families, and theft. Society pays, too. About 4% of boys from 14 to 21 have had a problem with it, says one study. There are free helplines, and treatment works for most people. To find help, search for “problem gambling” with the name of your state, or ask a school counselor, a doctor or an adult whom you trust.",
+      "sources": ["teens", "impact"]
+    },
+    {
+      "id": "try-addict",
+      "type": "check",
+      "title": "More than money",
+      "item": {
+        "id": "gamble-costs",
+        "type": "match",
+        "skills": ["social-studies.economics.investor-protection"],
+        "prompt": "Devon, 19, can’t stop betting on games. Match each cost with the one who carries it.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "He borrows on three cards.",
+            "right": "Devon himself: debts"
+          },
+          {
+            "id": "b",
+            "left": "He takes \\$300 from his sister.",
+            "right": "his family: trust and money"
+          },
+          {
+            "id": "c",
+            "left": "He sleeps badly and misses shifts.",
+            "right": "his employer: work that is not done"
+          },
+          {
+            "id": "d",
+            "left": "He needs treatment, and a court case follows a theft.",
+            "right": "all of us: public money"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who feels each one first?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "An addiction costs far more than the bets. It is an illness, and early help works for most people.",
+        "difficulty": 1.8,
+        "sources": ["teens", "impact"]
+      }
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "What does a bet cost?",
+      "problem": "In many sports bets, you risk \\$110 to win \\$100. You are right in half of the cases. What happens in 100 bets?",
+      "work": [
+        "50 wins: 50 × 100 = \\$5,000.",
+        "50 losses: 50 × 110 = \\$5,500.",
+        "5,000 − 5,500 = −\\$500."
+      ],
+      "answer": "You lose \\$5 for each bet on average. You would have to be right in more than 52 of 100 cases just to lose nothing."
+    },
+    {
+      "id": "try-bet",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "lottery",
+        "type": "numeric",
+        "skills": ["social-studies.economics.investor-protection"],
+        "prompt": "A ticket costs \\$5. One ticket in 1,000 wins \\$2,000, and all others win nothing. How many dollars does a player lose per ticket, on average?",
+        "answer": 3,
+        "mistakes": [
+          {
+            "answer": 2,
+            "feedback": "This is what comes back on average. The ticket costs 5."
+          },
+          {
+            "answer": 5,
+            "feedback": "Sometimes a ticket wins."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What comes back on average: 2,000 ÷ 1,000.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2,000 ÷ 1,000 = 2, and 5 − 2 = 3.",
+        "difficulty": 2.3,
+        "unit": "dollars"
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, the last lab: “Ask before you sign”. Then the last checks."
+    }
+  ]
+}

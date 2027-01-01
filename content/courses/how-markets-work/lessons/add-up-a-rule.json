@@ -1,0 +1,266 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "add-up-a-rule",
+  "title": "Add up a rule",
+  "summary": "Add up the benefits and the costs of a policy, compare them, and say whether it has reached its goal.",
+  "skills": ["social-studies.economics.market-failure"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-rival",
+        "type": "choice",
+        "skills": ["social-studies.economics.costs-and-competition"],
+        "prompt": "Why do prices often fall when a rival opens?",
+        "options": [
+          {
+            "id": "a",
+            "text": "because the law asks for it",
+            "feedback": "No law was needed."
+          },
+          {
+            "id": "b",
+            "text": "because buyers can now go elsewhere"
+          },
+          {
+            "id": "c",
+            "text": "because the rival has lower costs in every case",
+            "feedback": "It may have higher ones."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What can buyers do now?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Who can leave has power. Competition works through the exit.",
+        "difficulty": 2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Ten cents for a bottle",
+      "body": "A state has too many bottles lying in its parks. It makes a rule: with each bottle, you pay ten cents more, and you get them back when you return it. After a year, a paper writes: “A success!” Another one writes: “A waste!” Both have numbers. Who is right?"
+    },
+    {
+      "id": "add-up",
+      "type": "image",
+      "title": "Put it all in one table",
+      "image": {
+        "src": "media/add-up.svg",
+        "alt": "A table in million dollars a year. Plus 6 for cleaner streets, plus 3 for reused material, minus 4 for machines, minus 2 for time. Left over: plus 3."
+      },
+      "body": "List **all** groups: who gains something, and who gives something up? Turn each into dollars a year, as well as you can. Then add up:\n\nbenefits 6 + 3 = **9**, costs 4 + 2 = **6**, so **9 − 6 = 3** million dollars are left over each year. (The numbers are made up.)"
+    },
+    {
+      "id": "two-questions",
+      "type": "text",
+      "title": "Two questions, and not one",
+      "body": "The sum answers the first question: **Are the benefits larger than the costs?** There is a second one: **Did the rule reach its goal?** The goal was fewer bottles in the parks. If 800 lay there before and 240 now, then 70% are gone. A rule can reach its goal and still cost more than it brings. And it can bring much, and miss its goal. So say both."
+    },
+    {
+      "id": "not-in-sum",
+      "type": "text",
+      "title": "What the sum does not show",
+      "body": "Three things easily get lost:\n\n- **Who** pays and who gains? The shops pay for the machines, and all who walk in the park gain.\n- **What has no price?** A rare bird, or an hour with your child. Write it *beside* the sum, and do not leave it out.\n- **Compared with what?** Perhaps more trash cans would have brought the same for 1 million."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Is the speed limit worth it?",
+      "problem": "A city lowers the speed limit on ten streets. Signs and checks cost \\$2 million a year. Drivers lose time worth \\$3 million. Hospitals and families save \\$7 million, as there are fewer crashes. The goal was: a third fewer people hurt. Before, 90 were hurt each year, and now it is 54. Judge it. (The numbers are made up.)",
+      "work": [
+        "Benefits: 7 million. Costs: 2 + 3 = 5 million. Left over: 7 − 5 = 2 million.",
+        "Goal: 90 − 54 = 36 fewer, and 36 ÷ 90 = 40%. This is more than a third.",
+        "Who pays? The drivers, with their time. Who gains? Above all, those who walk."
+      ],
+      "answer": "The rule reached its goal, and it brings \\$2 million more than it costs. And pain has no price: it stands beside the sum, on the side of the benefits."
+    },
+    {
+      "id": "try-net",
+      "type": "check",
+      "title": "Add it up",
+      "item": {
+        "id": "net-benefit",
+        "type": "numeric",
+        "skills": ["social-studies.economics.market-failure"],
+        "prompt": "A rule asks each restaurant to hang a grade for cleanliness in its window. The checks cost the city \\$5 million a year, and the restaurants spend \\$7 million more on cleaning. Fewer people fall ill, which saves \\$18 million. How many million dollars are left over each year?",
+        "answer": 6,
+        "mistakes": [
+          {
+            "answer": 13,
+            "feedback": "This leaves out what the restaurants spend."
+          },
+          {
+            "answer": 11,
+            "feedback": "And what do the checks cost the city?"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Benefits minus all costs.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "18 − (5 + 7) = 6 million dollars.",
+        "difficulty": 2.5
+      }
+    },
+    {
+      "id": "try-compare",
+      "type": "check",
+      "title": "Compare benefits and costs",
+      "item": {
+        "id": "compare-two",
+        "type": "choice",
+        "skills": ["social-studies.economics.market-failure"],
+        "prompt": "To get cleaner air, a city can choose. Plan A: benefits \\$40 million, costs \\$32 million. Plan B: benefits \\$25 million, costs \\$10 million. Both reach the goal for clean air. Which one is better, by these numbers?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Plan A, since its benefits are larger by 15 million dollars a year",
+            "feedback": "And its costs?"
+          },
+          {
+            "id": "b",
+            "text": "Plan B, since 15 million are left over, and with plan A only 8"
+          },
+          {
+            "id": "c",
+            "text": "Both are equally good, as both reach the goal",
+            "feedback": "One of them costs more than three times as much."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Subtract for each plan.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A: 40 − 32 = 8. B: 25 − 10 = 15. The larger benefit is not the better plan, if it costs still more.",
+        "difficulty": 2.8
+      },
+      "others": [
+        {
+          "id": "goal-percent",
+          "type": "numeric",
+          "skills": ["social-studies.economics.market-failure"],
+          "prompt": "A rule is meant to halve the food that stores throw away. Before, it was 60 tons a week, and now it is 24. By how many percent has it fallen?",
+          "answer": 60,
+          "mistakes": [
+            {
+              "answer": 40,
+              "feedback": "This is the part that is left. How much is gone?"
+            },
+            {
+              "answer": 36,
+              "feedback": "These are the tons. What percent of 60 is that?"
+            }
+          ],
+          "hints": [
+            {
+              "text": "How much less, as a part of 60?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "60 − 24 = 36, and 36 ÷ 60 = 60%. So the goal is more than reached.",
+          "difficulty": 2.1
+        },
+        {
+          "id": "goal-missed",
+          "type": "choice",
+          "skills": ["social-studies.economics.market-failure"],
+          "prompt": "A state pays \\$100 to all who buy an electric bike, so that fewer people drive. It costs \\$9 million. A survey shows: eight of ten would have bought one anyway. What follows?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The rule was a success, since many bikes were sold in this year, and every buyer was glad.",
+              "feedback": "What would have happened without it?"
+            },
+            {
+              "id": "b",
+              "text": "The rule has done nothing at all.",
+              "feedback": "And the other two of ten?"
+            },
+            {
+              "id": "c",
+              "text": "Only the two of ten count as an effect, so each of them cost the state \\$500."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Compare it with a year without the rule.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "For each ten buyers, the state pays \\$1,000 and changes the choice of two. That is \\$500 for each change. A fair judgment compares with what would have happened anyway.",
+          "difficulty": 3.1
+        }
+      ]
+    },
+    {
+      "id": "try-judge",
+      "type": "check",
+      "title": "Build a judgment",
+      "item": {
+        "id": "judge-order",
+        "type": "order",
+        "skills": ["social-studies.economics.market-failure"],
+        "prompt": "Put a judgment of the bottle rule together.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "The goal was fewer bottles in the parks, and 70% are gone."
+          },
+          {
+            "id": "b",
+            "text": "Besides, the benefits are \\$9 million a year, and the costs are only \\$6 million."
+          },
+          {
+            "id": "c",
+            "text": "So \\$3 million are left over."
+          },
+          {
+            "id": "d",
+            "text": "But the shops pay most of the costs, and all others gain."
+          },
+          {
+            "id": "e",
+            "text": "So I would keep the rule, and help the smallest shops with the machines."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Goal, sum, what is left, who pays, and what follows.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It answers both questions, names who pays, and ends with a proposal that fits.",
+        "difficulty": 2.7
+      }
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your turn",
+      "problem": "Choose a rule of your school or town that costs somebody something. Write down two benefits and two costs, guess a number for each, and add up. Then say whether the rule reaches its goal, and how sure you are of your numbers.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Which number are you least sure of?"],
+      "answer": "One example: “No phones in class. Benefits: ten minutes more of learning a day for each of 600 students. Costs: 20 minutes a day for the teachers who collect them, and some parents worry. I am least sure of the ten minutes, since nobody has measured them. The goal was more talk during breaks, and this I can hear.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “When a market needs a hand.” When should a state step in at all?"
+    }
+  ]
+}

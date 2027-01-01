@@ -103,6 +103,7 @@ A [study model](study-models.md) is the thing the course teaches, such as an eng
 - Turning and zooming are free and not part of a lab. No step can ask for them.
 - The explanations below the picture are hidden in an assessment.
 - Choosing a step stops the motion, and switching the motion on leaves the step.
+- The name of a step stands on its control. When the name is the answer, such as "Half past four" on a clock that the learner has to read, write `"stepNames": false` beside `"model"`. The steps then have only numbers. Everyone still gets the text of the step, because someone who cannot see the model needs it. So for each step that a learner could mix up, the text in the model file has to say what is seen, such as where both hands point, and not what it means. `npm run content:check` looks for the names of the steps in the texts. It does not find the same in other words, such as "4:30". Ask for the time in the words of the skill, such as "Stop the clock at half past four".
 
 - The readings are in the description of the model at any time.
 - A part that was looked at stays solid and the others go pale, until the learner turns to nothing, to the whole model or to another view.
@@ -548,6 +549,9 @@ A `graph-board` is a sheet with two axes. What the learner can move on it comes 
 | `points`: 0 to 4                                    | Points A to D. `x1` and `y1`, `x2` and `y2`, and so on                                                                                                                                                                      |
 | `join`: 1                                           | With 2 points, a line through both. It gives `join-slope`, `join-start`, which is its height at 0, and `length`, the distance from A to B                                                                                   |
 | `join`: 2                                           | With 3 or 4 points, a shape. It gives `area` and `perimeter`. When two sides cross, `area` is `none` and no check on it passes                                                                                              |
+| `join`: 3                                           | With 2 points, a ray from A through B and on to the edge of the grid, with an arrow. It gives `join-slope` and `join-start`                                                                                                 |
+| `join`: 4                                           | With 2 points, a line segment from A to B. It gives `join-slope`, `join-start` and `length`                                                                                                                                 |
+| `join-2`: 1, 3 or 4                                 | With 4 points, the same for C and D, also beside a `join` of A and B. It gives `join-slope-2` and `join-start-2`, and `length-2` unless it is a ray                                                                                                |
 | `lines`: 1 or 2                                     | `slope` and `start`, and `slope-2` and `start-2`. Two lines give `cross-x` and `cross-y`. `slope-step` is 0.5 unless set. Slopes go from -10 to 10, and further when the axes need it, such as 0 to 600 miles over 10 hours |
 | `curve`: 1                                          | A parabola: `vertex-x`, `vertex-y` and `stretch`, from -5 to 5. `stretch-step` is 0.25 unless set                                                                                                                           |
 | `curve`: 2                                          | Growth or decay: `first`, the height at 0, and `factor`, which it is multiplied by for each 1 across, up to 4. `factor-step` is 0.1 unless set. Growth of 5% needs 0.05. Count years from 0, not from 1900                  |
@@ -573,8 +577,39 @@ Any setting can start somewhere else with `start-` and its name, such as `start-
 - To fit a line to data, check a range on `slope`, then on `start`. The page says how many dots are above and below.
 - The learner reads where two lines cross, as others see it. Ask for the lines, or for what the crossing means.
 - Name the graph after what it shows. The axes have no names of their own, so say in the instruction what goes across and what goes up.
+- For a ray that points one way, check the points. Two points on an upright ray have the same number across, and `join-slope` is `none` there. The page says which way the ray goes, such as "straight up", and not that it is perpendicular to anything.
 
 A `bar-chart` has `bars` in its `values`, from 1 to 8 and 4 unless set, `most` for the highest number and `step`. The learner sets `bar-1`, `bar-2` and so on. It gives `total` and `mean`. The bars have numbers, so say in the instruction what each one is.
+
+### Draw an angle
+
+A `protractor-board` is a sheet with a protractor on a corner point. A green ray lies on a zero of the protractor and stays there. The learner turns the red ray by single degrees and reads the scale. A step asks for `angle`, the size of the angle between the rays, from 0 to 180.
+
+| `values`      | What it does                                                                    |
+| ------------- | ------------------------------------------------------------------------------- |
+| `opens-left`  | 1 when the green ray points to the left. Then the outer scale counts            |
+| `start-angle` | The angle at the start, 90 unless set. Choose one that is not right for the step |
+
+```json
+"materials": [
+  { "id": "protractor", "name": "Protractor", "equipment": "protractor-board", "values": { "opens-left": 1 } }
+]
+```
+
+```json
+{
+  "id": "draw-48",
+  "instruction": "The green ray points to the left. Turn the red ray, so that the angle is 48 degrees.",
+  "action": "set",
+  "target": "protractor",
+  "check": { "type": "range", "property": "angle", "min": 47, "max": 49 },
+  "feedback": "Start at the 0 where the green ray lies, and count up on that scale."
+}
+```
+
+- The board never says how large the angle is, not even at a close look. The learner reads where the red ray crosses both scales, such as "8 marks past 40 on the inner scale, 2 marks past 130 on the outer scale". Which scale counts is for them to find out. Tell the size in the step that comes after.
+- With the green ray on the right, the inner scale counts. For practice with both scales, set out two boards, one for each side.
+- A range of one or two degrees on each side is fair, because the marks are close. A round picture in a corner of the sheet shows them larger.
 
 ### Pictures, letters and words
 
@@ -772,12 +807,74 @@ A check on the board can read these. All but the counts are there before the mac
 - The board has 16 places. With 5 qubits it draws 16 of the 32 results, the likeliest ones. The spheres and the text beside them show the state at the end of the circuit.
 - What the model leaves out: errors when reading a qubit, qubits that fall back to 0 by themselves, and measuring in the middle of a circuit. Gates on real machines also differ from each other in how good they are.
 
+### Simulations
+
+A `simulation-board` works out one amount step by step, such as the foxes in a valley year by year or the warmth in a house hour by hour. The learner sets what the course leaves open and switches the simulation on. A line grows on a screen, and the words beside it tell the same. After a change the line stays as a pale one, so two runs can be compared. Everything runs on the device. Chance comes from a fixed `seed`: each learner gets the same runs, and every further run draws new ones.
+
+```json
+{
+  "id": "valley",
+  "name": "Fox valley",
+  "equipment": "simulation-board",
+  "values": {
+    "start": 40, "steps": 30, "grow": 30, "room": 120,
+    "lose": 28, "open-lose": 1, "lose-max": 40, "cost-lose": 2,
+    "spread": 1, "runs": 100, "limit": 10
+  },
+  "names": { "amount": "foxes", "step": "year", "lose": "foxes that die on the road", "money": "thousand dollars" }
+}
+```
+
+In each step the board does this, in this order. A rule without a value is off.
+
+| Rule                  | What it does                                                                                                                                       |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `start`               | The amount at the start, 100 unless set                                                                                                            |
+| `grow`                | Percent of the amount that comes                                                                                                                   |
+| `room`                | The most there is room for. `grow` gets smaller the closer the amount comes to it, and above it the amount shrinks                                 |
+| `add`                 | A fixed number that comes                                                                                                                          |
+| `lose`                | Percent of the amount that goes                                                                                                                    |
+| `rest`                | The level that `lose` goes toward, 0 unless set. For a warm house it is the temperature outside, and `lose` is a percentage of the difference      |
+| `take`                | A fixed number that is taken, such as a catch. No more than there is                                                                               |
+| `harm`, `harm-chance` | Percent of the amount that is lost in a bad step, and the chance in percent that a step is a bad one                                               |
+
+`grow`, `add` and `lose` are all worked out from the amount at the start of the step.
+
+| Other `values`                         |                                                                                                                                                    |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `steps`                                | How many steps a run has, up to 200. 20 unless set                                                                                                 |
+| `open-lose` and so on                  | With 1 the learner can change this rule. It needs a value to start with. `start` can be open too                                                    |
+| `lose-min`, `lose-max`, `lose-step`    | What the learner can choose from. Unless set, percentages go from 0 to 100 and numbers from 0 to twice the value, by steps of 1. The steps have to end on the max                    |
+| `cost-lose`                            | The price of changing an open rule by 1, up or down, from the value in the course. It is paid once, not in each step                               |
+| `limit`                                | A line that must not be crossed. When `start` in the course is on or above it, a run fails below it. Otherwise it fails above it. For a species that dies out, use 1                                 |
+| `spread`                               | With 1 growth, loss and harm are drawn one by one, and amounts are whole numbers. Use it for what is counted, with whole numbers for `start`, `add` and `take`, and without `rest`                   |
+| `runs`, `open-runs`                    | 1, 10 or 100 runs at once. With `open-runs` the learner chooses, and a check reads `runs` as text, such as `"100"`. Only with chance, because all runs are the same without it                        |
+| `seed`                                 | A whole number. Another one gives other runs                                                                                                       |
+
+`names` says what a rule is called, by its id. `amount`, `step`, `unit`, `money` and `limit` can have names, too. Write a name so that it fits into "Raise the … to 19 %" and "The line for … is at 40 in year 0". The content check finds values and names that the board does not know.
+
+| Property                                                               | What a check can read. All but `cost`, `taken` and the settings are `none` before a run, and after a change until the next run |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `end`, `lowest`, `highest`                                             | The amount at the end, and the lowest and highest of a run. The mean of all runs                                 |
+| `failed`                                                               | How many percent of the runs crossed the limit. With one run, 0 or 100                                           |
+| `cost`                                                                 | What the changes cost                                                                                            |
+| `taken`                                                                | How many runs were made at once, 0 before a run                                                                  |
+| `total-add`, `total-grow`, `total-lose`, `total-take`, `total-harm`    | What came and went over the whole run. The start with what came and without what went is the end                 |
+| `lose` and so on                                                       | What the learner has set                                                                                         |
+
+- When the learner may try many plans, use one `set` step with the hardest rule in `check`, such as `failed`, and the others in `given`, each with its own `feedback` and about the same board. Put a result that is `none` before a run in `check`, and `cost`, `taken` or a setting in `given`, or word the feedback so that it also fits a learner who has not run it yet. Runs are free, and Check says that this is the plan. Two steps for two rules could be passed with two different plans.
+- A `switch-on` step with a check counts each run that does not pass as a wrong try. Use it when the learner knows the numbers. In an assessment the last run is the answer, so use `switch-on` with `given` there.
+- The switch stays on after a run, so two `switch-on` steps right after each other are both done with one run. Let the learner change a number in between. Any change clears the results and switches it off.
+- Results with chance differ from run to run. Try your numbers with several seeds and leave room in the range. Ask for `failed` only with a `limit` and with 100 runs.
+- For a budget of energy, use `add` for what a heater gives, `lose` with `rest` for what goes through the walls, and `total-add` and `total-lose` to compare both. A close look at the board tells them, and the lowest and highest point.
+- What the model leaves out: ages, seasons, two kinds that depend on each other, and anything that spreads over a map. Say in the lesson which of these matter for the real case, and give the source of your numbers.
+
 `placed` works everywhere. It is how many pieces of the `target` are on the material in `to`.
 
 ## How steps are checked
 
 - A step is done when its action was done and its check passes. A step whose result is already true when its turn comes is ticked off. When the room was like that from the start, it does not count as the learner's work.
-- **Settings** (`set` with a value or range) count when the learner presses Check or goes on to the next thing. Passing through the right value is not enough.
+- **Settings** (`set` with a value or range) count when the learner presses Check or goes on to the next thing. Passing through the right value is not enough. When the learner has only worked on a later part, a check is no miss of the open step. They hear that another part comes first, or, when they work alone and the later part is wrong, the words of that part. The same goes for a value that a later step of the stage asks for with the same control, once for each step, and for going on to a card or a tool before anybody has worked on the setting. Going on with a wrong setting is a miss of that setting. A check while nobody has worked on an open setting is no miss either, such as a second press after a step is done, or a press after a right card. They hear what comes next. So a setting that is wrong from the start and left as it is gets no `feedback`: say in the step that it has to be changed. An `order` with fewer cards than it needs is no miss, and the words don't say if the cards so far are right. A word that is spelled with a letter too few is a miss, and only an empty row is none. Someone who changed another setting of the thing reads that this is not what is asked for.
 - **Several goes**: a step such as covering a strip or filling a beaker can take many actions. Getting closer is progress, and only going past the check is a wrong try.
 - A check reads the `target`. For `place` with a `to`, it reads what the target was laid on first, such as how much of a card is covered.
 - **Measuring** needs a new reading. Set things up first, then measure. When two things of one kind are compared, such as strips, `target` is the one that is measured and `with` the one in the hand. The other way around does not count, is no wrong try, and the learner is told to swap them, unless the step has `find`.
@@ -820,7 +917,7 @@ Counters come from one pile, so a learner can take one from a box that was right
 }
 ```
 
-- **A drawing or a row of cards stays by itself.** What a step sets on a `bar-chart`, `graph-board`, `tile-grid`, `grid-board`, `row`, `timeline` or `gallery-wall` has to be right at the end without `stays`, because the learner can change a bar by mistake while working on the next one. When a later step sets the same thing again, only the last one stays, and on a row any later step lays a new one. A step that asks for something worked out from several settings, such as an `area`, does not stay when a later step sets one of them, and the other way around. Say `"stays": false` when the learner may change it afterwards, such as a bar that shows a trial.
+- **A drawing or a row of cards stays by itself.** What a step sets on a `bar-chart`, `graph-board`, `protractor-board`, `tile-grid`, `grid-board`, `row`, `timeline` or `gallery-wall` has to be right at the end without `stays`, because the learner can change a bar by mistake while working on the next one. When a later step sets the same thing again, only the last one stays, and on a row any later step lays a new one. A step that asks for something worked out from several settings, such as an `area`, does not stay when a later step sets one of them, and the other way around. Say `"stays": false` when the learner may change it afterwards, such as a bar that shows a trial.
 - Number lines, study models and dials do not stay by themselves. They mostly answer one question, and then the next.
 - Use it when the same pieces go to several places, when more pieces could be added after the step was done, or when a card says that its number is right (`matches`).
 - When something is put on a thing that was right and is not any more, the learner reads it at once. This is no wrong try. What was taken away is told at the end, because the learner may be on the way with it.
@@ -907,14 +1004,14 @@ After an assessment, the learner can look over a practical task. Each step that 
 | A hazard stopped the learner at this step | "This does not count because of a danger", with the `name` and `teaching` of the hazard. A critical one comes first |
 | A safety rule of the room did | "This does not count, because something here was not safe." |
 | The step has `stays`, was right at its turn, and is not so at the end | "This was right, but something you did later undid it." For a setting, the `feedback` follows, because it says which value is right |
-| Only something in `given` was missing, and still is | The `feedback` of that |
+| Only something in `given` was missing, and still is | The `feedback` of that. A test for a later step does not count as a try of one that went wrong before |
 | Anything else | The `feedback` of the step |
 
 So the `feedback` of a step does not have to cover dangers and later changes. It has to be true when nobody did the step, and when somebody did it wrong.
 
 ## Levers and triggers
 
-The trigger of the plasma cutter, the lever of the gas cutting set, the lever of the drill press and the table of the mill are let go after their work. A `set` step that asks for the press counts when the learner has pressed, also when they let go before they look or go on. One press counts for one step. A step that asks to let go counts only while the control is let go.
+The trigger of the plasma cutter, the lever of the gas cutting set, the lever of the drill press and the table of the mill are let go after their work. A `set` step that asks for the press counts when the learner has pressed, also when they let go before they look or go on. One press counts for one step. A step that asks to let go counts only while the control is let go. In a practical task, the settings of the same machine that were right during the press have served and may be changed afterwards, such as the clamps of the mill. This also holds for a press that no step asks for, such as the lever of a drill press that runs. A setting with `stays` still has to be right at the end.
 
 For new equipment, add `momentary: true` to such a control. Leave it out for a valve, a guard or anything else that has to stay as it was set.
 

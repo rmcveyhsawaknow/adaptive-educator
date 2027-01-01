@@ -1,0 +1,832 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "reasons-and-lengths",
+  "minutes": 36,
+  "title": "Reasons and lengths",
+  "summary": "Twenty-one tasks: give reasons for angles, arcs and equations, construct tangents, and find lengths and areas.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "circle-angles",
+      "title": "Angles, arcs and sectors",
+      "domains": ["math.geometry.circle-angles", "math.geometry.arcs-sectors"],
+      "floor": 0.3
+    },
+    {
+      "id": "circle-equation",
+      "title": "Equations of circles",
+      "domains": ["math.geometry.circle-equation"],
+      "floor": 0.3
+    },
+    {
+      "id": "coordinate-proof",
+      "title": "Proofs with coordinates",
+      "domains": ["math.geometry.coordinate-proof"],
+      "floor": 0.3
+    }
+  ],
+  "items": [
+    {
+      "id": "t-all-similar",
+      "type": "order",
+      "skills": ["math.geometry.circle-angles"],
+      "prompt": "Show that a circle with the radius 10 around P is similar to one with the radius 4 around Q. Put the steps in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Slide the first circle until P lies on Q."
+        },
+        {
+          "id": "b",
+          "text": "Shrink it from Q with the factor 0.4."
+        },
+        {
+          "id": "c",
+          "text": "Each point was 10 from Q, and now it is 4 from Q."
+        },
+        {
+          "id": "d",
+          "text": "So the first circle lies exactly on the second one."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Bring the centers together first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4 ÷ 10 = 0.4. A slide and a dilation carry one onto the other, and that means similar.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-diameter",
+      "type": "numeric",
+      "skills": ["math.geometry.circle-angles"],
+      "prompt": "KL is a diameter of a circle, and N is another point on it. The angle at K is 3 times as large as the angle at L. How large is the angle at L, in degrees?",
+      "answer": 22.5,
+      "mistakes": [
+        {
+          "answer": 45,
+          "feedback": "That would be for two equal angles."
+        },
+        {
+          "answer": 67.5,
+          "feedback": "That is the angle at K."
+        },
+        {
+          "answer": 30,
+          "feedback": "You shared 120°. How large is the angle at N?"
+        }
+      ],
+      "hints": [
+        {
+          "text": "How much is left for K and L?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The angle at N is 90°. So K and L make 90° together, and L is one of 4 equal parts.",
+      "difficulty": 2.0,
+      "unit": "°"
+    },
+    {
+      "id": "t-chord",
+      "type": "numeric",
+      "skills": ["math.geometry.circle-angles"],
+      "prompt": "A circle has the radius 41. A chord is 80 long. How far is it from the center?",
+      "answer": 9,
+      "mistakes": [
+        {
+          "answer": 39,
+          "feedback": "You subtracted. Use half of the chord and the theorem of Pythagoras."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Draw a radius to one end. What is half of the chord?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$41^2 - 40^2 = 1681 - 1600 = 81$, and the root is 9.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-between-tangents",
+      "type": "numeric",
+      "skills": ["math.geometry.circle-angles"],
+      "prompt": "Two tangents from P touch a circle. The radii to the touching points make an angle of 115°. How large is the angle at P, in degrees?",
+      "answer": 65,
+      "mistakes": [
+        {
+          "answer": 57.5,
+          "feedback": "P does not lie on the circle."
+        },
+        {
+          "answer": 115,
+          "feedback": "The two make 180° together."
+        }
+      ],
+      "hints": [
+        {
+          "text": "The tangents meet the radii at right angles.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "360° − 90° − 90° − 115° = 65°.",
+      "difficulty": 2.0,
+      "unit": "°"
+    },
+    {
+      "id": "t-quad-why",
+      "type": "choice",
+      "skills": ["math.geometry.circle-angles"],
+      "prompt": "E, F, G and H lie on one circle, in this order. The angle at E is e. Why is the angle at G 180° − e?",
+      "options": [
+        {
+          "id": "a",
+          "text": "E sees a part of 2e. So G sees 360° − 2e, and its angle is half of that."
+        },
+        {
+          "id": "b",
+          "text": "E and G see the same part, so both are half of it.",
+          "feedback": "Then they would be equal."
+        },
+        {
+          "id": "c",
+          "text": "The four angles make 360°, so two of them always make 180°.",
+          "feedback": "Two neighbors need not make 180°."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How large is the part of the circle that E sees?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Half of 360° − 2e is 180° − e.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "t-arc-why",
+      "type": "choice",
+      "skills": ["math.geometry.arcs-sectors"],
+      "prompt": "A lamp turns by a fixed angle. On a round wall 2 meters away, its light runs along an arc of 3 meters. How long is the arc on a round wall 10 meters away, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "11 meters, because the wall is 8 meters farther",
+          "feedback": "Lengths are multiplied in a dilation."
+        },
+        {
+          "id": "b",
+          "text": "3 meters, because the angle is the same",
+          "feedback": "The arc grows with the radius."
+        },
+        {
+          "id": "c",
+          "text": "15 meters, because arc ÷ radius stays the same"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "By which factor does the radius grow?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both circles are similar, with the factor 5. 5 × 3 = 15. The quotient is 1.5 both times: that is the angle in radians.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-area-why",
+      "type": "choice",
+      "skills": ["math.geometry.arcs-sectors"],
+      "prompt": "A sector has the angle θ in radians. Which part of the whole circle is it, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{\\theta}{360}$, because a full turn has 360 parts",
+          "feedback": "That is for degrees."
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{\\theta}{2\\pi}$, because the whole way around is 2π radii long"
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{\\theta}{\\pi}$, because half a turn is π",
+          "feedback": "The part is compared with the full turn."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How many radians is a full turn?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Times $\\pi r^2$, this gives $\\frac{1}{2}r^2\\theta$.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "t-derive",
+      "type": "order",
+      "skills": ["math.geometry.circle-equation"],
+      "prompt": "The focus is (0, 5), and the line is $y = -5$. Derive the equation. Put the steps in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Write both distances: $y + 5$ and $\\sqrt{x^2 + (y - 5)^2}$."
+        },
+        {
+          "id": "b",
+          "text": "They are equal for each point of the curve. Square both: $(y + 5)^2 = x^2 + (y - 5)^2$."
+        },
+        {
+          "id": "c",
+          "text": "Multiply out: $y^2 + 10y + 25 = x^2 + y^2 - 10y + 25$."
+        },
+        {
+          "id": "d",
+          "text": "Simplify: $20y = x^2$."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Start with the two distances.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "So $y = \\frac{x^2}{20}$. Here 4p = 20, because p = 5.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "t-moved",
+      "type": "choice",
+      "skills": ["math.geometry.circle-equation"],
+      "prompt": "The focus is (4, 1), and the line is $y = -5$. Which parabola is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$y - 1 = \\frac{(x - 4)^2}{12}$",
+          "feedback": "The turning point is halfway between focus and line."
+        },
+        {
+          "id": "b",
+          "text": "$y + 2 = \\frac{(x - 4)^2}{12}$"
+        },
+        {
+          "id": "c",
+          "text": "$y + 2 = \\frac{(x - 4)^2}{3}$",
+          "feedback": "The bottom is 4p, not p."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How high is the point halfway?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The turning point is (4, −2), and p = 3. So 4p = 12.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-parallel-why",
+      "type": "choice",
+      "skills": ["math.geometry.coordinate-proof"],
+      "prompt": "Two lines have different slopes m and n. Why must they meet?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because their heights at x = 0 are different",
+          "feedback": "Parallel lines have different heights there, too."
+        },
+        {
+          "id": "b",
+          "text": "Because the product of their slopes is −1",
+          "feedback": "That is only for right angles."
+        },
+        {
+          "id": "c",
+          "text": "Because $(m - n)x = c - b$ has a solution"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Set $mx + b$ equal to $nx + c$. What can you do when m − n is not 0?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "m − n is not 0, so you can divide by it. There is exactly one x where both heights are equal. That is the meeting point.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-turn-why",
+      "type": "choice",
+      "skills": ["math.geometry.coordinate-proof"],
+      "prompt": "A quarter turn takes the point (5, 2) of a line through (0, 0) to (−2, 5). What does this show about slopes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{2}{5}$ becomes $-\\frac{5}{2}$, and their product is −1."
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{2}{5}$ becomes $\\frac{5}{2}$, because the numbers change places.",
+          "feedback": "What about the sign of −2?"
+        },
+        {
+          "id": "c",
+          "text": "The slope stays, because a turn keeps all angles.",
+          "feedback": "It keeps the angles inside a figure. The line itself points another way."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Find the slope from (0, 0) to each of the two points.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The quarter turn makes a right angle. So the slopes of lines at a right angle have the product −1.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-through-point",
+      "type": "numeric",
+      "skills": ["math.geometry.coordinate-proof"],
+      "prompt": "A line is parallel to $y = -\\frac{1}{2}x + 9$ and goes through (6, 4). How high is it at x = 0?",
+      "answer": 7,
+      "mistakes": [
+        {
+          "answer": 1,
+          "feedback": "Check the sign: −½ × 6 is −3."
+        },
+        {
+          "answer": -8,
+          "feedback": "You used the slope 2. That line would make a right angle."
+        },
+        {
+          "answer": 9,
+          "feedback": "Then (6, 4) would not be on it."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which slope does it have? Put the point in.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4 = −3 + b, so b = 7.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-right-line",
+      "type": "numeric",
+      "skills": ["math.geometry.coordinate-proof"],
+      "prompt": "A line goes through (2, 7). It meets $y = \\frac{2}{3}x - 1$ at a right angle. How high is it at x = 0?",
+      "answer": 10,
+      "mistakes": [
+        {
+          "answer": 5.67,
+          "feedback": "That line would be parallel. Turn the fraction around, and change the sign."
+        },
+        {
+          "answer": 4,
+          "feedback": "Check the sign: the slope is negative."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What is the slope of the new line?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The slope is $-\\frac{3}{2}$. 7 = −3 + b, so b = 10.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "t-perimeter",
+      "type": "numeric",
+      "skills": ["math.geometry.coordinate-proof"],
+      "prompt": "A triangle has the corners (−5, 0), (4, 12) and (4, 0). How long is the way around it?",
+      "answer": 36,
+      "mistakes": [
+        {
+          "answer": 21,
+          "feedback": "You left out the slanted side."
+        },
+        {
+          "answer": 54,
+          "feedback": "That is the area. Add the three sides."
+        },
+        {
+          "answer": 42,
+          "feedback": "You added across and up for the slanted side. Use Pythagoras."
+        }
+      ],
+      "hints": [
+        {
+          "text": "How long is the slanted side?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "9 + 12 + $\\sqrt{81 + 144}$ = 9 + 12 + 15 = 36.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-area",
+      "type": "numeric",
+      "skills": ["math.geometry.coordinate-proof"],
+      "prompt": "What is the area of the triangle with the corners (1, 0), (7, 2) and (3, 5)?",
+      "answer": 13,
+      "mistakes": [
+        {
+          "answer": 30,
+          "feedback": "That is the box. Take the three pieces away."
+        },
+        {
+          "answer": 17,
+          "feedback": "That is what you take away."
+        },
+        {
+          "answer": 15,
+          "feedback": "Half of the box is not right here."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Put a box around it, 6 wide and 5 high.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The box is 6 × 5 = 30. The pieces outside have the areas 6, 6 and 5. 30 − 17 = 13.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "t-equation-why",
+      "type": "choice",
+      "skills": ["math.geometry.circle-equation"],
+      "prompt": "Where does the equation $(x - h)^2 + (y - k)^2 = r^2$ of a circle come from?",
+      "options": [
+        {
+          "id": "a",
+          "text": "from the area of the circle, with the radius r",
+          "feedback": "The area is πr². There is no π here."
+        },
+        {
+          "id": "b",
+          "text": "from Pythagoras, with the legs x − h and y − k"
+        },
+        {
+          "id": "c",
+          "text": "from the way around the circle, cut into r equal parts",
+          "feedback": "The equation says how far a point is from the center."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Think of the way from the center to a point of the circle.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "From (h, k) to (x, y), it is x − h across and y − k up. These are the legs of a right triangle, and r is its longest side.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-center",
+      "type": "choice",
+      "skills": ["math.geometry.circle-equation"],
+      "prompt": "What is the center of the circle $x^2 + y^2 + 4x - 12y + 15 = 0$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(−2, 6)"
+        },
+        {
+          "id": "b",
+          "text": "(2, −6)",
+          "feedback": "$x^2 + 4x$ belongs to $(x + 2)^2$. Which x makes this 0?"
+        },
+        {
+          "id": "c",
+          "text": "(−4, 12)",
+          "feedback": "Take half of each number."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Complete both squares.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$(x + 2)^2 + (y - 6)^2 = -15 + 4 + 36 = 25$. So the center is (−2, 6).",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-down",
+      "type": "choice",
+      "skills": ["math.geometry.circle-equation"],
+      "prompt": "The focus is (−3, 2), and the line is $y = 8$. Which parabola is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$y - 5 = \\frac{(x + 3)^2}{12}$",
+          "feedback": "The focus lies below the line. Which way does it open?"
+        },
+        {
+          "id": "b",
+          "text": "$y - 8 = -\\frac{(x + 3)^2}{24}$",
+          "feedback": "The turning point does not lie on the line. It is halfway."
+        },
+        {
+          "id": "c",
+          "text": "$y - 5 = -\\frac{(x + 3)^2}{12}$"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Find the turning point first. Then find p with its sign.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The turning point is (−3, 5). From there it is 3 down to the focus, so p = −3 and 4p = −12.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-rectangle",
+      "type": "numeric",
+      "skills": ["math.geometry.coordinate-proof"],
+      "prompt": "A rectangle has the corners (1, 0), (4, 4), (−8, 13) and (−11, 9), in this order. What is its area?",
+      "answer": 75,
+      "mistakes": [
+        {
+          "answer": 40,
+          "feedback": "That is the way around."
+        },
+        {
+          "answer": 20,
+          "feedback": "You added the two sides. Multiply them."
+        }
+      ],
+      "hints": [
+        {
+          "text": "How long are two sides that meet at one corner?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$\\sqrt{9 + 16} = 5$ and $\\sqrt{144 + 81} = 15$. The area is 5 × 15 = 75.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-tangents",
+      "type": "task",
+      "skills": ["math.geometry.circle-angles"],
+      "prompt": "Construct two tangents, with no hints.",
+      "explanation": "A is (−1, 7). The circle around A through (0, 0) crosses the wall at (6, 8) and (−8, 6). There, the ropes meet the radius at a right angle.",
+      "difficulty": 2.7,
+      "points": 2,
+      "goal": "On the graph “Tower”, a round tower stands around (0, 0), with the radius 10. Twelve dots lie on its wall. The dot at (−2, 14) is a hook. Two ropes run from the hook and just touch the wall. Set point A to the middle between the center and the hook. Set B to the touching point on the *right*, and C to the one on the *left*. Both are at dots on the wall. The look comes last: look closely at the graph when all three are at their places.",
+      "materials": [
+        {
+          "id": "tt-map",
+          "name": "Graph “Tower”",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": -16,
+            "x-to": 16,
+            "y-from": -16,
+            "y-to": 16,
+            "points": 3,
+            "start-x1": 5,
+            "start-y1": -12,
+            "start-x2": 12,
+            "start-y2": -12,
+            "start-x3": -13,
+            "start-y3": -9,
+            "dot-1-x": 10,
+            "dot-1-y": 0,
+            "dot-2-x": 8,
+            "dot-2-y": 6,
+            "dot-3-x": 6,
+            "dot-3-y": 8,
+            "dot-4-x": 0,
+            "dot-4-y": 10,
+            "dot-5-x": -6,
+            "dot-5-y": 8,
+            "dot-6-x": -8,
+            "dot-6-y": 6,
+            "dot-7-x": -10,
+            "dot-7-y": 0,
+            "dot-8-x": -8,
+            "dot-8-y": -6,
+            "dot-9-x": -6,
+            "dot-9-y": -8,
+            "dot-10-x": 0,
+            "dot-10-y": -10,
+            "dot-11-x": 6,
+            "dot-11-y": -8,
+            "dot-12-x": 8,
+            "dot-12-y": -6,
+            "dot-13-x": -2,
+            "dot-13-y": 14
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "tt-stage",
+          "title": "Two tangents",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "tt-a-x",
+              "instruction": "Point A is the middle between the center and the hook. Move it across to its place.",
+              "action": "set",
+              "target": "tt-map",
+              "check": {
+                "type": "equals",
+                "property": "x1",
+                "value": -1
+              },
+              "feedback": "Take half of both numbers of the hook."
+            },
+            {
+              "id": "tt-a-y",
+              "instruction": "Point A is the middle between the center and the hook. Move it up or down to its place.",
+              "action": "set",
+              "target": "tt-map",
+              "check": {
+                "type": "equals",
+                "property": "y1",
+                "value": 7
+              },
+              "feedback": "Take half of both numbers of the hook."
+            },
+            {
+              "id": "tt-b-x",
+              "instruction": "Point B is the touching point on the right. Move it across to its place.",
+              "action": "set",
+              "target": "tt-map",
+              "check": {
+                "type": "equals",
+                "property": "x2",
+                "value": 6
+              },
+              "feedback": "The rope must meet the radius at a right angle. Which dots on the circle are as far from A as (0, 0) is?"
+            },
+            {
+              "id": "tt-b-y",
+              "instruction": "Point B is the touching point on the right. Move it up or down to its place.",
+              "action": "set",
+              "target": "tt-map",
+              "check": {
+                "type": "equals",
+                "property": "y2",
+                "value": 8
+              },
+              "feedback": "The rope must meet the radius at a right angle. Which dots on the circle are as far from A as (0, 0) is?"
+            },
+            {
+              "id": "tt-c-x",
+              "instruction": "Point C is the touching point on the left. Move it across to its place.",
+              "action": "set",
+              "target": "tt-map",
+              "check": {
+                "type": "equals",
+                "property": "x3",
+                "value": -8
+              },
+              "feedback": "The rope must meet the radius at a right angle. Which dots on the circle are as far from A as (0, 0) is?"
+            },
+            {
+              "id": "tt-c-y",
+              "instruction": "Point C is the touching point on the left. Move it up or down to its place.",
+              "action": "set",
+              "target": "tt-map",
+              "check": {
+                "type": "equals",
+                "property": "y3",
+                "value": 6
+              },
+              "feedback": "The rope must meet the radius at a right angle. Which dots on the circle are as far from A as (0, 0) is?"
+            },
+            {
+              "id": "tt-look",
+              "instruction": "Look closely at the graph when A, B and C are at their places.",
+              "action": "inspect",
+              "target": "tt-map",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Look when all three points are at their places.",
+              "given": [
+                {
+                  "target": "tt-map",
+                  "check": {
+                    "type": "range",
+                    "property": "x1",
+                    "min": -1,
+                    "max": -1
+                  },
+                  "feedback": "Not every point is at its place yet. Check them, and look again."
+                },
+                {
+                  "target": "tt-map",
+                  "check": {
+                    "type": "range",
+                    "property": "y1",
+                    "min": 7,
+                    "max": 7
+                  },
+                  "feedback": "Not every point is at its place yet. Check them, and look again."
+                },
+                {
+                  "target": "tt-map",
+                  "check": {
+                    "type": "range",
+                    "property": "x2",
+                    "min": 6,
+                    "max": 6
+                  },
+                  "feedback": "Not every point is at its place yet. Check them, and look again."
+                },
+                {
+                  "target": "tt-map",
+                  "check": {
+                    "type": "range",
+                    "property": "y2",
+                    "min": 8,
+                    "max": 8
+                  },
+                  "feedback": "Not every point is at its place yet. Check them, and look again."
+                },
+                {
+                  "target": "tt-map",
+                  "check": {
+                    "type": "range",
+                    "property": "x3",
+                    "min": -8,
+                    "max": -8
+                  },
+                  "feedback": "Not every point is at its place yet. Check them, and look again."
+                },
+                {
+                  "target": "tt-map",
+                  "check": {
+                    "type": "range",
+                    "property": "y3",
+                    "min": 6,
+                    "max": 6
+                  },
+                  "feedback": "Not every point is at its place yet. Check them, and look again."
+                }
+              ],
+              "until": ["tt-map"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-tangent-why",
+      "type": "choice",
+      "skills": ["math.geometry.circle-angles"],
+      "prompt": "You construct the tangents from P to a circle around O. Why do you draw a second circle with OP as its **diameter**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because its radius is as long as that of the first circle.",
+          "feedback": "The two can have quite different sizes."
+        },
+        {
+          "id": "b",
+          "text": "Because each point on it sees OP under 90°, and a tangent makes this angle with the radius."
+        },
+        {
+          "id": "c",
+          "text": "Because it goes through the middle of the first circle, and so it halves it.",
+          "feedback": "Does it cut it in halves?"
+        },
+        {
+          "id": "d",
+          "text": "Because P then has the same distance from all points of the first circle.",
+          "feedback": "Measure two of them."
+        }
+      ],
+      "answer": "b",
+      "explanation": "The touching point has to lie on both circles: on the first one because it touches there, and on the second one because of the right angle.",
+      "difficulty": 2.6
+    }
+  ]
+}

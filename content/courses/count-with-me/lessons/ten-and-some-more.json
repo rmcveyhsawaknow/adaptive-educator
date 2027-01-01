@@ -1,0 +1,240 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "ten-and-some-more",
+  "title": "Ten and some more",
+  "summary": "Split the numbers from 11 to 19.",
+  "skills": ["math.counting.write-numbers"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-dots-16",
+        "type": "choice",
+        "skills": ["math.counting.write-numbers"],
+        "prompt": "How many dots are there? Pick the right number.",
+        "image": {
+          "src": "media/sixteen.svg",
+          "alt": "A full frame with ten dots. Next to it, a frame with 6 dots."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "61",
+            "feedback": "The ten comes first. Then the six."
+          },
+          {
+            "id": "b",
+            "text": "16"
+          },
+          {
+            "id": "c",
+            "text": "6",
+            "feedback": "You forgot the full frame."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Start at ten. Count on.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One full ten and six more: 16.",
+        "difficulty": -4.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "What hides in 14?",
+      "transcript": "There is a ten in the number fourteen. Can you find it?"
+    },
+    {
+      "id": "signs",
+      "type": "text",
+      "title": "Two signs",
+      "body": "The sign + says: put these together. You say plus. The sign = says: both sides are the same number. You say equals."
+    },
+    {
+      "id": "split",
+      "type": "image",
+      "title": "Take it apart",
+      "image": {
+        "src": "media/fourteen-split.svg",
+        "alt": "A full frame with ten dots, and a frame with four dots. Below: ten plus four."
+      },
+      "body": "Fourteen is ten and four more. You can write it: $14 = 10 + 4$. The 1 in 14 is the ten."
+    },
+    {
+      "id": "all",
+      "type": "text",
+      "title": "From 11 to 19",
+      "body": "It works for all of them. 11 is ten and one. 12 is ten and two. Go on to 19. That is ten and nine."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How do you write 17 with a ten?",
+      "work": ["Start with ten.", "Count on to 17. That is seven more."],
+      "answer": "$17 = 10 + 7$"
+    },
+    {
+      "id": "try-split",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "split-teens",
+        "type": "match",
+        "skills": ["math.counting.write-numbers"],
+        "prompt": "Which ones go together?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "13",
+            "right": "$10 + 3$"
+          },
+          {
+            "id": "p2",
+            "left": "15",
+            "right": "$10 + 5$"
+          },
+          {
+            "id": "p3",
+            "left": "18",
+            "right": "$10 + 8$"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Look at the last digit.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The last digit tells how many more than ten: $13 = 10 + 3$, $15 = 10 + 5$ and $18 = 10 + 8$.",
+        "difficulty": -4.3
+      },
+      "others": [
+        {
+          "id": "ten-and-1",
+          "type": "choice",
+          "skills": ["math.counting.write-numbers"],
+          "prompt": "Ten and one more. Which number is that?",
+          "options": [
+            {
+              "id": "a",
+              "text": "10",
+              "feedback": "That is just the ten."
+            },
+            {
+              "id": "b",
+              "text": "2",
+              "feedback": "Start at ten, not at one."
+            },
+            {
+              "id": "c",
+              "text": "11"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What comes after ten?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "After ten comes 11. It is ten and one.",
+          "difficulty": -4.8
+        },
+        {
+          "id": "split-19-wrong",
+          "type": "choice",
+          "skills": ["math.counting.write-numbers"],
+          "prompt": "Which one is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$19 = 10 + 9$"
+            },
+            {
+              "id": "b",
+              "text": "$19 = 1 + 9$",
+              "feedback": "The 1 is a ten. So write 10."
+            },
+            {
+              "id": "c",
+              "text": "$19 = 10 + 19$",
+              "feedback": "19 is all of it. How many more than ten is it?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "The 1 in 19 is a ten.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "19 is ten and nine more.",
+          "difficulty": -3.8
+        }
+      ]
+    },
+    {
+      "id": "try-join",
+      "type": "check",
+      "title": "Put it together",
+      "item": {
+        "id": "join-10-2",
+        "type": "choice",
+        "skills": ["math.counting.write-numbers"],
+        "prompt": "You have a full box of ten eggs. You have 2 more eggs. How do you write how many there are?",
+        "options": [
+          {
+            "id": "a",
+            "text": "102",
+            "feedback": "Say it: ten and two more. Is that one hundred two?"
+          },
+          {
+            "id": "b",
+            "text": "12"
+          },
+          {
+            "id": "c",
+            "text": "21",
+            "feedback": "The ten comes first. Then the two."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Start at ten. Count on two.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Ten and two more is twelve. We write 12.",
+        "difficulty": -4.3
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "What is in 20? Is it ten and some more? How many more?"
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Take 15 beans. Put ten in one heap. How many are left? Draw it, and write it with a plus."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you build teen numbers with counters."
+    }
+  ]
+}

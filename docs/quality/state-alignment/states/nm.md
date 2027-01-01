@@ -1,33 +1,34 @@
 # New Mexico
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of New Mexico. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of New Mexico. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [New Mexico Public Education Department](https://web.ped.nm.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today           | With all courses |
-| -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 24 + 52 of 77   | 24 + 52 of 77    |
-| Math           | 3-5    | 64 + 50 of 114  | 64 + 50 of 114   |
-| Math           | 6-8    | 77 + 49 of 126  | 77 + 49 of 126   |
-| Math           | 9-12   | 52 + 107 of 192 | 52 + 107 of 192  |
-| English        | K-2    | 46 + 88 of 240  | 46 + 88 of 240   |
-| English        | 3-5    | 70 + 156 of 289 | 70 + 156 of 289  |
-| English        | 6-8    | 81 + 94 of 298  | 81 + 94 of 298   |
-| English        | 9-12   | 53 + 65 of 236  | 53 + 65 of 236   |
-| Science        | K-2    | 8 + 24 of 34    | 8 + 24 of 34     |
-| Science        | 3-5    | 25 + 20 of 46   | 25 + 20 of 46    |
-| Science        | 6-8    | 30 + 29 of 60   | 30 + 29 of 60    |
-| Science        | 9-12   | 33 + 35 of 73   | 33 + 35 of 73    |
-| Social studies | K-2    | 7 + 33 of 81    | 7 + 33 of 81     |
-| Social studies | 3-5    | 3 + 53 of 91    | 3 + 53 of 91     |
-| Social studies | 6-8    | 4 + 63 of 238   | 4 + 63 of 238    |
-| Social studies | 9-12   | 28 + 82 of 379  | 28 + 82 of 379   |
+| Subject        | Grades             | Today                                  | With all courses                       |
+| -------------- | ------------------ | -------------------------------------- | -------------------------------------- |
+| Math           | K-2                | 59 + 9 of 77, and 9 with a helper      | 59 + 9 of 77, and 9 with a helper      |
+| Math           | 3-5                | 114 + 0 of 114                         | 114 + 0 of 114                         |
+| Math           | 6-8                | 126 + 0 of 126                         | 126 + 0 of 126                         |
+| Math           | 9-12               | 189 + 0 of 192, and 3 with a helper    | 189 + 0 of 192, and 3 with a helper    |
+| English        | K-2                | 100 + 14 of 240, and 39 with a helper  | 100 + 14 of 240, and 39 with a helper  |
+| English        | 3-5                | 158 + 16 of 289, and 104 with a helper | 158 + 16 of 289, and 104 with a helper |
+| English        | 6-8                | 141 + 23 of 298, and 102 with a helper | 141 + 23 of 298, and 102 with a helper |
+| English        | 9-12               | 116 + 4 of 236, and 110 with a helper  | 116 + 4 of 236, and 110 with a helper  |
+| English        | More than one band | 0 + 0 of 1                             | 0 + 0 of 1                             |
+| Science        | K-2                | 23 + 2 of 34, and 7 with a helper      | 23 + 2 of 34, and 7 with a helper      |
+| Science        | 3-5                | 44 + 0 of 46, and 1 with a helper      | 44 + 0 of 46, and 1 with a helper      |
+| Science        | 6-8                | 59 + 0 of 60                           | 59 + 0 of 60                           |
+| Science        | 9-12               | 61 + 2 of 73, and 9 with a helper      | 61 + 2 of 73, and 9 with a helper      |
+| Social studies | K-2                | 12 + 40 of 81, and 3 with a helper     | 12 + 40 of 81, and 3 with a helper     |
+| Social studies | 3-5                | 19 + 29 of 91, and 6 with a helper     | 19 + 29 of 91, and 6 with a helper     |
+| Social studies | 6-8                | 15 + 82 of 238, and 7 with a helper    | 15 + 82 of 238, and 7 with a helper    |
+| Social studies | 9-12               | 76 + 157 of 379, and 33 with a helper  | 76 + 157 of 379, and 33 with a helper  |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 6 of our courses with tests or program standards of New Mexico. What they found stands in the result of each course.
+Not compared: Arts, Computing, Personal finance and Career and technical education. The reviewers compared 12 of our courses with tests or program standards of New Mexico. What they found stands in the result of each course.
 
 ## Standards
 
@@ -39,6 +40,7 @@ Not compared: Arts, Computing and Career and technical education. The reviewers 
 | Social studies                 | [New Mexico Social Studies Standards](https://web.ped.nm.gov/bureaus/instructional-materials/new-mexico-adopted-content-standards/). Kindergarten to grade 12. Adopted in 2022. Schools have used it since fall 2023. A code looks like this: 9-12.Civ.40                                                 | 2026-12-28 |
 | Arts                           | [New Mexico Core Arts Standards](https://web.ped.nm.gov/bureaus/instructional-materials/new-mexico-adopted-content-standards/). Kindergarten to grade 12. Based on: ncas. The state made changes. Adopted in 2018. Schools have used it since fall 2018.                                                  | 2026-12-28 |
 | Computing                      | [2026 CSTA PK–12 Computer Science Standards](https://web.ped.nm.gov/bureaus/instructional-materials/new-mexico-adopted-content-standards/). Kindergarten to grade 12. The same as: csta.                                                                                                                  | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                                                                            | 2026-12-31 |
 | Career and technical education | [7-12 Career and Technical Education Standards (6.29.3 NMAC)](https://web.ped.nm.gov/bureaus/instructional-materials/new-mexico-adopted-content-standards/). Grades 7 to 12. Based on: Common Career Technical Core. The state made changes. Adopted in 2009. Schools have used it since fall 2009.       | 2026-12-28 |
 
 ## Tests

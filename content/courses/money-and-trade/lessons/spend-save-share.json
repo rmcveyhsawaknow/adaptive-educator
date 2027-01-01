@@ -1,0 +1,306 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "spend-save-share",
+  "title": "Spend, save, share",
+  "summary": "Divide an allowance, compare ways to save, and see what a bank does.",
+  "skills": ["social-studies.economics.money-plan"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-profit",
+        "type": "numeric",
+        "skills": ["social-studies.economics.money-plan"],
+        "prompt": "A shop takes in \\$320 in a week. Its expenses are \\$245. How many dollars of profit is that?",
+        "answer": 75,
+        "hints": [
+          {
+            "text": "Take the expenses away from the income.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "320 − 245 = 75.",
+        "difficulty": -0.7,
+        "mistakes": [
+          {
+            "answer": 565,
+            "feedback": "You added. Expenses go out, so take them away."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Gone by Monday",
+      "body": "Jonah gets an **allowance** of \\$10 each week. Each Monday it is gone, and he cannot say where it went. He wants a skateboard, and one day he may want to go to college. What could he do?"
+    },
+    {
+      "id": "three-parts",
+      "type": "text",
+      "title": "Three parts",
+      "body": "Jonah makes a plan before he spends anything. He divides the \\$10 into parts:\n\n- *Spend* \\$5: for things he wants now.\n- *Save* \\$4: \\$3 for the skateboard, and \\$1 for college, many years from now.\n- *Share* \\$1: for the animal shelter.\n\nOther plans are fine, too. All the parts together must make \\$10."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The skateboard costs \\$45. How long does Jonah save for it? How much is in his college savings then?",
+      "work": [
+        "He saves \\$3 a week for the skateboard: 45 ÷ 3 = 15 weeks.",
+        "In 15 weeks, he also saves 15 × 1 = 15 dollars for college."
+      ],
+      "answer": "After 15 weeks, he can buy the skateboard, and he has \\$15 for college."
+    },
+    {
+      "id": "try-plan",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "plan-for-12",
+        "type": "choice",
+        "skills": ["social-studies.economics.money-plan"],
+        "prompt": "Ana gets \\$12 a week. She wants to spend some, save for a tent and for college, and share some. Which plan fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Spend \\$6, save \\$5, share \\$3",
+            "feedback": "That is \\$14 in all. Ana gets only \\$12."
+          },
+          {
+            "id": "b",
+            "text": "Spend \\$6, save \\$5, share \\$1"
+          },
+          {
+            "id": "c",
+            "text": "Spend \\$12, and save what is left",
+            "feedback": "Then nothing is left. A plan sets money aside first."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Do all the parts together make \\$12?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6 + 5 + 1 = 12. There is money for now, for later and for others.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "ways",
+      "type": "image",
+      "title": "Where to keep savings",
+      "image": {
+        "src": "media/ways-to-save.svg",
+        "alt": "A table. Jar at home: get it at any time, no interest. Savings account: get it when you ask, interest. CD: get it at the end, interest."
+      },
+      "body": "A jar is easy, but the money does not grow, and it can get lost. In a savings account, the money is safe and earns interest. In a **CD**, or certificate of deposit, you promise the bank to leave the money for a set time, such as a year. If you take it out early, you usually pay a fee.",
+      "sources": ["cfpb-cd"]
+    },
+    {
+      "id": "try-save",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "where-to-save",
+        "type": "choice",
+        "skills": ["social-studies.economics.money-plan"],
+        "prompt": "Mr. Park has \\$500 for his daughter’s college. He may need it next month if his car breaks down. He wants some interest, too. What fits him best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a jar at home",
+            "feedback": "He can take it out at any time, but it earns nothing."
+          },
+          {
+            "id": "b",
+            "text": "a CD for five years",
+            "feedback": "If he needs the money next month, he usually has to pay a fee."
+          },
+          {
+            "id": "c",
+            "text": "a savings account"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which way pays interest and still lets him get the money soon?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A savings account pays interest, and he can take the money out when he needs it.",
+        "difficulty": -0.4
+      },
+      "others": [
+        {
+          "id": "money-for-friday",
+          "type": "choice",
+          "skills": ["social-studies.economics.money-plan"],
+          "prompt": "Rosa saves \\$4 for a movie on Friday. Where does she keep it best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "in a jar at home"
+            },
+            {
+              "id": "b",
+              "text": "in a CD for a year",
+              "feedback": "Then she cannot use it on Friday without a fee."
+            },
+            {
+              "id": "c",
+              "text": "in a loan",
+              "feedback": "A loan is money that you borrow. It is no place to save."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "When does she need the money?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "She needs it in a few days. A jar is enough for that.",
+          "difficulty": -0.9
+        },
+        {
+          "id": "money-for-ten-years",
+          "type": "choice",
+          "skills": ["social-studies.economics.money-plan"],
+          "prompt": "A family saves for college. The child is 8 years old, and nobody needs the money before then. A CD pays 4% interest, and the savings account pays 1%. Which one fits better, and why?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the savings account, since a CD earns nothing",
+              "feedback": "A CD earns interest, too. Here it earns even more."
+            },
+            {
+              "id": "b",
+              "text": "the CD, since the money can stay there and earns more"
+            },
+            {
+              "id": "c",
+              "text": "the CD, since you can take it out at any time",
+              "feedback": "That is not so. You promise to leave the money for a set time."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How long can the money stay? Which one pays more?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The money can stay for years. So the promise does no harm, and the CD pays more interest here.",
+          "difficulty": 0.1
+        }
+      ]
+    },
+    {
+      "id": "try-good-and-bad",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "good-and-bad-ways",
+        "type": "match",
+        "skills": ["social-studies.economics.money-plan"],
+        "prompt": "Match each way to save with what is good and bad about it.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Jar at home",
+            "right": "Always there, but it does not grow"
+          },
+          {
+            "id": "p2",
+            "left": "Savings account",
+            "right": "It grows, and you can get it when you ask"
+          },
+          {
+            "id": "p3",
+            "left": "CD",
+            "right": "It grows, but it is locked for a set time"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which one can you open at any time? Which one is locked?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "No way is best for everything. It depends on when you need the money.",
+        "difficulty": -0.5
+      }
+    },
+    {
+      "id": "bank",
+      "type": "text",
+      "title": "What a bank does",
+      "body": "Banks and credit unions do three jobs. They *keep money safe* for people who save. They *lend* money to people who need it, for a house or a shop. And they pay interest to savers, and take interest from borrowers. The money that one person saves can help another one build something.",
+      "sources": ["fdic-kids"]
+    },
+    {
+      "id": "try-bank",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "jobs-of-a-bank",
+        "type": "multi",
+        "skills": ["social-studies.economics.money-plan"],
+        "prompt": "Which jobs does a bank do? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "It keeps the savings of many people safe."
+          },
+          {
+            "id": "b",
+            "text": "It decides what your allowance is.",
+            "feedback": "Your family decides that."
+          },
+          {
+            "id": "c",
+            "text": "It lends money for a house or a shop."
+          },
+          {
+            "id": "d",
+            "text": "It gives money away for free.",
+            "feedback": "A loan has to be paid back, with interest."
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "Think of someone who saves, and of someone who borrows.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A bank keeps savings safe, and it lends money. A loan has to be paid back.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Two friends each have \\$30. One puts it in a jar, and the other one in a savings account. When is the jar better? When is the account better?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "The jar is better for money that you need this week.",
+        "The account is better for money that you do not need for a long time. It is safe there, and it grows."
+      ],
+      "answer": "Ask first: when will I need this money?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next comes the lab. You run the trade between Fishport and Hilltown for a day."
+    }
+  ]
+}

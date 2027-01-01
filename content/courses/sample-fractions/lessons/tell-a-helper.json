@@ -1,0 +1,64 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "tell-a-helper",
+  "title": "Tell someone about fourths",
+  "summary": "You told someone what one fourth is, and they checked that it was clear.",
+  "skills": ["math.fractions.unit-fractions"],
+  "modalities": ["read", "hands-on"],
+  "minutes": 7,
+  "steps": [
+    {
+      "id": "why-tell",
+      "title": "Say it so others see it",
+      "type": "text",
+      "body": "You know what one fourth is. Can you tell it to someone who does not? Say what the whole is first. Then say how many equal parts it has."
+    },
+    {
+      "id": "a-clear-talk",
+      "title": "A clear talk",
+      "type": "example",
+      "problem": "Mia tells her brother about one fourth of a sandwich.",
+      "work": [
+        "She starts with the whole: \"This is one sandwich.\"",
+        "She says how it is cut: \"I cut it into 4 parts. All parts are the same size.\"",
+        "She names one part: \"One of the 4 parts is one fourth.\""
+      ],
+      "answer": "The whole, the equal parts, and then the name."
+    },
+    {
+      "id": "your-talk",
+      "title": "Tell your helper",
+      "type": "helper",
+      "skills": ["math.fractions.unit-fractions"],
+      "difficulty": -1.5,
+      "body": "1. Fold the paper into four equal parts. Shade one of them.\n2. Show it to your helper, and tell them what one fourth is.\n3. Let your helper ask you one question, and answer it.",
+      "minutes": 4,
+      "things": ["a sheet of paper", "a pencil"],
+      "lookFor": [
+        {
+          "id": "names-whole",
+          "text": "Said what the whole is, such as the sheet of paper",
+          "back": "a-clear-talk"
+        },
+        {
+          "id": "equal-parts",
+          "text": "Said that the four parts are equal",
+          "must": true,
+          "back": "a-clear-talk"
+        },
+        {
+          "id": "names-part",
+          "text": "Called the shaded part one fourth",
+          "must": true,
+          "back": "a-clear-talk"
+        },
+        {
+          "id": "answers-question",
+          "text": "Answered the question so that the helper understood it",
+          "back": "why-tell"
+        }
+      ],
+      "enough": 3
+    }
+  ]
+}

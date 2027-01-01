@@ -1,0 +1,223 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "is-the-warranty-worth-it",
+  "title": "Is the warranty worth it?",
+  "summary": "Weigh an extended warranty with the chance of a repair, its cost and what is covered already.",
+  "skills": ["social-studies.economics.insurance-choices"],
+  "modalities": ["read", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "“Just \\$89 more”",
+      "body": "Noor buys a laptop for \\$600. The seller smiles: “Two years of protection for just \\$89.” Noor has ten seconds. What should she ask? (The numbers are made up.)"
+    },
+    {
+      "id": "like",
+      "type": "text",
+      "title": "Almost an insurance",
+      "body": "An **extended warranty** or **service contract** is a promise to repair a thing for some years, for an extra price. It works like insurance: you pay now, and it pays if something breaks.\n\nBut it differs. It covers one thing only, and mostly faults and not theft. It is often sold by the shop, which earns well from it. And a part of the cover may be there already: the maker’s own warranty, and in most states the rule that new goods must work as they should.",
+      "sources": ["service", "implied", "handbook"]
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "What is the plan worth?",
+      "image": {
+        "src": "media/warranty.svg",
+        "alt": "Table for a laptop of 600 dollars. Price of the plan for 2 years: 89. Repair on average: 250. Chance of a repair: 10 percent. Expected cost: 25 dollars."
+      },
+      "body": "The **expected cost** is the chance times the cost. For a hundred people with this laptop, repairs cost \\$25 each on average. They would pay \\$89 each for the plan."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "And if it does break?",
+      "problem": "Is Noor unlucky if she says no?",
+      "work": [
+        "In 90 of 100 cases, she saves \\$89.",
+        "In 10 of 100 cases, she pays 250 instead of 89, so \\$161 more."
+      ],
+      "answer": "A \\$250 repair hurts, but does not ruin her. She puts the \\$89 into savings, and keeps the risk herself."
+    },
+    {
+      "id": "try-expected",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "expected",
+        "type": "numeric",
+        "skills": ["social-studies.economics.insurance-choices"],
+        "prompt": "A dryer costs \\$700. A repair plan costs \\$140. The chance of a repair in this time is 15%, and a repair costs \\$300. How many dollars is the plan more expensive than the expected cost?",
+        "answer": 95,
+        "mistakes": [
+          {
+            "answer": 45,
+            "feedback": "This is the expected cost. Compare it with 140."
+          },
+          {
+            "answer": 185,
+            "feedback": "Take the difference, and not the sum."
+          }
+        ],
+        "hints": [
+          {
+            "text": "15% of 300. Then compare it with 140.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.15 × 300 = 45, and 140 − 45 = 95.",
+        "difficulty": 2.0,
+        "unit": "dollars"
+      },
+      "others": [
+        {
+          "id": "warranty-first",
+          "type": "choice",
+          "skills": ["social-studies.economics.insurance-choices"],
+          "prompt": "What should you check first when a shop offers an extended warranty?",
+          "options": [
+            {
+              "id": "a",
+              "text": "if the seller is friendly and knows the product well",
+              "feedback": "This says nothing about the plan."
+            },
+            {
+              "id": "b",
+              "text": "what the maker’s warranty covers anyway"
+            },
+            {
+              "id": "c",
+              "text": "if other people in line buy the plan, too",
+              "feedback": "They have not done the math either."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Could you pay twice for the same thing?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "For the first year or more, the maker often repairs for free. Then the plan pays for less than it seems.",
+          "difficulty": 1.55,
+          "sources": ["handbook"]
+        },
+        {
+          "id": "warranty-yes",
+          "type": "choice",
+          "skills": ["social-studies.economics.insurance-choices"],
+          "prompt": "For whom might a repair plan make sense?",
+          "options": [
+            {
+              "id": "a",
+              "text": "someone who needs it for work and has no savings"
+            },
+            {
+              "id": "b",
+              "text": "someone who can buy a new one without any trouble",
+              "feedback": "They can keep the risk."
+            },
+            {
+              "id": "c",
+              "text": "someone who buys a new model each year anyway",
+              "feedback": "The maker’s warranty covers that year."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "For whom would a repair be a large loss?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If a broken laptop means no income, and there is no money for a repair, the loss is large. Then passing it on can be worth more than it costs.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-print",
+      "type": "check",
+      "title": "The small print",
+      "item": {
+        "id": "fine-print",
+        "type": "multi",
+        "skills": ["social-studies.economics.insurance-choices"],
+        "prompt": "Which questions show if the plan would really pay? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Who pays if the shop closes?"
+          },
+          {
+            "id": "b",
+            "text": "Which damage is not covered?"
+          },
+          {
+            "id": "c",
+            "text": "What color is the card?",
+            "feedback": "It does not matter."
+          },
+          {
+            "id": "d",
+            "text": "Do I need a yes before a repair?"
+          }
+        ],
+        "answers": ["a", "b", "d"],
+        "hints": [
+          {
+            "text": "What could make them say no?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Plans may leave out wear, drops or water. Some ask for permission first. And a plan is worth nothing if the firm behind it is gone.",
+        "difficulty": 2.0,
+        "sources": ["handbook"]
+      }
+    },
+    {
+      "id": "try-same",
+      "type": "check",
+      "title": "Alike or different?",
+      "item": {
+        "id": "warranty-insurance",
+        "type": "choice",
+        "skills": ["social-studies.economics.insurance-choices"],
+        "prompt": "How does a service contract *differ* from car insurance?",
+        "options": [
+          {
+            "id": "a",
+            "text": "You pay before you know if something will happen.",
+            "feedback": "This is true for both."
+          },
+          {
+            "id": "b",
+            "text": "You may never need it.",
+            "feedback": "This is true for both."
+          },
+          {
+            "id": "c",
+            "text": "It seldom covers a loss that could ruin you."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How large can the loss be?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both are bought before the loss. But a broken dryer is a small loss, while a crash can cost more than a house.",
+        "difficulty": 2.45
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, the lab: “Carry it or pass it on?” You compare two policies and sort six risks."
+    }
+  ]
+}

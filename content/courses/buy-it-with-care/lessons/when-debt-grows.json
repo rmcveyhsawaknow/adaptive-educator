@@ -1,0 +1,224 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "when-debt-grows",
+  "title": "When debt grows",
+  "summary": "Name the ways into debt, the warning signs, and what too much debt does.",
+  "skills": ["social-studies.economics.cost-of-credit"],
+  "modalities": ["read", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "It began with a tooth",
+      "body": "Mrs. Reed is careful. Then she broke a tooth: \\$900. She put it on a card. Two months later, her hours at work were cut. Now she uses one card to pay the other. What went wrong?"
+    },
+    {
+      "id": "ways",
+      "type": "text",
+      "title": "Many ways in",
+      "body": "People get into debt in many ways:\n\n- *bad luck*: illness, a lost job, a broken car\n- *big plans*: a home or a school\n- *small steps*: \\$20 here, \\$30 there, all on a card\n- *no plan*: bills are paid late, and fees pile up\n- *helping others*: they sign for a friend’s loan, and the friend stops paying\n- *a trap*: a loan with a very high rate",
+      "sources": ["debt"]
+    },
+    {
+      "id": "share",
+      "type": "image",
+      "title": "How much is too much?",
+      "image": {
+        "src": "media/debt-share.svg",
+        "alt": "Table for pay of 3,000 dollars a month before taxes. Home loan 800, car loan 210, two cards 190. All debt 1,200, which is 40 percent of the pay."
+      },
+      "body": "Look at the part of the pay that goes to debt. Many lenders get careful above about 36% of the pay before taxes. With 40%, one surprise can tip it over. (The numbers are made up.)",
+      "sources": ["own-home"]
+    },
+    {
+      "id": "signs",
+      "type": "text",
+      "title": "Warning signs",
+      "body": "- You pay only the smallest sum.\n- You use one card to pay another.\n- You hide bills, or don’t know how much you owe.\n- You borrow for food.\n- You pay late.\n\n*What follows*: less money for food and saving, late fees, higher rates, a worse record, worry and fights at home. Some people lose a car or a home.\n\nHelp is there: call the lender early, and ask a nonprofit credit counselor.",
+      "sources": ["debt"]
+    },
+    {
+      "id": "try-family",
+      "type": "check",
+      "title": "What it does to a home",
+      "item": {
+        "id": "debt-family",
+        "type": "choice",
+        "skills": ["social-studies.economics.cost-of-credit"],
+        "prompt": "The Bell family earns \\$3,200 a month, and \\$1,600 goes to loans. What will most likely happen first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The bank gives back a part of the money.",
+            "feedback": "It has no reason to."
+          },
+          {
+            "id": "b",
+            "text": "They cut food, and one surprise makes them late."
+          },
+          {
+            "id": "c",
+            "text": "Their record gets better, since they now have so many loans.",
+            "feedback": "Only payments on time help it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How much is left for rent, food and power?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Half of the pay is gone before they buy food. Then come late fees, a worse record, and worry at home.",
+        "difficulty": 1.35
+      }
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "What could Mrs. Reed do?",
+      "problem": "She owes \\$900 at 24%, and can pay \\$60 a month.",
+      "work": [
+        "Interest in the first month: 2% of 900 = \\$18.",
+        "So 60 − 18 = \\$42 go to the debt.",
+        "If she paid only \\$18, the debt would never shrink."
+      ],
+      "answer": "She calls the dentist and the bank, asks for a lower rate, and stops using the card."
+    },
+    {
+      "id": "try-share",
+      "type": "check",
+      "title": "What part of the pay?",
+      "item": {
+        "id": "debt-part",
+        "type": "numeric",
+        "skills": ["social-studies.economics.cost-of-credit"],
+        "prompt": "Pay before taxes is \\$2,000 a month. Debt payments are \\$180, \\$90 and \\$50. What part of the pay is this, in percent?",
+        "answer": 16,
+        "mistakes": [
+          {
+            "answer": 320,
+            "feedback": "This is in dollars."
+          },
+          {
+            "answer": 9,
+            "feedback": "Add all three."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Add the three. Then divide by 2,000.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "320 ÷ 2,000 = 0.16 = 16%.",
+        "difficulty": 1.35,
+        "unit": "percent"
+      },
+      "others": [
+        {
+          "id": "sign-debt",
+          "type": "choice",
+          "skills": ["social-studies.economics.cost-of-credit"],
+          "prompt": "Which one is a warning sign of too much debt?",
+          "options": [
+            {
+              "id": "a",
+              "text": "paying the whole bill each month",
+              "feedback": "This is the best habit."
+            },
+            {
+              "id": "b",
+              "text": "having a savings account",
+              "feedback": "This is a good thing."
+            },
+            {
+              "id": "c",
+              "text": "borrowing to buy food"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who can’t pay from this month’s money?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If you need a loan for daily things, your pay does not cover your life any more.",
+          "difficulty": 0.9,
+          "sources": ["debt"]
+        },
+        {
+          "id": "never-ends",
+          "type": "numeric",
+          "skills": ["social-studies.economics.cost-of-credit"],
+          "prompt": "You owe \\$1,500 at 18% a year. You pay \\$40 a month. By how many dollars does the debt shrink in the first month?",
+          "answer": 17.5,
+          "mistakes": [
+            {
+              "answer": 40,
+              "feedback": "A part goes to interest."
+            },
+            {
+              "answer": 22.5,
+              "feedback": "This is the interest."
+            }
+          ],
+          "hints": [
+            {
+              "text": "One month of interest is 1.5%.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1.5% of 1,500 = 22.50. 40 − 22.50 = 17.50.",
+          "difficulty": 1.85,
+          "unit": "dollars"
+        }
+      ]
+    },
+    {
+      "id": "try-ways",
+      "type": "check",
+      "title": "How did it start?",
+      "item": {
+        "id": "ways-in",
+        "type": "match",
+        "skills": ["social-studies.economics.cost-of-credit"],
+        "prompt": "Match each story with the way into debt.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "He signed for his friend’s loan.",
+            "right": "helping others"
+          },
+          {
+            "id": "b",
+            "left": "She broke her leg and could not work.",
+            "right": "bad luck"
+          },
+          {
+            "id": "c",
+            "left": "He never looked at his card bills.",
+            "right": "no plan"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Was it a choice, a surprise or a habit?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Not all debt comes from bad choices. But a plan helps in each case.",
+        "difficulty": 1.35,
+        "sources": ["debt"]
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, the lab: “Three loans for one bike”."
+    }
+  ]
+}

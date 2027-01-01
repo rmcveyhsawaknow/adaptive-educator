@@ -19,6 +19,7 @@ import type {
   ContentIndex,
   FieldList,
   LabCards,
+  StandardsLeft,
   StateList,
 } from '../schema/content-index.ts'
 import type { Example } from '../schema/fields.ts'
@@ -49,6 +50,8 @@ export class Content {
   example = (course: string, id: string) => this.#read<Example>(`courses/${course}/examples/${id}.json`)
   /** What each state asks for, all states at once. A state that was not read yet is not in it. */
   states = () => this.#read<StateList>('states.json')
+  /** What is left to do in every state, all states at once like above. */
+  standardsLeft = () => this.#read<StandardsLeft>('standards-left.json')
   /** How the courses fit the standards of all states, in short. */
   alignment = () => this.#read<AlignmentReport>('alignment.json')
   subject = (id: string) => this.#read<Subject>(`subjects/${id}.json`)

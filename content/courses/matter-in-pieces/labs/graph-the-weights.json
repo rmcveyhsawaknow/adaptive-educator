@@ -1,0 +1,232 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "graph-the-weights",
+  "minutes": 10,
+  "title": "Graph the weights",
+  "summary": "Show weights before and after three changes in a bar graph, and tell what the graph proves.",
+  "skills": ["science.matter.conserve-weight"],
+  "difficulty": 0,
+  "guidance": ["guided", "hinted", "independent"],
+  "goal": "A class did three tests on a scale. Show all of them on the bar graph.\n\n- **Test 1: freeze.** A closed bag holds 80 g of water. Bar 1 is the bag before, and bar 2 is the bag after the water turned to ice. (The empty bag weighs almost nothing.)\n- **Test 2: mix.** 100 g of water and 20 g of sugar are on the scale. Bar 3 is all of this before. Then the sugar is stirred in until nobody can see it. Bar 4 is the mix after.\n- **Test 3: melt.** A closed jar of chocolate stood on the scale. While the chocolate was hard, the scale showed 140 g. Then the jar stood in the sun until the chocolate was runny. The scale showed 140 g again. Bar 5 is the jar before, and bar 6 is the jar after.\n\n1. Set the six bars. For bars 2 and 4, use what you know: nothing got in or out. For test 3, use what the scale showed.\n2. Look closely at the graph.\n3. Put the card that tells what the graph shows on the chart “What it shows”.",
+  "materials": [
+    {
+      "id": "weights",
+      "name": "Weights in grams",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 6,
+        "most": 160,
+        "step": 20
+      }
+    },
+    {
+      "id": "shows-chart",
+      "name": "What it shows",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "same-card",
+      "name": "Each time, the weight stayed the same",
+      "equipment": "card"
+    },
+    {
+      "id": "ice-card",
+      "name": "Ice weighs less than water",
+      "equipment": "card"
+    },
+    {
+      "id": "sugar-card",
+      "name": "Sugar has no weight in water",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "weights-stage",
+      "title": "Make the graph",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "bar-water",
+          "instruction": "A closed bag holds 80 g of water. Set Bar 1 to the weight of the bag before it froze.",
+          "action": "set",
+          "target": "weights",
+          "check": {
+            "type": "range",
+            "property": "bar-1",
+            "min": 80,
+            "max": 80
+          },
+          "feedback": "Before it froze, the bag held 80 g of water."
+        },
+        {
+          "id": "bar-ice",
+          "instruction": "The bag stayed closed. Set Bar 2 to its weight after the water turned to ice.",
+          "action": "set",
+          "target": "weights",
+          "check": {
+            "type": "range",
+            "property": "bar-2",
+            "min": 80,
+            "max": 80
+          },
+          "hint": "Freezing does not add or take away any particles.",
+          "feedback": "The bag was closed. Did any particle get in or out? Compare Bar 2 with Bar 1."
+        },
+        {
+          "id": "bar-parts",
+          "instruction": "On the scale are 100 g of water and 20 g of sugar, not mixed yet. Set Bar 3 to the weight of both together.",
+          "action": "set",
+          "target": "weights",
+          "check": {
+            "type": "range",
+            "property": "bar-3",
+            "min": 120,
+            "max": 120
+          },
+          "feedback": "Add what is on the scale: 100 g of water and 20 g of sugar."
+        },
+        {
+          "id": "bar-mix",
+          "instruction": "The sugar is stirred in until nobody can see it. Set Bar 4 to the weight of the mix.",
+          "action": "set",
+          "target": "weights",
+          "check": {
+            "type": "range",
+            "property": "bar-4",
+            "min": 120,
+            "max": 120
+          },
+          "hint": "Nobody took any sugar out.",
+          "feedback": "You cannot see the sugar now, but it is still there. Compare Bar 4 with Bar 3."
+        },
+        {
+          "id": "bar-hard",
+          "instruction": "While the chocolate was hard, the scale showed 140 g. Set Bar 5 to that weight.",
+          "action": "set",
+          "target": "weights",
+          "check": {
+            "type": "range",
+            "property": "bar-5",
+            "min": 140,
+            "max": 140
+          },
+          "feedback": "Bar 5 shows the jar with the hard chocolate: 140 g."
+        },
+        {
+          "id": "bar-runny",
+          "instruction": "When the chocolate was runny, the scale showed 140 g again. Set Bar 6 to that weight.",
+          "action": "set",
+          "target": "weights",
+          "check": {
+            "type": "range",
+            "property": "bar-6",
+            "min": 140,
+            "max": 140
+          },
+          "feedback": "Bar 6 shows the jar with the runny chocolate. The scale showed 140 g again."
+        },
+        {
+          "id": "look-weights",
+          "instruction": "Look closely at the graph. Compare each pair of bars.",
+          "action": "inspect",
+          "target": "weights",
+          "check": {
+            "type": "done"
+          },
+          "feedback": "The graph does not fit the three tests now. Put the bars right. Then look closely again.",
+          "given": [
+            {
+              "target": "weights",
+              "check": {
+                "type": "range",
+                "property": "bar-1",
+                "min": 80,
+                "max": 80
+              },
+              "feedback": "The graph does not fit the three tests now. Put the bars right. Then look closely again."
+            },
+            {
+              "target": "weights",
+              "check": {
+                "type": "range",
+                "property": "bar-2",
+                "min": 80,
+                "max": 80
+              },
+              "feedback": "The graph does not fit the three tests now. Put the bars right. Then look closely again."
+            },
+            {
+              "target": "weights",
+              "check": {
+                "type": "range",
+                "property": "bar-3",
+                "min": 120,
+                "max": 120
+              },
+              "feedback": "The graph does not fit the three tests now. Put the bars right. Then look closely again."
+            },
+            {
+              "target": "weights",
+              "check": {
+                "type": "range",
+                "property": "bar-4",
+                "min": 120,
+                "max": 120
+              },
+              "feedback": "The graph does not fit the three tests now. Put the bars right. Then look closely again."
+            },
+            {
+              "target": "weights",
+              "check": {
+                "type": "range",
+                "property": "bar-5",
+                "min": 140,
+                "max": 140
+              },
+              "feedback": "The graph does not fit the three tests now. Put the bars right. Then look closely again."
+            },
+            {
+              "target": "weights",
+              "check": {
+                "type": "range",
+                "property": "bar-6",
+                "min": 140,
+                "max": 140
+              },
+              "feedback": "The graph does not fit the three tests now. Put the bars right. Then look closely again."
+            }
+          ],
+          "until": ["weights"],
+          "stays": true
+        },
+        {
+          "id": "put-same",
+          "instruction": "What does the graph show? Put its card on the chart “What it shows”.",
+          "action": "place",
+          "target": "same-card",
+          "to": "shows-chart",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Compare Bar 1 with Bar 2, Bar 3 with Bar 4, and Bar 5 with Bar 6. Which bars have the same height?",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 10,
+    "passScore": 0.7
+  }
+}

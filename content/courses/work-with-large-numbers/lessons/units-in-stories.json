@@ -5,7 +5,7 @@
   "summary": "Change units when a story has more than one step.",
   "skills": ["math.measurement.convert-stories"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 13,
   "place": {
     "bay": "desk"
   },
@@ -64,19 +64,92 @@
       "body": "How many liters are 6,300 mL? A liter is larger, so divide by 1,000. The digits move three places to the right: 6.3 L. How many grams are 2.45 kg? A gram is smaller, so multiply by 1,000: 2,450 g."
     },
     {
-      "id": "us",
-      "type": "text",
-      "title": "Feet, pounds and gallons",
-      "body": "Most US units do not use tens. 1 foot is 12 inches, and 1 mile is 5,280 feet. 1 pound is 16 ounces. 1 gallon is 4 quarts, and 1 quart is 2 pints. The idea is the same: multiply for a smaller unit, and divide for a larger one.",
-      "sources": ["nist-hb44"]
+      "id": "scale-line",
+      "type": "image",
+      "title": "Draw it on a line",
+      "image": {
+        "src": "media/line-practice.svg",
+        "alt": "A number line from 0 to 2 hours. Each hour has 4 steps. One jump goes from 0 over 3 steps and says music. The next jump goes over 2 steps and says break."
+      },
+      "body": "A line with a **scale** shows a story well. Here 4 small steps make 1 hour, so each step is 15 minutes. Ines plays music for $\\frac{3}{4}$ of an hour and then takes a break of $\\frac{1}{2}$ hour. She is at 5 steps now. That is $1\\frac{1}{4}$ hours, or 75 minutes."
     },
     {
-      "id": "us-worked",
-      "type": "example",
-      "title": "From inches to feet",
-      "problem": "A fence is 84 inches long. How many feet is that?",
-      "work": ["A foot is larger than an inch. So divide.", "1 foot is 12 inches. 84 ÷ 12 = 7."],
-      "answer": "The fence is 7 feet long."
+      "id": "try-jug",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "jug-line",
+        "type": "numeric",
+        "skills": ["math.measurement.convert-stories"],
+        "prompt": "The line stands for a jug that holds 2 liters. The dot shows how much juice is in it. Ravi pours out 500 milliliters. How many **milliliters** are left?",
+        "image": {
+          "src": "media/line-jug.svg",
+          "alt": "A number line from 0 to 2 liters. Each liter has 4 steps. A dot is at the seventh step."
+        },
+        "answer": 1250,
+        "hints": [
+          {
+            "text": "4 steps are 1 liter. How many milliliters is one step?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One step is 250 mL. The dot is at 7 steps: 1,750 mL. 1,750 − 500 = 1,250.",
+        "difficulty": -0.1,
+        "mistakes": [
+          {
+            "answer": 1750,
+            "feedback": "That is how much was in the jug first. Ravi pours some out."
+          },
+          {
+            "answer": 500,
+            "feedback": "That is what Ravi pours out. What is left?"
+          },
+          {
+            "answer": 1.25,
+            "feedback": "That is in liters. The question asks for milliliters."
+          }
+        ]
+      }
+    },
+    {
+      "id": "try-bus",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "bus-line",
+        "type": "choice",
+        "skills": ["math.measurement.convert-stories"],
+        "prompt": "A bus starts at the dot. The ride takes $1\\frac{1}{2}$ hours. When does it get in?",
+        "image": {
+          "src": "media/line-bus.svg",
+          "alt": "A time line from 9:00 to 12:00. Each hour has 4 steps. The dot called start is at the third step after 9:00."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "at 10:45",
+            "feedback": "That is only 1 hour later."
+          },
+          {
+            "id": "b",
+            "text": "at 11:00",
+            "feedback": "Go on from the dot, and not from 9:30."
+          },
+          {
+            "id": "c",
+            "text": "at 11:15"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "4 steps are 1 hour. How many steps are $1\\frac{1}{2}$ hours?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The bus starts at 9:45. $1\\frac{1}{2}$ hours are 6 steps of 15 minutes. That is 11:15.",
+        "difficulty": -0.2
+      }
     },
     {
       "id": "plan",
@@ -191,6 +264,40 @@
       ]
     },
     {
+      "id": "try-money",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "ribbon-price",
+        "type": "numeric",
+        "skills": ["math.measurement.convert-stories"],
+        "prompt": "50 cm of ribbon cost \\$0.75. Lena buys 3 m. She pays with \\$10. How many dollars does she get back?",
+        "answer": 5.5,
+        "hints": [
+          {
+            "text": "How many pieces of 50 cm are in 3 m?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3 m are 300 cm. That is 6 times 50 cm. 6 × 0.75 = 4.50, and 10 − 4.50 = 5.50.",
+        "difficulty": 0.2,
+        "mistakes": [
+          {
+            "answer": 4.5,
+            "feedback": "That is what the ribbon costs. How much does she get back?"
+          },
+          {
+            "answer": 9.25,
+            "feedback": "\\$0.75 pays for only 50 cm. She buys 3 m."
+          },
+          {
+            "answer": 7.75,
+            "feedback": "You paid for 3 pieces. How many pieces of 50 cm are in 3 m?"
+          }
+        ]
+      }
+    },
+    {
       "id": "why",
       "type": "example",
       "title": "Think about it",
@@ -204,8 +311,8 @@
     {
       "id": "next",
       "type": "text",
-      "title": "Next, the lab",
-      "body": "In the lab, you plan a trip for 612 people. You will need all of it: buses, water and money."
+      "title": "What comes next",
+      "body": "Next, you do the same with feet, pounds and gallons."
     }
   ]
 }

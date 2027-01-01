@@ -5,7 +5,7 @@
   "summary": "Turn a table into a map that shows a pattern, and explain the pattern.",
   "skills": ["geography.maps.make-maps"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 11,
+  "minutes": 15,
   "steps": [
     {
       "id": "hook",
@@ -242,16 +242,92 @@
       ]
     },
     {
+      "id": "try-rain",
+      "type": "check",
+      "title": "Shade a map of nature",
+      "item": {
+        "id": "rain-shades",
+        "type": "match",
+        "skills": ["geography.maps.make-maps"],
+        "prompt": "This map of a made-up island waits for its shades. The numbers are millimeters of rain in a year. Light is 0 to 400, medium is 401 to 1,000, and dark is more than 1,000. Which shade goes **where** on the map? Match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "the two regions on the left",
+            "right": "dark"
+          },
+          {
+            "id": "p2",
+            "left": "the two regions in the middle",
+            "right": "medium"
+          },
+          {
+            "id": "p3",
+            "left": "the two regions on the right",
+            "right": "light"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Read both numbers of each pair of regions. Into which group do they fall?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "On the left are 1,300 and 1,100, in the middle 800 and 600, and on the right 250 and 200. Now one look shows the pattern: the rain gets less from west to east.",
+        "difficulty": 0.9,
+        "image": {
+          "src": "media/rain-blank.svg",
+          "alt": "A map with six white regions and numbers. Left: 1300 above, 1100 below. Middle: 800 above, 600 below. Right: 250 above, 200 below."
+        }
+      }
+    },
+    {
       "id": "make",
       "type": "text",
       "title": "Make it on paper",
-      "body": "Now you try. On paper, draw six regions like these. Copy the table, work out the numbers, and choose three shades. Add a title and a legend. Then your map can tell its story to someone who has never seen the table."
+      "body": "Now you try. In the lab at the end of the course you make one on the table. Here, do it on paper: draw six regions like these. Copy the table, work out the numbers, and choose three shades. Add a title and a legend. Then your map can tell its story to someone who has never seen the table."
     },
     {
       "id": "explain",
       "type": "text",
       "title": "Explain the pattern",
       "body": "A pattern is only the start. Ask: *why there?* The dark regions B and D lie along the river. A river can give water, fish and a way to move goods. So the river may explain the pattern. To be sure, you would look at more facts."
+    },
+    {
+      "id": "try-explain",
+      "type": "check",
+      "title": "Explain a pattern of nature",
+      "item": {
+        "id": "frost-map",
+        "type": "choice",
+        "skills": ["geography.maps.make-maps"],
+        "prompt": "(Made up.) A map of an island shows frost. The regions with more than 100 nights of frost a year are dark. They form a strip through the middle. The light regions lie along the coast. A second map shows mountains in the middle. Which sentence tells the pattern **and** a good reason?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The dark regions form a strip through the middle.",
+            "feedback": "This tells the pattern. Where is the reason?"
+          },
+          {
+            "id": "b",
+            "text": "Most frost is in the middle, perhaps because high land is colder."
+          },
+          {
+            "id": "c",
+            "text": "Most frost is on the coast, perhaps because of the wind from the sea.",
+            "feedback": "Which regions are dark?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "First say where the dark regions are. Then use the second map.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The pattern is a strip in the middle, and the second map gives a reason: high land is colder. “Perhaps” is right, because two maps alone do not prove it.",
+        "difficulty": 1.0
+      }
     },
     {
       "id": "why",

@@ -15,6 +15,7 @@ npm run content:lint    # compare courses with the authoring guide
 npm run content:coverage # skills that have no course yet
 npm run content:states  # what is still missing in the facts about each US state (docs/content/states.md)
 npm run content:old     # state facts older than a year, and with -- --links the links that no longer open
+npm run standards:gaps  # the ledger: what every state standard still needs, -- de math 4 prints one list, --missing says what each course lacks (docs/quality/closing-gaps.md)
 npm run content:schema  # rewrite the JSON Schema files after a schema change
 npm run e2e      # browser tests (Playwright, browser/*.spec.ts), see docs/quality/browser-tests.md
 npm run build    # type check and production build into dist/

@@ -1,0 +1,297 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "fix-the-page",
+  "minutes": 12,
+  "title": "Fix the page",
+  "summary": "Print a page in the right order, repair a list, and plan three slides.",
+  "skills": ["computing.design.pages-and-slides"],
+  "difficulty": -0.6,
+  "goal": "The printing press shows the page in this order: title, first paragraph, list, end. The rack “Steps” is a numbered list in the right order. The slides stand on the rack “Slides,” with one idea each: first the topic, then the facts, then what people should do. The long text that fits on no slide is on the notice board. Each of the four jobs lies on the tray of the program that fits best.",
+  "materials": [
+    {
+      "id": "page-press",
+      "name": "Printing press “Page”",
+      "equipment": "row",
+      "values": {
+        "press": 1
+      }
+    },
+    {
+      "id": "endline",
+      "name": "Words “Come and see it!”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "listing",
+      "name": "List “fish, frogs, bugs”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "intro",
+      "name": "Words “Herons live at our creek.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "heading",
+      "name": "Title “The heron”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "step-rack",
+      "name": "Rack “Steps”",
+      "equipment": "row"
+    },
+    {
+      "id": "look",
+      "name": "Step “Look, and write it down”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "walk",
+      "name": "Step “Walk to the creek”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "sit",
+      "name": "Step “Sit down and be still”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "slide-rack",
+      "name": "Rack “Slides”",
+      "equipment": "row"
+    },
+    {
+      "id": "slidehelp",
+      "name": "Slide “How you can help”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "slidestart",
+      "name": "Slide “Mill Creek and its heron”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "slidefact",
+      "name": "Slide “What it eats: fish, frogs, bugs”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "wordy",
+      "name": "Slide with 90 small words",
+      "equipment": "word-card"
+    },
+    {
+      "id": "notice",
+      "name": "Notice board",
+      "equipment": "place-notice",
+      "only": true
+    },
+    {
+      "id": "wordtray",
+      "name": "Tray “Word processor”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "sheettray",
+      "name": "Tray “Spreadsheet”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "slidetray",
+      "name": "Tray “Presentation software”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "webtray",
+      "name": "Tray “Web browser”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "letterjob",
+      "name": "Job “letter”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "sumjob",
+      "name": "Job “sums”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "talkjob",
+      "name": "Job “talk”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "findjob",
+      "name": "Job “opening hours”",
+      "equipment": "word-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "page",
+      "title": "Put the page in order",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "print-page",
+          "instruction": "Someone mixed up the page. Lay it in the press: the title, then the sentence that starts the text, then the list of food, then the line that ends the page. Press Check when all four are in.",
+          "action": "set",
+          "target": "page-press",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "heading-intro-listing-endline"
+          },
+          "hint": "The title is large and short. The last line asks people to come.",
+          "feedback": "Read it from the left. Does it begin with the title and end with the invitation?"
+        }
+      ]
+    },
+    {
+      "id": "list",
+      "title": "A list with steps",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "lay-steps",
+          "instruction": "How do you watch a heron? Lay the three steps on the rack “Steps,” so that they can get the numbers 1, 2 and 3. Press Check when all three are there.",
+          "action": "set",
+          "target": "step-rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "walk-sit-look"
+          },
+          "hint": "You can only look when you are there, and the heron must not hear you.",
+          "feedback": "Go through it. Are you at the creek before you sit down? Are you still before you look?"
+        }
+      ]
+    },
+    {
+      "id": "slides",
+      "title": "Three slides",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "lay-slides",
+          "instruction": "Three of the slides have one idea each. Lay them on the rack “Slides”: what it is about, the facts, what people should do. Press Check when all three are there.",
+          "action": "set",
+          "target": "slide-rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "slidestart-slidefact-slidehelp"
+          },
+          "hint": "The first one names the topic. The last one asks people to help.",
+          "feedback": "First the topic, then the facts, then what people should do. Leave out the slide that is too full."
+        },
+        {
+          "id": "put-wordy",
+          "instruction": "One slide has 90 small words. People can read it later, on the wall. Hang it on the notice board.",
+          "action": "place",
+          "target": "wordy",
+          "to": "notice",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Look for the slide with the many words.",
+          "feedback": "On the wall, people have time to read a long text. For a talk, a slide needs few words.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "jobs",
+      "title": "Which program?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-letterjob",
+          "instruction": "Nadia writes a letter of two pages to the mayor. Which program fits best? Lay the job on its tray.",
+          "action": "place",
+          "target": "letterjob",
+          "to": "wordtray",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Is it text, numbers, a talk or a web page?",
+          "feedback": "It is a long text, and a word processor is made for that.",
+          "stays": true
+        },
+        {
+          "id": "put-sumjob",
+          "instruction": "Omar adds up the birds of 30 days and wants a graph. Which program fits best? Lay the job on its tray.",
+          "action": "place",
+          "target": "sumjob",
+          "to": "sheettray",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Which program is made for many numbers?",
+          "feedback": "It adds, and it draws the graph.",
+          "stays": true
+        },
+        {
+          "id": "put-talkjob",
+          "instruction": "Both show photos to the class while they talk. Which program fits best? Lay the job on its tray.",
+          "action": "place",
+          "target": "talkjob",
+          "to": "slidetray",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What do people look at while you talk?",
+          "feedback": "One idea on each slide helps people listen.",
+          "stays": true
+        },
+        {
+          "id": "put-findjob",
+          "instruction": "They want to know when the nature center opens. It has a page on the web. Which program fits best? Lay the job on its tray.",
+          "action": "place",
+          "target": "findjob",
+          "to": "webtray",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Where is the page?",
+          "feedback": "A browser opens web pages.",
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "passScore": 0.7,
+    "targetMinutes": 12
+  },
+  "sources": ["csta"]
+}

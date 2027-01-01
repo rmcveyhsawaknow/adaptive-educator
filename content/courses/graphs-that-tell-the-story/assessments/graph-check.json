@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "graph-check",
-  "minutes": 22,
+  "minutes": 34,
   "title": "Show what you can do",
-  "summary": "Seventeen questions about picture graphs, bar graphs, how many more, and line plots.",
+  "summary": "Twenty questions and three tasks about picture graphs, bar graphs, how many more, and line plots.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -167,6 +167,158 @@
       "difficulty": -0.8
     },
     {
+      "id": "check-draw-pictures",
+      "type": "choice",
+      "skills": ["math.data.scaled-picture-graphs"],
+      "prompt": "You draw a picture graph. One picture stands for **6 apples**. How many pictures do you draw for **21 apples**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3 pictures",
+          "feedback": "3 pictures are 18 apples. What do you do with the 3 that are left?"
+        },
+        {
+          "id": "b",
+          "text": "21 pictures",
+          "feedback": "Each picture stands for 6 apples."
+        },
+        {
+          "id": "c",
+          "text": "4 pictures",
+          "feedback": "4 pictures are 24 apples. That is too many."
+        },
+        {
+          "id": "d",
+          "text": "3 and a half pictures"
+        }
+      ],
+      "answer": "d",
+      "explanation": "3 × 6 = 18. Then 3 apples are left. That is half of 6.",
+      "difficulty": -1
+    },
+    {
+      "id": "check-make-picture-graph",
+      "type": "task",
+      "skills": ["math.data.scaled-picture-graphs"],
+      "prompt": "Make a picture graph, with no hints.",
+      "explanation": "35 is 3 counters and a half. 20 is 2 counters. 15 is 1 counter and a half.",
+      "difficulty": -1,
+      "points": 1,
+      "goal": "A class counted fruit: 35 plums, 20 pears and 15 figs. Make a picture graph. One round counter stands for **10 pieces of fruit**, and a card “Half” stands for **5**. Lay the counters and halves in the rows “Plums”, “Pears” and “Figs”. One card “Half” is left over, and so are two counters.",
+      "materials": [
+        {
+          "id": "t-plums",
+          "name": "Row “Plums”",
+          "equipment": "tray",
+          "only": true
+        },
+        {
+          "id": "t-pears",
+          "name": "Row “Pears”",
+          "equipment": "tray",
+          "only": true
+        },
+        {
+          "id": "t-figs",
+          "name": "Row “Figs”",
+          "equipment": "tray",
+          "only": true
+        },
+        {
+          "id": "t-counter",
+          "name": "Counter",
+          "equipment": "counter",
+          "quantity": 8
+        },
+        {
+          "id": "t-half",
+          "name": "Card “Half”",
+          "equipment": "card",
+          "quantity": 3
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-rows",
+          "title": "Fill the rows",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-lay-plums",
+              "instruction": "Lay the whole counters for the plums.",
+              "action": "place",
+              "target": "t-counter",
+              "to": "t-plums",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 3
+              },
+              "feedback": "35 is 3 tens and 5 more.",
+              "stays": true
+            },
+            {
+              "id": "t-half-plums",
+              "instruction": "Lay what is left of the plums.",
+              "action": "place",
+              "target": "t-half",
+              "to": "t-plums",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "After 3 tens, 5 plums are left.",
+              "stays": true
+            },
+            {
+              "id": "t-lay-pears",
+              "instruction": "Lay the counters for the pears.",
+              "action": "place",
+              "target": "t-counter",
+              "to": "t-pears",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 2
+              },
+              "feedback": "20 is 2 tens.",
+              "stays": true
+            },
+            {
+              "id": "t-lay-figs",
+              "instruction": "Lay the whole counter for the figs.",
+              "action": "place",
+              "target": "t-counter",
+              "to": "t-figs",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "15 is 1 ten and 5 more.",
+              "stays": true
+            },
+            {
+              "id": "t-half-figs",
+              "instruction": "Lay what is left of the figs.",
+              "action": "place",
+              "target": "t-half",
+              "to": "t-figs",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "After 1 ten, 5 figs are left.",
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
       "id": "check-tuesday",
       "type": "numeric",
       "skills": ["math.data.scaled-bar-graphs"],
@@ -265,6 +417,86 @@
       ],
       "explanation": "10 lines reach 50, so 45 fits, and the bars are easy to tell apart.",
       "difficulty": -0.8
+    },
+    {
+      "id": "check-make-bar-graph",
+      "type": "task",
+      "skills": ["math.data.scaled-bar-graphs"],
+      "prompt": "Make a bar graph, with no hints.",
+      "explanation": "60 ends on a line. 35, 15 and 45 end halfway between two lines.",
+      "difficulty": -0.7,
+      "points": 1,
+      "goal": "A school lent out books: 35 on Monday, 60 on Tuesday, 15 on Wednesday and 45 on Thursday. Make the bar graph on the chart “Books.” The lines jump by **10**. Bar 1 is Monday, bar 2 is Tuesday, bar 3 is Wednesday, and bar 4 is Thursday.",
+      "materials": [
+        {
+          "id": "t-books",
+          "name": "Chart “Books”",
+          "equipment": "bar-chart",
+          "values": {
+            "bars": 4,
+            "most": 70,
+            "step": 5
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-bars",
+          "title": "Set the bars",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-bar-1",
+              "instruction": "Set the bar for Monday.",
+              "action": "set",
+              "target": "t-books",
+              "check": {
+                "type": "equals",
+                "property": "bar-1",
+                "value": 35
+              },
+              "feedback": "35 is halfway between 30 and 40."
+            },
+            {
+              "id": "t-bar-2",
+              "instruction": "Set the bar for Tuesday.",
+              "action": "set",
+              "target": "t-books",
+              "check": {
+                "type": "equals",
+                "property": "bar-2",
+                "value": 60
+              },
+              "feedback": "60 is on the line for 60."
+            },
+            {
+              "id": "t-bar-3",
+              "instruction": "Set the bar for Wednesday.",
+              "action": "set",
+              "target": "t-books",
+              "check": {
+                "type": "equals",
+                "property": "bar-3",
+                "value": 15
+              },
+              "feedback": "15 is halfway between 10 and 20."
+            },
+            {
+              "id": "t-bar-4",
+              "instruction": "Set the bar for Thursday.",
+              "action": "set",
+              "target": "t-books",
+              "check": {
+                "type": "equals",
+                "property": "bar-4",
+                "value": 45
+              },
+              "feedback": "45 is halfway between 40 and 50."
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "check-zero",
@@ -604,6 +836,204 @@
       ],
       "explanation": "One quarter is less than one half, and one half is less than three quarters. All three come before 3.",
       "difficulty": -1.3
+    },
+    {
+      "id": "check-nearest",
+      "type": "numeric",
+      "skills": ["math.data.quarter-inch-plots"],
+      "prompt": "How long is the strip, **to the nearest quarter inch**?",
+      "image": {
+        "src": "media/strip-check-near.svg",
+        "alt": "A green strip above a ruler with four parts in each inch. It starts at 0 and ends just before the third mark after 3."
+      },
+      "answer": "15/4",
+      "unit": "in",
+      "mistakes": [
+        {
+          "answer": "7/2",
+          "feedback": "The end is past this mark. Which mark is closer?"
+        },
+        {
+          "answer": 4,
+          "feedback": "The end is before 4. Which mark is closest?"
+        },
+        {
+          "answer": "11/4",
+          "feedback": "Which whole number did it pass last?"
+        }
+      ],
+      "explanation": "It ends just before $3\\frac{3}{4}$. That is the closest mark.",
+      "difficulty": -0.9
+    },
+    {
+      "id": "check-draw-line",
+      "type": "order",
+      "skills": ["math.data.quarter-inch-plots"],
+      "prompt": "Your nails are $1\\frac{1}{4}$, 2, $1\\frac{1}{4}$ and $1\\frac{3}{4}$ inches long. Draw the line of the line plot: put its marks in order, from left to right.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "$1\\frac{1}{4}$"
+        },
+        {
+          "id": "b",
+          "text": "$1\\frac{1}{2}$"
+        },
+        {
+          "id": "c",
+          "text": "$1\\frac{3}{4}$"
+        },
+        {
+          "id": "d",
+          "text": "2"
+        }
+      ],
+      "explanation": "The line goes from the shortest nail to the longest. All marks are a quarter inch apart, also $1\\frac{1}{2}$, where no nail is.",
+      "difficulty": -0.9
+    },
+    {
+      "id": "check-make-line-plot",
+      "type": "task",
+      "skills": ["math.data.quarter-inch-plots"],
+      "prompt": "Make a line plot, with no hints.",
+      "explanation": "The missing mark is 3 3/4. No crayon is that long, so it gets no X. The others get 1, 2, 3 and 1. Together that is 7, one for each crayon.",
+      "difficulty": -0.9,
+      "points": 1,
+      "goal": "Seven crayons have these lengths in inches: 3, 3 1/2, 3 1/4, 3 1/2, 4, 3 1/2 and 3 1/4. Make a line plot. One mark is missing in the line. Lay its card in the gap. Then lay one X for each crayon at its mark.",
+      "materials": [
+        {
+          "id": "t-m0",
+          "name": "Mark 3",
+          "equipment": "tray",
+          "only": true
+        },
+        {
+          "id": "t-m1",
+          "name": "Mark 3 1/4",
+          "equipment": "tray",
+          "only": true
+        },
+        {
+          "id": "t-m2",
+          "name": "Mark 3 1/2",
+          "equipment": "tray",
+          "only": true
+        },
+        {
+          "id": "t-gap",
+          "name": "Gap in the line",
+          "equipment": "tray",
+          "only": true
+        },
+        {
+          "id": "t-m4",
+          "name": "Mark 4",
+          "equipment": "tray",
+          "only": true
+        },
+        {
+          "id": "t-c34",
+          "name": "3 3/4",
+          "equipment": "card"
+        },
+        {
+          "id": "t-c5",
+          "name": "4 1/4",
+          "equipment": "card"
+        },
+        {
+          "id": "t-c23",
+          "name": "3 2/3",
+          "equipment": "card"
+        },
+        {
+          "id": "t-x",
+          "name": "X",
+          "equipment": "card",
+          "quantity": 8
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-plot",
+          "title": "Make the line plot",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-put-mark",
+              "instruction": "Lay the missing mark in the gap.",
+              "action": "place",
+              "target": "t-c34",
+              "to": "t-gap",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "All marks are a quarter inch apart.",
+              "find": true,
+              "stays": true
+            },
+            {
+              "id": "t-x0",
+              "instruction": "Lay the X marks at 3.",
+              "action": "place",
+              "target": "t-x",
+              "to": "t-m0",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "One crayon is 3 inches long.",
+              "stays": true
+            },
+            {
+              "id": "t-x1",
+              "instruction": "Lay the X marks at 3 1/4.",
+              "action": "place",
+              "target": "t-x",
+              "to": "t-m1",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 2
+              },
+              "feedback": "Two crayons are 3 1/4 inches long.",
+              "stays": true
+            },
+            {
+              "id": "t-x2",
+              "instruction": "Lay the X marks at 3 1/2.",
+              "action": "place",
+              "target": "t-x",
+              "to": "t-m2",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 3
+              },
+              "feedback": "Three crayons are 3 1/2 inches long.",
+              "stays": true
+            },
+            {
+              "id": "t-x4",
+              "instruction": "Lay the X marks at 4.",
+              "action": "place",
+              "target": "t-x",
+              "to": "t-m4",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "One crayon is 4 inches long.",
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
     }
   ]
 }

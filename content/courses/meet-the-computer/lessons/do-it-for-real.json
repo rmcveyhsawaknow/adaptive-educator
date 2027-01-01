@@ -1,0 +1,234 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "do-it-for-real",
+  "title": "Do it on a real screen",
+  "summary": "Open programs, type a line, and save, find, copy and delete a file.",
+  "skills": [
+    "computing.systems.first-programs",
+    "computing.data.first-files",
+    "computing.systems.first-keys"
+  ],
+  "modalities": ["read", "listen", "hands-on"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-delete",
+        "type": "choice",
+        "skills": ["computing.data.first-files"],
+        "prompt": "You have two files with the same cat. You need just one. What can you do with the other one?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Delete it."
+          },
+          {
+            "id": "b",
+            "text": "Copy it.",
+            "feedback": "Then you have three."
+          },
+          {
+            "id": "c",
+            "text": "Turn off the screen.",
+            "feedback": "The files are both still there."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Do you need more files or fewer?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One cat stays. The other one goes.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "For real",
+      "transcript": "Now do it for real! You need a computer or a tablet, and a grown-up who sits with you."
+    },
+    {
+      "id": "look",
+      "type": "image",
+      "title": "Your line",
+      "image": {
+        "src": "media/type-line.svg",
+        "alt": "A line on a screen: I have 2 cats."
+      },
+      "body": "You will type a line like this one. Shift makes the capital. The number is in the top row. The period is in the last row of letters, at the right."
+    },
+    {
+      "id": "show",
+      "type": "example",
+      "problem": "Joy does it with her mom. What does she do?",
+      "work": [
+        "She opens the program for drawing. She draws a sun. She closes it.",
+        "She opens the program for writing. She types: I see 3 birdss. Oh, one s too many! She takes it away with backspace. Now it says: I see 3 birds.",
+        "She saves it and closes it. She finds it again and opens it.",
+        "She changes birds to ducks. She saves it.",
+        "She makes a copy. Then she deletes the copy."
+      ],
+      "answer": "Joy has a drawing done and one file left: I see 3 ducks."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "after-close",
+        "type": "choice",
+        "skills": ["computing.data.first-files"],
+        "prompt": "Joy has saved her line and closed the program. How does she get the line back?",
+        "options": [
+          {
+            "id": "a",
+            "text": "She types it all again.",
+            "feedback": "She saved it. So she has it."
+          },
+          {
+            "id": "b",
+            "text": "She finds the file and opens it."
+          },
+          {
+            "id": "c",
+            "text": "She makes a new blank file for it.",
+            "feedback": "Her line is not in there."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where is the line now?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The file is in the storage. She finds it by its name.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "two-jobs",
+          "type": "choice",
+          "skills": ["computing.data.first-files"],
+          "prompt": "Joy wants to draw a sun and then write a line. How many programs does she open?",
+          "options": [
+            {
+              "id": "a",
+              "text": "none",
+              "feedback": "She needs a program for each job."
+            },
+            {
+              "id": "b",
+              "text": "five",
+              "feedback": "Each job needs just one."
+            },
+            {
+              "id": "c",
+              "text": "two"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How many jobs are there?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One is for drawing. One is for writing.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "which-gone",
+          "type": "choice",
+          "skills": ["computing.data.first-files"],
+          "prompt": "Joy has two files: “ducks” and “ducks copy”. She wants to keep “ducks”. What does she check before she deletes?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the name of the file"
+            },
+            {
+              "id": "b",
+              "text": "the color of the mouse",
+              "feedback": "That does not tell her which file it is."
+            },
+            {
+              "id": "c",
+              "text": "the sound of the speaker",
+              "feedback": "That does not tell her which file it is."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How can she tell the two files apart?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The two files look the same. Only the name tells which is which.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "for-real",
+      "title": "Do it with your grown-up",
+      "type": "helper",
+      "skills": [
+        "computing.systems.first-programs",
+        "computing.data.first-files",
+        "computing.systems.first-keys"
+      ],
+      "difficulty": -2.1,
+      "body": "1. Open a program for drawing. Draw a sun. Close it.\n2. Open a program for writing. Type: I see 3 birds.\n3. Type one letter too many. Take it away with the backspace key.\n4. Save it. Close it. Find the file and open it again.\n5. Change birds to ducks. Save it.\n6. Make a copy of the file. Then delete only the copy.",
+      "minutes": 10,
+      "things": ["a computer or a tablet", "a grown-up"],
+      "lookFor": [
+        {
+          "id": "two-programs",
+          "text": "Picked and opened a program for drawing, and then one for writing",
+          "must": true,
+          "back": "show"
+        },
+        {
+          "id": "typed-line",
+          "text": "Typed the line with a capital I, spaces, a 3 and a period",
+          "must": true,
+          "back": "look"
+        },
+        {
+          "id": "took-away",
+          "text": "Took a letter away with the backspace key",
+          "must": true,
+          "back": "show"
+        },
+        {
+          "id": "saved-found",
+          "text": "Saved the file, closed it, found it again and opened it",
+          "must": true,
+          "back": "show"
+        },
+        {
+          "id": "changed-it",
+          "text": "Changed birds to ducks and saved it again",
+          "must": true,
+          "back": "show"
+        },
+        {
+          "id": "copy-gone",
+          "text": "Made a copy, and deleted only the copy",
+          "must": true,
+          "back": "show"
+        }
+      ],
+      "enough": 6,
+      "grownUp": true
+    }
+  ]
+}

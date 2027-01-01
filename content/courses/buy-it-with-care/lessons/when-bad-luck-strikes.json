@@ -1,0 +1,342 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "when-bad-luck-strikes",
+  "title": "When bad luck strikes",
+  "summary": "Show what a surprise can do to a family’s money, and name four ways to deal with a risk.",
+  "skills": ["social-studies.economics.risk-and-cover"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One storm, three bills",
+      "body": "A storm breaks a tree. The tree breaks the roof. The rain ruins the beds. Dad can’t work for a week, because he has to repair things. How many different losses can you count?"
+    },
+    {
+      "id": "loss",
+      "type": "text",
+      "title": "What can be lost",
+      "body": "A **risk** is the chance that something bad happens. Bad luck can hit:\n\n- *things*: a home, a car, a phone\n- *health*: doctors cost money\n- *income*: who is ill may not get paid\n- *plans*: the money for school pays for the roof\n\nPlan ahead, and it hurts less. Save some money for bad days. Keep a list and photos of what you own. Know whom to call."
+    },
+    {
+      "id": "try-hits",
+      "type": "check",
+      "title": "What does it hit?",
+      "item": {
+        "id": "loss-all",
+        "type": "numeric",
+        "skills": ["social-studies.economics.risk-and-cover"],
+        "prompt": "Mom slips and can’t work for 4 weeks. She loses \\$700 a week. The doctor costs \\$500. The family has \\$2,000 in savings. How many dollars are missing?",
+        "answer": 1300,
+        "mistakes": [
+          {
+            "answer": 3300,
+            "feedback": "Take off the savings."
+          },
+          {
+            "answer": 2800,
+            "feedback": "Add the doctor, and take off the savings."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Add up the losses. Then use the savings.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2,800 + 500 − 2,000 = 1,300. The doctor is the small part. The lost pay is the large one.",
+        "difficulty": 1.35,
+        "unit": "dollars"
+      }
+    },
+    {
+      "id": "ways",
+      "type": "image",
+      "title": "Four ways to deal with it",
+      "image": {
+        "src": "media/four.svg",
+        "alt": "Table for a crash on a bike. Avoid: don’t ride in the dark. Reduce: wear a helmet, use lights. Keep: pay for a new wheel. Transfer: insurance pays the doctor."
+      },
+      "body": "You can *avoid* a risk, *reduce* it, *keep* it, or **transfer** it to somebody else. With insurance, you pay a fee, the **premium**. Then the company pays for the large loss.",
+      "sources": ["glossary"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "The same for a car",
+      "problem": "How can a driver deal with the risk of a crash?",
+      "work": [
+        "Avoid: take the train on an icy day.",
+        "Reduce: drive slower, and put the phone away.",
+        "Transfer: buy car insurance.",
+        "Keep: pay for a small scratch yourself."
+      ],
+      "answer": "Good drivers use all four. Each has a price. The train costs time, and insurance costs money every month."
+    },
+    {
+      "id": "try-driver",
+      "type": "check",
+      "title": "A careful driver",
+      "item": {
+        "id": "driver-ways",
+        "type": "match",
+        "skills": ["social-studies.economics.risk-and-cover"],
+        "prompt": "Ms. Fry drives to work each day. Match each action with the way to deal with the risk of a crash.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "She keeps a long gap to the car in front.",
+            "right": "reduce"
+          },
+          {
+            "id": "b",
+            "left": "She buys a policy that pays for a crash.",
+            "right": "transfer"
+          },
+          {
+            "id": "c",
+            "left": "She works at home on the day of an ice storm.",
+            "right": "avoid"
+          },
+          {
+            "id": "d",
+            "left": "She saves \\$300 for small dents.",
+            "right": "keep"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is the risk gone, smaller, hers, or somebody else’s?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A driver can use all four. The law asks for insurance in almost all states, because a crash can hurt others.",
+        "difficulty": 1.35
+      }
+    },
+    {
+      "id": "try-four",
+      "type": "check",
+      "title": "Which way is it?",
+      "item": {
+        "id": "four-ways",
+        "type": "match",
+        "skills": ["social-studies.economics.risk-and-cover"],
+        "prompt": "Match each action with its name.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "A family does not build near the river.",
+            "right": "avoid"
+          },
+          {
+            "id": "b",
+            "left": "They put in smoke alarms.",
+            "right": "reduce"
+          },
+          {
+            "id": "c",
+            "left": "They pay a company to cover a fire.",
+            "right": "transfer"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is the risk gone, smaller, or somebody else’s?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The alarm does not stop all fires, but it makes the loss smaller.",
+        "difficulty": 1.35
+      },
+      "others": [
+        {
+          "id": "risk-word",
+          "type": "choice",
+          "skills": ["social-studies.economics.risk-and-cover"],
+          "prompt": "What do you pay to an insurance company each month or year?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a fine",
+              "feedback": "You did nothing wrong."
+            },
+            {
+              "id": "b",
+              "text": "a tip",
+              "feedback": "It is a fixed price."
+            },
+            {
+              "id": "c",
+              "text": "a premium"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "It has its own name.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You pay the premium. The company takes over the risk.",
+          "difficulty": 0.9,
+          "sources": ["glossary"]
+        },
+        {
+          "id": "family-loss",
+          "type": "numeric",
+          "skills": ["social-studies.economics.risk-and-cover"],
+          "prompt": "A father breaks his arm. The doctor costs \\$1,400. He loses 3 weeks of pay at \\$650. Insurance pays 80% of the doctor. The family has \\$1,500 in savings. How many dollars are missing?",
+          "answer": 730,
+          "mistakes": [
+            {
+              "answer": 1850,
+              "feedback": "Insurance pays 80% of the doctor."
+            },
+            {
+              "answer": 2230,
+              "feedback": "This is the whole loss. Take off the savings."
+            },
+            {
+              "answer": 450,
+              "feedback": "20% of the doctor’s bill is left for the family."
+            }
+          ],
+          "hints": [
+            {
+              "text": "20% of 1,400, plus the lost pay, minus the savings.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "280 + 1,950 = 2,230, and 2,230 − 1,500 = 730.",
+          "difficulty": 1.85,
+          "unit": "dollars"
+        }
+      ]
+    },
+    {
+      "id": "without",
+      "type": "text",
+      "title": "And without insurance?",
+      "body": "Some people can’t pay for insurance. Some don’t want it. Then the whole loss is theirs. A fire can take all that a family has. A hospital bill can put them into debt for years. Some lose their home, or wait too long to see a doctor.\n\nFor some things, the law asks for insurance. In almost all states, a car needs it, because a crash can hurt *others*."
+    },
+    {
+      "id": "try-without",
+      "type": "check",
+      "title": "No insurance",
+      "item": {
+        "id": "without-ins",
+        "type": "match",
+        "skills": ["social-studies.economics.risk-and-cover"],
+        "prompt": "Nobody here has insurance. Match each event with what follows.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "A fire takes the home of the Lees.",
+            "right": "they lose all that they own, and pay for it alone"
+          },
+          {
+            "id": "b",
+            "left": "Sam needs \\$30,000 of care.",
+            "right": "debt for years"
+          },
+          {
+            "id": "c",
+            "left": "Pat’s \\$20 lamp breaks.",
+            "right": "a small loss that Pat can carry"
+          },
+          {
+            "id": "d",
+            "left": "Kay hits another car.",
+            "right": "she owes the other driver, and broke the law in most states"
+          }
+        ],
+        "hints": [
+          {
+            "text": "How large is the loss? Who is hurt by it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Going without can be fine for a lamp. For a home, health and a car, it can ruin a family.",
+        "difficulty": 1.35
+      }
+    },
+    {
+      "id": "try-phone",
+      "type": "check",
+      "title": "Insure the phone?",
+      "item": {
+        "id": "phone-ins",
+        "type": "numeric",
+        "skills": ["social-studies.economics.risk-and-cover"],
+        "prompt": "Phone insurance costs \\$9 a month and has a \\$75 fee for each repair. A repair costs \\$240. Ty breaks his phone once in two years. How many dollars does he pay *more* with the insurance in these two years?",
+        "answer": 51,
+        "mistakes": [
+          {
+            "answer": 216,
+            "feedback": "This is the premium. Add the fee, and compare."
+          },
+          {
+            "answer": 291,
+            "feedback": "This is all he pays with insurance. Compare it with 240."
+          }
+        ],
+        "hints": [
+          {
+            "text": "24 months of premium, plus the fee. Compare with 240.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "216 + 75 = 291, and 291 − 240 = 51. If he breaks it more often, it can pay.",
+        "difficulty": 1.85,
+        "unit": "dollars"
+      }
+    },
+    {
+      "id": "try-plan-ahead",
+      "type": "check",
+      "title": "Before the storm",
+      "item": {
+        "id": "plan-ahead",
+        "type": "multi",
+        "skills": ["social-studies.economics.risk-and-cover"],
+        "prompt": "What can a family do *before* bad luck strikes? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "save some money each month"
+          },
+          {
+            "id": "b",
+            "text": "take photos of their things"
+          },
+          {
+            "id": "c",
+            "text": "wait and see",
+            "feedback": "Then it is too late."
+          },
+          {
+            "id": "d",
+            "text": "store copies of papers in a safe place"
+          }
+        ],
+        "answers": ["a", "b", "d"],
+        "hints": [
+          {
+            "text": "What would help on the day after?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With photos and papers, the insurance pays faster.",
+        "difficulty": 0.9
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “One pot for all”. How can a company pay \\$200,000 to somebody who paid \\$900?"
+    }
+  ]
+}

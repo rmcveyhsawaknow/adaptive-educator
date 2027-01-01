@@ -5,7 +5,7 @@
   "summary": "Tell rational from irrational numbers, and find where roots lie.",
   "skills": ["math.numbers.square-roots"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 14,
+  "minutes": 15,
   "steps": [
     {
       "id": "recall",
@@ -109,48 +109,6 @@
       "answer": "√30 ≈ 5.5. The sign ≈ means “is about”."
     },
     {
-      "id": "repeat",
-      "type": "text",
-      "title": "Catch the repeating part",
-      "body": "Every decimal that repeats is a fraction. Here is a trick to find it. Let x = 0.272727… Two digits repeat, so take 100 times as much: $100x$ = 27.272727… Now subtract x. All the endless digits are gone: $99x = 27$. So x = $\\frac{27}{99}$ = $\\frac{3}{11}$."
-    },
-    {
-      "id": "try-repeat",
-      "type": "check",
-      "title": "Your turn: a fraction",
-      "item": {
-        "id": "repeat-to-fraction",
-        "type": "choice",
-        "skills": ["math.numbers.square-roots"],
-        "prompt": "Let x = 0.454545… Which fraction is that?",
-        "options": [
-          {
-            "id": "a",
-            "text": "$\\frac{45}{100}$",
-            "feedback": "That is 0.45. It ends."
-          },
-          {
-            "id": "b",
-            "text": "$\\frac{5}{11}$"
-          },
-          {
-            "id": "c",
-            "text": "$\\frac{4}{9}$",
-            "feedback": "That is 0.444…"
-          }
-        ],
-        "answer": "b",
-        "hints": [
-          {
-            "text": "Two digits repeat. What is $100x - x$?",
-            "cost": 0.25
-          }
-        ],
-        "explanation": "$100x$ = 45.4545…, so $99x = 45$. And $\\frac{45}{99}$ = $\\frac{5}{11}$.",
-        "difficulty": 1.6
-      }
-    },
-    {
       "id": "try-estimate",
       "type": "check",
       "title": "Your turn",
@@ -216,37 +174,75 @@
           "difficulty": 0.95
         },
         {
-          "id": "repeat-fraction",
-          "type": "choice",
+          "id": "root-150",
+          "type": "numeric",
           "skills": ["math.numbers.square-roots"],
-          "prompt": "Which fraction is 0.181818…?",
-          "options": [
+          "prompt": "What is √150 to the nearest tenth?",
+          "answer": 12.2,
+          "mistakes": [
             {
-              "id": "a",
-              "text": "$\\frac{18}{100}$",
-              "feedback": "That is 0.18. It ends."
+              "answer": 12.3,
+              "feedback": "12.3 × 12.3 = 151.29. Try 12.2. Which is closer to 150?"
             },
             {
-              "id": "b",
-              "text": "$\\frac{1}{8}$",
-              "feedback": "That is 0.125. It ends."
+              "answer": 75,
+              "feedback": "You took half."
             },
             {
-              "id": "c",
-              "text": "$\\frac{2}{11}$"
+              "answer": 12.5,
+              "feedback": "12.5 × 12.5 = 156.25. That is too much."
             }
           ],
-          "answer": "c",
           "hints": [
             {
-              "text": "Call it x. What is 100x − x?",
+              "text": "12 × 12 = 144. Now try tenths.",
               "cost": 0.25
             }
           ],
-          "explanation": "Call it x. Then 100x = 18.1818…, and 99x = 18. So x = $\\frac{18}{99}$ = $\\frac{2}{11}$.",
+          "explanation": "12.2 × 12.2 = 148.84, and 12.3 × 12.3 = 151.29. 148.84 is closer.",
           "difficulty": 1.8
         }
       ]
+    },
+    {
+      "id": "try-place",
+      "type": "check",
+      "title": "Find its place",
+      "item": {
+        "id": "point-root-13",
+        "type": "choice",
+        "skills": ["math.numbers.square-roots"],
+        "prompt": "Which point is closest to √13?",
+        "image": {
+          "src": "media/root-points.svg",
+          "alt": "A number line from 3 to 4 with ten small steps. P is at the second mark after 3, Q at the sixth and R at the ninth."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "P",
+            "feedback": "P is at 3.2. And 3.2 × 3.2 is only 10.24."
+          },
+          {
+            "id": "b",
+            "text": "Q"
+          },
+          {
+            "id": "c",
+            "text": "R",
+            "feedback": "R is at 3.9. And 3.9 × 3.9 is 15.21."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Read the number at each point. Take it times itself. Which result is closest to 13?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Q is at 3.6, and 3.6 × 3.6 = 12.96. That is very close to 13.",
+        "difficulty": 1.4
+      }
     },
     {
       "id": "try-order",
@@ -296,6 +292,42 @@
       "body": "You can also estimate with irrational numbers. About how much is π²? π is about 3.1, and 3.1 × 3.1 = 9.61. With 3.2, it is 10.24. So π² lies between them, close to 10."
     },
     {
+      "id": "try-expression",
+      "type": "check",
+      "title": "Estimate it",
+      "item": {
+        "id": "two-root-five",
+        "type": "choice",
+        "skills": ["math.numbers.square-roots"],
+        "prompt": "√5 lies between 2.2 and 2.3. Between which two numbers does 3 × √5 lie?",
+        "options": [
+          {
+            "id": "a",
+            "text": "between 5.2 and 5.3",
+            "feedback": "You added 3. Multiply both numbers."
+          },
+          {
+            "id": "b",
+            "text": "between 6.6 and 6.9"
+          },
+          {
+            "id": "c",
+            "text": "between 15 and 16",
+            "feedback": "You took 3 × 5. First take the root of 5."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Do the same with both numbers: multiply by 3.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3 × 2.2 = 6.6, and 3 × 2.3 = 6.9. So 3 × √5 lies between them.",
+        "difficulty": 1.6
+      }
+    },
+    {
       "id": "why",
       "type": "text",
       "title": "Think about it",
@@ -305,7 +337,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "Next: “The longest side”. You will see what roots are good for."
+      "body": "Next: “Catch the repeating part”. You will turn an endless decimal back into a fraction."
     }
   ]
 }

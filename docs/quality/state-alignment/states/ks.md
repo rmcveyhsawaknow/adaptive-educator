@@ -1,45 +1,51 @@
 # Kansas
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Kansas. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Kansas. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Kansas State Department of Education](https://www.ksde.gov/home), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today           | With all courses |
-| -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 24 + 55 of 84   | 24 + 55 of 84    |
-| Math           | 3-5    | 59 + 50 of 109  | 59 + 50 of 109   |
-| Math           | 6-8    | 60 + 55 of 133  | 60 + 55 of 133   |
-| Math           | 9-12   | 42 + 118 of 201 | 42 + 118 of 201  |
-| English        | K-2    | 38 + 110 of 293 | 38 + 110 of 293  |
-| English        | 3-5    | 70 + 179 of 321 | 70 + 179 of 321  |
-| English        | 6-8    | 70 + 106 of 276 | 70 + 106 of 276  |
-| English        | 9-12   | 37 + 72 of 172  | 37 + 72 of 172   |
-| Science        | K-2    | 8 + 24 of 33    | 8 + 24 of 33     |
-| Science        | 3-5    | 25 + 20 of 45   | 25 + 20 of 45    |
-| Science        | 6-8    | 30 + 29 of 59   | 30 + 29 of 59    |
-| Science        | 9-12   | 33 + 35 of 71   | 33 + 35 of 71    |
-| Social studies | K-2    | 0 + 3 of 15     | 0 + 3 of 15      |
-| Social studies | 3-5    | 0 + 3 of 30     | 0 + 3 of 30      |
-| Social studies | 6-8    | 0 + 17 of 100   | 0 + 17 of 100    |
-| Social studies | 9-12   | 2 + 17 of 175   | 2 + 17 of 175    |
+| Subject          | Grades             | Today                                 | With all courses                      |
+| ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
+| Math             | K-2                | 61 + 13 of 84, and 10 with a helper   | 61 + 13 of 84, and 10 with a helper   |
+| Math             | 3-5                | 109 + 0 of 109                        | 109 + 0 of 109                        |
+| Math             | 6-8                | 117 + 12 of 133                       | 117 + 12 of 133                       |
+| Math             | 9-12               | 180 + 17 of 201, and 3 with a helper  | 180 + 17 of 201, and 3 with a helper  |
+| English          | K-2                | 117 + 19 of 293, and 40 with a helper | 117 + 19 of 293, and 40 with a helper |
+| English          | 3-5                | 196 + 5 of 321, and 108 with a helper | 196 + 5 of 321, and 108 with a helper |
+| English          | 6-8                | 162 + 8 of 276, and 83 with a helper  | 162 + 8 of 276, and 83 with a helper  |
+| English          | 9-12               | 93 + 5 of 172, and 71 with a helper   | 93 + 5 of 172, and 71 with a helper   |
+| Science          | K-2                | 23 + 2 of 33, and 7 with a helper     | 23 + 2 of 33, and 7 with a helper     |
+| Science          | 3-5                | 44 + 0 of 45, and 1 with a helper     | 44 + 0 of 45, and 1 with a helper     |
+| Science          | 6-8                | 59 + 0 of 59                          | 59 + 0 of 59                          |
+| Science          | 9-12               | 62 + 0 of 71, and 9 with a helper     | 62 + 0 of 71, and 9 with a helper     |
+| Social studies   | K-2                | 1 + 9 of 15                           | 1 + 9 of 15                           |
+| Social studies   | 3-5                | 1 + 15 of 35                          | 1 + 15 of 35                          |
+| Social studies   | 6-8                | 4 + 44 of 100                         | 4 + 44 of 100                         |
+| Social studies   | 9-12               | 35 + 71 of 175                        | 35 + 71 of 175                        |
+| Computing        | K-2                | 29 + 25 of 72, and 16 with a helper   | 29 + 25 of 72, and 16 with a helper   |
+| Computing        | 3-5                | 13 + 53 of 75                         | 13 + 53 of 75                         |
+| Computing        | 9-12               | 9 + 43 of 76                          | 9 + 43 of 76                          |
+| Personal finance | 9-12               | 68 + 0 of 68                          | 68 + 0 of 68                          |
+| Personal finance | More than one band | 58 + 2 of 67, and 7 with a helper     | 58 + 2 of 67, and 7 with a helper     |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 6 of our courses with tests or program standards of Kansas. What they found stands in the result of each course.
+Not compared: Arts and Career and technical education. The reviewers compared 9 of our courses with tests or program standards of Kansas. What they found stands in the result of each course.
 
 ## Standards
 
-| Subject                        | Document                                                                                                                                                                                                                                                | Checked    |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| Math                           | [Kansas Mathematics Standards, Grades K-12](https://www.ksde.gov/student-success/resources-by-subject-area/mathematics/mathematics-standards). Kindergarten to grade 12. Adopted in 2017. A code looks like this: 1.OA.1                                | 2026-12-28 |
-| English                        | [2023 Kansas Standards for English Language Arts](https://www.ksde.gov/student-success/resources-by-subject-area/english-language-arts/english-language-arts-standards). Kindergarten to grade 12. A code looks like this: RF.1.1                       | 2026-12-28 |
-| Science                        | [Kansas Science Standards (Next Generation Science Standards)](https://www.ksde.gov/student-success/resources-by-subject-area/science/science-standards). Kindergarten to grade 12. The same as: ngss. Adopted in 2013. A code looks like this: 4-PS3-1 | 2026-12-28 |
-| Social studies                 | [Kansas History, Government, and Social Studies Standards](https://www.ksde.gov/student-success/resources-by-subject-area/history-government-and-social-studies/hgss-standards). Kindergarten to grade 12. A code looks like this: 1.1                  | 2026-12-28 |
-| Arts                           | [Kansas curricular standards for dance, media arts, music, theatre and visual arts](https://www.ksde.gov/student-success/resources-by-subject-area/fine-arts). A code looks like this: Cr1.1.4                                                          | 2026-12-28 |
-| Computing                      | [Kansas Computer Science Model Standards, Grades P-12](https://www.ksde.gov/student-success/resources-by-subject-area/computer-science). Kindergarten to grade 12. Adopted in 2019. A code looks like this: 3.CS.D.01                                   | 2026-12-28 |
-| Career and technical education | [Career Ready Practices and CTE Course Competencies](https://www.ksde.gov/student-success/cte/course-competencies-and-indicators).                                                                                                                      | 2026-12-28 |
+| Subject                        | Document                                                                                                                                                                                                                                                         | Checked    |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Math                           | [Kansas Mathematics Standards, Grades K-12](https://www.ksde.gov/student-success/resources-by-subject-area/mathematics/mathematics-standards). Kindergarten to grade 12. Adopted in 2017. A code looks like this: 1.OA.1                                         | 2026-12-28 |
+| English                        | [2023 Kansas Standards for English Language Arts](https://www.ksde.gov/student-success/resources-by-subject-area/english-language-arts/english-language-arts-standards). Kindergarten to grade 12. A code looks like this: RF.1.1                                | 2026-12-28 |
+| Science                        | [Kansas Science Standards (Next Generation Science Standards)](https://www.ksde.gov/student-success/resources-by-subject-area/science/science-standards). Kindergarten to grade 12. The same as: ngss. Adopted in 2013. A code looks like this: 4-PS3-1          | 2026-12-28 |
+| Social studies                 | [Kansas History, Government, and Social Studies Standards](https://www.ksde.gov/student-success/resources-by-subject-area/history-government-and-social-studies/hgss-standards). Kindergarten to grade 12. A code looks like this: 1.1                           | 2026-12-28 |
+| Arts                           | [Kansas curricular standards for dance, media arts, music, theatre and visual arts](https://www.ksde.gov/student-success/resources-by-subject-area/fine-arts). A code looks like this: Cr1.1.4                                                                   | 2026-12-28 |
+| Computing                      | [Kansas Computer Science Model Standards, Grades P-12](https://www.ksde.gov/student-success/resources-by-subject-area/computer-science). Kindergarten to grade 12. Adopted in 2019. A code looks like this: 3.CS.D.01                                            | 2026-12-28 |
+| Personal finance               | [National Standards for Personal Financial Education](https://www.ksde.gov/docs/default-source/csas/national-standards-for-personal-financial-education.pdf?Status=Master&sfvrsn=b3a78513_4). Kindergarten to grade 12. The same as: npfe-2021. Adopted in 2022. | 2026-12-31 |
+| Career and technical education | [Career Ready Practices and CTE Course Competencies](https://www.ksde.gov/student-success/cte/course-competencies-and-indicators).                                                                                                                               | 2026-12-28 |
 
 ## Tests
 

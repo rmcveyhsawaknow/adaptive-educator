@@ -1,0 +1,248 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "three-cars-one-choice",
+  "minutes": 13,
+  "title": "Three cars, one choice",
+  "summary": "Work out the full cost of three cars, add the tax, and sort the sources.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["social-studies.economics.big-purchases", "social-studies.economics.check-before-you-sign"],
+  "difficulty": 2.35,
+  "goal": "All numbers are made up. Do the parts in order.\n\n1. *Full cost.* Three cars are used for 5 years. Full cost = price − what they are sold for + 5 × the yearly costs. Set bars 1 to 3 of the chart “Five years” to the full cost, in dollars. Car 1: price 10,000, sold for 4,000, yearly 3,200. Car 2: price 24,000, sold for 12,000, yearly 2,500. Car 3: price 30,000, sold for 15,000, yearly 1,600.\n2. *Tax.* You choose car 1. Set the line “Sales tax” to 6% of its price, in dollars.\n3. *Six sources.* Bring a source to “Use it” if it gains nothing from your choice, has facts, and is not old. Bring it to “Wants to sell” if somebody earns money when you buy.",
+  "materials": [
+    {
+      "id": "five",
+      "name": "Chart “Five years”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 30000,
+        "step": 500
+      }
+    },
+    {
+      "id": "tax",
+      "name": "Line “Sales tax”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 1000,
+        "step": 50,
+        "start": 0
+      }
+    },
+    {
+      "id": "use",
+      "name": "Magnifier “Use it”",
+      "equipment": "place-magnifier",
+      "only": true
+    },
+    {
+      "id": "sell",
+      "name": "Drum “Wants to sell”",
+      "equipment": "place-lots",
+      "only": true
+    },
+    {
+      "id": "s-crash",
+      "name": "Car “Crash tests of a government office, this year”",
+      "equipment": "thing-car"
+    },
+    {
+      "id": "s-mech",
+      "name": "Clipboard “Report of a mechanic whom you paid”",
+      "equipment": "thing-clipboard"
+    },
+    {
+      "id": "s-book",
+      "name": "Newspaper “Test in a magazine that takes no ads”",
+      "equipment": "thing-newspaper"
+    },
+    {
+      "id": "s-star",
+      "name": "Phone “A star’s post with a code for 5% off”",
+      "equipment": "thing-phone"
+    },
+    {
+      "id": "s-tag",
+      "name": "Price tag “The dealer’s sign: best deal in town!”",
+      "equipment": "thing-price-tag"
+    },
+    {
+      "id": "s-rev",
+      "name": "Laptop “Reviews that the dealer picked for his site”",
+      "equipment": "thing-laptop"
+    }
+  ],
+  "stages": [
+    {
+      "id": "cost-stage",
+      "title": "Full cost",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-1",
+          "instruction": "Car 1: price 10,000, sold for 4,000, yearly 3,200. Set bar 1 to its full cost for 5 years.",
+          "action": "set",
+          "target": "five",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 22000
+          },
+          "hint": "First the lost value, then five years.",
+          "feedback": "6,000 + 16,000."
+        },
+        {
+          "id": "set-2",
+          "instruction": "Car 2: price 24,000, sold for 12,000, yearly 2,500. Set bar 2.",
+          "action": "set",
+          "target": "five",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 24500
+          },
+          "hint": "First the lost value, then five years.",
+          "feedback": "12,000 + 12,500."
+        },
+        {
+          "id": "set-3",
+          "instruction": "Car 3: price 30,000, sold for 15,000, yearly 1,600. Set bar 3.",
+          "action": "set",
+          "target": "five",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 23000
+          },
+          "hint": "First the lost value, then five years.",
+          "feedback": "15,000 + 8,000. It costs three times as much as car 1 at the start, but only 1,000 more in the end."
+        }
+      ]
+    },
+    {
+      "id": "tax-stage",
+      "title": "Tax",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-tax",
+          "instruction": "Car 1 costs \\$10,000. Set the line “Sales tax” to 6% of this price, in dollars.",
+          "action": "set",
+          "target": "tax",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 600
+          },
+          "hint": "6% of 10,000.",
+          "feedback": "6 × 100.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "source-stage",
+      "title": "Six sources",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-crash",
+          "instruction": "“Crash tests of a government office, this year”. Bring it to “Use it” or “Wants to sell”.",
+          "action": "place",
+          "target": "s-crash",
+          "to": "use",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who earns money if you buy?",
+          "feedback": "The office sells no cars, and its numbers are new."
+        },
+        {
+          "id": "put-mech",
+          "instruction": "“Report of a mechanic whom you paid”. Bring it to “Use it” or “Wants to sell”.",
+          "action": "place",
+          "target": "s-mech",
+          "to": "use",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who earns money if you buy?",
+          "feedback": "The mechanic is paid by you, whether you buy or not."
+        },
+        {
+          "id": "put-book",
+          "instruction": "“Test in a magazine that takes no ads”. Bring it to “Use it” or “Wants to sell”.",
+          "action": "place",
+          "target": "s-book",
+          "to": "use",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who earns money if you buy?",
+          "feedback": "Its readers pay it, and not the car makers."
+        },
+        {
+          "id": "put-star",
+          "instruction": "“A star’s post with a code for 5% off”. Bring it to “Use it” or “Wants to sell”.",
+          "action": "place",
+          "target": "s-star",
+          "to": "sell",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What is the code for?",
+          "feedback": "The star earns something with each sale."
+        },
+        {
+          "id": "put-tag",
+          "instruction": "“The dealer’s sign: best deal in town!” Bring it to “Use it” or “Wants to sell”.",
+          "action": "place",
+          "target": "s-tag",
+          "to": "sell",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who earns money if you buy?",
+          "feedback": "The dealer does. The sign gives no facts."
+        },
+        {
+          "id": "put-rev",
+          "instruction": "“Reviews that the dealer picked for his site”. Bring it to “Use it” or “Wants to sell”.",
+          "action": "place",
+          "target": "s-rev",
+          "to": "sell",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which reviews did he leave out?",
+          "feedback": "He shows only the good ones."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 13,
+    "passScore": 0.7
+  },
+  "sources": ["paid-posts"]
+}

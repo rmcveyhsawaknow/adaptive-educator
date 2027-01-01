@@ -1,0 +1,294 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "lend-it-or-own-it",
+  "title": "Lend it or own it",
+  "summary": "Work out what a bond pays, look at the year of a stock, and compare their risks.",
+  "skills": ["social-studies.economics.first-investments"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The bakery needs \\$10,000",
+      "body": "Your aunt’s bakery needs a new oven for \\$10,000. She asks the family: “Lend me money, or buy a part of the bakery.” What would you do?"
+    },
+    {
+      "id": "both",
+      "type": "image",
+      "title": "Two roles",
+      "image": {
+        "src": "media/bond-stock.svg",
+        "alt": "Table. Bond: you lend, get a fixed sum, and are paid first in bad times. Stock: you own, may get a part, the price may rise, or you may lose all."
+      },
+      "body": "A **bond** is a loan to a firm or a government. You get interest at a fixed rate, the *coupon*, and your money back at the end. A **stock** makes you an owner of a small part. If the firm earns well, you may get a **dividend**: a part of the profit.",
+      "sources": ["bond", "stock", "dividend"]
+    },
+    {
+      "id": "gov",
+      "type": "text",
+      "title": "Who borrows?",
+      "body": "Governments sell bonds to build schools and roads. The US government will hardly go broke, so its bonds pay little. A firm can go broke. So it must offer more interest.\n\nThis is the rule of all investing: more risk must offer more gain.",
+      "sources": ["bond"]
+    },
+    {
+      "id": "try-firm",
+      "type": "check",
+      "title": "Who pays more?",
+      "item": {
+        "id": "gov-firm",
+        "type": "match",
+        "skills": ["social-studies.economics.first-investments"],
+        "prompt": "Three bonds run for ten years. Match each borrower with the interest that fits.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "the US government",
+            "right": "4%"
+          },
+          {
+            "id": "b",
+            "left": "a large, old food firm",
+            "right": "5.5%"
+          },
+          {
+            "id": "c",
+            "left": "a new firm that has never made a profit",
+            "right": "11%"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who is most likely not to pay you back?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The new firm must pay the most, because you might lose it all. Interest is the price of the risk. (The numbers are made up.)",
+        "difficulty": 1.35,
+        "sources": ["bond"]
+      }
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "The coupon",
+      "problem": "You buy a bond of a firm for \\$2,000. The coupon is 5%. It runs for 6 years.",
+      "work": [
+        "A year: 5% of 2,000 = \\$100.",
+        "Six years: 6 × 100 = \\$600.",
+        "At the end: your \\$2,000 come back."
+      ],
+      "answer": "\\$600 of interest, if the firm does not go broke."
+    },
+    {
+      "id": "try-coupon",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "coupon",
+        "type": "numeric",
+        "skills": ["social-studies.economics.first-investments"],
+        "prompt": "A bond of a firm costs \\$3,000. Its coupon is 6%. How many dollars of interest do you get each year?",
+        "answer": 180,
+        "mistakes": [
+          {
+            "answer": 3180,
+            "feedback": "This is with the loan itself."
+          },
+          {
+            "answer": 18,
+            "feedback": "Move the point: 1% is 30."
+          }
+        ],
+        "hints": [
+          {
+            "text": "6% of 3,000.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.06 × 3,000 = 180.",
+        "difficulty": 1.35,
+        "unit": "dollars"
+      },
+      "others": [
+        {
+          "id": "bond-owner",
+          "type": "choice",
+          "skills": ["social-studies.economics.first-investments"],
+          "prompt": "You buy a bond of a train company. What are you now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "an owner of the company",
+              "feedback": "This is a stock."
+            },
+            {
+              "id": "b",
+              "text": "a lender to the company"
+            },
+            {
+              "id": "c",
+              "text": "a worker of the company",
+              "feedback": "You only gave money."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Did you buy a part, or give a loan?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The company owes you the money and the interest.",
+          "difficulty": 0.9,
+          "sources": ["bond"]
+        },
+        {
+          "id": "firm-or-state",
+          "type": "numeric",
+          "skills": ["social-studies.economics.first-investments"],
+          "prompt": "A state bond pays 3.5%. A bond of a new firm pays 8%. How many dollars more does the firm’s bond pay on \\$4,000 in a year?",
+          "answer": 180,
+          "mistakes": [
+            {
+              "answer": 320,
+              "feedback": "This is all that the firm pays."
+            },
+            {
+              "answer": 140,
+              "feedback": "This is what the state pays."
+            }
+          ],
+          "hints": [
+            {
+              "text": "4.5% of 4,000.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "320 − 140 = 180. This is your pay for the risk that the firm goes broke.",
+          "difficulty": 1.85,
+          "unit": "dollars"
+        }
+      ]
+    },
+    {
+      "id": "year",
+      "type": "text",
+      "title": "A stock in one year",
+      "body": "A stock began the year at \\$40 and ended at \\$46. It paid four dividends of 50 cents. So it rose by \\$6 and paid \\$2.\n\nYou can look this up for a real firm: find its price a year ago, its price today, and the dividends of the year. Do it for two firms. One of them may have fallen. (The numbers are made up.)"
+    },
+    {
+      "id": "try-table",
+      "type": "check",
+      "title": "Read a page about a stock",
+      "item": {
+        "id": "page-all",
+        "type": "numeric",
+        "skills": ["social-studies.economics.first-investments"],
+        "prompt": "A page says: “Price one year ago \\$80. Price today \\$86. Dividends in the past year: 4 × \\$0.75.” You own 10 shares. How many dollars did you gain in the year, all together?",
+        "answer": 90,
+        "mistakes": [
+          {
+            "answer": 60,
+            "feedback": "Add the dividends."
+          },
+          {
+            "answer": 30,
+            "feedback": "These are only the dividends."
+          },
+          {
+            "answer": 9,
+            "feedback": "This is for one share."
+          }
+        ],
+        "hints": [
+          {
+            "text": "One share first: price change plus dividends.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6 + 3 = 9 for one share, and 90 for ten. Sixty of them are yours only if you sell at \\$86.",
+        "difficulty": 1.35,
+        "unit": "dollars",
+        "sources": ["dividend"]
+      }
+    },
+    {
+      "id": "try-year",
+      "type": "check",
+      "title": "Read the year",
+      "item": {
+        "id": "stock-year",
+        "type": "numeric",
+        "skills": ["social-studies.economics.first-investments"],
+        "prompt": "A stock fell from \\$60 to \\$55. It paid three dividends of \\$1 each. How many dollars did one share *lose* over the year, all together?",
+        "answer": 2,
+        "mistakes": [
+          {
+            "answer": 5,
+            "feedback": "Count the dividends."
+          },
+          {
+            "answer": 8,
+            "feedback": "The dividends help you."
+          }
+        ],
+        "hints": [
+          {
+            "text": "A loss of 5, and 3 came in.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "5 − 3 = 2.",
+        "difficulty": 1.35,
+        "unit": "dollars"
+      }
+    },
+    {
+      "id": "try-risk",
+      "type": "check",
+      "title": "Gains and risks",
+      "item": {
+        "id": "stock-risk",
+        "type": "multi",
+        "skills": ["social-studies.economics.first-investments"],
+        "prompt": "What is true for a stock? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "You can lose all that you paid."
+          },
+          {
+            "id": "b",
+            "text": "The firm may stop its dividend."
+          },
+          {
+            "id": "c",
+            "text": "The firm must buy it back from you.",
+            "feedback": "You sell it to somebody else."
+          },
+          {
+            "id": "d",
+            "text": "Its price can rise a lot."
+          }
+        ],
+        "answers": ["a", "b", "d"],
+        "hints": [
+          {
+            "text": "What does an owner have to live with?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "An owner shares the good and the bad.",
+        "difficulty": 1.35,
+        "sources": ["stock", "dividend"]
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Many small parts”. Which single stock is the best? Maybe none."
+    }
+  ]
+}

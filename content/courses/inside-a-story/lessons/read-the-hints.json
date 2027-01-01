@@ -5,7 +5,7 @@
   "summary": "Work out what a story does not say.",
   "skills": ["ela.literature.infer"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 12,
   "place": {
     "bay": "desk"
   },
@@ -79,6 +79,12 @@
       "type": "text",
       "title": "Point at the words",
       "body": "A guess needs a clue from the story. The clue is your **evidence**. Point at the words. You can say: “I think Nilu feels bad, because the story says, ‘All night she lay awake.’” Some answers stand right there in the story. Point at the words for those too."
+    },
+    {
+      "id": "two-ways",
+      "type": "text",
+      "title": "It says it, or it hints",
+      "body": "There are two kinds of answers.\n\n- The story **says** it. Copy the words: “Where did Nilu look? It says, ‘Nilu looked at the floor.’”\n\n- The story **hints** at it. Name the clue, and tell what it shows.\n\nIn both cases you point at the words. Be exact: use the words that answer the question, and no others."
     },
     {
       "id": "worked",
@@ -190,6 +196,73 @@
           "difficulty": -0.1
         }
       ]
+    },
+    {
+      "id": "try-says",
+      "type": "check",
+      "title": "Where does it say so?",
+      "item": {
+        "id": "says-it",
+        "type": "choice",
+        "skills": ["ela.literature.infer"],
+        "prompt": "“Lena’s cousin was two hours late. A tree had fallen on the track, so the train had to wait. ‘I am so hungry,’ he said.” Why was he late? Which words **say** it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“‘I am so hungry,’ he said”",
+            "feedback": "That tells how he feels now."
+          },
+          {
+            "id": "b",
+            "text": "“two hours late”",
+            "feedback": "That tells how late he was, not why."
+          },
+          {
+            "id": "c",
+            "text": "“A tree had fallen on the track”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Look for the reason, and copy it.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You do not have to guess. The story says it outright.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "try-both-kinds",
+      "type": "check",
+      "title": "Says it, or hints at it?",
+      "item": {
+        "id": "says-or-hints",
+        "type": "match",
+        "skills": ["ela.literature.infer"],
+        "prompt": "“Lena’s cousin ate three bowls of soup. ‘I had no lunch,’ he said. Then his head sank onto the table.” Match each answer with its proof.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "He had no lunch. The story says it.",
+            "right": "“I had no lunch,” he said."
+          },
+          {
+            "id": "b",
+            "left": "He is very tired. The story hints at it.",
+            "right": "His head sank onto the table."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which one does he tell us himself?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "He tells us about lunch himself. That he is tired, you work out from what his head does.",
+        "difficulty": -0.4
+      }
     },
     {
       "id": "why",

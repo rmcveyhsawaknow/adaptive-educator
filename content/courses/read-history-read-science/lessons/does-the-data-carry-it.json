@@ -5,7 +5,7 @@
   "summary": "Judge if the data in a report supports what the report claims.",
   "skills": ["ela.informational.read-a-study"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 15,
   "steps": [
     {
       "id": "recall",
@@ -81,6 +81,12 @@
       "title": "A hole in the report",
       "body": "There is one more puzzle. The navy kept a list of each ship’s crew, with a note on who was sick. For the *Salisbury*, it shows one or two sick men at most, and often none. Lind writes of twelve. Did the list count only the very sick? Did Lind make it up, as some say? We can’t be sure. Today, vitamin C is the treatment for scurvy. So the *claim* stands, even if this one *report* has a hole in it.",
       "sources": ["pmc-sutton", "jll-lind", "msd-scurvy"]
+    },
+    {
+      "id": "verify-how",
+      "type": "text",
+      "title": "Check the data, and not only the claim",
+      "body": "Data can be wrong, even if the claim fits it. To **verify** data, look for a *second record* that somebody else made for another reason: a list, a photo, a bill, the same test done again.\n\n1. What number does the report give?\n2. Who else counted the same thing?\n3. Do the two fit? If not, what could explain the gap?\n\nA gap is not yet a lie. But as long as nobody can explain it, say so."
     },
     {
       "id": "worked",
@@ -195,6 +201,78 @@
       ]
     },
     {
+      "id": "try-verify",
+      "type": "check",
+      "title": "A second record",
+      "item": {
+        "id": "verify-bees",
+        "type": "choice",
+        "skills": ["ela.informational.read-a-study"],
+        "prompt": "A made-up study says: “In our garden, 200 bees came in one hour at noon on June 3.” The weather station next door notes for June 3: “Heavy rain from 11 a.m. to 2 p.m.” Bees hardly fly in heavy rain. What is the most careful reading?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The study lies, so all of its other results must be thrown away, too.",
+            "feedback": "Could it be a mistake in the date?"
+          },
+          {
+            "id": "b",
+            "text": "The number does not fit the second record. Before anyone uses it, the date and the notes must be checked."
+          },
+          {
+            "id": "c",
+            "text": "The weather station does not count bees, so it can’t say anything about this study.",
+            "feedback": "It says something about the hour in which they were counted."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does each record tell about the same hour?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The second record was made for another reason, so it is a good test. It shows a gap, and the gap needs an answer.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-quote-science",
+      "type": "check",
+      "title": "Quote the line that proves it",
+      "item": {
+        "id": "quote-lind",
+        "type": "choice",
+        "skills": ["ela.informational.read-a-study"],
+        "prompt": "You write: “Lind tried to make his test fair.” Which words from his report of 1753 support this best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“I took twelve patients in the scurvy”",
+            "feedback": "This says how many. Does it say that the groups were alike?"
+          },
+          {
+            "id": "b",
+            "text": "“The most sudden and visible good effects”",
+            "feedback": "This tells what came out."
+          },
+          {
+            "id": "c",
+            "text": "“as similar as I could have them”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What makes a test fair? Which words speak of that?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "He says that the men were alike. So a difference at the end is more likely to come from the cures.",
+        "difficulty": 2.0
+      }
+    },
+    {
       "id": "try-terms",
       "type": "check",
       "title": "Terms and other records",
@@ -307,7 +385,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "A sentence, a table and a graph can hold the same data. Each one lets you see something else."
+      "body": "Next: “Sum up a study”. You put question, method, result and limit into a few sentences."
     }
   ]
 }

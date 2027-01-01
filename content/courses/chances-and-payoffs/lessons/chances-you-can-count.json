@@ -1,0 +1,281 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "chances-you-can-count",
+  "title": "Chances you can count",
+  "summary": "Find a distribution from equal chances, and work out its expected value.",
+  "skills": ["math.data.random-variables", "math.data.expected-value"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-expected",
+        "type": "numeric",
+        "skills": ["math.data.expected-value"],
+        "prompt": "X is 2 with the chance 0.6 and 7 with the chance 0.4. What is E(X)?",
+        "answer": 4,
+        "mistakes": [
+          {
+            "answer": 4.5,
+            "feedback": "That is halfway between 2 and 7. But 2 is more likely."
+          },
+          {
+            "answer": 9,
+            "feedback": "Multiply each value by its chance first."
+          }
+        ],
+        "hints": [
+          {
+            "text": "2 × 0.6 + 7 × 0.4",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1.2 + 2.8 = 4.",
+        "difficulty": 1.85
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Can you pass by guessing?",
+      "body": "A quiz for a course in first aid has 3 questions, each with 4 answers. Somebody has not learned anything and guesses. How many right answers can they expect? And how likely is it that they get all 3 right? Nobody has to try it out. You can know it before the quiz begins."
+    },
+    {
+      "id": "guess",
+      "type": "example",
+      "title": "A distribution by thinking",
+      "problem": "Three questions with four answers each, all guessed. X is the number of right answers. Find its distribution.",
+      "work": [
+        "One guess is right with the chance $\\frac{1}{4}$ and wrong with $\\frac{3}{4}$. One guess does not change another, so you may multiply.",
+        "X = 0: all three wrong. $\\frac{3}{4} \\cdot \\frac{3}{4} \\cdot \\frac{3}{4} = \\frac{27}{64}$.",
+        "X = 1: right, wrong, wrong has the chance $\\frac{1}{4} \\cdot \\frac{3}{4} \\cdot \\frac{3}{4} = \\frac{9}{64}$. The right one can be first, second or third. So it is 3 times as much: $\\frac{27}{64}$.",
+        "X = 2: $3 \\cdot \\frac{1}{4} \\cdot \\frac{1}{4} \\cdot \\frac{3}{4} = \\frac{9}{64}$. X = 3: $\\frac{1}{64}$.",
+        "Check: 27 + 27 + 9 + 1 = 64. All chances together are 1."
+      ],
+      "answer": "The chances of 0, 1, 2 and 3 right answers are $\\frac{27}{64}$, $\\frac{27}{64}$, $\\frac{9}{64}$ and $\\frac{1}{64}$.",
+      "sources": ["mit-rv"]
+    },
+    {
+      "id": "guess-mean",
+      "type": "example",
+      "title": "What to expect",
+      "problem": "What is the expected number of right answers?",
+      "work": [
+        "$0 \\cdot \\frac{27}{64} + 1 \\cdot \\frac{27}{64} + 2 \\cdot \\frac{9}{64} + 3 \\cdot \\frac{1}{64}$",
+        "$= \\frac{27 + 18 + 3}{64} = \\frac{48}{64} = 0.75$",
+        "Does this make sense? A quarter of 3 questions is 0.75. Yes."
+      ],
+      "answer": "0.75 right answers. Guessing does not get you far.",
+      "sources": ["mit-ev"]
+    },
+    {
+      "id": "theory",
+      "type": "text",
+      "title": "Theory, not counting",
+      "body": "Nobody took the quiz here. The chances come from thinking: four answers, one right, all equally likely. Chances like these are called **theoretical**. They are only as good as the thought behind them. If somebody can rule out two answers, the chance is no longer $\\frac{1}{4}$."
+    },
+    {
+      "id": "try-two",
+      "type": "check",
+      "title": "Exactly one",
+      "item": {
+        "id": "one-of-two",
+        "type": "numeric",
+        "skills": ["math.data.random-variables"],
+        "prompt": "A quiz has 2 questions, each with 5 answers. You guess both. What is the chance of **exactly one** right answer? Type a decimal.",
+        "answer": 0.32,
+        "mistakes": [
+          {
+            "answer": 0.16,
+            "feedback": "The right one can be the first or the second."
+          },
+          {
+            "answer": 0.2,
+            "feedback": "That is the chance for one question alone."
+          },
+          {
+            "answer": 0.36,
+            "feedback": "That is at least one. Exactly one leaves out both."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Right and then wrong: 0.2 × 0.8. What else gives exactly one?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.2 × 0.8 + 0.8 × 0.2 = 0.32.",
+        "difficulty": 2.3,
+        "tolerance": 0.001
+      },
+      "others": [
+        {
+          "id": "none-of-two",
+          "type": "numeric",
+          "skills": ["math.data.random-variables"],
+          "prompt": "A quiz has 2 questions, each with 5 answers. You guess both. What is the chance that both are wrong? Type a decimal.",
+          "answer": 0.64,
+          "mistakes": [
+            {
+              "answer": 0.8,
+              "feedback": "That is for one question. Both must be wrong."
+            },
+            {
+              "answer": 1.6,
+              "feedback": "Multiply the chances. Do not add them."
+            }
+          ],
+          "hints": [
+            {
+              "text": "One guess is wrong with the chance 0.8.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0.8 × 0.8 = 0.64.",
+          "difficulty": 1.8,
+          "tolerance": 0.001
+        },
+        {
+          "id": "two-of-three-half",
+          "type": "numeric",
+          "skills": ["math.data.random-variables"],
+          "prompt": "Three questions ask “true or false”, and you guess. What is the chance of **at least** 2 right answers? Type a decimal.",
+          "answer": 0.5,
+          "mistakes": [
+            {
+              "answer": 0.375,
+              "feedback": "That is exactly 2. Add the chance of 3."
+            },
+            {
+              "answer": 0.25,
+              "feedback": "2 right answers can come in three orders."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Exactly 2: three orders, each with $\\frac{1}{8}$.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$\\frac{3}{8} + \\frac{1}{8} = \\frac{1}{2}$.",
+          "difficulty": 2.8,
+          "tolerance": 0.001
+        }
+      ]
+    },
+    {
+      "id": "try-mean",
+      "type": "check",
+      "title": "What can they expect?",
+      "item": {
+        "id": "expected-guess",
+        "type": "numeric",
+        "skills": ["math.data.expected-value"],
+        "prompt": "Two questions with 5 answers each, both guessed. The chances of 0, 1 and 2 right answers are 0.64, 0.32 and 0.04. What is the expected number of right answers?",
+        "answer": 0.4,
+        "mistakes": [
+          {
+            "answer": 1,
+            "feedback": "That is the plain mean of 0, 1 and 2. They are not equally likely."
+          },
+          {
+            "answer": 0.36,
+            "feedback": "You counted 2 right answers only once: 2 × 0.04."
+          }
+        ],
+        "hints": [
+          {
+            "text": "0 × 0.64 + 1 × 0.32 + 2 × 0.04",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.32 + 0.08 = 0.4. That is a fifth of 2 questions.",
+        "difficulty": 2.3,
+        "tolerance": 0.001
+      }
+    },
+    {
+      "id": "try-penalty",
+      "type": "check",
+      "title": "Points off for mistakes",
+      "item": {
+        "id": "penalty",
+        "type": "numeric",
+        "skills": ["math.data.expected-value"],
+        "prompt": "Each question has 4 answers. A right answer gives 3 points, and a wrong one takes 1 point away. What is the expected score for one guess?",
+        "answer": 0,
+        "mistakes": [
+          {
+            "answer": 2,
+            "feedback": "The wrong answers are more likely: three out of four."
+          },
+          {
+            "answer": 0.75,
+            "feedback": "You forgot the points that a wrong answer takes away."
+          }
+        ],
+        "hints": [
+          {
+            "text": "3 with the chance 0.25, and −1 with the chance 0.75.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3 × 0.25 − 1 × 0.75 = 0. Under this rule, guessing gives nothing in the long run.",
+        "difficulty": 2.35
+      }
+    },
+    {
+      "id": "try-largest",
+      "type": "check",
+      "title": "A whole distribution",
+      "item": {
+        "id": "bag-distribution",
+        "type": "choice",
+        "skills": ["math.data.random-variables"],
+        "prompt": "A bag holds 2 red and 2 white chips. You take out 2 chips together. X is the number of red ones. Which distribution is right?",
+        "options": [
+          {
+            "id": "a",
+            "text": "0, 1 and 2 have the chance $\\frac{1}{3}$ each",
+            "feedback": "Three values are not three equal chances. List the pairs."
+          },
+          {
+            "id": "b",
+            "text": "0 has $\\frac{1}{6}$, 1 has $\\frac{4}{6}$, 2 has $\\frac{1}{6}$"
+          },
+          {
+            "id": "c",
+            "text": "0 has $\\frac{1}{4}$, 1 has $\\frac{2}{4}$, 2 has $\\frac{1}{4}$",
+            "feedback": "Then you would put the first chip back. Here, both come out together."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Name the chips R1, R2, W1, W2. Which pairs are there?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "There are 6 pairs: R1R2, W1W2, and four with one of each color.",
+        "difficulty": 2.35
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A test for a driving license has 40 questions with 4 answers each. You need 32 right answers.\n\nWhy is guessing no plan, even for somebody lucky?",
+      "work": ["How many right answers can you expect?"],
+      "answer": "You can expect 10. To get 32, you would need more than three times as many. With so many questions, the result comes close to the expected part, so luck has little room."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Chances from counting”. What if no thought tells you the chances?"
+    }
+  ]
+}

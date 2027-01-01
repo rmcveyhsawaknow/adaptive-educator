@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "old-life-check",
-  "minutes": 30,
+  "minutes": 33,
   "title": "Show what you can do",
-  "summary": "Twenty-four questions about fossils, relatives, genes and chosen traits.",
+  "summary": "Twenty-six questions about fossils, relatives, genes and chosen traits.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -236,6 +236,38 @@
       "explanation": "The kind lived only for a short time. So both layers must come from this time.",
       "difficulty": 1.35,
       "sources": ["usgs-succession"]
+    },
+    {
+      "id": "check-same-laws",
+      "type": "choice",
+      "skills": ["science.life.fossil-record"],
+      "prompt": "Today, wind piles sand into slopes that all lean one way. An old sandstone shows the same leaning lines. Why may a scientist say that wind made them long ago?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because a sandstone can only be made by the wind",
+          "feedback": "Water makes sandstone, too. What about the lines?"
+        },
+        {
+          "id": "b",
+          "text": "Because the laws of nature were the same then as now"
+        },
+        {
+          "id": "c",
+          "text": "Because the wind blew harder in the past than it does now",
+          "feedback": "Nothing here tells about the strength. What links then and now?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does she compare the old lines with?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "She knows from today what makes such lines. The laws of nature have not changed, so the same cause fits the old ones.",
+      "difficulty": 1.35,
+      "sources": ["nps-uniform"]
     },
     {
       "id": "check-limb-pictures",
@@ -662,6 +694,38 @@
       ],
       "explanation": "Without the first G, the letters are CAUUCGGA. The first three are CAU.",
       "difficulty": 1.8
+    },
+    {
+      "id": "check-gene-place",
+      "type": "choice",
+      "skills": ["science.life.gene-changes"],
+      "prompt": "Where in a plant cell does a mutation of a gene happen?",
+      "options": [
+        {
+          "id": "a",
+          "text": "in one of the proteins, which then folds in another way",
+          "feedback": "That can follow from it. But where is the gene?"
+        },
+        {
+          "id": "b",
+          "text": "in the DNA of a chromosome, inside the nucleus"
+        },
+        {
+          "id": "c",
+          "text": "in the cell wall, because it holds the cell together",
+          "feedback": "The wall holds no genes."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What are chromosomes made of?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Most genes lie on the chromosomes in the nucleus. A mutation changes the DNA there. The protein changes only after that.",
+      "difficulty": 1.1,
+      "sources": ["ml-chromosome"]
     },
     {
       "id": "check-enzyme",

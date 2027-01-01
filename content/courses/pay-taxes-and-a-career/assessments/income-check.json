@@ -1,0 +1,537 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "income-check",
+  "minutes": 31,
+  "title": "Show what you know: taxes and income",
+  "summary": "Seventeen questions about pay stubs, kinds of tax, kinds of income and steps.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "u-stub",
+      "type": "numeric",
+      "skills": ["social-studies.economics.income-taxes"],
+      "prompt": "A stub shows: gross \\$900, Social Security \\$55.80, Medicare \\$13.05, federal tax \\$74, health plan \\$38. What is the net pay, in dollars?",
+      "answer": 719.15,
+      "mistakes": [
+        {
+          "answer": 757.15,
+          "feedback": "Take off the health plan as well."
+        },
+        {
+          "answer": 180.85,
+          "feedback": "These are the deductions."
+        },
+        {
+          "answer": 793.15,
+          "feedback": "Take off the federal tax as well."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Add the four lines. Take them from 900.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "55.80 + 13.05 + 74 + 38 = 180.85, and 900 − 180.85 = 719.15.",
+      "difficulty": 2.3,
+      "unit": "dollars"
+    },
+    {
+      "id": "u-words",
+      "type": "choice",
+      "skills": ["social-studies.economics.income-taxes"],
+      "prompt": "Which list goes from the largest number to the smallest for a normal worker?",
+      "options": [
+        {
+          "id": "a",
+          "text": "net pay, gross income, taxable income",
+          "feedback": "Gross income is the largest."
+        },
+        {
+          "id": "b",
+          "text": "gross income, then taxable income"
+        },
+        {
+          "id": "c",
+          "text": "taxable income, then gross income",
+          "feedback": "A deduction makes it smaller."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What happens to the gross income before the tax is worked out?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The deduction comes off the gross income, so the taxable income is smaller.",
+      "difficulty": 1.8,
+      "sources": ["standard"]
+    },
+    {
+      "id": "u-level",
+      "type": "match",
+      "skills": ["social-studies.economics.income-taxes"],
+      "prompt": "Match each tax with what it pays for.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "payroll tax",
+          "right": "Social Security and Medicare"
+        },
+        {
+          "id": "b",
+          "left": "property tax",
+          "right": "local schools and police"
+        },
+        {
+          "id": "c",
+          "left": "federal income tax",
+          "right": "defense and national programs"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who gets the tax?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Payroll tax has a fixed purpose. Property tax stays in the town. Federal income tax pays for national tasks.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "u-sales",
+      "type": "numeric",
+      "skills": ["social-studies.economics.income-taxes"],
+      "prompt": "In a city with 8% sales tax, clothes and shoes are free of tax. Jo buys shoes for \\$75, a lamp for \\$50 and a radio for \\$25. How many dollars of sales tax does Jo pay?",
+      "answer": 6,
+      "mistakes": [
+        {
+          "answer": 12,
+          "feedback": "The shoes are clothing here, and free of tax."
+        },
+        {
+          "answer": 4,
+          "feedback": "The radio is taxed, too."
+        },
+        {
+          "answer": 150,
+          "feedback": "This is the price of all three."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which two things are taxed?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "50 + 25 = 75, and 8% of 75 is 6.",
+      "difficulty": 2.3,
+      "unit": "dollars"
+    },
+    {
+      "id": "u-online",
+      "type": "choice",
+      "skills": ["social-studies.economics.income-taxes"],
+      "prompt": "Max buys a \\$300 camera from a website that adds no tax. His state has a sales tax of 6%. What is true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Online shopping is always free of tax.",
+          "feedback": "The state still wants its tax."
+        },
+        {
+          "id": "b",
+          "text": "The website has to pay his income tax.",
+          "feedback": "This has nothing to do with it."
+        },
+        {
+          "id": "c",
+          "text": "He owes his state \\$18 as use tax."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What happens when the shop does not collect the tax?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The use tax is as high as the sales tax: 6% of 300 is 18.",
+      "difficulty": 2.3,
+      "sources": ["pa-use"]
+    },
+    {
+      "id": "u-move",
+      "type": "choice",
+      "skills": ["social-studies.economics.income-taxes"],
+      "prompt": "Two houses cost the same. House 1 has a property tax of \\$2,400 a year, and house 2 of \\$6,000. The bank says you can pay \\$1,800 a month in all. What follows?",
+      "options": [
+        {
+          "id": "a",
+          "text": "House 2 leaves \\$300 less for the loan."
+        },
+        {
+          "id": "b",
+          "text": "Nothing, because taxes do not count for a loan.",
+          "feedback": "They come out of the same \\$1,800."
+        },
+        {
+          "id": "c",
+          "text": "House 2 is cheaper, because its town is richer.",
+          "feedback": "It costs \\$3,600 a year more."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How much is the difference in a month?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "6,000 − 2,400 = 3,600 a year, or 300 a month. So taxes belong in the plan before you buy.",
+      "difficulty": 2.75
+    },
+    {
+      "id": "u-tax",
+      "type": "numeric",
+      "skills": ["social-studies.economics.income-taxes"],
+      "prompt": "Use the steps for 2026: 10% up to \\$12,400, 12% on the part up to \\$50,400. Rita is single and earned \\$48,400. Take off \\$16,000. What is her federal income tax, in dollars?",
+      "answer": 3640,
+      "mistakes": [
+        {
+          "answer": 3888,
+          "feedback": "Only the part above 12,400 is taxed at 12%."
+        },
+        {
+          "answer": 5560,
+          "feedback": "Take off the 16,000 first."
+        },
+        {
+          "answer": 2400,
+          "feedback": "Add the first step."
+        }
+      ],
+      "hints": [
+        {
+          "text": "The taxable income is 32,400.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1,240 + 12% of 20,000 = 1,240 + 2,400 = 3,640.",
+      "difficulty": 2.3,
+      "unit": "dollars"
+    },
+    {
+      "id": "u-raise",
+      "type": "choice",
+      "skills": ["social-studies.economics.income-taxes"],
+      "prompt": "Someone’s taxable income rises from \\$49,400 to \\$51,400. How is the raise of \\$2,000 taxed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "All of it at 22%.",
+          "feedback": "A part still stands on the 12% step."
+        },
+        {
+          "id": "b",
+          "text": "\\$1,000 at 12%, and \\$1,000 at 22%."
+        },
+        {
+          "id": "c",
+          "text": "The whole \\$51,400 at 22%, from the first dollar.",
+          "feedback": "The lower steps keep their rates."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "The border is at 50,400.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1,000 fill up the 12% step, and 1,000 stand on the next one.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "u-unearned",
+      "type": "choice",
+      "skills": ["social-studies.economics.income-taxes"],
+      "prompt": "Ann earns \\$50,000 in wages. Bea gets \\$50,000 as long-term gains from shares. Who pays more federal tax, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bea, because gains count twice.",
+          "feedback": "They have lower rates of their own."
+        },
+        {
+          "id": "b",
+          "text": "Both the same, because the sum is the same.",
+          "feedback": "The kind of income matters."
+        },
+        {
+          "id": "c",
+          "text": "Ann, because wages are taxed more."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which taxes fall on wages but not on gains?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Wages carry payroll tax, and rates of up to 37%. Long-term gains are taxed at 0%, 15% or 20%.",
+      "difficulty": 2.75,
+      "sources": ["gains", "fica"]
+    },
+    {
+      "id": "u-gov",
+      "type": "match",
+      "skills": ["social-studies.economics.income-taxes"],
+      "prompt": "Which government gets each tax? Match.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Medicare tax from your pay",
+          "right": "federal"
+        },
+        {
+          "id": "b",
+          "left": "yearly tax on a garage",
+          "right": "town or county"
+        },
+        {
+          "id": "c",
+          "left": "6% on a new radio",
+          "right": "state"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Is it for the whole country, the state or the town?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Payroll taxes go to the US, property tax to towns and counties, and sales tax mostly to states.",
+      "difficulty": 1.8,
+      "sources": ["property", "fica"]
+    },
+    {
+      "id": "u-state",
+      "type": "numeric",
+      "skills": ["social-studies.economics.income-taxes"],
+      "prompt": "Mr. Fox earns \\$52,000 and gets \\$2,000 in interest. His state takes 3% of both. The state next door takes no income tax. How many dollars of state income tax does he pay a year?",
+      "answer": 1620,
+      "mistakes": [
+        {
+          "answer": 1560,
+          "feedback": "The interest counts as well in his state."
+        },
+        {
+          "answer": 60,
+          "feedback": "This is the tax on the interest alone."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which of the two sums does his state tax? How do you find 3% of a number?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.03 × 54,000 = 1,620. States differ: some tax all kinds of income at one rate, some have steps, and some take none.",
+      "difficulty": 2.3,
+      "unit": "dollars",
+      "sources": ["pa-income"]
+    },
+    {
+      "id": "u-interest",
+      "type": "choice",
+      "skills": ["social-studies.economics.income-taxes"],
+      "prompt": "Tia gets \\$500 in interest from her savings. How does the US tax it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "with income tax by the steps, but without payroll tax"
+        },
+        {
+          "id": "b",
+          "text": "not at all, because she did not work for it",
+          "feedback": "Interest is income."
+        },
+        {
+          "id": "c",
+          "text": "with a special low rate, like a share held for years",
+          "feedback": "This is for long-term gains."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Is it a wage, or a gain on something that she sold?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Interest is unearned income. It is taxed by the same steps as wages, but no Social Security or Medicare tax comes on top.",
+      "difficulty": 2.3,
+      "sources": ["unearned", "gains"]
+    },
+    {
+      "id": "u-kinds",
+      "type": "match",
+      "skills": ["social-studies.economics.income-taxes"],
+      "prompt": "Match each sum with its kind.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "pay for 30 hours in a shop",
+          "right": "earned income"
+        },
+        {
+          "id": "b",
+          "left": "dividends from a fund",
+          "right": "unearned income"
+        },
+        {
+          "id": "c",
+          "left": "a sum from your grandmother for your birthday",
+          "right": "a gift, not taxed as your income"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Did somebody work for it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You work for earned income. Unearned income comes from what you own. A gift is neither.",
+      "difficulty": 1.8,
+      "sources": ["unearned"]
+    },
+    {
+      "id": "u-two-stubs",
+      "type": "choice",
+      "skills": ["social-studies.economics.income-taxes"],
+      "prompt": "Two stubs, each with \\$1,000 gross. Stub A: taxes \\$180, health plan \\$60, retirement \\$0, net \\$760. Stub B: taxes \\$170, health plan \\$0, retirement \\$100, net \\$730. What is true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A has the better job, because more money arrives.",
+          "feedback": "B’s \\$100 are still hers."
+        },
+        {
+          "id": "b",
+          "text": "B pays more tax.",
+          "feedback": "B pays \\$10 less, because retirement money goes in before tax."
+        },
+        {
+          "id": "c",
+          "text": "B keeps more in all: \\$730 now and \\$100 for later."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which lines are gone, and which are still yours?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Net pay is not all. B’s \\$100 go into her own plan. But she has no health plan on her stub, so ask about that.",
+      "difficulty": 2.75
+    },
+    {
+      "id": "u-gas",
+      "type": "numeric",
+      "skills": ["social-studies.economics.income-taxes"],
+      "prompt": "All taxes on gas together are \\$0.55 a gallon. A truck uses 900 gallons a year, and a small car 400. How many dollars less tax does the small car cost each year?",
+      "answer": 275,
+      "mistakes": [
+        {
+          "answer": 495,
+          "feedback": "This is the tax for the truck."
+        },
+        {
+          "answer": 220,
+          "feedback": "This is the tax for the small car."
+        }
+      ],
+      "hints": [
+        {
+          "text": "500 gallons less.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "900 − 400 = 500, and 500 × 0.55 = 275. The tax hides in the price, so few people count it before they buy.",
+      "difficulty": 2.3,
+      "unit": "dollars",
+      "sources": ["fuel"]
+    },
+    {
+      "id": "u-total",
+      "type": "numeric",
+      "skills": ["social-studies.economics.income-taxes"],
+      "prompt": "Lou can buy the same \\$1,800 sofa in two states. In state 1, the sales tax is 7%. In state 2, there is none, and Lou lives there. How many dollars more does it cost in state 1?",
+      "answer": 126,
+      "mistakes": [
+        {
+          "answer": 1926,
+          "feedback": "This is the whole price in state 1."
+        },
+        {
+          "answer": 70,
+          "feedback": "Take 7% of the whole price."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who takes a tax on the price, and how large a part is it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.07 × 1,800 = 126. For somebody who lives in state 1, the trip would save nothing by law, because the state asks for a use tax.",
+      "difficulty": 2.3,
+      "unit": "dollars",
+      "sources": ["pa-use"]
+    },
+    {
+      "id": "u-four",
+      "type": "match",
+      "skills": ["social-studies.economics.income-taxes"],
+      "prompt": "Match each sum with the kind of income.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "a barber’s pay for a week",
+          "right": "active: from work"
+        },
+        {
+          "id": "b",
+          "left": "rent from a field that a farmer uses",
+          "right": "passive: from what you own"
+        },
+        {
+          "id": "c",
+          "left": "what a bakery has left for its owner after costs",
+          "right": "business profit"
+        },
+        {
+          "id": "d",
+          "left": "a monthly payment to a soldier’s widow",
+          "right": "from a government program"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Is it from work, from property, from a firm or from the state?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Work in that hour brings active income. Property brings passive income, also while you sleep.",
+      "difficulty": 2.3,
+      "sources": ["unearned", "own-work"]
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "plan-your-own-test",
+  "title": "Plan a test of your own",
+  "summary": "You turn a question into a plan, and judge the numbers that come out.",
+  "skills": ["science.energy.warm-and-cold"],
+  "modalities": ["read", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-gain",
+        "type": "numeric",
+        "skills": ["science.energy.warm-and-cold"],
+        "prompt": "200 g of water warm up from 20 °C to 30 °C. Water needs 4.19 joules for 1 gram and 1 °C. How many joules does it take in?",
+        "answer": 8380,
+        "mistakes": [
+          {
+            "answer": 838,
+            "feedback": "It warms by 10 degrees."
+          },
+          {
+            "answer": 25140,
+            "feedback": "Use the change, and not the end temperature."
+          }
+        ],
+        "hints": [
+          {
+            "text": "mass × specific heat × change",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "200 × 4.19 × 10 = 8,380 joules.",
+        "difficulty": 1.8,
+        "unit": "J",
+        "tolerance": 10
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Is it really true?",
+      "body": "“What the warm part loses, the cold part gains.” You have used this law. But have you seen it? This time, nobody tells you what to do. You plan the test."
+    },
+    {
+      "id": "plan",
+      "type": "text",
+      "title": "Six lines of a plan",
+      "body": "A plan answers six questions.\n\n1. **Question**: what do I want to find out?\n2. **Change**: which *one* thing do I change from try to try?\n3. **Same**: what do I keep the same, so that the test is fair?\n4. **Measure**: what do I read, with which tool, and when?\n5. **System**: how do I keep energy from leaking?\n6. **Enough data**: how many tries, and what tells me that the law fits?",
+      "sources": ["calorimetry", "mit-water"]
+    },
+    {
+      "id": "model-plan",
+      "type": "example",
+      "title": "One plan as a model",
+      "problem": "Question: does the law still fit when there is more cold water?",
+      "work": [
+        "**Change**: the cold water, 100 g, 200 g and 300 g. **Same**: 100 g of warm water at 50 °C, the cup, the lid and the thermometer.",
+        "**Measure**: the mass of both parts on a scale, both temperatures before, and the highest one after, while I stir.",
+        "**System**: a foam cup with a lid. **Enough data**: three tries for each amount. The law fits if loss and gain differ by no more than one tenth."
+      ],
+      "answer": "With this plan, somebody else can do the same test. That is how you know that it is complete."
+    },
+    {
+      "id": "try-gap",
+      "type": "check",
+      "title": "Which line is missing?",
+      "item": {
+        "id": "missing-line",
+        "type": "choice",
+        "skills": ["science.energy.warm-and-cold"],
+        "prompt": "“I want to know whether the law fits better with a lid. I mix 100 g at 50 °C and 100 g at 20 °C in a foam cup, once with a lid and once without. I do it three times each. Then I compare the numbers.” What is missing in this plan?",
+        "options": [
+          {
+            "id": "a",
+            "text": "which thing is changed",
+            "feedback": "The lid is changed."
+          },
+          {
+            "id": "b",
+            "text": "what is measured, and when"
+          },
+          {
+            "id": "c",
+            "text": "how many tries there are",
+            "feedback": "There are three of each kind."
+          },
+          {
+            "id": "d",
+            "text": "what is kept the same",
+            "feedback": "The amounts, the temperatures and the cup are the same."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Go through the six lines one by one.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Which numbers? The plan does not say that the highest temperature after mixing is read, with a thermometer, while the water is stirred.",
+        "difficulty": 2.1
+      },
+      "others": [
+        {
+          "id": "one-change",
+          "type": "choice",
+          "skills": ["science.energy.warm-and-cold"],
+          "prompt": "You want to know if a foam cup leaks less than a glass. What do you change?",
+          "options": [
+            {
+              "id": "a",
+              "text": "only the cup"
+            },
+            {
+              "id": "b",
+              "text": "the cup and the amount of water",
+              "feedback": "Then you can’t tell which one made the difference."
+            },
+            {
+              "id": "c",
+              "text": "only the temperature of the water",
+              "feedback": "That does not test the cup."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "One question, one change.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The cup is the question. All other things stay the same.",
+          "difficulty": 1.7
+        },
+        {
+          "id": "better-data",
+          "type": "multi",
+          "skills": ["science.energy.warm-and-cold"],
+          "prompt": "Two groups test the same cup. Group A reads 34, 41 and 37 °C in three equal tries. Group B reads 37, 38 and 37 °C. Which statements are right? Pick every right answer.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Group B can see a difference of 3 degrees between two cups better than group A."
+            },
+            {
+              "id": "b",
+              "text": "Group A has to leave out the 41, because it does not fit.",
+              "feedback": "Without a reason, no reading may be thrown away."
+            },
+            {
+              "id": "c",
+              "text": "Group A should find out what differed from try to try, for example how long they stirred."
+            },
+            {
+              "id": "d",
+              "text": "The mean of both groups is about the same, so both tests are equally good.",
+              "feedback": "The mean hides that the readings of A are far apart."
+            }
+          ],
+          "answers": ["a", "c"],
+          "hints": [
+            {
+              "text": "How far do equal tries lie apart?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The spread of equal tries tells you which differences you can see. A large spread asks for a better method.",
+          "difficulty": 2.6
+        }
+      ]
+    },
+    {
+      "id": "try-data",
+      "type": "check",
+      "title": "Judge the numbers",
+      "item": {
+        "id": "gap-joules",
+        "type": "numeric",
+        "skills": ["science.energy.warm-and-cold"],
+        "prompt": "A group mixes 100 g of warm water at 60 °C with 200 g of cold water at 20 °C. The highest temperature afterwards is 32 °C. How many joules did the warm water lose **more** than the cold water gained?",
+        "answer": 1676,
+        "mistakes": [
+          {
+            "answer": 11732,
+            "feedback": "That is the loss of the warm water."
+          },
+          {
+            "answer": 10056,
+            "feedback": "That is the gain of the cold water."
+          },
+          {
+            "answer": 0,
+            "feedback": "Work out both parts. They are not equal."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Loss: 100 × 4.19 × 28. Gain: 200 × 4.19 × 12.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The warm part lost 11,732 joules, and the cold part gained 10,056. The gap is 1,676 joules, or 14% of the loss.",
+        "difficulty": 2.4,
+        "unit": "J",
+        "tolerance": 10
+      }
+    },
+    {
+      "id": "try-improve",
+      "type": "check",
+      "title": "Now change the plan",
+      "item": {
+        "id": "improve-plan",
+        "type": "choice",
+        "skills": ["science.energy.warm-and-cold"],
+        "prompt": "In this group, 14% of the energy is missing in all three tries. They used a wide glass bowl without a lid. How should they go on?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Do ten more tries in the same way.",
+            "feedback": "All tries miss about the same. More of them do not close the leak."
+          },
+          {
+            "id": "b",
+            "text": "Change the system: a foam cup with a lid. Then test again."
+          },
+          {
+            "id": "c",
+            "text": "Change the law: 14% of the energy is always used up.",
+            "feedback": "Energy is never used up. Look for where it went."
+          },
+          {
+            "id": "d",
+            "text": "Choose the try with the smallest gap and forget the others.",
+            "feedback": "Then the numbers only show what you wanted to see."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "The gap is the same each time. Is it chance, or does it have a cause?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A gap that is always there has a cause. An open glass bowl takes energy and lets it leak out.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Write a plan of your own for this question: does a metal spoon in a cup of warm water lower the end temperature more than a wooden one? Use the six lines.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What must be equal about the two spoons?", "What do you compare in the end?"],
+      "answer": "One plan: **Change**: the spoon. **Same**: 150 g of water at 50 °C, the same foam cup and lid, spoons of the same mass and at room temperature. **Measure**: the temperature before, and after 1 minute of stirring. **System**: the lid stays on, with a hole for the spoon. **Enough data**: three tries for each spoon, and one without a spoon, to see what leaks anyway. Your plan is good if it has all six lines."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Go to the lab. This time, you choose the amounts."
+    }
+  ]
+}

@@ -1,0 +1,670 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "places-and-trips-check",
+  "minutes": 19,
+  "title": "Places and trips",
+  "summary": "Thirteen questions, one map and one graph that you make.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "maps",
+      "title": "Maps",
+      "domains": ["geography.maps.map-familiar"],
+      "floor": 0.15
+    },
+    {
+      "id": "places",
+      "title": "Places",
+      "domains": ["geography.environment.place-weather"],
+      "floor": 0.15
+    },
+    {
+      "id": "trips",
+      "title": "On the move",
+      "domains": ["geography.movement.why-move"],
+      "floor": 0.15
+    }
+  ],
+  "items": [
+    {
+      "id": "b-make-town-map",
+      "type": "task",
+      "skills": ["geography.maps.map-familiar"],
+      "prompt": "Make a map of a small town.",
+      "explanation": "The school is in the middle. The park is above it, and the shop is below it.",
+      "difficulty": -2.1,
+      "points": 2,
+      "goal": "Put the school, the park and the shop on the map. The school is in row 3. The park is right above it, in row 2. The shop is right below it, in row 4. When it is all there, look closely at your map.",
+      "materials": [
+        {
+          "id": "t-town",
+          "name": "Town map",
+          "equipment": "town-map",
+          "values": {
+            "river": 5
+          }
+        },
+        {
+          "id": "t-school",
+          "name": "School",
+          "equipment": "town-school"
+        },
+        {
+          "id": "t-park",
+          "name": "Park",
+          "equipment": "town-park"
+        },
+        {
+          "id": "t-shop",
+          "name": "Shop",
+          "equipment": "town-shop"
+        }
+      ],
+      "stages": [
+        {
+          "id": "map",
+          "title": "Make the map",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "m-school",
+              "instruction": "Put the school on the map.",
+              "action": "place",
+              "target": "t-school",
+              "to": "t-town",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "The school is not on the map."
+            },
+            {
+              "id": "m-row3",
+              "instruction": "Move the school down to row 3.",
+              "action": "set",
+              "target": "t-school",
+              "check": {
+                "type": "equals",
+                "property": "down",
+                "value": 3
+              },
+              "feedback": "Row 3 is the third row from the top."
+            },
+            {
+              "id": "m-park",
+              "instruction": "Put the park on the map.",
+              "action": "place",
+              "target": "t-park",
+              "to": "t-town",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "The park is not on the map."
+            },
+            {
+              "id": "m-row2",
+              "instruction": "Move the park to row 2, right above the school.",
+              "action": "set",
+              "target": "t-park",
+              "check": {
+                "type": "equals",
+                "property": "down",
+                "value": 2
+              },
+              "feedback": "Row 2 is one row above row 3."
+            },
+            {
+              "id": "m-shop",
+              "instruction": "Put the shop on the map.",
+              "action": "place",
+              "target": "t-shop",
+              "to": "t-town",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "The shop is not on the map."
+            },
+            {
+              "id": "m-row4",
+              "instruction": "Move the shop to row 4, right below the school.",
+              "action": "set",
+              "target": "t-shop",
+              "check": {
+                "type": "equals",
+                "property": "down",
+                "value": 4
+              },
+              "feedback": "Row 4 is one row below row 3."
+            },
+            {
+              "id": "m-look",
+              "instruction": "The park is right above the school. The shop is right below the school. Look closely at the map.",
+              "action": "inspect",
+              "target": "t-town",
+              "check": {
+                "type": "equals",
+                "property": "pieces",
+                "value": 3
+              },
+              "feedback": "Above is up on the map. Below is down. All three stand in one line, with the school in the middle.",
+              "given": [
+                {
+                  "target": "t-town",
+                  "check": {
+                    "type": "equals",
+                    "property": "park-from-school",
+                    "value": "north"
+                  },
+                  "feedback": "Above is up on the map. Is the park right above the school?"
+                },
+                {
+                  "target": "t-town",
+                  "check": {
+                    "type": "equals",
+                    "property": "shop-from-school",
+                    "value": "south"
+                  },
+                  "feedback": "Below is down on the map. Is the shop right below the school?"
+                }
+              ],
+              "until": ["t-school", "t-park", "t-shop"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "b-map-steps",
+      "type": "choice",
+      "skills": ["geography.maps.map-familiar"],
+      "prompt": "You make a map of your yard. The tree is between the gate and the house. Where do you draw the tree?",
+      "options": [
+        {
+          "id": "a",
+          "text": "next to the title",
+          "feedback": "Where is the tree in the yard?"
+        },
+        {
+          "id": "b",
+          "text": "between the gate and the house"
+        },
+        {
+          "id": "c",
+          "text": "on the roof",
+          "feedback": "Where is the tree in the yard?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where is the tree in the yard?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "On the map, each thing has the same place as in the yard.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "b-snow-graph",
+      "type": "choice",
+      "skills": ["geography.environment.place-weather"],
+      "prompt": "Look at the graph. When does it snow on the most days?",
+      "image": {
+        "src": "media/snow-days.svg",
+        "alt": "A graph of days with snow in one month. Winter: 9. Spring: 2. Summer: 0. Fall: 4."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "in winter"
+        },
+        {
+          "id": "b",
+          "text": "in fall",
+          "feedback": "That bar shows 4. Is there a taller one?"
+        },
+        {
+          "id": "c",
+          "text": "in summer",
+          "feedback": "That bar shows 0."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Look for the tallest bar.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The bar for winter is the tallest. It goes up to 9.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-snow-graph-use",
+      "type": "choice",
+      "skills": ["geography.environment.place-weather"],
+      "prompt": "Look at the graph. What can you say about life in this town?",
+      "image": {
+        "src": "media/snow-days.svg",
+        "alt": "A graph of days with snow in one month. Winter: 9. Spring: 2. Summer: 0. Fall: 4."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The kids can use a sled in summer.",
+          "feedback": "How many days with snow does summer have?"
+        },
+        {
+          "id": "b",
+          "text": "No one there needs a warm coat.",
+          "feedback": "Look at the bar for winter."
+        },
+        {
+          "id": "c",
+          "text": "People there have to clear a lot of snow in winter."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do people do when it snows a lot?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Winter has the most days with snow. So people have to clear it.",
+      "difficulty": -1.6
+    },
+    {
+      "id": "b-make-graph",
+      "type": "task",
+      "skills": ["geography.environment.place-weather"],
+      "prompt": "Now make a graph.",
+      "explanation": "Each bar is as high as the number of days: 5, 2 and 6.",
+      "difficulty": -2.1,
+      "points": 1,
+      "goal": "Rosa looks out of her window for three weeks. She counts the days with sun. Make her graph. Bar 1 is for week 1: 5 days with sun. Bar 2 is for week 2: 2 days with sun. Bar 3 is for week 3: 6 days with sun.",
+      "materials": [
+        {
+          "id": "t-graph",
+          "name": "Graph “Days with sun”",
+          "equipment": "bar-chart",
+          "values": {
+            "bars": 3,
+            "most": 7,
+            "step": 1
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-bars",
+          "title": "Make the graph",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-week-1",
+              "instruction": "In week 1, there are 5 days with sun. Set bar 1 to that number.",
+              "action": "set",
+              "target": "t-graph",
+              "check": {
+                "type": "equals",
+                "property": "bar-1",
+                "value": 5
+              },
+              "feedback": "Bar 1 is for week 1. It has 5 days with sun.",
+              "stays": true
+            },
+            {
+              "id": "t-week-2",
+              "instruction": "In week 2, there are 2 days with sun. Set bar 2 to that number.",
+              "action": "set",
+              "target": "t-graph",
+              "check": {
+                "type": "equals",
+                "property": "bar-2",
+                "value": 2
+              },
+              "feedback": "Bar 2 is for week 2. It has 2 days with sun.",
+              "stays": true
+            },
+            {
+              "id": "t-week-3",
+              "instruction": "In week 3, there are 6 days with sun. Set bar 3 to that number.",
+              "action": "set",
+              "target": "t-graph",
+              "check": {
+                "type": "equals",
+                "property": "bar-3",
+                "value": 6
+              },
+              "feedback": "Bar 3 is for week 3. It has 6 days with sun.",
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "b-photo-who-made",
+      "type": "match",
+      "skills": ["geography.environment.place-weather"],
+      "prompt": "Look at the photo. Who made it?",
+      "image": {
+        "src": "media/harbor.webp",
+        "alt": "A real old photo. Sail boats and a ship lie in the water next to a long stone wall. Behind the water are low hills.",
+        "source": "photo-harbor"
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "the water and the hills",
+          "right": "nature"
+        },
+        {
+          "id": "p2",
+          "left": "the stone wall and the ships",
+          "right": "people"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What was there before people came?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Water and hills were there first. People built the wall and the ships.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-photo-what-do",
+      "type": "choice",
+      "skills": ["geography.environment.place-weather"],
+      "prompt": "Look at the photo. What does it tell you about life in this town?",
+      "image": {
+        "src": "media/harbor.webp",
+        "alt": "A real old photo. Sail boats and a ship lie in the water next to a long stone wall. Behind the water are low hills.",
+        "source": "photo-harbor"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Most people there live in tents in the sand.",
+          "feedback": "Do you see tents?"
+        },
+        {
+          "id": "b",
+          "text": "People there go out on the water with ships."
+        },
+        {
+          "id": "c",
+          "text": "No one ever comes to this place.",
+          "feedback": "Who sails the ships?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What lies in the water?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There are ships and a long wall where they can stop. So people go out on the water.",
+      "difficulty": -1.6
+    },
+    {
+      "id": "b-palm-roof",
+      "type": "choice",
+      "skills": ["geography.environment.place-weather"],
+      "prompt": "In a hot land, there are many palm trees. The sun is strong. People make roofs of palm leaves. **Why?**",
+      "options": [
+        {
+          "id": "a",
+          "text": "because palm leaves are pretty and green",
+          "feedback": "Is that why they need them?"
+        },
+        {
+          "id": "b",
+          "text": "because palm leaves are near by and keep the sun out"
+        },
+        {
+          "id": "c",
+          "text": "because no palm trees grow there",
+          "feedback": "What grows there?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is there? What is the problem there?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They use what they have, and it helps with the hot sun.",
+      "difficulty": -1.9
+    },
+    {
+      "id": "b-nature-people",
+      "type": "match",
+      "skills": ["geography.environment.place-weather"],
+      "prompt": "Look at a town by a river. Who made it?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "the river and the hill",
+          "right": "nature"
+        },
+        {
+          "id": "p2",
+          "left": "the bridge and the mill",
+          "right": "people"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which ones did someone build?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "No one built the river. People built the bridge to cross it.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-compare-towns",
+      "type": "choice",
+      "skills": ["geography.environment.place-weather"],
+      "prompt": "Sand Town is hot and dry. Lake Town is wet and green. How are the two **not** the same?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lake Town has a lot of water. Sand Town has just a little."
+        },
+        {
+          "id": "b",
+          "text": "People eat in Lake Town. No one eats in Sand Town.",
+          "feedback": "Do all people eat?"
+        },
+        {
+          "id": "c",
+          "text": "Sand Town has homes. Lake Town has none.",
+          "feedback": "Where do the people sleep?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does “dry” tell you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One is wet and one is dry. But people live, eat and sleep in both.",
+      "difficulty": -1.6
+    },
+    {
+      "id": "b-song-way",
+      "type": "order",
+      "skills": ["geography.movement.why-move"],
+      "prompt": "How does a song get to a new land? Put it in order.",
+      "entries": [
+        {
+          "id": "sing",
+          "text": "A family sings a song at home."
+        },
+        {
+          "id": "move",
+          "text": "The family moves to a new land."
+        },
+        {
+          "id": "teach",
+          "text": "They teach the song to new friends."
+        },
+        {
+          "id": "own",
+          "text": "The friends sing it with their own words."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Where is the song at the start?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "People take the song with them. Then others make it their own.",
+      "difficulty": -1.9
+    },
+    {
+      "id": "b-why-idea",
+      "type": "choice",
+      "skills": ["geography.movement.why-move"],
+      "prompt": "A man saw a wheelbarrow in a far land. He went home and made one. Soon all the farms there had one. Why did this idea travel?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It was a secret.",
+          "feedback": "Then who would know it?"
+        },
+        {
+          "id": "b",
+          "text": "It was made of wood.",
+          "feedback": "A stick is made of wood, too."
+        },
+        {
+          "id": "c",
+          "text": "It made the work easy."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does a wheelbarrow do for you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Ideas that help people go from place to place.",
+      "difficulty": -1.6
+    },
+    {
+      "id": "b-way-cows",
+      "type": "choice",
+      "skills": ["geography.movement.why-move"],
+      "prompt": "A farmer sells 20 cows to a farm one hour away by car. There is a good road. How do the cows get there?",
+      "options": [
+        {
+          "id": "a",
+          "text": "by ship",
+          "feedback": "Is there a sea in between?"
+        },
+        {
+          "id": "b",
+          "text": "by truck"
+        },
+        {
+          "id": "c",
+          "text": "by phone",
+          "feedback": "Can a cow go through a phone?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is in between? How heavy are cows?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There is a road, and cows are heavy. A big truck can hold them.",
+      "difficulty": -1.9
+    },
+    {
+      "id": "b-way-people",
+      "type": "choice",
+      "skills": ["geography.movement.why-move"],
+      "prompt": "The Diaz family moves to an island in the sea. There is no bridge. They take their beds and chairs along. How do they go?",
+      "options": [
+        {
+          "id": "a",
+          "text": "by ship"
+        },
+        {
+          "id": "b",
+          "text": "by bus",
+          "feedback": "Can a bus drive across the sea?"
+        },
+        {
+          "id": "c",
+          "text": "on foot",
+          "feedback": "Is there a way to walk?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is on the way? What do they take along?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There is the sea, and there is no bridge. A ship can take the family, the beds and the chairs.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-why-go",
+      "type": "match",
+      "skills": ["geography.movement.why-move"],
+      "prompt": "Why do they go?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Leo goes to a farm far away each fall to pick apples.",
+          "right": "for work"
+        },
+        {
+          "id": "p2",
+          "left": "Sam flies to his grandpa for one week.",
+          "right": "to see family"
+        },
+        {
+          "id": "p3",
+          "left": "A ship brings coats to a cold land.",
+          "right": "to sell goods"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What will they do there?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "People move for work or family. Goods move because someone wants to buy them.",
+      "difficulty": -2.1
+    }
+  ]
+}

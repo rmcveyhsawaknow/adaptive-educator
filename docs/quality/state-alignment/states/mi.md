@@ -1,33 +1,38 @@
 # Michigan
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Michigan. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Michigan. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Michigan Department of Education](https://www.michigan.gov/mde), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today           | With all courses |
-| -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 24 + 52 of 77   | 24 + 52 of 77    |
-| Math           | 3-5    | 64 + 50 of 114  | 64 + 50 of 114   |
-| Math           | 6-8    | 77 + 49 of 126  | 77 + 49 of 126   |
-| Math           | 9-12   | 52 + 107 of 192 | 52 + 107 of 192  |
-| English        | K-2    | 46 + 88 of 224  | 46 + 88 of 224   |
-| English        | 3-5    | 70 + 156 of 262 | 70 + 156 of 262  |
-| English        | 6-8    | 81 + 94 of 273  | 81 + 94 of 273   |
-| English        | 9-12   | 53 + 65 of 228  | 53 + 65 of 228   |
-| Science        | K-2    | 6 + 26 of 35    | 6 + 26 of 35     |
-| Science        | 3-5    | 23 + 23 of 49   | 23 + 23 of 49    |
-| Science        | 6-8    | 30 + 29 of 60   | 30 + 29 of 60    |
-| Science        | 9-12   | 31 + 37 of 71   | 31 + 37 of 71    |
-| Social studies | K-2    | 14 + 39 of 105  | 14 + 39 of 105   |
-| Social studies | 3-5    | 3 + 47 of 139   | 3 + 47 of 139    |
-| Social studies | 6-8    | 0 + 44 of 154   | 0 + 44 of 154    |
-| Social studies | 9-12   | 3 + 38 of 138   | 3 + 38 of 138    |
+| Subject        | Grades             | Today                                  | With all courses                       |
+| -------------- | ------------------ | -------------------------------------- | -------------------------------------- |
+| Math           | K-2                | 59 + 9 of 77, and 9 with a helper      | 59 + 9 of 77, and 9 with a helper      |
+| Math           | 3-5                | 114 + 0 of 114                         | 114 + 0 of 114                         |
+| Math           | 6-8                | 126 + 0 of 126                         | 126 + 0 of 126                         |
+| Math           | 9-12               | 189 + 0 of 192, and 3 with a helper    | 189 + 0 of 192, and 3 with a helper    |
+| English        | K-2                | 100 + 6 of 224, and 39 with a helper   | 100 + 6 of 224, and 39 with a helper   |
+| English        | 3-5                | 158 + 0 of 262, and 104 with a helper  | 158 + 0 of 262, and 104 with a helper  |
+| English        | 6-8                | 141 + 11 of 273, and 102 with a helper | 141 + 11 of 273, and 102 with a helper |
+| English        | 9-12               | 116 + 0 of 228, and 110 with a helper  | 116 + 0 of 228, and 110 with a helper  |
+| English        | More than one band | 0 + 0 of 1                             | 0 + 0 of 1                             |
+| Science        | K-2                | 23 + 4 of 35, and 7 with a helper      | 23 + 4 of 35, and 7 with a helper      |
+| Science        | 3-5                | 44 + 4 of 49, and 1 with a helper      | 44 + 4 of 49, and 1 with a helper      |
+| Science        | 6-8                | 59 + 1 of 60                           | 59 + 1 of 60                           |
+| Science        | 9-12               | 62 + 0 of 71, and 9 with a helper      | 62 + 0 of 71, and 9 with a helper      |
+| Social studies | K-2                | 27 + 52 of 106, and 3 with a helper    | 27 + 52 of 106, and 3 with a helper    |
+| Social studies | 3-5                | 9 + 72 of 139                          | 9 + 72 of 139                          |
+| Social studies | 6-8                | 5 + 83 of 154                          | 5 + 83 of 154                          |
+| Social studies | 9-12               | 6 + 64 of 143, and 3 with a helper     | 6 + 64 of 143, and 3 with a helper     |
+| Computing      | K-2                | 12 + 0 of 18, and 6 with a helper      | 12 + 0 of 18, and 6 with a helper      |
+| Computing      | 3-5                | 9 + 12 of 21                           | 9 + 12 of 21                           |
+| Computing      | 6-8                | 10 + 9 of 23                           | 10 + 9 of 23                           |
+| Computing      | 9-12               | 9 + 33 of 58                           | 9 + 33 of 58                           |
 
-Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Michigan itself.
+Not compared: Arts, Personal finance and Career and technical education. No course was compared with a test of Michigan itself.
 
 ## Standards
 
@@ -40,6 +45,7 @@ Not compared: Arts, Computing and Career and technical education. No course was 
 | Arts                           | [Standards, Benchmarks, and Grade Level Content Expectations for Visual Arts, Music, Dance, and Theatre](https://www.michigan.gov/mde/services/academic-standards). Kindergarten to grade 12. Adopted in 2011. A code looks like this: ART.M.I.K.1 | 2026-12-28 |
 | Computing                      | [Michigan K-12 Standards: Computer Science](https://www.michigan.gov/mde/services/academic-standards/michigan-k-12-computer-science-standards). Kindergarten to grade 12. The same as: csta. Adopted in 2019. A code looks like this: 1A-CS-01     | 2026-12-28 |
 | Computing                      | [Michigan Integrated Technology Competencies for Students (MITECS)](https://www.michigan.gov/mde/services/academic-standards). Based on: ISTE Standards for Students (2016). The state made changes.                                               | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                     | 2026-12-31 |
 | Career and technical education | [Michigan's High School Career and Technical Education Standards and Expectations](https://www.michigan.gov/mde/services/academic-standards).                                                                                                      | 2026-12-28 |
 
 ## Tests

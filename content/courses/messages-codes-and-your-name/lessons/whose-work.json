@@ -1,0 +1,327 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "whose-work",
+  "title": "Whose work?",
+  "summary": "Know the main laws on the work of others, and apply fair use.",
+  "skills": ["computing.design.rights-and-licenses"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 18,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-policy",
+        "type": "choice",
+        "skills": ["computing.design.against-bullying"],
+        "prompt": "What can follow if you break the acceptable use policy of a school?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing, it is only advice.",
+            "feedback": "You signed rules, not advice."
+          },
+          {
+            "id": "b",
+            "text": "You can lose the use of the network."
+          },
+          {
+            "id": "c",
+            "text": "The school has to buy you a computer of your own.",
+            "feedback": "That is not how it works."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What did the policy of the large city say?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The policy names what follows, and that is one part of it.",
+        "difficulty": 1,
+        "sources": ["chicago-policy"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One photo, two mistakes",
+      "body": "For the tree map, Ruben takes a fine photo from a photographer’s page. He writes his own name under it. How many mistakes is that?"
+    },
+    {
+      "id": "copyright",
+      "type": "text",
+      "title": "Copyright",
+      "body": "**Copyright** gives the makers of works some rights: to copy them, share them, show them and change them. It covers texts, photos, songs, films and programs, also yours. Taking a work without the right is *infringement*. That is against the law, and a court can make a person pay.",
+      "sources": ["law-rights", "law-damages"]
+    },
+    {
+      "id": "plagiarism",
+      "type": "text",
+      "title": "Plagiarism",
+      "body": "**Plagiarism** is something else: to act as if the work or the words of others were your own. It is about honesty. At school it can mean no grade. Even a book that is free for all to use can be plagiarized, if you do not name it. And you can break copyright although you name the maker. Ruben did both.",
+      "sources": ["csu-plagiarism"]
+    },
+    {
+      "id": "fair",
+      "type": "image",
+      "title": "Four questions",
+      "image": {
+        "src": "media/fair-four.svg",
+        "alt": "Table. What for? To teach or comment. What kind? Facts. How much? A small part. Does it harm sales? No one buys less."
+      },
+      "body": "You may use some works *without* asking. That is **fair use**. A court looks at four questions, all together. No single answer decides, and “it is for school” alone is not enough.",
+      "sources": ["law-fair-use"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Tess writes a review of a new tree book. She quotes two sentences and shows one small picture. Is that fair use?",
+      "work": [
+        "What for? A review: that speaks for it.",
+        "What kind? A book with facts: for it.",
+        "How much? Two sentences and one picture of 200: for it.",
+        "Harm? A review does not replace the book: for it."
+      ],
+      "answer": "Most likely yes. She still names the author, or it would be plagiarism. If she scanned all 200 pages for the class, all would look different."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "try-what",
+        "type": "match",
+        "skills": ["computing.design.rights-and-licenses"],
+        "prompt": "What is it?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "plagiarism",
+            "right": "You hand in your sister’s old essay as yours, and she agreed."
+          },
+          {
+            "id": "p2",
+            "left": "infringement",
+            "right": "You put a new film online for all, and name the studio."
+          },
+          {
+            "id": "p3",
+            "left": "fair use",
+            "right": "You quote two lines of a song in a review, and name the singer."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is it about honesty, about rights, or is it allowed?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The first is not honest, the second takes a right, and the third is a small part with credit.",
+        "difficulty": 1,
+        "sources": ["csu-plagiarism", "law-fair-use"]
+      },
+      "others": [
+        {
+          "id": "try-credit",
+          "type": "choice",
+          "skills": ["computing.design.rights-and-licenses"],
+          "prompt": "You use words from a web page in your report. What must you always do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Say where they are from."
+            },
+            {
+              "id": "b",
+              "text": "Change two words.",
+              "feedback": "They are still not your words."
+            },
+            {
+              "id": "c",
+              "text": "Ask the web page for a payment.",
+              "feedback": "They would not pay you."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How do you avoid plagiarism?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Without credit, you act as if the words were yours.",
+          "difficulty": 0.5,
+          "sources": ["csu-plagiarism"]
+        },
+        {
+          "id": "try-fair",
+          "type": "choice",
+          "skills": ["computing.design.rights-and-licenses"],
+          "prompt": "A class sells T-shirts with a cartoon figure from a new film, for a trip. They name the studio. Is that fair use?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, it is for school.",
+              "feedback": "That alone does not decide."
+            },
+            {
+              "id": "b",
+              "text": "Yes, since they give credit to the studio on each shirt.",
+              "feedback": "Credit answers plagiarism, not copyright."
+            },
+            {
+              "id": "c",
+              "text": "Most likely not."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Go through the four questions.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "They use the whole figure, they sell it, and the studio sells shirts, too.",
+          "difficulty": 1.5,
+          "sources": ["law-fair-use"]
+        }
+      ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "Which mistake is left?",
+      "item": {
+        "id": "two-mistakes",
+        "type": "choice",
+        "skills": ["computing.design.rights-and-licenses"],
+        "prompt": "Ruben now writes the photographer’s name under the photo, but has not asked. Which mistake is left?",
+        "options": [
+          {
+            "id": "a",
+            "text": "plagiarism",
+            "feedback": "He no longer acts as if it were his."
+          },
+          {
+            "id": "b",
+            "text": "infringement"
+          },
+          {
+            "id": "c",
+            "text": "none, since credit makes up for all of it",
+            "feedback": "Credit does not give him the right to publish it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does a name under a photo repair, and what not?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Credit ends the plagiarism. For the right to publish, he has to ask, or take a photo with a free license.",
+        "difficulty": 1,
+        "sources": ["csu-plagiarism", "law-rights"]
+      }
+    },
+    {
+      "id": "what-follows",
+      "type": "check",
+      "title": "What can follow?",
+      "item": {
+        "id": "match-follows",
+        "type": "match",
+        "skills": ["computing.design.rights-and-licenses"],
+        "prompt": "What can follow?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "no grade for the essay, and a talk with the teacher",
+            "right": "Kai copies an essay from the web, and hands it in as his own."
+          },
+          {
+            "id": "p2",
+            "left": "a court can make them pay",
+            "right": "A shop prints the photo of an artist on 500 bags without asking."
+          },
+          {
+            "id": "p3",
+            "left": "nothing bad: this is allowed",
+            "right": "Ines quotes one sentence in a review, and names the book."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is it about honesty, about rights, or about neither?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Plagiarism is judged by the school, and infringement by a court. A short quote with credit is fine.",
+        "difficulty": 1,
+        "sources": ["csu-plagiarism", "law-damages", "law-fair-use"]
+      }
+    },
+    {
+      "id": "weigh-it",
+      "type": "check",
+      "title": "Weigh a case",
+      "item": {
+        "id": "four-answers",
+        "type": "match",
+        "skills": ["computing.design.rights-and-licenses"],
+        "prompt": "The club wants to put a whole new song under its film about the trees, and sell the film. Weigh it by the four questions.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "What is it for?",
+            "right": "to sell a film: this speaks against fair use"
+          },
+          {
+            "id": "p2",
+            "left": "What kind of work?",
+            "right": "a song, which is art and not a list of facts: against it"
+          },
+          {
+            "id": "p3",
+            "left": "How much of it?",
+            "right": "all of it: against it"
+          },
+          {
+            "id": "p4",
+            "left": "What does it do to sales?",
+            "right": "people could listen here and not buy it: against it"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Read each answer. Which question does it belong to?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "All four answers speak against it. So they ask the singer, or take music with a free license. With ten seconds in a talk *about* the song, the answers would look different.",
+        "difficulty": 1,
+        "sources": ["law-fair-use"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Why protect works?",
+      "problem": "Why do we protect works at all? Would there be more songs without copyright, or fewer?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["How do singers live?", "How do new songs use old ones?"],
+      "answer": "“Fewer, I think, because makers could not live from it. But if nothing could be reused, there would be fewer, too. So there are limits, such as fair use.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, some makers give their work away on purpose."
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "$schema": "../../../../src/schema/json/lab.schema.json",
   "id": "move-a-figure-with-a-matrix",
-  "minutes": 24,
+  "minutes": 26,
   "title": "Move a figure with a matrix",
   "summary": "Turn a sign, plan a boat trip, multiply on the complex plane, and check sizes.",
   "place": {
@@ -10,7 +10,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["math.numbers.matrices", "math.numbers.vectors", "math.numbers.complex-numbers"],
   "difficulty": 2.6,
-  "goal": "You work on a small sailing game. Do parts 1 to 5 in order. The numbers on the graphs go across first, and then up.\n\n1. On the graph “Sail”, corner A is at (4, 2), corner B at (1, 4) and corner C at (0, 0). The game multiplies each corner by a matrix. Its first row is 0, −2, and its second row is 2, 0. Move A and B to their new places. C stays at (0, 0). Then look closely at the graph.\n2. The old triangle has an area of 7 squares. Show the new area on the number line.\n3. On the graph “Boat”, each square is 1 mile. The boat starts at (0, 0). The motor moves it 5 miles east and 2 miles south each hour. The current moves it 3 miles west and 4 miles south each hour. The motor runs for 2 hours, but the current pushes only for 1 hour. Put the point where the boat is then.\n4. On the graph “Complex plane”, show the product (1 + 3i)(2 + i).\n5. Matrix A has size 2 × 3, B has 3 × 3, and C has 2 × 2. Bring four cards to the lighthouse “Can be done” or to the reef “Cannot be done”.",
+  "goal": "You work on a small sailing game. Do parts 1 to 5 in order. The numbers on the graphs go across first, and then up.\n\n1. On the graph “Sail”, corner A is at (4, 2), corner B at (1, 4) and corner C at (0, 0). The game multiplies each corner by a matrix. Its first row is 0, −2, and its second row is 2, 0. Move A and B to their new places. C stays at (0, 0). Then look closely at the graph.\n2. The old triangle has an area of 7 squares. Show the new area on the number line.\n3. On the graph “Boat”, each square is 1 mile. The boat starts at (0, 0). The motor moves it 5 miles east and 2 miles south each hour. The current moves it 3 miles west and 4 miles south each hour. The motor runs for 2 hours, but the current pushes only for 1 hour. Put the point where the boat is then.\n4. On the graph “Complex plane”, first show the number with the length 10 and the angle 143.13°. The cosine of this angle is −0.8, and its sine is 0.6. Press Check for both parts. Then move the point to the product (1 + 3i)(2 + i).\n5. Matrix A has size 2 × 3, B has 3 × 3, and C has 2 × 2. Bring four cards to the lighthouse “Can be done” or to the reef “Cannot be done”.",
   "materials": [
     {
       "id": "sail",
@@ -252,6 +252,39 @@
           },
           "hint": "Double the motor vector. Then add the current.",
           "feedback": "Both go south: 2 × 2, and then 4 more. South is negative."
+        }
+      ]
+    },
+    {
+      "id": "polar-stage",
+      "title": "Length and angle",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "polar-real",
+          "instruction": "z has the length 10 and the angle 143.13°. Its cosine is −0.8, and its sine is 0.6. Set the real part of z: go across.",
+          "action": "set",
+          "target": "complex",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": -8
+          },
+          "hint": "10 times the cosine.",
+          "feedback": "Not there yet. Work out the length times the cosine, and the length times the sine."
+        },
+        {
+          "id": "polar-imaginary",
+          "instruction": "Set the imaginary part of z: go up or down.",
+          "action": "set",
+          "target": "complex",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": 6
+          },
+          "hint": "10 times the sine.",
+          "feedback": "Not there yet. Work out the length times the cosine, and the length times the sine."
         }
       ]
     },

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { endOf } from '../../src/env/equipment/graph'
 import { buildGraph } from '../../src/env/equipment/graph-models'
 import { createWorld } from '../../src/env/rooms/study-nook.world'
 
@@ -116,6 +117,67 @@ describe('the graph board', () => {
     expect(range({ curve: 2, 'factor-step': 0.05 }, 'factor')).toMatchObject({ min: 0.05, max: 4 })
   })
 
+  it('draws a ray from A through B, and says which way it goes', () => {
+    const world = graph({ points: 2, join: 3 })
+    const ray = (x2: number, y2: number) => {
+      set(world, { x1: 1, y1: 1, x2, y2 })
+      return world.noteOf('graph')
+    }
+    expect(ray(1, 4)).toBe('the ray from A through B goes straight up, on to the edge of the grid')
+    expect(ray(1, -4)).toContain('straight down')
+    expect(ray(4, 1)).toContain('level to the right')
+    expect(ray(-4, 1)).toContain('level to the left')
+    expect(ray(3, 5)).toContain('up and to the right')
+    expect(read(world, 'join-slope', 'join-start')).toEqual([2, -1])
+    expect(ray(-1, -1)).toContain('down and to the left')
+    expect(ray(1, 1)).toBe('both points are in the same place')
+    expect(world.value('graph', 'length')).toBeUndefined()
+    expect(world.thing('graph').about).toContain('A ray starts at point A and goes on through point B.')
+  })
+
+  it('ends a ray at the edge of the grid', () => {
+    const values = { 'x-from': 0, 'x-to': 12, 'y-from': 0, 'y-to': 10 }
+    const end = (from: [number, number], to: [number, number]) => endOf([from, to], values)
+    expect(end([4, 2], [4, 5])).toEqual([4, 10])
+    expect(end([4, 2], [2, 2])).toEqual([0, 2])
+    expect(end([1, 1], [2, 2])).toEqual([10, 10])
+    expect(end([5, 5], [7, 4])).toEqual([12, 1.5])
+    expect(end([0, 10], [0, 10])).toEqual([0, 10])
+    expect(end([3, 6], [3, 10])).toEqual([3, 10])
+  })
+
+  it('joins A to B and C to D in ways of their own', () => {
+    const world = graph({ points: 4, join: 4, 'join-2': 3 })
+    set(world, { x1: 1, y1: 7, x2: 5, y2: 7, x3: 9, y3: 2, x4: 9, y4: 8 })
+    expect(read(world, 'join-slope', 'length', 'join-slope-2', 'length-2')).toEqual([
+      0,
+      4,
+      'none',
+      undefined,
+    ])
+    expect(world.noteOf('graph')).toBe(
+      'the segment from A to B is level, the ray from C through D goes straight up, on to the edge of the grid',
+    )
+    set(world, { x2: 1, y2: 7, x4: 9, y4: 2 })
+    expect(world.noteOf('graph')).toBe(
+      'both points are in the same place, points C and D are in the same place',
+    )
+    // The second pair alone, as a line
+    const alone = graph({
+      points: 4,
+      'join-2': 1,
+      'start-x3': 0,
+      'start-y3': 0,
+      'start-x4': 2,
+      'start-y4': 4,
+    })
+    expect(read(alone, 'join-slope', 'join-slope-2')).toEqual([undefined, 2])
+    expect(alone.noteOf('graph')).toBe('a line through points C and D goes up to the right')
+    // Without the points for it there is nothing to join.
+    expect(graph({ points: 3, join: 1, 'join-2': 3 }).thing('graph').about).not.toContain('ray')
+    expect(graph({ points: 4, join: 2, 'join-2': 3 }).thing('graph').about).not.toContain('ray')
+  })
+
   it('starts the points in different places', () => {
     for (const [from, to] of [
       [2000, 2020],
@@ -133,6 +195,7 @@ describe('the graph board', () => {
       { lines: 2, 'y-from': 20, 'y-to': 40, 'slope-step': 3 },
       { curve: 3, 'y-from': -8, 'y-to': -2 },
       { points: 9, join: 2, 'x-to': -20 },
+      { points: 4, join: 3, 'join-2': 4 },
       { curve: 2, tangent: 1, 'x-from': 1900, 'x-to': 2000, 'dot-1-x': 1950, 'dot-1-y': 2 },
     ]
     for (const values of boards) {

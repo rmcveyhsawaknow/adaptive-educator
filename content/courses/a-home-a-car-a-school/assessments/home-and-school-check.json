@@ -1,0 +1,422 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "home-and-school-check",
+  "minutes": 25,
+  "title": "Show what you know: a home",
+  "summary": "Fourteen questions about renting, buying and mortgages.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "t-lease",
+      "type": "match",
+      "skills": ["social-studies.economics.rent-or-buy-a-home"],
+      "prompt": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "security deposit",
+          "right": "money kept in case of damage"
+        },
+        {
+          "id": "b",
+          "left": "lease term",
+          "right": "how long the contract runs"
+        },
+        {
+          "id": "c",
+          "left": "grace period",
+          "right": "days without a late fee"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Money, months or days?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Read all three in the lease before you sign.",
+      "difficulty": 2.1,
+      "sources": ["deposit", "lease", "grace"]
+    },
+    {
+      "id": "t-young",
+      "type": "choice",
+      "skills": ["social-studies.economics.rent-or-buy-a-home"],
+      "prompt": "Which is a *personal* reason to rent, and not one about money?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She likes to live in new cities."
+        },
+        {
+          "id": "b",
+          "text": "The deposit is much smaller than a down payment.",
+          "feedback": "This is about money."
+        },
+        {
+          "id": "c",
+          "text": "The landlord pays for the new boiler.",
+          "feedback": "This is about money."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which reason stays if both cost the same?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Homes are about more than dollars: freedom, quiet, friends and space count, too.",
+      "difficulty": 2.1
+    },
+    {
+      "id": "t-break",
+      "type": "numeric",
+      "skills": ["social-studies.economics.rent-or-buy-a-home"],
+      "prompt": "Fees for buying and selling: \\$18,000. Owners are \\$2,400 a year better off. After how many years do both cost the same?",
+      "answer": 7.5,
+      "mistakes": [
+        {
+          "answer": 15600,
+          "feedback": "Divide the fees by the yearly gain."
+        },
+        {
+          "answer": 8,
+          "feedback": "Leave the half year in."
+        }
+      ],
+      "hints": [
+        {
+          "text": "How often does the yearly gain fit into the fees?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "18,000 ÷ 2,400 = 7.5.",
+      "difficulty": 2.6,
+      "unit": "years"
+    },
+    {
+      "id": "t-collateral",
+      "type": "choice",
+      "skills": ["social-studies.economics.rent-or-buy-a-home"],
+      "prompt": "What does the lender hold as security for a mortgage?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the savings account of the buyer",
+          "feedback": "This stays with the buyer."
+        },
+        {
+          "id": "b",
+          "text": "the wages of the next thirty years",
+          "feedback": "It has to go another way for those."
+        },
+        {
+          "id": "c",
+          "text": "the home"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What can it take and sell?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If the loan is not paid, the lender can take the home. This is a foreclosure.",
+      "difficulty": 2.1,
+      "sources": ["mortgage", "foreclosure"]
+    },
+    {
+      "id": "t-arm",
+      "type": "choice",
+      "skills": ["social-studies.economics.rent-or-buy-a-home"],
+      "prompt": "An ARM starts at 4.5%, a fixed loan at 6%. Who takes the risk that rates go up?",
+      "options": [
+        {
+          "id": "a",
+          "text": "with the ARM, the borrower"
+        },
+        {
+          "id": "b",
+          "text": "with both loans, the lender",
+          "feedback": "With an ARM, the payment rises."
+        },
+        {
+          "id": "c",
+          "text": "with the fixed loan, the borrower",
+          "feedback": "There, the payment stays."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Whose payment changes?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The lower first rate is the pay for taking this risk.",
+      "difficulty": 2.6,
+      "sources": ["own-home"]
+    },
+    {
+      "id": "t-payment",
+      "type": "numeric",
+      "skills": ["social-studies.economics.rent-or-buy-a-home"],
+      "prompt": "At 6%, a 15-year loan costs \\$8.44 a month for each \\$1,000, a 30-year loan \\$6.00. How many dollars more a month does the 15-year loan cost for \\$150,000?",
+      "answer": 366,
+      "mistakes": [
+        {
+          "answer": 1266,
+          "feedback": "This is the payment for 15 years."
+        },
+        {
+          "answer": 900,
+          "feedback": "This is the payment for 30 years."
+        },
+        {
+          "answer": 2.44,
+          "feedback": "This is for each \\$1,000."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What is the difference for each \\$1,000? How many thousands are there?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "8.44 − 6.00 = 2.44, and 2.44 × 150 = 366. But the loan ends 15 years sooner.",
+      "difficulty": 2.6,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-down",
+      "type": "numeric",
+      "skills": ["social-studies.economics.rent-or-buy-a-home"],
+      "prompt": "A home costs \\$275,000. A loan costs \\$6.65 a month for each \\$1,000. What is the payment with 20% down, in dollars?",
+      "answer": 1463,
+      "mistakes": [
+        {
+          "answer": 1645.88,
+          "feedback": "This is with 10% down."
+        },
+        {
+          "answer": 1828.75,
+          "feedback": "Take off the down payment first."
+        }
+      ],
+      "hints": [
+        {
+          "text": "The loan is 80% of the price.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.8 × 275,000 = 220,000, and 220 × 6.65 = 1,463.",
+      "difficulty": 3.1,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-lender",
+      "type": "choice",
+      "skills": ["social-studies.economics.rent-or-buy-a-home"],
+      "prompt": "Why does a buyer with 20% down mostly get a better offer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The buyer must have a higher income by law.",
+          "feedback": "There is no such law."
+        },
+        {
+          "id": "b",
+          "text": "The home is worth more than the loan."
+        },
+        {
+          "id": "c",
+          "text": "The lender then owns a fifth of the home.",
+          "feedback": "The buyer owns this fifth."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What if the lender has to sell?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The first slice is a cushion for the lender, and a reason for the buyer to keep paying.",
+      "difficulty": 3.1,
+      "sources": ["own-home"]
+    },
+    {
+      "id": "t-rent-total",
+      "type": "numeric",
+      "skills": ["social-studies.economics.rent-or-buy-a-home"],
+      "prompt": "In 4 years, renting costs \\$62,000. Buying costs \\$35,000 at the start and \\$84,000 in payments, and brings \\$61,000 back at the sale. How many dollars is buying cheaper?",
+      "answer": 4000,
+      "mistakes": [
+        {
+          "answer": 58000,
+          "feedback": "This is what buying costs."
+        },
+        {
+          "answer": 57000,
+          "feedback": "The buyer gets money back at the sale."
+        }
+      ],
+      "hints": [
+        {
+          "text": "First add all that the buyer pays. What comes back?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "119,000 − 61,000 = 58,000. 62,000 − 58,000 = 4,000.",
+      "difficulty": 2.6,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-lease-more",
+      "type": "match",
+      "skills": ["social-studies.economics.rent-or-buy-a-home"],
+      "prompt": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "sublet",
+          "right": "a renter rents the home on to somebody else"
+        },
+        {
+          "id": "b",
+          "left": "eviction",
+          "right": "a court makes a renter leave"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which one does the renter choose?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Read in the lease if you may sublet. An eviction is costly for both sides, so ask for help early.",
+      "difficulty": 2.1,
+      "sources": ["eviction"]
+    },
+    {
+      "id": "t-rate",
+      "type": "numeric",
+      "skills": ["social-studies.economics.rent-or-buy-a-home"],
+      "prompt": "A 30-year loan costs \\$6.00 a month for each \\$1,000 at 6%, and \\$7.34 at 8%. How many dollars more a month does a loan of \\$150,000 cost at the higher rate?",
+      "answer": 201,
+      "mistakes": [
+        {
+          "answer": 1101,
+          "feedback": "This is the whole payment at 8%."
+        },
+        {
+          "answer": 1.34,
+          "feedback": "This is for one thousand."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What is the difference for one thousand?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "7.34 − 6.00 = 1.34, and 1.34 × 150 = 201. Over a year this is \\$2,412. So compare rates before you sign.",
+      "difficulty": 3.1,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-slice",
+      "type": "match",
+      "skills": ["social-studies.economics.rent-or-buy-a-home"],
+      "prompt": "Match each purchase with what is usual.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "a home, with a mortgage",
+          "right": "down payment of up to 20%"
+        },
+        {
+          "id": "b",
+          "left": "a car, with a loan",
+          "right": "down payment, or your old car as a part"
+        },
+        {
+          "id": "c",
+          "left": "shoes, with a credit card",
+          "right": "no down payment"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which loans pay for one large thing?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Homes, cars, boats and machines often need a first slice from your own money. A card does not, but it costs more.",
+      "difficulty": 2.1,
+      "sources": ["own-home"]
+    },
+    {
+      "id": "t-ten-twenty",
+      "type": "numeric",
+      "skills": ["social-studies.economics.rent-or-buy-a-home"],
+      "prompt": "A home costs \\$300,000. A loan costs \\$6.00 a month for each \\$1,000. With 10% down, mortgage insurance adds \\$135 a month. How many dollars less a month does the buyer pay with 20% down?",
+      "answer": 315,
+      "mistakes": [
+        {
+          "answer": 180,
+          "feedback": "The insurance falls away, too."
+        },
+        {
+          "answer": 135,
+          "feedback": "The loan is smaller as well."
+        }
+      ],
+      "hints": [
+        {
+          "text": "How large is the loan in each case? What falls away?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "270 × 6 = 1,620, plus 135 is 1,755. 240 × 6 = 1,440. The gap is 315.",
+      "difficulty": 2.6,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-own-money",
+      "type": "choice",
+      "skills": ["social-studies.economics.rent-or-buy-a-home"],
+      "prompt": "Why is a buyer’s *own* \\$40,000 in the home a comfort for the lender?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Someone who can lose \\$40,000 will try hard to pay."
+        },
+        {
+          "id": "b",
+          "text": "The lender gets the \\$40,000 if prices rise.",
+          "feedback": "The gain belongs to the owner."
+        },
+        {
+          "id": "c",
+          "text": "The buyer then pays no interest at all.",
+          "feedback": "Interest is due on the loan."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What would the buyer lose by walking away?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The first slice is a cushion if the home has to be sold. It also gives the buyer a strong reason to keep paying.",
+      "difficulty": 2.6
+    }
+  ]
+}

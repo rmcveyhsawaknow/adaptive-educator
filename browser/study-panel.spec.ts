@@ -167,3 +167,47 @@ test('a task of an assessment shows the model without the panel, which could giv
   await expect(page.getByRole('button', { name: 'Set the view to cut open' })).toBeVisible()
   await expect(panelOf(page)).toHaveCount(0)
 })
+
+for (const flat of [true, false])
+  test(`a task never says the time of a clock that the learner has to read, ${flat ? '2D' : '3D'}`, async ({
+    page,
+  }) => {
+    if (flat) await disableWebGL(page)
+    await page.route('**/content/courses/how-long-what-time/assessments/time-*.json', async (route) => {
+      const response = await route.fetch()
+      const check = (await response.json()) as { items: { type: string; materials?: object[] }[] }
+      const items = check.items
+        .filter(({ type }) => type === 'task')
+        .map((task) => ({
+          ...task,
+          goal: 'Stop the clock at the right time.',
+          materials: task.materials!.map((material) => ({ ...material, stepNames: false })),
+        }))
+      await route.fulfill({ response, json: { ...check, items } })
+    })
+    await page.goto(`${DEV_URL}/#course=how-long-what-time&assessment=time-and-money-check`)
+    await page.getByRole('button', { name: 'Start', exact: true }).click()
+    const step = page.getByRole('slider', { name: 'step' })
+    await step.focus()
+    for (let i = 0; i < 6; i++) await step.press('ArrowRight')
+    await expect(page.getByText(/The long hand is half way around again/).first()).toBeVisible()
+    if (!flat) await expect(page.locator('.study-steps span')).toHaveText('Step 6')
+    await expect(page.locator('body')).not.toContainText(/half past|o'clock|4:30/i)
+  })
+
+test('the panel of a lab leaves out the names of the steps when the lab asks for that', async ({
+  page,
+}) => {
+  await disableWebGL(page)
+  await page.route('**/content/courses/how-long-what-time/labs/inside-the-clock.json', async (route) => {
+    const response = await route.fetch()
+    const lab = (await response.json()) as { materials: object[] }
+    const materials = lab.materials.map((material) => ({ ...material, stepNames: false }))
+    await route.fulfill({ response, json: { ...lab, materials } })
+  })
+  await page.goto(`${DEV_URL}/#course=how-long-what-time&lab=inside-the-clock`)
+  const panel = page.getByRole('region', { name: 'About the wind-up clock' })
+  for (let step = 1; step <= 4; step++) await panel.getByRole('button', { name: 'Next step' }).click()
+  await expect(panel.getByRole('heading', { name: 'Step 4 of 7', exact: true })).toBeVisible()
+  await expect(panel).not.toContainText('Half past three')
+})

@@ -1,0 +1,192 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "hold-a-real-talk",
+  "title": "Hold a real talk",
+  "summary": "You talk with others, once with jobs in a group and once with your helper as the leader.",
+  "skills": ["ela.speaking.build-on-others"],
+  "modalities": ["read", "hands-on"],
+  "minutes": 32,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Now for real",
+      "body": "You have chosen what others could say. Now it is your turn to speak."
+    },
+    {
+      "id": "plan",
+      "type": "text",
+      "title": "Your question",
+      "body": "Choose one:\n\n- Should children choose what is for dinner once a week?\n\n- Is it better to have a cat or a dog?\n\n- Should there be homework on Fridays?\n\nBefore you talk, find **two facts**. Read about it, or count something at home. Write them down."
+    },
+    {
+      "id": "jobs",
+      "type": "text",
+      "title": "Who does what?",
+      "body": "A group works better when some people have a **job**:\n\n- The **leader** says the question, and asks those who have not spoken yet.\n\n- The **timekeeper** watches the clock and says when one minute is left.\n\n- The **note taker** writes down the ideas in a few words.\n\nAll of them also talk. In some talks, a teacher or another grown-up leads. Then everyone listens to the question, waits for a turn, and speaks so that all can hear."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How can you get ready for “a cat or a dog,” and what can you say?",
+      "work": [
+        "Read: how often must each one go out?",
+        "Write down two facts: “A dog has to go out several times a day. A cat can use a box at home.”",
+        "Think: “I am for a cat, since nobody is home at noon.”",
+        "Write a question: “Who would feed it when we are away?”",
+        "In the talk, link: “Omar says that a dog needs walks. That is why I am for a cat.”",
+        "At the end: “Omar likes dogs, since they play. Mia is afraid of them. I still think a cat fits us best, since nobody is home at noon.”"
+      ],
+      "answer": "Two facts, a question, a link to someone else, and an end that names everyone’s idea."
+    },
+    {
+      "id": "try-plan",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "talk-plan",
+        "type": "order",
+        "skills": ["ela.speaking.build-on-others"],
+        "prompt": "Your group meets tomorrow to talk about a question. Put the steps in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "At home, the day before: read about the question and take notes."
+          },
+          {
+            "id": "b",
+            "text": "When the group sits down: agree on the rules for the talk."
+          },
+          {
+            "id": "c",
+            "text": "Then talk by these rules: listen, ask and answer."
+          },
+          {
+            "id": "d",
+            "text": "Before you all get up: say what you agreed on."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which step can you do before you see the others?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You prepare at home. The rules come before the talk, so that everyone can follow them. At the end, you look back.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "plan-rule",
+          "type": "choice",
+          "skills": ["ela.speaking.build-on-others"],
+          "prompt": "Which rule helps two people to talk?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Speak as loudly as you can.",
+              "feedback": "Would you like to listen to that?"
+            },
+            {
+              "id": "b",
+              "text": "Let the other one finish."
+            },
+            {
+              "id": "c",
+              "text": "Do not ask anything.",
+              "feedback": "How would you learn more?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What would you like the other one to do?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "So each one can say all of it.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "plan-stuck",
+          "type": "choice",
+          "skills": ["ela.speaking.build-on-others"],
+          "prompt": "You are asked something, and you do not know the answer. What do you say?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing at all, and look at the table",
+              "feedback": "Then the other one does not know what is wrong."
+            },
+            {
+              "id": "b",
+              "text": "Something that you make up on the spot",
+              "feedback": "Then the other one learns something that is not true."
+            },
+            {
+              "id": "c",
+              "text": "“I do not know. Where could we look?”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What would you like to hear?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "That is honest, and it keeps the talk going.",
+          "difficulty": 0
+        }
+      ]
+    },
+    {
+      "id": "talk-for-real",
+      "title": "Talk with your helper",
+      "type": "helper",
+      "skills": ["ela.speaking.build-on-others"],
+      "difficulty": -0.4,
+      "body": "Your helper takes part in both talks. Ask one or two more people to join you, so that you are a group.\n\n**Talk 1: your group**\n\n1. Agree on two rules. Share out the jobs. **You** take one of them.\n2. Talk about your question for about five minutes. Use your two facts.\n3. Pick up something that someone else has said. Add to it, or say why you see it differently.\n4. Ask at least one question. Your helper asks you one, too. Answer it.\n5. At the end, say the key ideas of **all** of you. Then say what you think now, and why.\n\n**Talk 2: your helper leads**\n\n6. Your helper asks everyone: “What should we do together on our next free day, and why?” Wait for your turn. Answer, and link your idea to one that you have heard.",
+      "minutes": 25,
+      "things": ["your notes with two facts", "a clock", "paper and a pencil"],
+      "lookFor": [
+        {
+          "id": "came-ready",
+          "text": "Brought notes with two facts, and used at least one in talk 1",
+          "back": "plan",
+          "must": true
+        },
+        {
+          "id": "kept-rules",
+          "text": "Waited for a turn and let others finish, in both talks",
+          "back": "jobs",
+          "must": true
+        },
+        {
+          "id": "did-a-job",
+          "text": "Took a job in talk 1 and did it until the end",
+          "back": "jobs",
+          "must": true
+        },
+        {
+          "id": "linked",
+          "text": "Linked to something that someone else had said, in both talks",
+          "back": "worked"
+        },
+        {
+          "id": "asked-answered",
+          "text": "Asked a question, and answered the one that the helper asked",
+          "back": "worked",
+          "must": true
+        },
+        {
+          "id": "key-ideas",
+          "text": "Said at the end of talk 1 what the others think, and what they think now and why",
+          "back": "worked",
+          "must": true
+        }
+      ],
+      "enough": 5
+    }
+  ]
+}

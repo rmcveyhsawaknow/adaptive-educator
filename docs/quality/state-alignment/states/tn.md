@@ -1,33 +1,33 @@
 # Tennessee
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Tennessee. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Tennessee. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Tennessee Department of Education](https://www.tn.gov/education.html), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today           | With all courses |
-| -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 18 + 53 of 76   | 18 + 53 of 76    |
-| Math           | 3-5    | 52 + 59 of 117  | 52 + 59 of 117   |
-| Math           | 6-8    | 63 + 59 of 129  | 63 + 59 of 129   |
-| Math           | 9-12   | 40 + 212 of 344 | 40 + 212 of 344  |
-| English        | K-2    | 29 + 107 of 286 | 29 + 107 of 286  |
-| English        | 3-5    | 41 + 152 of 260 | 41 + 152 of 260  |
-| English        | 6-8    | 42 + 101 of 233 | 42 + 101 of 233  |
-| English        | 9-12   | 12 + 64 of 135  | 12 + 64 of 135   |
-| Science        | K-2    | 3 + 23 of 55    | 3 + 23 of 55     |
-| Science        | 3-5    | 4 + 34 of 59    | 4 + 34 of 59     |
-| Science        | 6-8    | 9 + 38 of 62    | 9 + 38 of 62     |
-| Science        | 9-12   | 19 + 69 of 437  | 19 + 69 of 437   |
-| Social studies | K-2    | 6 + 24 of 84    | 6 + 24 of 84     |
-| Social studies | 3-5    | 0 + 22 of 126   | 0 + 22 of 126    |
-| Social studies | 6-8    | 0 + 25 of 202   | 0 + 25 of 202    |
-| Social studies | 9-12   | 1 + 65 of 618   | 1 + 65 of 618    |
+| Subject        | Grades | Today                                 | With all courses                      |
+| -------------- | ------ | ------------------------------------- | ------------------------------------- |
+| Math           | K-2    | 53 + 14 of 76, and 8 with a helper    | 53 + 14 of 76, and 8 with a helper    |
+| Math           | 3-5    | 111 + 5 of 117                        | 111 + 5 of 117                        |
+| Math           | 6-8    | 127 + 2 of 129                        | 127 + 2 of 129                        |
+| Math           | 9-12   | 255 + 74 of 344, and 2 with a helper  | 255 + 74 of 344, and 2 with a helper  |
+| English        | K-2    | 101 + 22 of 286, and 55 with a helper | 101 + 22 of 286, and 55 with a helper |
+| English        | 3-5    | 147 + 14 of 260, and 96 with a helper | 147 + 14 of 260, and 96 with a helper |
+| English        | 6-8    | 117 + 32 of 233, and 63 with a helper | 117 + 32 of 233, and 63 with a helper |
+| English        | 9-12   | 54 + 13 of 135, and 65 with a helper  | 54 + 13 of 135, and 65 with a helper  |
+| Science        | K-2    | 14 + 24 of 55, and 3 with a helper    | 14 + 24 of 55, and 3 with a helper    |
+| Science        | 3-5    | 22 + 30 of 59                         | 22 + 30 of 59                         |
+| Science        | 6-8    | 30 + 27 of 62, and 1 with a helper    | 30 + 27 of 62, and 1 with a helper    |
+| Science        | 9-12   | 61 + 158 of 437, and 5 with a helper  | 61 + 158 of 437, and 5 with a helper  |
+| Social studies | K-2    | 10 + 26 of 84                         | 10 + 26 of 84                         |
+| Social studies | 3-5    | 0 + 21 of 126                         | 0 + 21 of 126                         |
+| Social studies | 6-8    | 2 + 46 of 202                         | 2 + 46 of 202                         |
+| Social studies | 9-12   | 5 + 83 of 618                         | 5 + 83 of 618                         |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 42 of our courses with tests or program standards of Tennessee. What they found stands in the result of each course.
+Not compared: Arts, Computing, Personal finance and Career and technical education. The reviewers compared 48 of our courses with tests or program standards of Tennessee. What they found stands in the result of each course.
 
 ## Standards
 
@@ -42,6 +42,7 @@ Not compared: Arts, Computing and Career and technical education. The reviewers 
 | Arts                           | [Tennessee Academic Standards for Fine Arts Education](https://www.tn.gov/content/dam/tn/stateboardofeducation/documents/2022-sbe-meetings/july-22,-2022-sbe-meeting/7-22-22%20III%20W%20Fine%20Arts%20Standards%20Attachment.pdf). Kindergarten to grade 12. Based on: ncas. The state made changes. Adopted in 2022. Schools have used it since fall 2023. Its use ends in spring 2028. A code looks like this: K.VA.P.1.A | 2026-12-28 |
 | Arts                           | [Tennessee Academic Standards for Fine Arts, 2025 revision](https://www.tn.gov/content/dam/tn/stateboardofeducation/documents/2025-sbe-meetings/february-21,-2025-sbe-meeting/2-21-25%20VII%20C%20Fine%20Arts%20Academic%20Standards%20Clean.pdf). Kindergarten to grade 12. Based on: ncas. The state made changes. Adopted in 2025. Schools start to use it in fall 2028. A code looks like this: K.VA.P.1.A               | 2026-12-28 |
 | Computing                      | [Tennessee K-12 Computer Science State Standards](https://www.tn.gov/content/dam/tn/education/standards/comp-sci/CS_Implementation_Guidebook.pdf). Kindergarten to grade 12. Adopted in 2023. Schools have used it since fall 2024. A code looks like this: 3.FC.1                                                                                                                                                           | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                                                                                                                                                                                               | 2026-12-31 |
 | Career and technical education | [Career and technical education course standards](https://www.tn.gov/education/districts/academic-standards/career-clusters---standards-redirect.html).                                                                                                                                                                                                                                                                      | 2026-12-28 |
 
 ## Tests

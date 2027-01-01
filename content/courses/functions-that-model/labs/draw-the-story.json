@@ -1,0 +1,462 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "draw-the-story",
+  "minutes": 14,
+  "title": "Draw the story",
+  "summary": "Name the axes of a graph, choose the steps, and draw two stories.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["math.algebra.model-equations", "math.functions.read-graphs"],
+  "difficulty": 1.8,
+  "goal": "Draw three graphs from their stories. Do the parts in order. Inside a part, the order is up to you, but the look comes last. Press Check each time you have set something.\n\n1. **Axes.** A tank holds 600 liters. It loses 50 liters each hour. You want to graph the water from hour 0 to hour 10. Put one card on the chart “Across”, one on the chart “Up”, and one on the chart “Numbers going up”.\n2. **Line.** On the graph “Water in the tank”, hours go across and liters go up. Set the height of the line at 0 hours, and its slope.\n3. **Arch.** A ball is thrown from the ground. After 4 seconds it is at its highest point, 8 steps up. Then it falls and lands after 8 seconds. Both halves are mirror images. On the graph “Ball”, seconds go across. Move the top of the curve, and then stretch it, so that it meets the ground at 0 and 8.\n4. **Winter day.** The graph “Winter day” begins at midnight with 0. Each step across is 2 hours. Points A to D tell one day: at midnight it is −4 °C. The minimum is −6 °C at step 3. The temperature crosses zero at step 5. The maximum is 3 °C at step 7. Put the four points there. Then look closely at the graph.",
+  "materials": [
+    {
+      "id": "across",
+      "name": "Chart “Across”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "up",
+      "name": "Chart “Up”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "numbers",
+      "name": "Chart “Numbers going up”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "hours",
+      "name": "Card: time in hours",
+      "equipment": "card"
+    },
+    {
+      "id": "liters",
+      "name": "Card: water in liters",
+      "equipment": "card"
+    },
+    {
+      "id": "per",
+      "name": "Card: liters per hour",
+      "equipment": "card"
+    },
+    {
+      "id": "good",
+      "name": "Card: 0 to 600 in steps of 100",
+      "equipment": "card"
+    },
+    {
+      "id": "short",
+      "name": "Card: 0 to 100 in steps of 10",
+      "equipment": "card"
+    },
+    {
+      "id": "wide",
+      "name": "Card: 0 to 6,000 in steps of 1,000",
+      "equipment": "card"
+    },
+    {
+      "id": "tank",
+      "name": "Graph “Water in the tank”",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 10,
+        "y-from": -100,
+        "y-to": 700,
+        "y-step": 50,
+        "lines": 1,
+        "slope-step": 10,
+        "start-slope": 0,
+        "start-start": 300
+      }
+    },
+    {
+      "id": "ball",
+      "name": "Graph “Ball”",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": -1,
+        "x-to": 10,
+        "y-from": -2,
+        "y-to": 10,
+        "curve": 1,
+        "start-vertex-x": 1,
+        "start-vertex-y": 2,
+        "start-stretch": -1.5
+      }
+    },
+    {
+      "id": "winter",
+      "name": "Graph “Winter day”",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": -1,
+        "x-to": 12,
+        "y-from": -8,
+        "y-to": 6,
+        "points": 4,
+        "start-x1": 1,
+        "start-y1": 2,
+        "start-x2": 2,
+        "start-y2": 2,
+        "start-x3": 4,
+        "start-y3": 2,
+        "start-x4": 6,
+        "start-y4": -2
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "axes",
+      "title": "Name the axes",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "axis-across",
+          "instruction": "What goes across? Put the card on the chart “Across”.",
+          "action": "place",
+          "target": "hours",
+          "to": "across",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which quantity do you choose, and which one follows from it?",
+          "feedback": "Time passes by itself, so it is the input. The input goes across, with its unit."
+        },
+        {
+          "id": "axis-up",
+          "instruction": "What goes up? Put the card on the chart “Up”.",
+          "action": "place",
+          "target": "liters",
+          "to": "up",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What do you want to read for each hour?",
+          "feedback": "For each hour you want to know the water in the tank. A line shows liters. How fast they change is its slope."
+        },
+        {
+          "id": "axis-numbers",
+          "instruction": "Which numbers stand beside the axis that goes up? Put the card on the chart “Numbers going up”.",
+          "action": "place",
+          "target": "good",
+          "to": "numbers",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How much water is there at the start? How much after 10 hours?",
+          "feedback": "The water goes from 600 down to 100 liters. All of it must fit, and the line should not lie flat at the bottom."
+        }
+      ]
+    },
+    {
+      "id": "line",
+      "title": "Draw the line",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "line-start",
+          "instruction": "Set the height of the line at 0 hours.",
+          "action": "set",
+          "target": "tank",
+          "check": {
+            "type": "equals",
+            "property": "start",
+            "value": 600
+          },
+          "hint": "How much water is there before any hour has passed?",
+          "feedback": "The tank starts with 600 liters."
+        },
+        {
+          "id": "line-slope",
+          "instruction": "Set the slope of the line.",
+          "action": "set",
+          "target": "tank",
+          "check": {
+            "type": "equals",
+            "property": "slope",
+            "value": -50
+          },
+          "hint": "What does each hour do to the water?",
+          "feedback": "Each hour takes 50 liters away. So the line goes down."
+        }
+      ]
+    },
+    {
+      "id": "arch",
+      "title": "Draw the ball",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "top-across",
+          "instruction": "Move the top of the curve across to its time.",
+          "action": "set",
+          "target": "ball",
+          "check": {
+            "type": "equals",
+            "property": "vertex-x",
+            "value": 4
+          },
+          "hint": "When is the ball at its highest point?",
+          "feedback": "The ball is at its highest point after 4 seconds. That is the middle between 0 and 8."
+        },
+        {
+          "id": "top-up",
+          "instruction": "Move the top of the curve to its height.",
+          "action": "set",
+          "target": "ball",
+          "check": {
+            "type": "equals",
+            "property": "vertex-y",
+            "value": 8
+          },
+          "hint": "How many steps up is the highest point?",
+          "feedback": "The highest point is 8 steps up."
+        },
+        {
+          "id": "bend",
+          "instruction": "Stretch the curve so that it meets the ground at 0 and at 8 seconds.",
+          "action": "set",
+          "target": "ball",
+          "check": {
+            "type": "equals",
+            "property": "stretch",
+            "value": -0.5
+          },
+          "hint": "From the top to the ground, the curve goes 4 across and 8 down. The stretch is 8 ÷ 4², with a minus sign.",
+          "feedback": "The curve has to be open downward, and 8 down when it is 4 away from the middle."
+        }
+      ]
+    },
+    {
+      "id": "winter-stage",
+      "title": "Draw the winter day",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "p1-across",
+          "instruction": "At midnight, it is −4 °C. Move point A across to its time.",
+          "action": "set",
+          "target": "winter",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": 0
+          },
+          "hint": "Midnight is 0. Each step across is 2 hours.",
+          "feedback": "At midnight, it is −4 °C. Read the time across."
+        },
+        {
+          "id": "p1-up",
+          "instruction": "At midnight, it is −4 °C. Move point A to its height.",
+          "action": "set",
+          "target": "winter",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": -4
+          },
+          "hint": "Below zero lies under the axis.",
+          "feedback": "At midnight, it is −4 °C. Read the temperature up and down."
+        },
+        {
+          "id": "p2-across",
+          "instruction": "The minimum is −6 °C at step 3. Move point B across to its time.",
+          "action": "set",
+          "target": "winter",
+          "check": {
+            "type": "equals",
+            "property": "x2",
+            "value": 3
+          },
+          "hint": "Midnight is 0. Each step across is 2 hours.",
+          "feedback": "The minimum is −6 °C at step 3. Read the time across."
+        },
+        {
+          "id": "p2-up",
+          "instruction": "The minimum is −6 °C at step 3. Move point B to its height.",
+          "action": "set",
+          "target": "winter",
+          "check": {
+            "type": "equals",
+            "property": "y2",
+            "value": -6
+          },
+          "hint": "Below zero lies under the axis.",
+          "feedback": "The minimum is −6 °C at step 3. Read the temperature up and down."
+        },
+        {
+          "id": "p3-across",
+          "instruction": "The temperature crosses zero at step 5. Move point C across to its time.",
+          "action": "set",
+          "target": "winter",
+          "check": {
+            "type": "equals",
+            "property": "x3",
+            "value": 5
+          },
+          "hint": "Midnight is 0. Each step across is 2 hours.",
+          "feedback": "The temperature crosses zero at step 5. Read the time across."
+        },
+        {
+          "id": "p3-up",
+          "instruction": "The temperature crosses zero at step 5. Move point C to its height.",
+          "action": "set",
+          "target": "winter",
+          "check": {
+            "type": "equals",
+            "property": "y3",
+            "value": 0
+          },
+          "hint": "Below zero lies under the axis.",
+          "feedback": "The temperature crosses zero at step 5. Read the temperature up and down."
+        },
+        {
+          "id": "p4-across",
+          "instruction": "The maximum is 3 °C at step 7. Move point D across to its time.",
+          "action": "set",
+          "target": "winter",
+          "check": {
+            "type": "equals",
+            "property": "x4",
+            "value": 7
+          },
+          "hint": "Midnight is 0. Each step across is 2 hours.",
+          "feedback": "The maximum is 3 °C at step 7. Read the time across."
+        },
+        {
+          "id": "p4-up",
+          "instruction": "The maximum is 3 °C at step 7. Move point D to its height.",
+          "action": "set",
+          "target": "winter",
+          "check": {
+            "type": "equals",
+            "property": "y4",
+            "value": 3
+          },
+          "hint": "Below zero lies under the axis.",
+          "feedback": "The maximum is 3 °C at step 7. Read the temperature up and down."
+        },
+        {
+          "id": "look-winter",
+          "instruction": "Look closely at the graph “Winter day” when the four points are right. Follow it from left to right.",
+          "action": "inspect",
+          "target": "winter",
+          "check": {
+            "type": "done"
+          },
+          "feedback": "Look when all four points are at their places.",
+          "given": [
+            {
+              "target": "winter",
+              "check": {
+                "type": "range",
+                "property": "x1",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "Not every point is at its place yet. Check them, and look again."
+            },
+            {
+              "target": "winter",
+              "check": {
+                "type": "range",
+                "property": "y1",
+                "min": -4,
+                "max": -4
+              },
+              "feedback": "Not every point is at its place yet. Check them, and look again."
+            },
+            {
+              "target": "winter",
+              "check": {
+                "type": "range",
+                "property": "x2",
+                "min": 3,
+                "max": 3
+              },
+              "feedback": "Not every point is at its place yet. Check them, and look again."
+            },
+            {
+              "target": "winter",
+              "check": {
+                "type": "range",
+                "property": "y2",
+                "min": -6,
+                "max": -6
+              },
+              "feedback": "Not every point is at its place yet. Check them, and look again."
+            },
+            {
+              "target": "winter",
+              "check": {
+                "type": "range",
+                "property": "x3",
+                "min": 5,
+                "max": 5
+              },
+              "feedback": "Not every point is at its place yet. Check them, and look again."
+            },
+            {
+              "target": "winter",
+              "check": {
+                "type": "range",
+                "property": "y3",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "Not every point is at its place yet. Check them, and look again."
+            },
+            {
+              "target": "winter",
+              "check": {
+                "type": "range",
+                "property": "x4",
+                "min": 7,
+                "max": 7
+              },
+              "feedback": "Not every point is at its place yet. Check them, and look again."
+            },
+            {
+              "target": "winter",
+              "check": {
+                "type": "range",
+                "property": "y4",
+                "min": 3,
+                "max": 3
+              },
+              "feedback": "Not every point is at its place yet. Check them, and look again."
+            }
+          ],
+          "until": ["winter"],
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 14,
+    "passScore": 0.7
+  },
+  "place": {
+    "bay": "desk"
+  },
+  "sources": ["im-a1"]
+}

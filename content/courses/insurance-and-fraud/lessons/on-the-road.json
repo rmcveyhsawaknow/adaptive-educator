@@ -1,0 +1,341 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "on-the-road",
+  "title": "On the road",
+  "summary": "Know the parts of a car policy, check if the minimum is enough, and file a claim.",
+  "skills": ["social-studies.economics.insurance-cover"],
+  "modalities": ["read", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One second",
+      "body": "Dee looks at her phone and hits a van. Nobody dies. But two people are hurt, and the van is a wreck. The others ask for \\$96,000. Dee earns \\$31,000 a year. (The numbers are made up.)"
+    },
+    {
+      "id": "parts",
+      "type": "image",
+      "title": "The parts of a car policy",
+      "image": {
+        "src": "media/crash.svg",
+        "alt": "Table. Liability: harm to others. Collision: your car. Comprehensive: theft, hail, fire. Medical: you and passengers. Uninsured motorist: driver without cover."
+      },
+      "body": "**Liability** cover pays others when *you* are at fault, for injuries and for their things. Almost every state makes drivers buy it. Why? The person who is hurt did not choose the risk, and most drivers could never pay.",
+      "sources": ["auto", "oregon"]
+    },
+    {
+      "id": "try-state-why",
+      "type": "check",
+      "title": "Why does the state care?",
+      "item": {
+        "id": "state-why",
+        "type": "choice",
+        "skills": ["social-studies.economics.insurance-cover"],
+        "prompt": "You may drive without collision cover, but not without liability cover. Why does the state make this difference?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Collision cover costs too much for most people.",
+            "feedback": "The price is not the reason."
+          },
+          {
+            "id": "b",
+            "text": "Liability cover protects others, who did not choose the risk."
+          },
+          {
+            "id": "c",
+            "text": "The state earns money with liability cover.",
+            "feedback": "Private companies sell it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who has the loss in each case?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If you wreck your own car, it is your loss. If you hurt somebody, they need money that you may not have.",
+        "difficulty": 2.3,
+        "sources": ["auto", "oregon"]
+      }
+    },
+    {
+      "id": "limits",
+      "type": "text",
+      "title": "What do “25/50/20” mean?",
+      "body": "Policies have limits. In Oregon, the minimum was 25/50/20 in December 2026:\n\n- up to \\$25,000 for *one* injured person\n- up to \\$50,000 for *all* injured people in one crash\n- up to \\$20,000 for *things* of others\n\nWhat goes above the limit, you pay yourself. Your state has its own numbers. Search for its name and “minimum auto insurance”, take a page that ends in .gov, and write the three numbers down.",
+      "sources": ["oregon"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Is the minimum enough?",
+      "problem": "Dee has 25/50/20. Person 1 needs \\$48,000, person 2 needs \\$16,000, and the van costs \\$32,000.",
+      "work": [
+        "Person 1: the policy pays 25,000. Missing: \\$23,000.",
+        "Person 2: it pays all 16,000.",
+        "Van: it pays 20,000. Missing: \\$12,000."
+      ],
+      "answer": "Dee owes 23,000 + 12,000 = \\$35,000, more than a year’s pay. The minimum is what the law asks for. It is not what a bad crash costs."
+    },
+    {
+      "id": "try-own-state",
+      "type": "check",
+      "title": "Your state’s three numbers",
+      "item": {
+        "id": "state-numbers",
+        "type": "numeric",
+        "skills": ["social-studies.economics.insurance-cover"],
+        "prompt": "Look up the minimum of your state later. For now, take 30/60/15. A driver with this policy hits a new car that costs \\$48,000, and nobody is hurt. How many dollars does the driver have to pay?",
+        "answer": 33000,
+        "mistakes": [
+          {
+            "answer": 0,
+            "feedback": "The third number is the limit for things."
+          },
+          {
+            "answer": 18000,
+            "feedback": "The first number is for people."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which of the three numbers is for things?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "48,000 − 15,000 = 33,000. Now look up your own state, and work this out with its third number. Is it enough?",
+        "difficulty": 2.3,
+        "unit": "dollars",
+        "sources": ["oregon"]
+      }
+    },
+    {
+      "id": "try-limits",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "limits",
+        "type": "numeric",
+        "skills": ["social-studies.economics.insurance-cover"],
+        "prompt": "Policy: 50/100/25. One person is hurt and needs \\$62,000. The other car costs \\$21,000. How many dollars does the driver at fault pay?",
+        "answer": 12000,
+        "mistakes": [
+          {
+            "answer": 0,
+            "feedback": "The limit for one person is \\$50,000."
+          },
+          {
+            "answer": 8000,
+            "feedback": "The limit for things is not used for people."
+          },
+          {
+            "answer": 33000,
+            "feedback": "The car is below its limit."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Check each part against its own limit.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "62,000 − 50,000 = 12,000. The car is covered in full.",
+        "difficulty": 2.3,
+        "unit": "dollars"
+      },
+      "others": [
+        {
+          "id": "liability-is",
+          "type": "choice",
+          "skills": ["social-studies.economics.insurance-cover"],
+          "prompt": "Whose damage does liability cover pay?",
+          "options": [
+            {
+              "id": "a",
+              "text": "your own car, if you hit a tree",
+              "feedback": "This is collision."
+            },
+            {
+              "id": "b",
+              "text": "your own radio, if a thief takes it",
+              "feedback": "A thief is not a crash."
+            },
+            {
+              "id": "c",
+              "text": "that of the people you hit"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who is paid when you are at fault?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Liability is for others. For your own car, you need collision or comprehensive cover.",
+          "difficulty": 1.8,
+          "sources": ["auto"]
+        },
+        {
+          "id": "two-parts",
+          "type": "numeric",
+          "skills": ["social-studies.economics.insurance-cover"],
+          "prompt": "Hail damages Ty’s car for \\$2,600. A week later, he backs into a pole: \\$900. He has comprehensive cover with a \\$250 deductible, and collision cover with a \\$1,000 deductible. How many dollars does the company pay in all?",
+          "answer": 2350,
+          "mistakes": [
+            {
+              "answer": 3250,
+              "feedback": "The two parts have their own deductibles."
+            },
+            {
+              "answer": 2250,
+              "feedback": "For the pole, the damage is below the deductible, so the company pays nothing."
+            },
+            {
+              "answer": 3500,
+              "feedback": "Take off the deductible."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Which part covers hail? Which covers the pole?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Hail: 2,600 − 250 = 2,350. Pole: 900 is below 1,000, so nothing.",
+          "difficulty": 2.75,
+          "unit": "dollars"
+        }
+      ]
+    },
+    {
+      "id": "try-all-limit",
+      "type": "check",
+      "title": "Three people are hurt",
+      "item": {
+        "id": "all-limit",
+        "type": "numeric",
+        "skills": ["social-studies.economics.insurance-cover"],
+        "prompt": "Policy: 30/60/25. Three people are hurt. They need \\$28,000, \\$25,000 and \\$17,000. Nothing else is broken. How many dollars does the driver at fault pay?",
+        "answer": 10000,
+        "mistakes": [
+          {
+            "answer": 0,
+            "feedback": "Each one is below 30,000. But look at the limit for all of them together."
+          },
+          {
+            "answer": 70000,
+            "feedback": "This is what they need. The policy pays a large part."
+          },
+          {
+            "answer": 40000,
+            "feedback": "The second number, 60,000, counts for all three."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Add the three sums, and look at the second number.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Together they need 70,000. The limit for all people in one crash is 60,000, so 10,000 are missing.",
+        "difficulty": 2.3,
+        "unit": "dollars"
+      }
+    },
+    {
+      "id": "claim",
+      "type": "text",
+      "title": "How to file a claim",
+      "body": "A **claim** asks the company to pay for a loss. After a crash:\n\n1. Stop. If someone is hurt, call 911.\n2. Get out of the way of traffic. If nobody is hurt and the car still drives, move it off the road to a safe place close by. If someone is hurt, leave the cars where they are, and do what 911 tells you. Never stand in traffic to write or to take photos.\n3. Exchange names, plate numbers and insurance. Do not argue about whose fault it is.\n4. From a safe place, take photos. Write down time, place and witnesses.\n5. Call your company soon. Ask for the claim number.\n6. Fill in the form, and add photos and police report.\n7. An **adjuster** looks at the damage and names a sum. If it is too low, send a second estimate.\n8. You pay the deductible, and the company pays the rest.\n\nIf you do not agree, your state’s insurance department takes complaints.",
+      "sources": ["handbook", "crash-in", "crash-or"]
+    },
+    {
+      "id": "try-claim",
+      "type": "check",
+      "title": "In order",
+      "item": {
+        "id": "claim-order",
+        "type": "order",
+        "skills": ["social-studies.economics.insurance-cover"],
+        "prompt": "Put the steps of a claim in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "At the scene: take photos and write down names."
+          },
+          {
+            "id": "b",
+            "text": "At home: call the company and get a claim number."
+          },
+          {
+            "id": "c",
+            "text": "Send the form with photos and report."
+          },
+          {
+            "id": "d",
+            "text": "The adjuster names a sum."
+          },
+          {
+            "id": "e",
+            "text": "You pay the deductible, and the company pays the rest."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What do you need before you can send the form?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First the proof, then the call, then the papers. After that, the company checks and pays.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-why",
+      "type": "check",
+      "title": "Which cover could go?",
+      "item": {
+        "id": "mandatory-auto",
+        "type": "choice",
+        "skills": ["social-studies.economics.insurance-cover"],
+        "prompt": "Your own car is worth \\$900. Which cover could you drop most easily, and why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "collision, because the most it can pay is \\$900"
+          },
+          {
+            "id": "b",
+            "text": "liability, because an old car does little harm",
+            "feedback": "It can hurt people like a new one."
+          },
+          {
+            "id": "c",
+            "text": "all of it, because nobody would steal such a car",
+            "feedback": "The law asks for liability."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What is the largest loss in each part?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The harm to others has nothing to do with the price of your car. So liability stays.",
+        "difficulty": 2.75,
+        "sources": ["handbook"]
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A roof and what is under it”. The landlord’s policy does not cover your bike."
+    }
+  ]
+}

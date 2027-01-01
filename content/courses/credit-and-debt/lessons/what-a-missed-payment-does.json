@@ -1,0 +1,230 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-a-missed-payment-does",
+  "title": "A plan for too much debt",
+  "summary": "See what a debt does to your net worth and your life, and build a plan to pay it down.",
+  "skills": ["social-studies.economics.debt-trouble"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "It started small",
+      "body": "Marcus lost some hours at work. First he paid the card late. Then he paid the car with the card. Now he does not open the mail. What is the first useful thing he can do?"
+    },
+    {
+      "id": "worth",
+      "type": "image",
+      "title": "What you own, minus what you owe",
+      "image": {
+        "src": "media/net-worth.svg",
+        "alt": "Table. Before: savings 2,000, no debt, net worth 2,000 dollars. After buying a car: car 8,000, savings 1,000, loan 7,000, net worth 2,000."
+      },
+      "body": "Your **net worth** is all you own minus all you owe. A loan does not make you richer. On the day of the purchase, the car and the debt cancel out. Later the car loses value, and interest is added. Then debt pulls your net worth down."
+    },
+    {
+      "id": "try-worth",
+      "type": "check",
+      "title": "One year later",
+      "item": {
+        "id": "worth-later",
+        "type": "numeric",
+        "skills": ["social-studies.economics.debt-trouble"],
+        "prompt": "A year later the car is worth \\$6,000, savings are \\$500, and \\$5,800 of the loan is left. What is the net worth, in dollars?",
+        "answer": 700,
+        "mistakes": [
+          {
+            "answer": 12300,
+            "feedback": "Take away the debt. Do not add it."
+          },
+          {
+            "answer": 6500,
+            "feedback": "This is what is owned. Something is owed, too."
+          },
+          {
+            "answer": 200,
+            "feedback": "Count the savings as well."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Add what is owned. Then take away what is owed.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6,000 + 500 = 6,500, and 6,500 − 5,800 = 700. It fell from 2,000 to 700.",
+        "difficulty": 2.3,
+        "unit": "dollars"
+      }
+    },
+    {
+      "id": "chain",
+      "type": "text",
+      "title": "What a missed payment sets off",
+      "body": "- *First weeks*: a late fee, more interest, a call or a letter\n- *After a month or more*: the late payment goes into your credit report\n- *After some months*: a collector gets the debt, or the lender goes to court. A car can be taken\n- *For years*: higher rates, and harder ways to an apartment or a job\n\nThere is also stress, and quarrels at home. Many people feel ashamed and hide it. But the earlier someone asks for help, the more ways are open.",
+      "sources": ["ct-report", "mi-debt"]
+    },
+    {
+      "id": "plan",
+      "type": "text",
+      "title": "Five steps",
+      "body": "1. *Look*: list each debt with its balance, rate and minimum.\n2. *Find money*: income minus needs. Can you cut something, or earn more for a while?\n3. *Protect* what you need most: home, power, food, the way to work.\n4. *Call* each creditor before the due date. Say what happened, and what you can pay.\n5. *Pay* every minimum, and put all that is left on *one* debt.",
+      "sources": ["mi-debt", "ct-credit"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Which debt first?",
+      "problem": "Marcus has \\$400 a month for debts. Card A: \\$2,400 at 28%, minimum \\$70. Card B: \\$500 at 10%, minimum \\$25. Loan C: \\$1,500 at 16%, minimum \\$45. (The numbers are made up.)",
+      "work": [
+        "The minimums: 70 + 25 + 45 = \\$140.",
+        "Left over: 400 − 140 = \\$260 more each month.",
+        "Card A has the highest rate. A dollar paid there saves the most interest."
+      ],
+      "answer": "He pays \\$330 on card A until it is gone. Then he moves all of it to loan C. This is called the **avalanche**."
+    },
+    {
+      "id": "try-extra",
+      "type": "check",
+      "title": "How much is left?",
+      "item": {
+        "id": "extra-money",
+        "type": "numeric",
+        "skills": ["social-studies.economics.debt-trouble"],
+        "prompt": "Rosa takes home \\$2,200 a month. Her needs cost \\$1,750. The minimums on her debts are \\$60, \\$35 and \\$90. How many dollars more can she put on one debt each month?",
+        "answer": 265,
+        "mistakes": [
+          {
+            "answer": 450,
+            "feedback": "First she has to pay the three minimums."
+          },
+          {
+            "answer": 185,
+            "feedback": "These are the minimums."
+          },
+          {
+            "answer": 635,
+            "feedback": "The minimums come off, and are not added."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Income minus needs, and then minus the minimums.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2,200 − 1,750 = 450. The minimums are 185. 450 − 185 = 265.",
+        "difficulty": 2.3,
+        "unit": "dollars"
+      },
+      "others": [
+        {
+          "id": "first-step",
+          "type": "choice",
+          "skills": ["social-studies.economics.debt-trouble"],
+          "prompt": "Marcus can’t pay his card this month. What should he do first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wait until the company calls him.",
+              "feedback": "By then the fee and the late mark may be there."
+            },
+            {
+              "id": "b",
+              "text": "Call the company before the due date."
+            },
+            {
+              "id": "c",
+              "text": "Pay it with a new card from another bank.",
+              "feedback": "That moves the debt and adds cost."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "When does the company have the most ways to help?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Before a payment is late, many lenders can change the date or the amount.",
+          "difficulty": 1.8,
+          "sources": ["mi-debt"]
+        },
+        {
+          "id": "snowball",
+          "type": "choice",
+          "skills": ["social-studies.economics.debt-trouble"],
+          "prompt": "Some people pay the *smallest* debt first, whatever its rate. This is called the snowball. Which is a fair judgment?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is always the cheaper way.",
+              "feedback": "The highest rate first is cheaper."
+            },
+            {
+              "id": "b",
+              "text": "It can cost more, but early success helps."
+            },
+            {
+              "id": "c",
+              "text": "It never works, because the rates are ignored.",
+              "feedback": "It works when somebody keeps it up."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does it cost, and what does it give?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Paying the highest rate first saves the most. But a plan that you keep is better than a cheaper one that you drop.",
+          "difficulty": 2.75
+        }
+      ]
+    },
+    {
+      "id": "try-avalanche",
+      "type": "check",
+      "title": "Choose the target",
+      "item": {
+        "id": "which-first",
+        "type": "choice",
+        "skills": ["social-studies.economics.debt-trouble"],
+        "prompt": "Rosa owes \\$300 on a store card at 9%, \\$1,800 on a card at 26%, and \\$4,000 on a car loan at 7%. She pays all minimums. Where does the rest save her the most?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the store card, because it is the smallest",
+            "feedback": "It saves little, because its rate is low."
+          },
+          {
+            "id": "b",
+            "text": "the car loan, because it is the largest",
+            "feedback": "Size does not make it costly. The rate does."
+          },
+          {
+            "id": "c",
+            "text": "the card at 26%"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which dollar of debt costs the most in a year?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A dollar paid there saves 26 cents a year. On the others it saves 9 or 7 cents.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Help, and help that hurts”. Some offers of help make it worse."
+    }
+  ]
+}

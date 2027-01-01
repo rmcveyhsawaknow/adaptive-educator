@@ -5,7 +5,7 @@
   "summary": "Say what each part of an expression means.",
   "skills": ["math.algebra.expression-structure"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 11,
+  "minutes": 15,
   "place": {
     "bay": "desk"
   },
@@ -21,6 +21,42 @@
       "type": "text",
       "title": "Terms, factors, coefficients",
       "body": "A **term** is a part between plus and minus signs. A **factor** is a part of a product. The number in front of a letter is its **coefficient**.\n\nIn 500 + 20t, the term 500 is the start. The coefficient 20 is what comes in each year: \\$20 more, every year the same."
+    },
+    {
+      "id": "try-parts",
+      "type": "check",
+      "title": "What does each part say?",
+      "item": {
+        "id": "plan-parts",
+        "type": "match",
+        "skills": ["math.algebra.expression-structure"],
+        "prompt": "A phone plan costs 25 + 8g dollars for a month with g gigabytes of data. Match each part with its meaning.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "the term 25",
+            "right": "what you pay without any data"
+          },
+          {
+            "id": "b",
+            "left": "the coefficient 8",
+            "right": "what each gigabyte costs"
+          },
+          {
+            "id": "c",
+            "left": "the term 8g",
+            "right": "what you pay for all the data"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Put in g = 0, then g = 1. What changes?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "25 is the start. Each gigabyte adds 8 dollars, so g gigabytes add 8g.",
+        "difficulty": 2.0
+      }
     },
     {
       "id": "growth",
@@ -39,6 +75,42 @@
       "type": "text",
       "title": "See a block as one thing",
       "body": "Read larger blocks as **one thing**. In $P(1 + r)^n$, the P is a factor of its own. The rest does not depend on P. So twice the money makes twice the result, with any r and any n."
+    },
+    {
+      "id": "try-block",
+      "type": "check",
+      "title": "Read a block",
+      "item": {
+        "id": "block-meaning",
+        "type": "choice",
+        "skills": ["math.algebra.expression-structure"],
+        "prompt": "You put P dollars into an account. After n years there are $P(1 + r)^n$ dollars, with the yearly rate r. What does the whole block $(1 + r)^n$ tell you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "how many dollars are added in n years",
+            "feedback": "For P = 100 and a block of 1.5, there are 150 dollars. What did the block do?"
+          },
+          {
+            "id": "b",
+            "text": "the percent for one year",
+            "feedback": "That is r. The block has n in it."
+          },
+          {
+            "id": "c",
+            "text": "how many times as much money there is after n years"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Try P = 1. What is left?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "P is multiplied by the block. When the block is 1.5, there is 1.5 times as much money, for any P.",
+        "difficulty": 2.3
+      }
     },
     {
       "id": "tea",

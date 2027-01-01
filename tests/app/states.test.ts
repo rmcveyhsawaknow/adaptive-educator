@@ -11,6 +11,7 @@ import {
   gradesInWords,
   groupTests,
   isOld,
+  leftFor,
   oldestDay,
   notFoundInWords,
   notSetInWords,
@@ -193,4 +194,25 @@ describe('coverage', () => {
     expect(reachesBeyond([{ grades: [0, 1, 2] }], 'K-2')).toBe(false)
     expect(reachesBeyond([{ grades: [0, 1, 2, 3] }], 'all')).toBe(false)
   })
+})
+
+describe('what is left', () => {
+  const groups = [
+    { grades: [3], total: 10, left: { deepen: 3, 'no-course': 1 } },
+    { grades: [6, 7, 8], total: 5, left: { deepen: 1, 'state-only': 4 } },
+  ]
+
+  it('adds up the needs of all grades, the largest first', () =>
+    expect(leftFor(groups, 'all', 'Utah')).toEqual({
+      total: 15,
+      left: 9,
+      needs: [
+        '4 need a course that goes deeper',
+        '4 are asked by Utah in its own way and need a lesson for it',
+        '1 needs a new course',
+      ],
+    }))
+
+  it('keeps to the chosen grades', () =>
+    expect(leftFor(groups, '3-5', 'Utah')).toMatchObject({ total: 10, left: 4 }))
 })

@@ -1,0 +1,403 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "earn-and-save-check",
+  "minutes": 16,
+  "title": "Show what you know: goals and saving",
+  "summary": "Thirteen questions about goals and saving.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "t-hard",
+      "type": "choice",
+      "skills": ["social-studies.economics.choose-and-save"],
+      "prompt": "Why is it hard to save?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The toy moves farther away with each day that you save.",
+          "feedback": "You come a bit closer each day."
+        },
+        {
+          "id": "b",
+          "text": "Saved money is gone.",
+          "feedback": "You still have it."
+        },
+        {
+          "id": "c",
+          "text": "You must wait for the good thing."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do you do when you save?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A picture of your goal can help you to wait.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "t-plan",
+      "type": "numeric",
+      "skills": ["social-studies.economics.choose-and-save"],
+      "prompt": "A tent costs \\$63. You save \\$7 a week. How many weeks does it take?",
+      "answer": 9,
+      "mistakes": [
+        {
+          "answer": 56,
+          "feedback": "Divide. Do not subtract."
+        }
+      ],
+      "hints": [
+        {
+          "text": "63 ÷ 7.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "63 ÷ 7 = 9.",
+      "difficulty": -0.6,
+      "unit": "weeks"
+    },
+    {
+      "id": "t-goal",
+      "type": "choice",
+      "skills": ["social-studies.economics.choose-and-save"],
+      "prompt": "Which goal says *how much* and *by when*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“I will be nice to my sister.”",
+          "feedback": "There is no number and no day."
+        },
+        {
+          "id": "b",
+          "text": "“I will learn 20 words by Sunday.”"
+        },
+        {
+          "id": "c",
+          "text": "“I will save a lot of money this year.”",
+          "feedback": "How much is a lot?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look for a number and a day.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Then you can check if you did it.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "t-first",
+      "type": "choice",
+      "skills": ["social-studies.economics.choose-and-save"],
+      "prompt": "Di gets \\$15. When should she put her \\$5 in the jar?",
+      "options": [
+        {
+          "id": "a",
+          "text": "before she buys anything"
+        },
+        {
+          "id": "b",
+          "text": "after the weekend, if some is left",
+          "feedback": "Often, none is left."
+        },
+        {
+          "id": "c",
+          "text": "when the jar asks for it",
+          "feedback": "A jar does not ask."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does “pay yourself first” mean?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The first \\$5 go to Di in the future.",
+      "difficulty": -0.1,
+      "sources": ["first"]
+    },
+    {
+      "id": "t-ad-save",
+      "type": "choice",
+      "skills": ["social-studies.economics.choose-and-save"],
+      "prompt": "“Buy now! Pay no attention to the price!” What does this ad make harder?",
+      "options": [
+        {
+          "id": "a",
+          "text": "to count to ten",
+          "feedback": "It has nothing to do with it."
+        },
+        {
+          "id": "b",
+          "text": "to save"
+        },
+        {
+          "id": "c",
+          "text": "to find the shop",
+          "feedback": "It wants you to find it."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does it want you to do with your money?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Many ads push you to spend today.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "t-people",
+      "type": "choice",
+      "skills": ["social-studies.economics.choose-and-save"],
+      "prompt": "Bea’s family has a jar for each child. Dan’s friends spend all they get. Bea saves, and Dan does not. What does this show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bea is a better child.",
+          "feedback": "Saving does not make you good or bad."
+        },
+        {
+          "id": "b",
+          "text": "Family and friends shape how we save."
+        },
+        {
+          "id": "c",
+          "text": "Dan has no money, and never had any at all.",
+          "feedback": "We do not know this."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who is near them each day?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "We learn from the people near us. And we can learn something new.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "t-spend-less",
+      "type": "multi",
+      "skills": ["social-studies.economics.choose-and-save"],
+      "prompt": "What leaves more money to save? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "to compare the price in two shops"
+        },
+        {
+          "id": "b",
+          "text": "to bring lunch from home"
+        },
+        {
+          "id": "c",
+          "text": "to buy a toy each time it is on sale",
+          "feedback": "You still spend."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "After which one do you have more?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each dollar that you do not spend can go in the jar.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "t-near-far",
+      "type": "match",
+      "skills": ["social-studies.economics.choose-and-save"],
+      "prompt": "Short goal or long goal?",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "read ten pages today",
+          "right": "short goal"
+        },
+        {
+          "id": "b",
+          "left": "save for college",
+          "right": "long goal"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Days, or years?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Long goals need small steps.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "t-five",
+      "type": "match",
+      "skills": ["social-studies.economics.choose-and-save"],
+      "prompt": "Rae’s goal: “I will learn 5 songs on the drum by July 1, to play at the fair.” Match.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "5 songs",
+          "right": "how much"
+        },
+        {
+          "id": "b",
+          "left": "July 1",
+          "right": "by when"
+        },
+        {
+          "id": "c",
+          "left": "to play at the fair",
+          "right": "why"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Number, day or reason?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One question is still open: can she do it? She has to look at her days.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "t-now-later",
+      "type": "choice",
+      "skills": ["social-studies.economics.choose-and-save"],
+      "prompt": "Dee has \\$9 and gets \\$3 a week. She can buy a \\$9 ball now. Or she can save for a \\$21 tent for a trip in 4 weeks. Her old ball is fine. What is the best choice, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the tent: she needs it for the trip"
+        },
+        {
+          "id": "b",
+          "text": "the ball: now is always better than later",
+          "feedback": "Later can be better."
+        },
+        {
+          "id": "c",
+          "text": "the tent: she can buy it tomorrow",
+          "feedback": "She needs 4 weeks."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does she have already? What does she need soon?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "9 + 4 × 3 = 21. She gives up a ball, and gets a trip.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "t-less-left",
+      "type": "choice",
+      "skills": ["social-studies.economics.choose-and-save"],
+      "prompt": "Ana and Ben each get \\$10 a week. Ana must buy her own lunch. Ben gets lunch at home. Who can save more, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ana, because she works much harder than Ben does",
+          "feedback": "We do not know this."
+        },
+        {
+          "id": "b",
+          "text": "both the same, because they get the same",
+          "feedback": "Ana has less left."
+        },
+        {
+          "id": "c",
+          "text": "Ben, because he has more left"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What must each one pay?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is not a question of will. Ana has less left to save.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "t-can-i",
+      "type": "choice",
+      "skills": ["social-studies.economics.choose-and-save"],
+      "prompt": "Ron wants to save \\$100 by Friday. He gets \\$4 a week. Which question did he forget?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How much?",
+          "feedback": "He says \\$100."
+        },
+        {
+          "id": "b",
+          "text": "Can I do it?"
+        },
+        {
+          "id": "c",
+          "text": "By when?",
+          "feedback": "He says Friday."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Is it possible?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A goal must be possible. \\$100 would take him 25 weeks.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "t-sport-steps",
+      "type": "order",
+      "skills": ["social-studies.economics.choose-and-save"],
+      "prompt": "Lou wants to play a hard song on the piano in May. Put his steps in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "He learns to play the first line."
+        },
+        {
+          "id": "b",
+          "text": "He learns all the lines, one by one."
+        },
+        {
+          "id": "c",
+          "text": "He plays the whole song slowly."
+        },
+        {
+          "id": "d",
+          "text": "He plays the whole song fast."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Start small.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Small steps work for music, sport and school, and not only for money.",
+      "difficulty": -0.6
+    }
+  ]
+}

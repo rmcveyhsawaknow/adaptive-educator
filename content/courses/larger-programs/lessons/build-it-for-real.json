@@ -1,0 +1,253 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "build-it-for-real",
+  "title": "Build it for real",
+  "summary": "Build a small program with events that runs on two devices, and keep its history.",
+  "skills": [
+    "computing.programming.react-to-events",
+    "computing.programming.many-platforms",
+    "computing.programming.secure-code"
+  ],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 75,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-process",
+        "type": "choice",
+        "skills": ["computing.programming.choose-a-process"],
+        "prompt": "When do short rounds fit better than one large plan?",
+        "options": [
+          {
+            "id": "a",
+            "text": "when wishes will change and users can try it"
+          },
+          {
+            "id": "b",
+            "text": "when a law fixes every detail of the program",
+            "feedback": "Then a full plan is stronger."
+          },
+          {
+            "id": "c",
+            "text": "when no one has time to look at the result",
+            "feedback": "Then rounds bring you nothing."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What do you need from the users?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You learn from each round.",
+        "difficulty": 2,
+        "sources": ["uw-lifecycles"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Now you",
+      "body": "You have repaired River Watch, traced it and planned it. Now you build something of your own. It can be small. But it should run on two devices, and it should help someone, make someone laugh, or do a job."
+    },
+    {
+      "id": "tools",
+      "type": "text",
+      "title": "Your tools",
+      "body": "Any tool that you may use at home or at school is fine: a free block language, Python, or a web page. Ask a grown-up in charge before you install anything or make an account. If your tool has no version control, save a copy after each step with a number, and write a line about it in a list: *what* and *why*."
+    },
+    {
+      "id": "rounds",
+      "type": "text",
+      "title": "Two rounds",
+      "body": "Plan two rounds. **Round 1**: one event, one handler, and it runs. Let someone try it, on another device than yours. **Round 2**: change what you have learned, and add a second event. Do not put any real names, addresses or passwords in it. And what if someone types nothing, or nonsense? Let the program check what comes in."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Sam builds a “quiet timer” for the study room.",
+      "work": [
+        "Round 1: a tap on the page starts 20 minutes. Commit: “Start with a tap.”",
+        "His sister tries it on her phone: the button is off the screen, and nothing tells her that the time is over.",
+        "Round 2: one column on small screens. New event: the time is up. Handler: the page turns green and hums. Two commits, each with its reason."
+      ],
+      "answer": "Two events, two devices, three commits, and someone who can study in peace."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "try-real",
+        "type": "choice",
+        "skills": ["computing.programming.react-to-events"],
+        "prompt": "In round 1, a friend tries your program and taps on the picture instead of the button. What do you do with that?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Explain to her that she did it wrong.",
+            "feedback": "The next person will do the same."
+          },
+          {
+            "id": "b",
+            "text": "Let the picture react to a tap as well, in round 2."
+          },
+          {
+            "id": "c",
+            "text": "Take out the picture, so that no one gets it wrong.",
+            "feedback": "She liked it. Use that."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which event did you forget?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "What people do by themselves shows you which events are missing.",
+        "difficulty": 2,
+        "sources": ["uw-lifecycles"]
+      },
+      "others": [
+        {
+          "id": "try-real-easy",
+          "type": "choice",
+          "skills": ["computing.programming.react-to-events"],
+          "prompt": "You save your work after round 1. Which note is the most useful one?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“new”",
+              "feedback": "New in what way?"
+            },
+            {
+              "id": "b",
+              "text": "“version 2 of the version from yesterday”",
+              "feedback": "What was changed?"
+            },
+            {
+              "id": "c",
+              "text": "“Larger button, since it was off the screen on a phone”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What will you want to know in a month?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It says what and why.",
+          "difficulty": 1.5
+        },
+        {
+          "id": "try-real-hard",
+          "type": "choice",
+          "skills": ["computing.programming.react-to-events"],
+          "prompt": "On the phone, your page is right, but the sound does not play. What is the best plan?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Show a sign as well, so that no one has to depend on the sound."
+            },
+            {
+              "id": "b",
+              "text": "Write on the page that phones are not allowed, and that people should use a laptop.",
+              "feedback": "Then half of your users are gone."
+            },
+            {
+              "id": "c",
+              "text": "Make the sound louder on the laptop.",
+              "feedback": "That does not help on the phone."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is the plan B?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The main thing must work everywhere, and the sound is an extra. It also helps people who cannot hear it.",
+          "difficulty": 2.5,
+          "sources": ["web-pwa"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Your plan",
+      "problem": "What will your program do? Write its purpose, its first event, and the two devices.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Whom does it help? What starts it?"],
+      "answer": "“It picks a dish for dinner. Event: a shake of the phone, or a tap on the laptop. For my dad, who asks each day.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "That was one person and two rounds. Next, you build with others, and in another way."
+    },
+    {
+      "id": "real-program",
+      "title": "Your program on two devices",
+      "type": "helper",
+      "skills": [
+        "computing.programming.react-to-events",
+        "computing.programming.many-platforms",
+        "computing.programming.secure-code"
+      ],
+      "difficulty": 2,
+      "body": "1. Choose a purpose: a practical job, something of your own, or a problem near you.\n2. Round 1: build it with one event and its handler. Save a version with a note.\n3. Let someone try it on a second kind of device. Watch, and write down what happens.\n4. Round 2: change at least one thing because of that, and add a second event. Save a version with a note after each change.\n5. Write a few lines at the top: what the program does, and how to start it.\n6. Show it to a helper on both devices. Say whom or what it is for. Show both events, and the handler of one of them in the code. Name one thing that you changed after someone tried it. Then type or tap something wrong on purpose, and show what the program does.",
+      "minutes": 60,
+      "things": ["a tool to write programs", "two devices, such as a laptop and a phone"],
+      "lookFor": [
+        {
+          "id": "purpose",
+          "text": "Said whom or what the program is for",
+          "must": true,
+          "back": "rounds"
+        },
+        {
+          "id": "events",
+          "text": "Showed two events, and the handler of one of them in the code",
+          "must": true,
+          "back": "rounds"
+        },
+        {
+          "id": "devices",
+          "text": "Showed that it runs on two kinds of devices",
+          "must": true,
+          "back": "rounds"
+        },
+        {
+          "id": "changed",
+          "text": "Named one thing that was changed after someone tried it",
+          "must": true,
+          "back": "rounds"
+        },
+        {
+          "id": "input",
+          "text": "Typed or tapped something wrong on purpose, and the program dealt with it",
+          "must": true,
+          "back": "rounds"
+        },
+        {
+          "id": "notes",
+          "text": "Wrote at the top what the program does and how to start it",
+          "must": true,
+          "back": "tools"
+        }
+      ],
+      "enough": 6
+    }
+  ]
+}

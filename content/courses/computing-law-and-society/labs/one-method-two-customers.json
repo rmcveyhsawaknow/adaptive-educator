@@ -1,0 +1,328 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "one-method-two-customers",
+  "minutes": 20,
+  "title": "One method, two customers",
+  "summary": "Measure how close words and genes are with one method. Then find the right method for four new jobs.",
+  "skills": ["computing.design.one-idea-many-fields"],
+  "difficulty": 2,
+  "goal": "Both charts show the edit distances: three real words for *vacum*, and three animals for the gene of the unknown sample. The closest word lies on the tray “The program suggests,” and the closest animal on the tray “Closest relative.” Each of the four new jobs is on the tray of the method that fits it.",
+  "materials": [
+    {
+      "id": "word-chart",
+      "name": "Chart “Words”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 8,
+        "step": 1
+      }
+    },
+    {
+      "id": "gene-chart",
+      "name": "Chart “Genes”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 8,
+        "step": 1
+      }
+    },
+    {
+      "id": "suggest",
+      "name": "Tray “The program suggests”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "relative",
+      "name": "Tray “Closest relative”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "vacuum",
+      "name": "Word “vacuum”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "vacant",
+      "name": "Word “vacant”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "medium",
+      "name": "Word “medium”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "hare",
+      "name": "Animal “hare”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "fox",
+      "name": "Animal “fox”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "trout",
+      "name": "Animal “trout”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "closest",
+      "name": "Tray “Find the closest match”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "cheapest",
+      "name": "Tray “Find the shortest way”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "ranking",
+      "name": "Tray “Rank by links”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "ambulance",
+      "name": "Job “ambulance”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "titles",
+      "name": "Job “book titles”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "rover",
+      "name": "Job “rover”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "scientists",
+      "name": "Job “papers”",
+      "equipment": "word-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "words",
+      "title": "For the library",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "w-one",
+          "instruction": "Someone typed *vacum*. How many steps is it from *vacuum*? Set bar 1.",
+          "action": "set",
+          "target": "word-chart",
+          "check": {
+            "type": "range",
+            "property": "bar-1",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "A step puts in, takes out or replaces one letter.",
+          "feedback": "Write them one above the other. Which letter is missing?"
+        },
+        {
+          "id": "w-two",
+          "instruction": "How many steps from *vacum* to *vacant*? Set bar 2.",
+          "action": "set",
+          "target": "word-chart",
+          "check": {
+            "type": "range",
+            "property": "bar-2",
+            "min": 3,
+            "max": 3
+          },
+          "hint": "V, a and c can stay. What must happen to “um” to make “ant”?",
+          "feedback": "“um” becomes “ant”: replace two letters and put one in."
+        },
+        {
+          "id": "w-three",
+          "instruction": "How many steps from *vacum* to *medium*? Set bar 3.",
+          "action": "set",
+          "target": "word-chart",
+          "check": {
+            "type": "range",
+            "property": "bar-3",
+            "min": 4,
+            "max": 4
+          },
+          "hint": "The “um” at the end can stay. Now turn “vac” into “medi.”",
+          "feedback": "“vac” has three letters and “medi” has four, and none of them match."
+        },
+        {
+          "id": "put-vacuum",
+          "instruction": "Which word should the program suggest? Lay it on the tray “The program suggests.”",
+          "action": "place",
+          "target": "vacuum",
+          "to": "suggest",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Which bar is the lowest?",
+          "feedback": "The smallest number of steps wins.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "genes",
+      "title": "For the hospital",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "g-one",
+          "instruction": "The lab has a short, made-up gene of an unknown animal: *ACGTTA*. The hare has *AGGTCA*. How many steps? Set bar 1.",
+          "action": "set",
+          "target": "gene-chart",
+          "check": {
+            "type": "range",
+            "property": "bar-1",
+            "min": 2,
+            "max": 2
+          },
+          "hint": "Both have six bases. Compare them place by place.",
+          "feedback": "Look at the second and the fifth base."
+        },
+        {
+          "id": "g-two",
+          "instruction": "The fox has *ACGTCA*. Set bar 2.",
+          "action": "set",
+          "target": "gene-chart",
+          "check": {
+            "type": "range",
+            "property": "bar-2",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Compare them place by place.",
+          "feedback": "Only one base differs."
+        },
+        {
+          "id": "g-three",
+          "instruction": "The trout has *TCGA*. Set bar 3.",
+          "action": "set",
+          "target": "gene-chart",
+          "check": {
+            "type": "range",
+            "property": "bar-3",
+            "min": 3,
+            "max": 3
+          },
+          "hint": "Two bases are lost, and one is replaced.",
+          "feedback": "The row is two shorter, so two are lost. Then compare the first base."
+        },
+        {
+          "id": "put-fox",
+          "instruction": "Which animal is closest to the sample? Lay it on the tray “Closest relative.”",
+          "action": "place",
+          "target": "fox",
+          "to": "relative",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Which bar is the lowest?",
+          "feedback": "Few steps speak for a close relative.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "jobs",
+      "title": "New jobs",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-ambulance",
+          "instruction": "An ambulance has to reach a house in the least time. Lay the job on the tray of the method that fits.",
+          "action": "place",
+          "target": "ambulance",
+          "to": "cheapest",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Is it a network with lengths?",
+          "feedback": "Crossings are nodes, and streets have a length in minutes.",
+          "stays": true
+        },
+        {
+          "id": "put-titles",
+          "instruction": "A reader types the title of a book with two mistakes, and the shop has 90,000 titles. Lay the job on the tray of the method that fits.",
+          "action": "place",
+          "target": "titles",
+          "to": "closest",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What is compared with what?",
+          "feedback": "Which title is the fewest steps away?",
+          "stays": true
+        },
+        {
+          "id": "put-rover",
+          "instruction": "A rover on Mars should cross a field, and rough ground costs more power. Lay the job on the tray of the method that fits.",
+          "action": "place",
+          "target": "rover",
+          "to": "cheapest",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What should be as small as possible?",
+          "feedback": "Each square is a node, and rough ground makes the way “longer.”",
+          "stays": true
+        },
+        {
+          "id": "put-scientists",
+          "instruction": "A library wants to know which papers matter most. Papers name other papers. Lay the job on the tray of the method that fits.",
+          "action": "place",
+          "target": "scientists",
+          "to": "ranking",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What do the links between papers look like?",
+          "feedback": "A paper counts more if papers that count name it.",
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "passScore": 0.7,
+    "targetMinutes": 20
+  },
+  "sources": ["stanford-edit", "cmu-align", "food-webs", "ksu-dijkstra"]
+}

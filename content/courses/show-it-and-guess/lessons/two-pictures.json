@@ -1,0 +1,218 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "two-pictures",
+  "title": "One fact, two pictures",
+  "summary": "Show the same data with pictures and with bars.",
+  "skills": ["computing.data.show-two-ways"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-sort",
+        "type": "choice",
+        "skills": ["computing.data.collect-sort"],
+        "prompt": "You sort leaves: big ones here, small ones there. What is the rule?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the color",
+            "feedback": "A big leaf and a small one can both be green."
+          },
+          {
+            "id": "b",
+            "text": "the size"
+          },
+          {
+            "id": "c",
+            "text": "the tree",
+            "feedback": "No one said which tree they come from."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is not the same in the two groups?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Big or small: that is the size.",
+        "difficulty": -4.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "See it fast",
+      "transcript": "You asked nine kids what snack they like. Now you have nine words on a sheet. How can all see it fast?"
+    },
+    {
+      "id": "both",
+      "type": "image",
+      "title": "The same data, two ways",
+      "image": {
+        "src": "media/two-ways.svg",
+        "alt": "Snacks we like. On the left 4 apples, 2 bananas and 3 carrots in rows. On the right three bars: apple 4, banana 2, carrot 3."
+      },
+      "body": "On the left, one picture stands for one kid. This is a picture graph. On the right you see bars. The bar for apple goes up to 4. This is a **bar graph**. Both tell the same.",
+      "sources": ["csta"]
+    },
+    {
+      "id": "read",
+      "type": "text",
+      "title": "Read it",
+      "body": "Which snack do most kids like? Look for the longest row or the tallest bar. It is the apple."
+    },
+    {
+      "id": "make",
+      "type": "text",
+      "title": "Make a bar",
+      "body": "How do you make a bar? Count the group. Then make the bar go up to that number. A computer can draw the bars for you.",
+      "sources": ["csta"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Three kids walk to school. Five kids take the bus. Show it in two ways.",
+      "work": [
+        "Picture graph: draw 3 shoes in one row and 5 buses in the next.",
+        "Bar graph: one bar goes up to 3, the other goes up to 5."
+      ],
+      "answer": "In both, you see it at once: more kids take the bus."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "same-in-bars",
+        "type": "choice",
+        "skills": ["computing.data.show-two-ways"],
+        "prompt": "A picture graph shows 2 stars for Monday and 6 stars for Tuesday. How do the bars look?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Tuesday goes up to 6, Monday to 2."
+          },
+          {
+            "id": "b",
+            "text": "Monday goes up to 6, Tuesday to 2.",
+            "feedback": "You mixed up the two days."
+          },
+          {
+            "id": "c",
+            "text": "Both bars go up to 6.",
+            "feedback": "Monday has just 2 stars."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How many stars does each day have?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each bar goes up to the number of stars.",
+        "difficulty": -3.1
+      },
+      "others": [
+        {
+          "id": "read-most",
+          "type": "choice",
+          "skills": ["computing.data.show-two-ways"],
+          "prompt": "Look at the graph. Which pet do most kids have?",
+          "image": {
+            "src": "media/pets.svg",
+            "alt": "A bar graph, Pets in our class: dog 5, cat 3, fish 1."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "a fish",
+              "feedback": "Its bar is the shortest one."
+            },
+            {
+              "id": "b",
+              "text": "a cat",
+              "feedback": "There is a taller bar."
+            },
+            {
+              "id": "c",
+              "text": "a dog"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Look for the tallest bar.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The bar for the dog is the tallest.",
+          "difficulty": -3.6
+        },
+        {
+          "id": "how-many-more",
+          "type": "choice",
+          "skills": ["computing.data.show-two-ways"],
+          "prompt": "Look at the two pictures. How many more kids like apples than bananas?",
+          "image": {
+            "src": "media/two-ways.svg",
+            "alt": "Snacks we like, as pictures and as bars: apple 4, banana 2, carrot 3."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "4 more",
+              "feedback": "That is all the kids who like apples."
+            },
+            {
+              "id": "b",
+              "text": "2 more"
+            },
+            {
+              "id": "c",
+              "text": "1 more",
+              "feedback": "That is how it is for apple and carrot."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Read both bars. Then take one away from the other.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "4 like apples and 2 like bananas. That is 2 more.",
+          "difficulty": -2.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Why show the same data in two ways? Say your own answer first. Then read on.",
+      "work": [
+        "In the picture graph, you see what it is about.",
+        "In the bar graph, you read the number at once."
+      ],
+      "answer": "Each way helps in its own way. You can pick."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Count forks and spoons at home. Draw one little mark for each. Then draw two bars."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you give a graph its names."
+    }
+  ]
+}

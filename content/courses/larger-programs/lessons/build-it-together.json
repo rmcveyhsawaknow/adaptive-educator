@@ -1,0 +1,301 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "build-it-together",
+  "title": "Build it together",
+  "summary": "Build a program as a team, in fixed phases, with version control and a development environment.",
+  "skills": ["computing.programming.team-tools", "computing.programming.choose-a-process"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 75,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-rounds",
+        "type": "choice",
+        "skills": ["computing.programming.react-to-events"],
+        "prompt": "Someone tries your program, and it does something odd. What do you do with that?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Tell them how to use it in the right way.",
+            "feedback": "The next person will do the same."
+          },
+          {
+            "id": "b",
+            "text": "Keep it to yourself.",
+            "feedback": "Then the team learns nothing."
+          },
+          {
+            "id": "c",
+            "text": "Write it down. It shows you what to change next."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What did Sam do after his sister had tried the timer?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "What people do shows what the program still lacks.",
+        "difficulty": 2,
+        "sources": ["uw-lifecycles"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Another kind of job",
+      "body": "Last time, you went in rounds. River Watch now gets a job of the other kind. The school wants a program that works out fees for late books. The rules are written down, and they will not change. Would you still go in rounds?"
+    },
+    {
+      "id": "phases",
+      "type": "text",
+      "title": "In phases",
+      "body": "This time, work in **phases**, as in the waterfall. **1 Wishes**: write down all rules, such as “10 cents a day, never more than 5 dollars.” **2 Design**: which functions, what does each one get and give? **3 Code. 4 Tests**: one test for each rule. Do not start a phase before the last one is done. Choose a job with fixed rules: a fee, a score, a timetable.",
+      "sources": ["uw-lifecycles"]
+    },
+    {
+      "id": "share",
+      "type": "text",
+      "title": "Share the work",
+      "body": "Find at least one more person whom you know. Split the design, so that each one writes a part. Use a **version control** tool such as Git. Do not put any real names, addresses or passwords in it. It works on one computer, so you can also take turns there. Each part gets its own branch, with small commits and a message that says why. Before a branch is merged, someone else reads it and asks a question. Ask a grown-up in charge before you install anything or make an account.",
+      "sources": ["git-about", "git-branches"]
+    },
+    {
+      "id": "git",
+      "type": "text",
+      "title": "A branch, from start to merge",
+      "body": "Type these commands in your folder, one after the other. Say who writes with a made-up name and a made-up address, because both stay in the history.\n\n- `git init` begins a history.\n- `git config user.name \"Noor\"`\n- `git config user.email \"noor@example.com\"`\n- `git add fee.py` picks the file.\n- `git commit -m \"First version\"` saves it with its message.\n- `git checkout -b fee` makes the branch *fee* and goes there. Now change the file, and save it.\n- `git add fee.py` and `git commit -m \"10 cents a day\"` keep the change on the branch.\n- `git checkout main` goes back to the main version. Some programs call it *master*.\n- `git merge fee` brings the branch in.\n- `git log` shows it all.\n\nDo you take turns at one computer? Then give the name and the address again each time. Many development environments have a button for each step.",
+      "sources": ["git-about", "git-branches"]
+    },
+    {
+      "id": "ide",
+      "type": "text",
+      "title": "Use the tools",
+      "body": "Write the code in a **development environment**. Let it complete names. Set a stop, and read the variables there when a test fails: in most of them, you click beside the number of the line, and a dot appears. Then you start the program with *Debug*. It halts at the dot, and a list shows each variable with its value. And put a note under the name of each function: what it gets, and what it gives back.",
+      "sources": ["carpentries-ide", "python-functions"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Noor and Eli write the fee for late books.",
+      "work": [
+        "Wishes: 10 cents a day, at most 5 dollars, nothing on holidays. They ask the library before they go on.",
+        "Design: `days_late(due, today)` is Eli’s, `fee(days)` is Noor’s.",
+        "Noor’s branch “fee” has two commits: “10 cents a day,” and “Never more than 5 dollars, rule 2.” Eli reads it and asks, “What does `fee(0)` give?”",
+        "Tests, one for each rule: 3 days, 90 days, and 3 days with a holiday in between. They add 0 days. In the debugger, Noor sees that 90 days give 9 dollars. One line stood in the wrong place."
+      ],
+      "answer": "One plan, two branches, one review, four tests. Next to the timer that went in rounds, they say: “With fixed rules, the plan saved us time. But we saw only at the end that the letter does not name the late book.”"
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "late-wish",
+        "type": "choice",
+        "skills": ["computing.programming.choose-a-process"],
+        "prompt": "You are in the test phase. The library says, “By the way, teachers pay nothing.” What does this show about working in phases?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A late wish is costly: the plan, the code and the tests must change."
+          },
+          {
+            "id": "b",
+            "text": "The library may not have new wishes.",
+            "feedback": "It may. But it costs more now."
+          },
+          {
+            "id": "c",
+            "text": "Phases are always worse than rounds.",
+            "feedback": "With rules that are fixed, they are strong."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which phases do you have to go back to?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "So with phases, ask all questions at the start. If new wishes are likely, go in rounds.",
+        "difficulty": 2,
+        "sources": ["uw-lifecycles"]
+      },
+      "others": [
+        {
+          "id": "late-easy",
+          "type": "order",
+          "skills": ["computing.programming.choose-a-process"],
+          "prompt": "You work in phases. Put them in order.",
+          "entries": [
+            {
+              "id": "a",
+              "text": "Write down all wishes and rules."
+            },
+            {
+              "id": "b",
+              "text": "Design the functions."
+            },
+            {
+              "id": "c",
+              "text": "Write the code."
+            },
+            {
+              "id": "d",
+              "text": "Test each rule."
+            }
+          ],
+          "hints": [
+            {
+              "text": "What must you know before you can design?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each phase rests on the one before it.",
+          "difficulty": 1.5,
+          "sources": ["uw-lifecycles"]
+        },
+        {
+          "id": "late-hard",
+          "type": "choice",
+          "skills": ["computing.programming.choose-a-process"],
+          "prompt": "A team builds a program for a ship that does research at sea. The wishes may still change. But the crew has no time and no net to try anything for the next three months. What speaks **against** short rounds now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Rounds need a team of at least 50 people.",
+              "feedback": "Small teams use them most."
+            },
+            {
+              "id": "b",
+              "text": "In rounds, someone has to try each version, and no one can."
+            },
+            {
+              "id": "c",
+              "text": "Rounds forbid you to write down a plan.",
+              "feedback": "Each round has a small plan."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does a team need at the end of each round?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Changing wishes speak for rounds, but rounds live on people who try things. The team could ask another crew on land, or show a prototype before the ship leaves.",
+          "difficulty": 2.5,
+          "sources": ["uw-lifecycles"]
+        }
+      ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "Before the merge",
+      "item": {
+        "id": "try-team",
+        "type": "choice",
+        "skills": ["computing.programming.team-tools"],
+        "prompt": "Your teammate has finished a part on a branch. What has to happen before it goes into the main version?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing, since your teammate is good at it.",
+            "feedback": "Everyone misses something. Another pair of eyes is cheap."
+          },
+          {
+            "id": "b",
+            "text": "The tests run, and someone else reads the change."
+          },
+          {
+            "id": "c",
+            "text": "The branch is deleted, so that there is only one version.",
+            "feedback": "Then the work is gone."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which two checks does River Watch use?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Tests show if it works. A reader asks what no test has asked.",
+        "difficulty": 2,
+        "sources": ["git-branches"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Your team",
+      "problem": "Which job with fixed rules will your team take, and who writes which part?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["a fee, a score, a timetable", "What does each function get and give?"],
+      "answer": "“The score of our quiz night. My cousin reads in the answers, and I add up the points. Three rules, all known before.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "After that, show what you can do in the test."
+    },
+    {
+      "id": "team-program",
+      "title": "A program by your team",
+      "type": "helper",
+      "skills": ["computing.programming.team-tools", "computing.programming.choose-a-process"],
+      "difficulty": 2,
+      "body": "1. Find at least one teammate whom you know, and choose a job with fixed rules.\n2. Phase 1 and 2: write down all rules, and plan the functions. Show the plan to someone before you write any code.\n3. Phase 3: each one writes a part on a branch of its own, in a development environment. Put a note under the name of each function: what it gets, and what it gives back. Make small commits with messages.\n4. Before each merge, another person reads the change and asks a question.\n5. Phase 4: test each rule.\n6. Show a helper the plan, the history, a merge and the program. Stop it once with the debugger, and read a variable aloud.\n7. Say what went better and what went worse in phases than in rounds.\n\nTake two or three afternoons for it, if you need them.",
+      "minutes": 60,
+      "things": ["a tool to write programs, with a debugger", "a version control tool", "a teammate"],
+      "lookFor": [
+        {
+          "id": "plan",
+          "text": "Showed the rules and the plan that were written before the code",
+          "must": true,
+          "back": "phases"
+        },
+        {
+          "id": "history",
+          "text": "Showed in the version control tool commits by two people, each with a message",
+          "must": true,
+          "back": "git"
+        },
+        {
+          "id": "merge",
+          "text": "Showed a branch that was merged after another person had read it",
+          "must": true,
+          "back": "git"
+        },
+        {
+          "id": "environment",
+          "text": "Stopped the program with the debugger and read a variable",
+          "must": true,
+          "back": "ide"
+        },
+        {
+          "id": "notes",
+          "text": "Showed a note in the code that says what a function gets and gives back",
+          "must": true,
+          "back": "ide"
+        },
+        {
+          "id": "compare",
+          "text": "Said what went better and what went worse in phases than in rounds",
+          "must": true,
+          "back": "phases"
+        }
+      ],
+      "enough": 6
+    }
+  ]
+}

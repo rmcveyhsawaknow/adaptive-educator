@@ -1,0 +1,211 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "switches-and-numbers",
+  "title": "Switches and numbers",
+  "summary": "Find out why computers count with 0 and 1, and read binary numbers.",
+  "skills": ["computing.data.number-bases"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Where is the tree?",
+      "body": "Bay School makes a map of all trees in town. Noor opens one of its photos in a strange program. She sees no tree. She sees 0100 1110 1011 0101, and so on, for pages. Where is the tree?"
+    },
+    {
+      "id": "switches",
+      "type": "text",
+      "title": "On or off",
+      "body": "A chip is made of tiny switches, the *transistors*. Each is either on or off. So a computer has only two signs: 1 for on, 0 for off. One such sign is a **bit**. Two states are easy to tell apart, even if a signal is a little weak. Ten states in one switch would be mixed up far more often.",
+      "sources": ["etsu"]
+    },
+    {
+      "id": "all",
+      "type": "text",
+      "title": "Store, send, change",
+      "body": "That is why all that a computer keeps, sends or changes is a pattern of bits: numbers, letters, photos, programs. To *store* a file means to set switches and keep them like this. To *send* it means to pass on the same pattern as a row of signals. To *change* it means to work out new numbers: to make a photo brighter, the program adds a little to the number of each dot, and so other bits are on."
+    },
+    {
+      "id": "places",
+      "type": "image",
+      "title": "The place counts",
+      "image": {
+        "src": "media/places.svg",
+        "alt": "Table of place values. Ten digits: 100, 10, 1. Two digits: 4, 2, 1. Sixteen digits: 256, 16, 1."
+      },
+      "body": "How do two signs make large numbers? By their *place*, as in our numbers. In 352, the 3 stands for $3 \\times 100$. We have ten digits, so each place is worth 10 times the one to its right. With two digits, each place is worth **2 times** the one to its right: 1, 2, 4, 8, 16, 32 and so on. This is **binary**, or base 2. Our numbers are **decimal**, or base 10."
+    },
+    {
+      "id": "read",
+      "type": "image",
+      "title": "Read it",
+      "image": {
+        "src": "media/six-switches.svg",
+        "alt": "Six lamps under the values 32, 16, 8, 4, 2, 1. The lamps 32, 4 and 1 are on: 100101."
+      },
+      "body": "To read 100101, write the place values above it. Add those that have a 1: $32 + 4 + 1 = 37$. The zeros add nothing, but they hold the places.",
+      "sources": ["etsu"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Which number is 10110?",
+      "work": [
+        "The places from the right: 1, 2, 4, 8, 16.",
+        "Ones are at 16, 4 and 2.",
+        "$16 + 4 + 2 = 22$"
+      ],
+      "answer": "10110 in binary is 22 in decimal. It is the same number, only written in another way."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "try-read",
+        "type": "numeric",
+        "skills": ["computing.data.number-bases"],
+        "prompt": "Which decimal number is 11010?",
+        "answer": 26,
+        "hints": [
+          {
+            "text": "Write 16, 8, 4, 2, 1 above the digits.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Ones are at 16, 8 and 2: $16 + 8 + 2 = 26$.",
+        "difficulty": 0.5,
+        "sources": ["etsu"]
+      },
+      "others": [
+        {
+          "id": "try-101",
+          "type": "numeric",
+          "skills": ["computing.data.number-bases"],
+          "prompt": "Which decimal number is 101?",
+          "answer": 5,
+          "hints": [
+            {
+              "text": "The places are 4, 2 and 1.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$4 + 1 = 5$.",
+          "difficulty": 0,
+          "sources": ["etsu"]
+        },
+        {
+          "id": "try-eight",
+          "type": "numeric",
+          "skills": ["computing.data.number-bases"],
+          "prompt": "What is the largest number that eight bits can show?",
+          "answer": 255,
+          "hints": [
+            {
+              "text": "All eight switches are on.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "All eight are 1: $128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255$.",
+          "difficulty": 1,
+          "sources": ["etsu"]
+        }
+      ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "Why two?",
+      "item": {
+        "id": "why-two",
+        "type": "choice",
+        "skills": ["computing.data.number-bases"],
+        "prompt": "Why do computers not use ten signs, as we do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ten signs are too many for people to learn.",
+            "feedback": "People use ten signs all day."
+          },
+          {
+            "id": "b",
+            "text": "A switch with two states is simple and hard to misread."
+          },
+          {
+            "id": "c",
+            "text": "Because numbers in binary are always shorter than in decimal.",
+            "feedback": "They are longer: 37 needs six bits."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is a chip made of?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "On and off are easy to tell apart. Ten steps in one switch would often be misread.",
+        "difficulty": 0.5,
+        "sources": ["etsu"]
+      }
+    },
+    {
+      "id": "bits-at-work",
+      "type": "check",
+      "title": "Store, send, change",
+      "item": {
+        "id": "match-work",
+        "type": "match",
+        "skills": ["computing.data.number-bases"],
+        "prompt": "Noor takes a photo of a tree and sends it to Eli. What does the computer do with the bits in each case?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "store",
+            "right": "The pattern of the photo is set in the memory and stays there."
+          },
+          {
+            "id": "p2",
+            "left": "send",
+            "right": "The pattern goes out as a row of strong and weak signals."
+          },
+          {
+            "id": "p3",
+            "left": "change",
+            "right": "The photo gets brighter: each number in it is replaced by a larger one."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Does the pattern stay, travel, or turn into another one?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each time, it is made of 0 and 1. To store and to send keep the pattern. A change makes a new one.",
+        "difficulty": 0.5,
+        "sources": ["etsu"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "How many patterns?",
+      "problem": "How many different patterns can you make with 3 bits? Find a rule for any number of bits.\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "One bit: 0, 1. Two bits: 00, 01, 10, 11.",
+        "What happens to the number of patterns when you add a bit?"
+      ],
+      "answer": "Each new bit doubles the number: 2, 4, 8. So 3 bits make 8 patterns, and 8 bits make 256."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you go the other way, and meet a shorter way to write bits."
+    }
+  ]
+}

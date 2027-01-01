@@ -24,7 +24,7 @@ const facts = (id: string, name: string, over: object = {}) => ({
       ],
     },
     ...Object.fromEntries(
-      ['ela', 'science', 'social-studies', 'arts', 'computing', 'practical'].map((subject) => [
+      ['ela', 'science', 'social-studies', 'arts', 'computing', 'personal-finance', 'practical'].map((subject) => [
         subject,
         none,
       ]),
@@ -69,6 +69,14 @@ const facts = (id: string, name: string, over: object = {}) => ({
   },
   ...over,
 })
+const LEFT = {
+  ut: {
+    math: [
+      { grades: [3], total: 10, left: { deepen: 3, 'no-course': 1 } },
+      { grades: [6, 7, 8], total: 2, left: { 'state-only': 2 } },
+    ],
+  },
+}
 const LIST = {
   tx: facts('tx', 'Texas'),
   ut: facts('ut', 'Utah', {
@@ -241,6 +249,11 @@ test('on paper every subject is open and links are written out', async ({ page }
 
 test('a compared state shows what is covered, what is missing and by which courses', async ({ page }) => {
   await serve(page)
+  const asked: string[] = []
+  await page.route('**/content/standards-left.json*', (route) => {
+    asked.push(new URL(route.request().url()).pathname)
+    return route.fulfill({ json: LEFT })
+  })
   await open(page)
   await state(page).selectOption('Utah')
   await expect(heading(page, 'How our courses fit Utah', 2)).toBeVisible()
@@ -276,6 +289,20 @@ test('a compared state shows what is covered, what is missing and by which cours
       .filter({ has: page.getByRole('rowheader', { name: 'Science', exact: true }) })
     await expect(science.getByRole('cell')).toHaveText(Array(4).fill('Not found'))
   }
+
+  // What is left comes with its own file, and only when it is opened.
+  expect(asked).toEqual([])
+  const left = page
+    .locator('.state-opening')
+    .filter({ has: page.getByRole('button', { name: 'What is left', exact: true }) })
+  await left.getByRole('button').press('Enter')
+  await expect(left.getByText('6 of 12 are left:')).toBeVisible()
+  await expect(
+    left.getByText('Grade 3: 4 of 10 left. 3 need a course that goes deeper and 1 needs a new course.'),
+  ).toBeVisible()
+  await expect(left.getByText('do not rank states by these numbers')).toBeVisible()
+  expect(asked).toHaveLength(1)
+  expect(asked[0]).not.toMatch(/ut|utah/i)
 
   // The WCAG checks of every screen use the real facts, where nothing may be missing.
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])

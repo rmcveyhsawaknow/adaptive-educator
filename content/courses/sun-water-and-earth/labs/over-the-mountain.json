@@ -1,7 +1,7 @@
 {
   "$schema": "../../../../src/schema/json/lab.schema.json",
   "id": "over-the-mountain",
-  "minutes": 13,
+  "minutes": 15,
   "title": "Over the mountain, into the graph",
   "summary": "Send damp air over a mountain, and graph the fresh water of the Earth.",
   "place": {
@@ -11,12 +11,22 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["science.earth.four-spheres", "science.earth.where-water-is"],
   "difficulty": -0.2,
-  "goal": "You have a box of air, a bar chart and two charts for cards.\n\n1. Use the **box of air**. Make air by the sea: 20 °C, with 10 g of water vapor. Look closely at it. Then the wind pushes it up a mountain, where it is 5 °C. Look at what falls. About 3 g of the water are gone now. So set the water vapor to 7 g, and let the air come down on the far side, to 20 °C. Look closely once more.\n2. Think of all **fresh** water as 100 cups. About 69 are ice and snow, 30 are in the ground, and 1 is all the rest. Set the three bars of **Fresh water** to this, in the same order.\n3. Put each card on **Salty** or on **Fresh**.",
+  "goal": "You have a box of air, two bar charts and two charts for cards.\n\n1. Use the **box of air**. Make air by the sea: 20 °C, with 10 g of water vapor. Look closely at it. Then the wind pushes it up a mountain, where it is 5 °C. Look at what falls. About 3 g of the water are gone now. So set the water vapor to 7 g, and let the air come down on the far side, to 20 °C. Look closely once more.\n2. Think of **all** the water on Earth as 100 cups. 97 of them are salty, and the rest is fresh. Set the two bars of **All water**: bar 1 is salty, and bar 2 is fresh.\n3. Now think of only the **fresh** water as 100 cups. About 69 are ice and snow, 30 are in the ground, and 1 is all the rest. Set the three bars of **Fresh water** to this, in the same order.\n4. Put each card on **Salty** or on **Fresh**.",
   "materials": [
     {
       "id": "air",
       "name": "Box of air",
       "equipment": "weather-model"
+    },
+    {
+      "id": "all-bars",
+      "name": "All water",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 2,
+        "most": 100,
+        "step": 1
+      }
     },
     {
       "id": "fresh-bars",
@@ -238,12 +248,40 @@
     },
     {
       "id": "graph-it",
-      "title": "Graph the fresh water",
+      "title": "Graph the water",
       "ordered": false,
       "steps": [
         {
+          "id": "bar-salty",
+          "instruction": "Think of all the water on Earth as 100 cups. 97 of them are salty. Set bar 1 of the chart All water.",
+          "action": "set",
+          "target": "all-bars",
+          "check": {
+            "type": "range",
+            "property": "bar-1",
+            "min": 97,
+            "max": 97
+          },
+          "hint": "Bar 1 is the salty water.",
+          "feedback": "Bar 1 should be at 97."
+        },
+        {
+          "id": "bar-fresh",
+          "instruction": "The rest of the 100 cups is fresh. Set bar 2.",
+          "action": "set",
+          "target": "all-bars",
+          "check": {
+            "type": "range",
+            "property": "bar-2",
+            "min": 3,
+            "max": 3
+          },
+          "hint": "100 − 97",
+          "feedback": "All 100 cups together are the salty and the fresh water. 97 are salty. How many are left?"
+        },
+        {
           "id": "bar-ice",
-          "instruction": "Think of all fresh water as 100 cups. 69 of them are ice and snow. Set bar 1 of the chart Fresh water.",
+          "instruction": "Now think of only the fresh water as 100 cups. 69 of them are ice and snow. Set bar 1 of the chart Fresh water.",
           "action": "set",
           "target": "fresh-bars",
           "check": {
@@ -363,7 +401,7 @@
       "safety": 0,
       "time": 0
     },
-    "targetMinutes": 13,
+    "targetMinutes": 15,
     "passScore": 0.7
   }
 }

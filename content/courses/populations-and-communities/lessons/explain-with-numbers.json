@@ -1,0 +1,167 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "explain-with-numbers",
+  "title": "Explain with numbers",
+  "summary": "You explain to somebody why the life in two places differs, and you let your numbers speak.",
+  "skills": ["science.ecology.species-interactions", "science.ecology.population-growth"],
+  "modalities": ["read", "interact"],
+  "minutes": 55,
+  "steps": [
+    {
+      "id": "choose",
+      "type": "text",
+      "title": "Two places near you",
+      "body": "Choose two small places that differ in one thing: a lawn that is mowed and a strip that is not, a sunny wall and a shady one, a path and its edge. Ask the owner if the place is not yours. Look and count, and take nothing home. Do not touch animals, or plants that you do not know."
+    },
+    {
+      "id": "how",
+      "type": "text",
+      "title": "What to do there",
+      "body": "1. Mark **three squares** of half a meter in each place. Choose them without looking for the best spots.\n2. Count the **kinds** of plants or small animals in each square. Names are not needed: “round leaf”, “hairy leaf” will do.\n3. Work out the mean for each place.\n4. Write an explanation in five to eight sentences: what differs, by how much, and why."
+    },
+    {
+      "id": "sample",
+      "type": "example",
+      "title": "A good explanation",
+      "problem": "What could it sound like? (The numbers are made up.)",
+      "work": [
+        "“The mowed lawn had 4, 5 and 3 kinds, so 4 on average. The strip had 9, 12 and 9, so 10 on average.”",
+        "“I think mowing is the reason. It cuts off tall plants before they can flower. Only low ones are left, such as clover and daisies.”",
+        "“At first I thought that the strip had better soil. But both lie side by side, and the same rain falls on them.”",
+        "“In a whole park, a mix of both could have the most kinds, as some low plants grow only in the lawn.”"
+      ],
+      "answer": "It names numbers, a cause, a reason against another cause, and what happens at a larger scale."
+    },
+    {
+      "id": "check-before",
+      "type": "check",
+      "title": "Before you go out",
+      "item": {
+        "id": "fair-squares",
+        "type": "choice",
+        "skills": ["science.ecology.species-interactions"],
+        "prompt": "How do you choose your squares, so that the numbers can be trusted?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Take the three spots with the most flowers.",
+            "feedback": "Then the numbers show the best spots, and not the place."
+          },
+          {
+            "id": "b",
+            "text": "Draw two random numbers, and walk so many steps along and across the place."
+          },
+          {
+            "id": "c",
+            "text": "Take one large square in one place, and three small ones in the other.",
+            "feedback": "Then you compare sizes, and not places."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What would make the numbers look better than the place is?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Chance has no favorites, and it does not look at the flowers. And all squares are equally large.",
+        "difficulty": 2.4
+      },
+      "others": [
+        {
+          "id": "fair-mean",
+          "type": "numeric",
+          "skills": ["science.ecology.species-interactions"],
+          "prompt": "Three squares have 7, 10 and 4 kinds. What is the mean?",
+          "answer": 7,
+          "mistakes": [
+            {
+              "answer": 21,
+              "feedback": "Divide by 3."
+            }
+          ],
+          "hints": [
+            {
+              "text": "21 ÷ 3",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "7.",
+          "difficulty": 1.9
+        },
+        {
+          "id": "fair-doubt",
+          "type": "choice",
+          "skills": ["science.ecology.species-interactions"],
+          "prompt": "Mowed: 5, 6, 4. Not mowed: 6, 3, 9. The means are 5 and 6. What can you say?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Not mowing clearly brings more kinds.",
+              "feedback": "Look at how far the three numbers lie apart."
+            },
+            {
+              "id": "b",
+              "text": "The difference is small beside the spread, so count more squares."
+            },
+            {
+              "id": "c",
+              "text": "Mowing makes no difference at all.",
+              "feedback": "You can’t know this yet, either."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Compare the difference of the means with the spread inside one place.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3 to 9 is a wide spread. A difference of 1 may be chance.",
+          "difficulty": 2.9
+        }
+      ]
+    },
+    {
+      "id": "tell-it",
+      "title": "Explain it to somebody",
+      "type": "helper",
+      "skills": ["science.ecology.species-interactions", "science.ecology.population-growth"],
+      "difficulty": 2.4,
+      "body": "1. Count your squares, and work out both means.\n2. Write your explanation.\n3. Read it to your helper, and show the numbers.\n4. The helper asks: “Could it be something else?” Answer with a number or a reason. Then change or add one sentence.",
+      "minutes": 45,
+      "things": ["paper and a pencil", "four sticks or a string for the squares"],
+      "lookFor": [
+        {
+          "id": "six-squares",
+          "text": "Counted three squares of the same size in each of two places",
+          "must": true,
+          "back": "how"
+        },
+        {
+          "id": "two-means",
+          "text": "Named the mean of both places",
+          "must": true,
+          "back": "how"
+        },
+        {
+          "id": "a-cause",
+          "text": "Gave a cause, and said how it works",
+          "must": true,
+          "back": "sample"
+        },
+        {
+          "id": "other-cause",
+          "text": "Said why another cause is less likely, or what would test it",
+          "back": "sample"
+        },
+        {
+          "id": "changed",
+          "text": "Changed or added a sentence after the question, and said which number or reason led to it",
+          "back": "sample",
+          "must": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,33 +1,37 @@
 # Massachusetts
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Massachusetts. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Massachusetts. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Massachusetts Department of Elementary and Secondary Education](https://www.doe.mass.edu/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today            | With all courses |
-| -------------- | ------ | ---------------- | ---------------- |
-| Math           | K-2    | 24 + 52 of 79    | 24 + 52 of 79    |
-| Math           | 3-5    | 63 + 51 of 115   | 63 + 51 of 115   |
-| Math           | 6-8    | 75 + 54 of 135   | 75 + 54 of 135   |
-| Math           | 9-12   | 164 + 357 of 672 | 164 + 357 of 672 |
-| English        | K-2    | 40 + 83 of 235   | 40 + 83 of 235   |
-| English        | 3-5    | 60 + 157 of 275  | 60 + 157 of 275  |
-| English        | 6-8    | 51 + 117 of 282  | 51 + 117 of 282  |
-| English        | 9-12   | 45 + 74 of 252   | 45 + 74 of 252   |
-| Science        | K-2    | 4 + 20 of 32     | 4 + 20 of 32     |
-| Science        | 3-5    | 13 + 28 of 49    | 13 + 28 of 49    |
-| Science        | 6-8    | 19 + 32 of 73    | 19 + 32 of 73    |
-| Science        | 9-12   | 12 + 42 of 84    | 12 + 42 of 84    |
-| Social studies | K-2    | 12 + 28 of 154   | 12 + 28 of 154   |
-| Social studies | 3-5    | 0 + 53 of 234    | 0 + 53 of 234    |
-| Social studies | 6-8    | 0 + 57 of 176    | 0 + 57 of 176    |
-| Social studies | 9-12   | 1 + 77 of 398    | 1 + 77 of 398    |
+| Subject        | Grades | Today                                  | With all courses                       |
+| -------------- | ------ | -------------------------------------- | -------------------------------------- |
+| Math           | K-2    | 59 + 10 of 79, and 9 with a helper     | 59 + 10 of 79, and 9 with a helper     |
+| Math           | 3-5    | 114 + 1 of 115                         | 114 + 1 of 115                         |
+| Math           | 6-8    | 132 + 1 of 135                         | 132 + 1 of 135                         |
+| Math           | 9-12   | 631 + 26 of 672, and 9 with a helper   | 631 + 26 of 672, and 9 with a helper   |
+| English        | K-2    | 92 + 14 of 235, and 37 with a helper   | 92 + 14 of 235, and 37 with a helper   |
+| English        | 3-5    | 140 + 21 of 275, and 100 with a helper | 140 + 21 of 275, and 100 with a helper |
+| English        | 6-8    | 125 + 41 of 282, and 101 with a helper | 125 + 41 of 282, and 101 with a helper |
+| English        | 9-12   | 109 + 16 of 252, and 124 with a helper | 109 + 16 of 252, and 124 with a helper |
+| Science        | K-2    | 16 + 11 of 32, and 3 with a helper     | 16 + 11 of 32, and 3 with a helper     |
+| Science        | 3-5    | 32 + 14 of 49, and 1 with a helper     | 32 + 14 of 49, and 1 with a helper     |
+| Science        | 6-8    | 45 + 16 of 73                          | 45 + 16 of 73                          |
+| Science        | 9-12   | 29 + 28 of 84, and 7 with a helper     | 29 + 28 of 84, and 7 with a helper     |
+| Social studies | K-2    | 29 + 37 of 154, and 20 with a helper   | 29 + 37 of 154, and 20 with a helper   |
+| Social studies | 3-5    | 30 + 80 of 234, and 67 with a helper   | 30 + 80 of 234, and 67 with a helper   |
+| Social studies | 6-8    | 18 + 64 of 176, and 11 with a helper   | 18 + 64 of 176, and 11 with a helper   |
+| Social studies | 9-12   | 35 + 184 of 398, and 26 with a helper  | 35 + 184 of 398, and 26 with a helper  |
+| Computing      | K-2    | 12 + 12 of 45, and 4 with a helper     | 12 + 12 of 45, and 4 with a helper     |
+| Computing      | 3-5    | 12 + 27 of 66, and 2 with a helper     | 12 + 27 of 66, and 2 with a helper     |
+| Computing      | 6-8    | 4 + 36 of 71                           | 4 + 36 of 71                           |
+| Computing      | 9-12   | 3 + 31 of 65, and 2 with a helper      | 3 + 31 of 65, and 2 with a helper      |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 116 of our courses with tests or program standards of Massachusetts. What they found stands in the result of each course.
+Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 136 of our courses with tests or program standards of Massachusetts. What they found stands in the result of each course.
 
 ## Standards
 
@@ -39,6 +43,7 @@ Not compared: Arts, Computing and Career and technical education. The reviewers 
 | Social studies                 | [2018 History and Social Science Framework](https://www.doe.mass.edu/frameworks/current.html). Kindergarten to grade 12. Adopted in 2018. A code looks like this: 5.T1                                                                                             | 2026-12-28 |
 | Arts                           | [2019 Arts Framework](https://www.doe.mass.edu/frameworks/current.html). Kindergarten to grade 12. Based on: ncas. The state made changes. Adopted in 2019. A code looks like this: 1-2.D.Cr.01                                                                    | 2026-12-28 |
 | Computing                      | [2016 Digital Literacy and Computer Science Framework](https://www.doe.mass.edu/frameworks/current.html). Kindergarten to grade 12. Adopted in 2016. A code looks like this: 3-5.CAS.a                                                                             | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                                     | 2026-12-31 |
 | Career and technical education | [Career and Technical Education Frameworks](https://www.doe.mass.edu/ccte/frameworks/frameworks.html). Adopted in 2025.                                                                                                                                            | 2026-12-28 |
 
 ## Tests

@@ -1,0 +1,357 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "from-first-line-to-last",
+  "title": "From the first line to the last",
+  "summary": "Set up a story, carry it through time, let people speak, and end it so that it means something.",
+  "skills": ["ela.writing.shape-a-story"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-turn",
+        "type": "choice",
+        "skills": ["ela.writing.shape-a-story"],
+        "prompt": "What happens at the **turning point** of a story?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The story explains where it takes place.",
+            "feedback": "That comes near the start."
+          },
+          {
+            "id": "b",
+            "text": "Someone has to decide or act."
+          },
+          {
+            "id": "c",
+            "text": "Everybody goes home.",
+            "feedback": "That may be the ending."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Think of Ines and the black loaf.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "After that moment, things can no longer stay as they were.",
+        "difficulty": 0.5
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A door opens",
+      "body": "“It was the last night of the fair, and I had one ticket left.” One sentence, and you know who, where and when. You also know that something is about to happen. How does it do that?"
+    },
+    {
+      "id": "setup",
+      "type": "text",
+      "title": "Set it up",
+      "body": "The first lines tell *who* is there, *where* and *when*, and *who tells it*. And they let us feel that something is at stake: only one ticket is left. Then one event leads to the next. Do not list what happened. Ask of each event: What does it cause?"
+    },
+    {
+      "id": "try-setup",
+      "type": "check",
+      "title": "Which one pulls you in?",
+      "item": {
+        "id": "setup-work",
+        "type": "choice",
+        "skills": ["ela.writing.shape-a-story"],
+        "prompt": "Which first sentence sets up a story best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "When the ferry left without us, Dad still had the tent, and I had the matches."
+          },
+          {
+            "id": "b",
+            "text": "In this story, there are two people, a ferry, a tent and an island that is far away.",
+            "feedback": "That is a list. Who tells the story, and what is at stake?"
+          },
+          {
+            "id": "c",
+            "text": "Ferries are ships that carry people and cars.",
+            "feedback": "That is how an explanation begins."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "After which one do you know who is there and what the trouble is?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "We know who tells it, who is there and what has gone wrong. And we ask: What will they do now?",
+        "difficulty": 1
+      }
+    },
+    {
+      "id": "try-events",
+      "type": "check",
+      "title": "One leads to the next",
+      "item": {
+        "id": "events-order",
+        "type": "order",
+        "skills": ["ela.writing.shape-a-story"],
+        "prompt": "These sentences belong to one story. Put them in an order that makes sense.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Every evening, Milo fed the gray cat behind the shop."
+          },
+          {
+            "id": "b",
+            "text": "On Monday, the bowl stayed full."
+          },
+          {
+            "id": "c",
+            "text": "Two days later, he still had not seen her, so he took a lamp and searched the yard."
+          },
+          {
+            "id": "d",
+            "text": "Under the stairs, two green eyes shone, and around them, four small ones."
+          },
+          {
+            "id": "e",
+            "text": "By spring, five cats came to the bowl."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What was it like at first? What changed? Look at the words that tell the time.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The first sentence shows how it always was. Then something changes, Milo acts, and we see how it ends. “Two days later” and “By spring” carry us over the time between.",
+        "difficulty": 1
+      }
+    },
+    {
+      "id": "time",
+      "type": "text",
+      "title": "When, and why",
+      "body": "Words such as *that evening*, *meanwhile* or *by spring* tell the reader when we are. “Milo fed the cat. The bowl was full.” Was that the same evening?\n\nOther links show how events **belong together**. *Because of that* or *so* says that one caused the other. *But* or *even so* says that it went against what we expect: “It rained all day. *Even so*, he went out with the lamp.” A story without such links is only a list."
+    },
+    {
+      "id": "try-time",
+      "type": "check",
+      "title": "How do they belong together?",
+      "item": {
+        "id": "time-shift",
+        "type": "match",
+        "skills": ["ela.writing.shape-a-story"],
+        "prompt": "Which link fits into each gap of these stories? Match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Aunt Jo locked the shop. ___, on the other side of town, a boy found her keys.",
+            "right": "At that very moment"
+          },
+          {
+            "id": "p2",
+            "left": "The boy could not read the name on the keys. ___, he took them to the police.",
+            "right": "Because of that"
+          },
+          {
+            "id": "p3",
+            "left": "Everyone told Aunt Jo to give up. ___, she went back once more.",
+            "right": "Even so"
+          },
+          {
+            "id": "p4",
+            "left": "Snow fell and melted. ___, the keys hung on their hook again.",
+            "right": "By spring"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is it the same time, a later time, a cause, or a surprise?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The first and the last tell when. “Because of that” shows a cause. “Even so” shows that she does the opposite of what they told her.",
+        "difficulty": 1.1
+      }
+    },
+    {
+      "id": "talk",
+      "type": "text",
+      "title": "Talk that works, and time to breathe",
+      "body": "Dialogue has a job: it shows what someone is like, or it moves the story. “Hello.” “Hello.” does neither. **Pace** is the speed of the telling. Short steps, one after the other, slow a moment down: we see it all. One sentence can also jump over a month. And between the events, a person may stop and think. That is **reflection**: “I had been so sure that it was her fault. Now I looked at my own hands.”"
+    },
+    {
+      "id": "try-talk",
+      "type": "check",
+      "title": "Which tool is it?",
+      "item": {
+        "id": "technique-job",
+        "type": "match",
+        "skills": ["ela.writing.shape-a-story"],
+        "prompt": "What does each part do in a story? Match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "“You again?” said the guard. She did not smile.",
+            "right": "Dialogue shows what she thinks of the visitor."
+          },
+          {
+            "id": "p2",
+            "left": "One step. The board creaked. Another step.",
+            "right": "Short steps slow the moment down."
+          },
+          {
+            "id": "p3",
+            "left": "The summer passed, and nobody called.",
+            "right": "One sentence jumps over a long time."
+          },
+          {
+            "id": "p4",
+            "left": "Why had I laughed? It had not even been funny.",
+            "right": "Reflection shows what goes on inside."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who speaks? Who thinks? Does the time go fast or slowly?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each tool has its job. A story that uses only one of them soon gets dull.",
+        "difficulty": 1.2
+      }
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "An ending that looks back",
+      "problem": "A girl has searched for her grandfather’s lost watch all day and has not found it. How can the story end?",
+      "work": [
+        "It should follow from the events. No stranger should bring the watch at the last minute.",
+        "What has changed? She has heard her grandfather’s stories all day.",
+        "Show it, or let her look back in one line."
+      ],
+      "answer": "“We never found the watch. But I know now what time he got up in 1961, and why.” The ending looks back and tells what the day meant to her."
+    },
+    {
+      "id": "try-end",
+      "type": "check",
+      "title": "How does it end?",
+      "item": {
+        "id": "ending-meaning",
+        "type": "choice",
+        "skills": ["ela.writing.shape-a-story"],
+        "prompt": "In a story, Ravi is angry that he must share his room with his small cousin. At night, the cousin is afraid, and Ravi leaves the lamp on. Which ending looks back best at what it all meant?",
+        "options": [
+          {
+            "id": "a",
+            "text": "In the morning, there were pancakes, and the sun was out.",
+            "feedback": "That is what happened next. What has changed in Ravi?"
+          },
+          {
+            "id": "b",
+            "text": "Suddenly, he woke up. It had all been a dream.",
+            "feedback": "Then nothing that happened counts anymore."
+          },
+          {
+            "id": "c",
+            "text": "The room was half as big now. Somehow, Ravi did not mind."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What was Ravi angry about? Which ending comes back to that?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It takes up the room from the start, and it shows that Ravi feels different about it now.",
+        "difficulty": 1.2
+      },
+      "others": [
+        {
+          "id": "ending-follows",
+          "type": "choice",
+          "skills": ["ela.writing.shape-a-story"],
+          "prompt": "A story is about a race in the rain. Which ending follows from it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Mud to her knees, Kim crossed the line and laughed."
+            },
+            {
+              "id": "b",
+              "text": "Kim’s brother likes math, and he plays chess on Fridays, too.",
+              "feedback": "What does that have to do with the race?"
+            },
+            {
+              "id": "c",
+              "text": "It often rains in fall.",
+              "feedback": "That is a fact about the weather. How does the race end?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one finishes the race?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It ends what the story began: the race and the rain.",
+          "difficulty": 0.6
+        },
+        {
+          "id": "ending-reflect",
+          "type": "choice",
+          "skills": ["ela.writing.shape-a-story"],
+          "prompt": "A narrator has told how he lost a friend over a lie. Which last line reflects on it, and does not just preach?",
+          "options": [
+            {
+              "id": "a",
+              "text": "And so we see that you must never, ever tell a lie.",
+              "feedback": "That is a rule for the reader. What does *he* think and feel?"
+            },
+            {
+              "id": "b",
+              "text": "I still have his baseball glove. I have never asked myself why."
+            },
+            {
+              "id": "c",
+              "text": "After that, I went to another school, which had a big gym and a pool.",
+              "feedback": "That only tells what came next."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one shows what he feels, without giving a rule?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The glove shows that he has not let go. The line lets the reader think, and does not say what to think.",
+          "difficulty": 1.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Take the scene that you wrote in the last lesson. Is it clear in the first two lines who tells it, and what is at stake? What does the last line leave with the reader?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you learn what writers do with a text when it is finished."
+    }
+  ]
+}

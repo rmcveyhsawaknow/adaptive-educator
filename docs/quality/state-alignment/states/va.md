@@ -1,33 +1,33 @@
 # Virginia
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Virginia. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Virginia. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Virginia Department of Education](https://www.doe.virginia.gov/), checked 2026-12-27.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today           | With all courses |
-| -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 8 + 57 of 211   | 8 + 57 of 211    |
-| Math           | 3-5    | 13 + 80 of 310  | 13 + 80 of 310   |
-| Math           | 6-8    | 10 + 91 of 265  | 10 + 91 of 265   |
-| Math           | 9-12   | 10 + 150 of 868 | 10 + 150 of 868  |
-| English        | K-2    | 8 + 43 of 234   | 8 + 43 of 234    |
-| English        | 3-5    | 9 + 121 of 257  | 9 + 121 of 257   |
-| English        | 6-8    | 13 + 85 of 244  | 13 + 85 of 244   |
-| English        | 9-12   | 22 + 89 of 347  | 22 + 89 of 347   |
-| Science        | K-2    | 1 + 27 of 130   | 1 + 27 of 130    |
-| Science        | 3-5    | 3 + 31 of 150   | 3 + 31 of 150    |
-| Science        | 6-8    | 8 + 39 of 175   | 8 + 39 of 175    |
-| Science        | 9-12   | 10 + 39 of 261  | 10 + 39 of 261   |
-| Social studies | K-2    | 4 + 31 of 154   | 4 + 31 of 154    |
-| Social studies | 3-5    | 1 + 49 of 167   | 1 + 49 of 167    |
-| Social studies | 6-8    | 5 + 73 of 210   | 5 + 73 of 210    |
-| Social studies | 9-12   | 1 + 55 of 336   | 1 + 55 of 336    |
+| Subject        | Grades | Today                                  | With all courses                       |
+| -------------- | ------ | -------------------------------------- | -------------------------------------- |
+| Math           | K-2    | 48 + 111 of 211, and 6 with a helper   | 48 + 111 of 211, and 6 with a helper   |
+| Math           | 3-5    | 106 + 137 of 310, and 5 with a helper  | 106 + 137 of 310, and 5 with a helper  |
+| Math           | 6-8    | 127 + 100 of 265                       | 127 + 100 of 265                       |
+| Math           | 9-12   | 216 + 281 of 868                       | 216 + 281 of 868                       |
+| English        | K-2    | 69 + 58 of 234, and 31 with a helper   | 69 + 58 of 234, and 31 with a helper   |
+| English        | 3-5    | 69 + 90 of 257, and 65 with a helper   | 69 + 90 of 257, and 65 with a helper   |
+| English        | 6-8    | 50 + 111 of 244, and 52 with a helper  | 50 + 111 of 244, and 52 with a helper  |
+| English        | 9-12   | 54 + 155 of 347, and 105 with a helper | 54 + 155 of 347, and 105 with a helper |
+| Science        | K-2    | 35 + 31 of 130, and 17 with a helper   | 35 + 31 of 130, and 17 with a helper   |
+| Science        | 3-5    | 27 + 51 of 150, and 1 with a helper    | 27 + 51 of 150, and 1 with a helper    |
+| Science        | 6-8    | 25 + 58 of 175, and 3 with a helper    | 25 + 58 of 175, and 3 with a helper    |
+| Science        | 9-12   | 30 + 66 of 261, and 7 with a helper    | 30 + 66 of 261, and 7 with a helper    |
+| Social studies | K-2    | 9 + 41 of 154                          | 9 + 41 of 154                          |
+| Social studies | 3-5    | 12 + 54 of 167, and 3 with a helper    | 12 + 54 of 167, and 3 with a helper    |
+| Social studies | 6-8    | 14 + 91 of 210, and 3 with a helper    | 14 + 91 of 210, and 3 with a helper    |
+| Social studies | 9-12   | 4 + 112 of 336, and 11 with a helper   | 4 + 112 of 336, and 11 with a helper   |
 
-Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Virginia itself.
+Not compared: Arts, Computing, Personal finance and Career and technical education. The reviewers compared 1 of our courses with tests or program standards of Virginia. What they found stands in the result of each course.
 
 ## Standards
 
@@ -41,6 +41,7 @@ Not compared: Arts, Computing and Career and technical education. No course was 
 | Arts                           | [Fine Arts Standards of Learning](https://www.doe.virginia.gov/teaching-learning-assessment/instruction/fine-arts). Adopted in 2020.                                                                                                                                                                     | 2026-12-28 |
 | Computing                      | [2024 Computer Science Standards of Learning](https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/standards-of-learning). Kindergarten to grade 8. Adopted in 2024. Schools have used it since fall 2025.                                                               | 2026-12-28 |
 | Computing                      | [Digital Learning Integration Standards of Learning](https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/digital-learning-integration/standards-of-learning). Kindergarten to grade 12. Based on: ISTE Standards for Students. The state made changes. Adopted in 2020. | 2026-12-27 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                                                                           | 2026-12-31 |
 | Career and technical education | [Career and technical education curriculum frameworks](https://www.cteresource.org/career-clusters/).                                                                                                                                                                                                    | 2026-12-28 |
 
 ## Tests

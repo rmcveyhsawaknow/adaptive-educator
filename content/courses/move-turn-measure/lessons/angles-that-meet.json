@@ -5,7 +5,7 @@
   "summary": "Find angles next to and across from each other, with equations.",
   "skills": ["math.geometry.angle-relationships"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 14,
   "steps": [
     {
       "id": "recall",
@@ -168,6 +168,48 @@
           ]
         }
       ]
+    },
+    {
+      "id": "try-crossing",
+      "type": "check",
+      "title": "Across, with an x",
+      "item": {
+        "id": "crossing-equation",
+        "type": "numeric",
+        "skills": ["math.geometry.angle-relationships"],
+        "prompt": "Two lines cross. What is x?",
+        "image": {
+          "src": "media/crossing-equation.svg",
+          "alt": "Two lines cross. One angle is 70 degrees. The angle across from it is 2x plus 10 degrees."
+        },
+        "answer": 30,
+        "hints": [
+          {
+            "text": "How do two angles compare that lie across from each other?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Across from each other, the angles are equal: $2x + 10 = 70$. So $2x = 60$, and x = 30.",
+        "difficulty": 1.25,
+        "mistakes": [
+          {
+            "answer": 70,
+            "feedback": "That is the angle itself. The question is x."
+          },
+          {
+            "answer": 40,
+            "feedback": "You added 10 to 70. To undo “plus 10,” subtract."
+          },
+          {
+            "answer": 50,
+            "feedback": "You made the two angles 180 together. They are across from each other, and not side by side."
+          },
+          {
+            "answer": 60,
+            "feedback": "That is 2x. What is x?"
+          }
+        ]
+      }
     },
     {
       "id": "try-three",

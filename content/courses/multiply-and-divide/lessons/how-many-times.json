@@ -5,7 +5,7 @@
   "summary": "Compare two amounts by multiplying.",
   "skills": ["math.operations.times-as-many"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 8,
+  "minutes": 11,
   "steps": [
     {
       "id": "hook",
@@ -30,6 +30,88 @@
       "title": "More, or times as many",
       "body": "“4 **more**” means: add 4. “4 **times as many**” means: take 4 groups of that size.\n\nSay you have 5 shells. 4 more is 9. 4 times as many is 20.",
       "sources": ["ccss-4-oa"]
+    },
+    {
+      "id": "two-ways",
+      "type": "text",
+      "title": "One equation, two sentences",
+      "body": "35 = 5 × 7 compares numbers, too. You can read it in two ways:\n\n- 35 is 5 times as many as 7.\n- 35 is 7 times as many as 5.\n\nBoth are true, because 5 × 7 and 7 × 5 are the same."
+    },
+    {
+      "id": "try-read",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "read-24",
+        "type": "multi",
+        "skills": ["math.operations.times-as-many"],
+        "prompt": "Which sentences say the same as 24 = 3 × 8? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "24 is 3 times as many as 8."
+          },
+          {
+            "id": "b",
+            "text": "24 is 3 more than 8.",
+            "feedback": "3 more than 8 is 11."
+          },
+          {
+            "id": "c",
+            "text": "24 is 8 times as many as 3."
+          },
+          {
+            "id": "d",
+            "text": "8 is 3 times as many as 24.",
+            "feedback": "8 is the smaller number. 24 is 3 times as many."
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "Which number is the largest one? It is the one that is “times as many”.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "24 is 3 groups of 8, and it is 8 groups of 3.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "try-write",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "rope-equation",
+        "type": "choice",
+        "skills": ["math.operations.times-as-many"],
+        "prompt": "A short rope is 6 meters long. A long rope is 4 times as long. Let r be the length of the long rope. Which equation fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "4 + 6 = r",
+            "feedback": "That is 4 meters **more**, and not 4 times as long."
+          },
+          {
+            "id": "b",
+            "text": "4 × r = 6",
+            "feedback": "That says that the short rope is 4 times as long."
+          },
+          {
+            "id": "c",
+            "text": "4 × 6 = r"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How many short ropes make the long one?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The long rope is as long as 4 short ropes: 4 × 6 = r. So r is 24.",
+        "difficulty": -0.6
+      }
     },
     {
       "id": "back",
@@ -131,6 +213,36 @@
           ]
         }
       ]
+    },
+    {
+      "id": "try-back",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "cat-and-dog",
+        "type": "numeric",
+        "skills": ["math.operations.times-as-many"],
+        "prompt": "A dog weighs 24 kilograms. That is 6 times as much as the cat weighs. How many kilograms does the cat weigh?",
+        "answer": 4,
+        "hints": [
+          {
+            "text": "Who weighs less? Share 24 into 6 equal parts.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6 times the cat is 24. 24 ÷ 6 = 4. Check: 6 × 4 = 24.",
+        "difficulty": -0.6,
+        "mistakes": [
+          {
+            "answer": 144,
+            "feedback": "You multiplied. But the cat is the one that weighs less."
+          },
+          {
+            "answer": 18,
+            "feedback": "You took 6 away. “6 times as much” is not “6 more”."
+          }
+        ]
+      }
     },
     {
       "id": "look-back",

@@ -1,0 +1,282 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "whose-idea",
+  "title": "Whose idea was it?",
+  "summary": "Say who made the picture or the idea you use.",
+  "skills": ["computing.programming.first-credit"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-choice",
+        "type": "choice",
+        "skills": ["computing.programming.first-bugs"],
+        "prompt": "Ada tells about her program. Which line is about a bug?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“My plan was to go home to the red house.”",
+            "feedback": "That is the plan."
+          },
+          {
+            "id": "b",
+            "text": "“I used five blocks.”",
+            "feedback": "That tells how she built it."
+          },
+          {
+            "id": "c",
+            "text": "“It went left, but it had to go right.”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which line tells what went wrong?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It tells what went wrong.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "What a nice fish!",
+      "transcript": "Ana draws a fish. You put it in your program. Your class says: “What a nice fish!” What do you say?"
+    },
+    {
+      "id": "say",
+      "type": "image",
+      "title": "Fish by Ana",
+      "image": {
+        "src": "media/credit.svg",
+        "alt": "Ana made a fish. Your picture has the fish and a star, and the words: Fish by Ana."
+      },
+      "body": "Say who made it: “Fish by Ana.” That is giving **credit**. Then all know that Ana drew the fish. You made the rest.",
+      "sources": ["csta"]
+    },
+    {
+      "id": "own",
+      "type": "text",
+      "title": "It is theirs",
+      "body": "What a person makes is theirs: a picture, a song, a story, a program. The law helps them. This law is called **copyright**. It says that they pick who may make copies.",
+      "sources": ["law", "law-copies"]
+    },
+    {
+      "id": "ask",
+      "type": "text",
+      "title": "Ask, then say it",
+      "body": "So do two things. Ask first: “May I use your fish?” Then say whose it is. Do it for pictures from the web, too. A grown-up can help you to find out who made it."
+    },
+    {
+      "id": "respect",
+      "type": "text",
+      "title": "Why it matters",
+      "body": "Why ask, and why say the name? Ana worked hard on her fish. It is hers. To take it and say no word is not fair. If you say her name, all know who can draw so well."
+    },
+    {
+      "id": "law-word",
+      "type": "check",
+      "title": "What the law does",
+      "item": {
+        "id": "copyright-does",
+        "type": "choice",
+        "skills": ["computing.programming.first-credit"],
+        "prompt": "Ravi made up a song. What does copyright do for Ravi?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It makes his song loud.",
+            "feedback": "Copyright is a law. It does not play the song."
+          },
+          {
+            "id": "b",
+            "text": "He picks who may copy his song."
+          },
+          {
+            "id": "c",
+            "text": "It says that all songs are his.",
+            "feedback": "Just the song he made is his."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does the law say about copies?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Copyright is the law that helps the one who made a thing.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "why-name",
+      "type": "check",
+      "title": "Why say who made it?",
+      "item": {
+        "id": "why-credit",
+        "type": "choice",
+        "skills": ["computing.programming.first-credit"],
+        "prompt": "You hang up a photo that Sana took. Why do you write “Photo by Sana”?",
+        "options": [
+          {
+            "id": "a",
+            "text": "She made it, and it is fair to say so."
+          },
+          {
+            "id": "b",
+            "text": "A photo must have ten words under it.",
+            "feedback": "It is not about how many words there are."
+          },
+          {
+            "id": "c",
+            "text": "Then the photo is mine.",
+            "feedback": "It is still by Sana."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Who did the work?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Sana did the work. Now all can see that it was her.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You take Ben’s dance program. You add a spin at the end. What do you write?",
+      "work": ["Ben made the dance.", "You made the spin."],
+      "answer": "“Dance by Ben. I added the spin.”"
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "song-credit",
+        "type": "choice",
+        "skills": ["computing.programming.first-credit"],
+        "prompt": "You use a song by Zoe in your show. What do you say?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“I made this song.”",
+            "feedback": "Zoe made it."
+          },
+          {
+            "id": "b",
+            "text": "“The song is by Zoe.”"
+          },
+          {
+            "id": "c",
+            "text": "“No one made this song.”",
+            "feedback": "Zoe made it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who made the song?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You give credit to Zoe.",
+        "difficulty": -3.1
+      },
+      "others": [
+        {
+          "id": "ask-first",
+          "type": "choice",
+          "skills": ["computing.programming.first-credit"],
+          "prompt": "You want to use Ravi’s picture. What do you do first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ask Ravi."
+            },
+            {
+              "id": "b",
+              "text": "Say it is yours.",
+              "feedback": "It is not yours."
+            },
+            {
+              "id": "c",
+              "text": "Hide his name.",
+              "feedback": "Then no one knows who made it."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Whose picture is it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is his picture. So he can say yes or no.",
+          "difficulty": -3.6
+        },
+        {
+          "id": "both-parts",
+          "type": "choice",
+          "skills": ["computing.programming.first-credit"],
+          "prompt": "Mia made a game. You add a new level. Which line is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“This game is by me.”",
+              "feedback": "You made one level, not all of it."
+            },
+            {
+              "id": "b",
+              "text": "“This game is by Mia.”",
+              "feedback": "Mia did not make the new level."
+            },
+            {
+              "id": "c",
+              "text": "“Game by Mia. New level by me.”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who made what?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It tells who made each part.",
+          "difficulty": -2.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "How do you feel if a friend says your picture is theirs? Say your own answer first. Then read on.",
+      "work": ["You worked on it.", "No one knows it was you."],
+      "answer": "Giving credit is fair. You want it, too."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Open a book you like. Find who wrote it and who drew the pictures."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next come two labs with a robot. You build its program, and you fix it."
+    }
+  ]
+}

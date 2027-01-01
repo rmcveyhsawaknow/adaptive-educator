@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "living-there-check",
-  "minutes": 12,
+  "minutes": 17,
   "title": "Show what you know",
-  "summary": "Fifteen questions and one task about parts, parents, plants, seeds and places.",
+  "summary": "Eighteen questions and three tasks about parts, parents, plants, seeds and places.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -13,31 +13,31 @@
       "id": "parts",
       "title": "Parts that help",
       "domains": ["science.life.parts-at-work"],
-      "floor": 0.15
+      "floor": 0.25
     },
     {
       "id": "parents",
       "title": "Parents and young",
       "domains": ["science.life.parents-help"],
-      "floor": 0.25
+      "floor": 0.15
     },
     {
       "id": "test",
       "title": "A fair test",
       "domains": ["science.life.test-a-plant"],
-      "floor": 0.25
+      "floor": 0.15
     },
     {
       "id": "seeds",
       "title": "Pollen and seeds",
       "domains": ["science.life.pollen-and-seeds"],
-      "floor": 0.25
+      "floor": 0.15
     },
     {
       "id": "places",
       "title": "Places",
       "domains": ["science.life.compare-places"],
-      "floor": 0.25
+      "floor": 0.15
     }
   ],
   "items": [
@@ -133,6 +133,121 @@
       ],
       "explanation": "Water runs off a smooth, waxy top. A coat like that keeps you dry.",
       "difficulty": -2.6
+    },
+    {
+      "id": "b-basket-net",
+      "type": "choice",
+      "skills": ["science.life.parts-at-work"],
+      "prompt": "You want to make a net that holds on to a wall, as a plant with tiny hooks does. What do you put on the net?",
+      "options": [
+        {
+          "id": "a",
+          "text": "drops of water",
+          "feedback": "Water runs down."
+        },
+        {
+          "id": "b",
+          "text": "strips of hook tape"
+        },
+        {
+          "id": "c",
+          "text": "smooth ribbon",
+          "feedback": "Can smooth ribbon hold on?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the plant have?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Hook tape has tiny hooks, like the plant. So it holds on.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "b-make-helmet",
+      "type": "task",
+      "skills": ["science.life.parts-at-work"],
+      "prompt": "A box of eggs falls from a shelf. Make a box that works like a shell: hard on the outside, soft on the inside.",
+      "explanation": "The hard wood takes the bump, as a shell does. The foam keeps the eggs from moving.",
+      "difficulty": -2.6,
+      "points": 1,
+      "goal": "The hard material is on the outside. The inside is soft and thick, so that the eggs can not bump.",
+      "materials": [
+        {
+          "id": "t-out",
+          "name": "Spot “Outside”",
+          "equipment": "tray",
+          "only": true
+        },
+        {
+          "id": "t-in",
+          "name": "Spot “Inside”",
+          "equipment": "tray",
+          "only": true
+        },
+        {
+          "id": "t-wood",
+          "name": "Thin wood",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "t-foam",
+          "name": "Thick, soft foam",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "t-tissue",
+          "name": "One thin sheet of tissue",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "make",
+          "title": "Make it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "m-out",
+              "instruction": "What goes on the outside to work like a shell? Put it there.",
+              "action": "place",
+              "target": "t-wood",
+              "to": "t-out",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "What is a shell like when you tap it?"
+            },
+            {
+              "id": "m-in",
+              "instruction": "What is thick and soft for the inside? Put it there.",
+              "action": "place",
+              "target": "t-foam",
+              "to": "t-in",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Which one is thick and soft?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "type": "task",
@@ -288,6 +403,37 @@
       ],
       "explanation": "Now the parent can find it and feed it.",
       "difficulty": -2.6
+    },
+    {
+      "id": "b-families-alike",
+      "type": "choice",
+      "skills": ["science.life.parents-help"],
+      "prompt": "An owl brings mice to the nest. A bear shows her cubs where the berries are. A seal gives milk to her pup. What do all three do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They keep the young warm.",
+          "feedback": "What is in the nest, on the bush and in the milk?"
+        },
+        {
+          "id": "b",
+          "text": "They hide the young.",
+          "feedback": "What is in the nest, on the bush and in the milk?"
+        },
+        {
+          "id": "c",
+          "text": "They help the young get food."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do the young get each time?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Mice, berries and milk are all food. That is the pattern.",
+      "difficulty": -2.1
     },
     {
       "id": "a-soil-test",
@@ -474,6 +620,121 @@
       ],
       "explanation": "The wind can carry a seed with a wing.",
       "difficulty": -1.6
+    },
+    {
+      "id": "b-best-bee-model",
+      "type": "choice",
+      "skills": ["science.life.pollen-and-seeds"],
+      "prompt": "You want to show how a bee carries pollen. You have cornstarch and two cups. Which toy bee works best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a cotton ball on a stick"
+        },
+        {
+          "id": "b",
+          "text": "a shiny spoon with a bee sticker",
+          "feedback": "The cornstarch falls off a smooth spoon."
+        },
+        {
+          "id": "c",
+          "text": "a drawing of a bee",
+          "feedback": "Can a drawing carry something?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What sticks to a real bee, and why?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The cotton is fuzzy, like the hair of a bee. So the cornstarch sticks.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-seed-models",
+      "type": "task",
+      "skills": ["science.life.pollen-and-seeds"],
+      "prompt": "Make two toy seeds that travel. Put each one where it can travel.",
+      "explanation": "The feather holds the air, and the hooks hold on to the wool, as on real seeds.",
+      "difficulty": -2.1,
+      "points": 1,
+      "goal": "The toy seed for the wind is at the window. The toy seed for fur is on the sweater.",
+      "materials": [
+        {
+          "id": "t-window",
+          "name": "Spot “Windy window”",
+          "equipment": "tray",
+          "only": true
+        },
+        {
+          "id": "t-sweater",
+          "name": "Spot “Wool sweater”",
+          "equipment": "tray",
+          "only": true
+        },
+        {
+          "id": "t-feather",
+          "name": "Seed with a feather on top",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "t-hooks",
+          "name": "Seed with hook tape",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "t-stone",
+          "name": "Round stone",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "go",
+          "title": "Send them off",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "g-wind",
+              "instruction": "Which toy seed can fly in the wind? Put it at the windy window.",
+              "action": "place",
+              "target": "t-feather",
+              "to": "t-window",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Which one can the wind lift?"
+            },
+            {
+              "id": "g-fur",
+              "instruction": "Which toy seed can ride on fur? Put it on the wool sweater.",
+              "action": "place",
+              "target": "t-hooks",
+              "to": "t-sweater",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Which one holds on?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "a-desert-frog",

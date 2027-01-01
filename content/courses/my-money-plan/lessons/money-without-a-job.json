@@ -1,0 +1,243 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "money-without-a-job",
+  "title": "Money without a job",
+  "summary": "See how people earn by lending or renting, and talk about gifts and allowance.",
+  "skills": ["social-studies.economics.earn-and-share-costs"],
+  "modalities": ["read", "interact"],
+  "minutes": 9,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The ladder that earns",
+      "body": "Mr. Yu has a long ladder. He needs it twice a year. His neighbors ask for it each week. “Five dollars a day,” he says. Now his ladder earns money!"
+    },
+    {
+      "id": "rent",
+      "type": "text",
+      "title": "Rent and interest",
+      "body": "When people pay to use your thing, they pay **rent**. You can rent out a room, a car or a tool. You can also lend money. Then people pay you back a bit more. The bit more is called **interest**.",
+      "sources": ["pay-kinds"]
+    },
+    {
+      "id": "try-kinds-all",
+      "type": "check",
+      "title": "Rent, interest or pay?",
+      "item": {
+        "id": "own-things",
+        "type": "match",
+        "skills": ["social-studies.economics.earn-and-share-costs"],
+        "prompt": "How does each person get the money?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Ms. Fox lets a man live in her spare room.",
+            "right": "rent for a room"
+          },
+          {
+            "id": "b",
+            "left": "Ty lends his cousin \\$40, and gets \\$42 back.",
+            "right": "interest on a loan"
+          },
+          {
+            "id": "c",
+            "left": "A farmer lets others use his truck for a day.",
+            "right": "rent for a car"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Does somebody use a thing, or money?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A home, a car and a tool can all earn rent. Money that you lend can earn interest.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "gift",
+      "type": "text",
+      "title": "Gifts and allowance",
+      "body": "Some money comes for no work at all. Grandma sends \\$20 for your birthday. She wants to make you happy, or to help. Some children get an **allowance**: a bit of money each week."
+    },
+    {
+      "id": "try-gift",
+      "type": "check",
+      "title": "Why a gift?",
+      "item": {
+        "id": "gift-why",
+        "type": "multi",
+        "skills": ["social-studies.economics.earn-and-share-costs"],
+        "prompt": "Why do people give money as a gift? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "to make somebody happy on a big day"
+          },
+          {
+            "id": "b",
+            "text": "to help in a hard time"
+          },
+          {
+            "id": "c",
+            "text": "to get it back with interest",
+            "feedback": "Then it is a loan."
+          }
+        ],
+        "answers": ["a", "b"],
+        "hints": [
+          {
+            "text": "Does the person want it back?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A gift is for free. A loan must go back.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "both-sides",
+      "type": "text",
+      "title": "Good or bad?",
+      "body": "Some families say: “With an allowance, children learn to plan.” Others say: “You should earn it.” And some have no money for it. All of this is fine."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "What does the ladder earn?",
+      "problem": "Mr. Yu rents out his ladder for \\$5 a day. In May, it is away for 9 days.",
+      "work": ["9 × 5 = \\$45."],
+      "answer": "\\$45 in one month. But if it breaks, he must pay for it."
+    },
+    {
+      "id": "try-rent",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "rent-tent",
+        "type": "numeric",
+        "skills": ["social-studies.economics.earn-and-share-costs"],
+        "prompt": "Ms. Bah rents out a tent for \\$12 a day. A family takes it for 6 days. She pays \\$10 to clean it. How many dollars are left for her?",
+        "answer": 62,
+        "mistakes": [
+          {
+            "answer": 72,
+            "feedback": "Take off the cleaning."
+          }
+        ],
+        "hints": [
+          {
+            "text": "6 × 12, then take off 10.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "72 − 10 = 62.",
+        "difficulty": -0.6,
+        "unit": "dollars"
+      },
+      "others": [
+        {
+          "id": "income-kinds",
+          "type": "match",
+          "skills": ["social-studies.economics.earn-and-share-costs"],
+          "prompt": "Match each kind of money with its name.",
+          "pairs": [
+            {
+              "id": "a",
+              "left": "Uncle Jo pays to live in a room.",
+              "right": "rent"
+            },
+            {
+              "id": "b",
+              "left": "Aunt May sends \\$10 for no reason.",
+              "right": "gift"
+            },
+            {
+              "id": "c",
+              "left": "You lend \\$50, and get \\$52 back.",
+              "right": "interest"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Is it for a thing, for money, or just so?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Not all money comes from a job.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "what-to-rent",
+          "type": "choice",
+          "skills": ["social-studies.economics.earn-and-share-costs"],
+          "prompt": "Three people own something. Who can earn the *most* rent in a year?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a woman with an empty apartment"
+            },
+            {
+              "id": "b",
+              "text": "a boy with a sled",
+              "feedback": "People need it a few days a year."
+            },
+            {
+              "id": "c",
+              "text": "a man with a drill and a big saw",
+              "feedback": "It brings some dollars a day."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do people need each day, for a lot of money?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "People pay rent for a home each month.",
+          "difficulty": -0.1
+        }
+      ]
+    },
+    {
+      "id": "try-allow",
+      "type": "check",
+      "title": "For and against",
+      "item": {
+        "id": "allow-sides",
+        "type": "match",
+        "skills": ["social-studies.economics.earn-and-share-costs"],
+        "prompt": "Is it *for* or *against* an allowance?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "A child learns to plan with it.",
+            "right": "for"
+          },
+          {
+            "id": "b",
+            "left": "A child may think that money comes for free.",
+            "right": "against"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is it a good side or a bad side?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each family finds its own way.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Who pays for the fire truck?” It costs more than ten houses’ rent."
+    }
+  ]
+}

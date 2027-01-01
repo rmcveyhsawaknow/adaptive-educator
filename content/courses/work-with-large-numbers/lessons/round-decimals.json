@@ -5,7 +5,7 @@
   "summary": "Round decimals to the nearest whole, tenth or hundredth.",
   "skills": ["math.place-value.round-decimals"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 13,
   "place": {
     "bay": "desk"
   },
@@ -45,6 +45,42 @@
       }
     },
     {
+      "id": "look-back-divide",
+      "type": "check",
+      "title": "From the lesson before",
+      "item": {
+        "id": "why-divide-right",
+        "type": "choice",
+        "skills": ["math.place-value.powers-of-ten"],
+        "prompt": "640 ÷ $10^{3}$ = 0.64. **Why** do the digits move three places to the right?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because 640 is a number with three digits",
+            "feedback": "5 ÷ $10^{3}$ is 0.005, and 5 has only one digit."
+          },
+          {
+            "id": "b",
+            "text": "Because three zeros are taken off at the end of 640",
+            "feedback": "640 has only one zero, and the digits still move three places."
+          },
+          {
+            "id": "c",
+            "text": "Because each of the three tens makes a digit worth a tenth as much"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What happens to a digit when you divide by ten once?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Dividing by ten makes each digit worth a tenth as much, so it moves one place to the right. $10^{3}$ is three tens, so it is three places.",
+        "difficulty": 0.1
+      }
+    },
+    {
       "id": "hook",
       "type": "text",
       "title": "A short label",
@@ -81,6 +117,12 @@
         "10 tenths make one whole. So 14 turns into 15, and there are 0 tenths."
       ],
       "answer": "14.953 rounds to 15.0. The 0 shows that you rounded to a tenth."
+    },
+    {
+      "id": "to-a-whole",
+      "type": "text",
+      "title": "To a whole number",
+      "body": "Sometimes you need no part of a whole at all. Then look only at the **tenths**.\n\n38.47 lies between 38 and 39. The tenths digit is 4, so it rounds to 38. The 7 after it does not matter.\n\n19.52 has 5 tenths. So it goes up, to 20."
     },
     {
       "id": "try-round",
@@ -183,6 +225,40 @@
       ]
     },
     {
+      "id": "try-whole",
+      "type": "check",
+      "title": "To a whole number",
+      "item": {
+        "id": "round-to-whole",
+        "type": "numeric",
+        "skills": ["math.place-value.round-decimals"],
+        "prompt": "A fence is 26.384 meters long. Round it to the nearest whole number of meters.",
+        "answer": 26,
+        "mistakes": [
+          {
+            "answer": 27,
+            "feedback": "The 8 is in the hundredths. Look only at the tenths digit, 3."
+          },
+          {
+            "answer": 26.4,
+            "feedback": "That is the nearest tenth. You need a whole number."
+          },
+          {
+            "answer": 26.38,
+            "feedback": "That is the nearest hundredth. You need a whole number."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which digit comes right after the point?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The tenths digit is 3. So 26.384 is closer to 26 than to 27.",
+        "difficulty": -0.3
+      }
+    },
+    {
       "id": "why",
       "type": "example",
       "title": "Think about it",
@@ -198,7 +274,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "Next, you multiply numbers with three or more digits, in two short rows."
+      "body": "Next, you show what you know so far. After that, you multiply numbers with three or more digits, in two short rows."
     }
   ]
 }

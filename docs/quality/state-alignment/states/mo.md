@@ -1,33 +1,34 @@
 # Missouri
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Missouri. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Missouri. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Missouri Department of Elementary and Secondary Education](https://dese.mo.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today           | With all courses |
-| -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 11 + 65 of 96   | 11 + 65 of 96    |
-| Math           | 3-5    | 19 + 89 of 136  | 19 + 89 of 136   |
-| Math           | 6-8    | 23 + 125 of 193 | 23 + 125 of 193  |
-| Math           | 9-12   | 13 + 112 of 142 | 13 + 112 of 142  |
-| English        | K-2    | 15 + 74 of 404  | 15 + 74 of 404   |
-| English        | 3-5    | 26 + 151 of 430 | 26 + 151 of 430  |
-| English        | 6-8    | 19 + 69 of 123  | 19 + 69 of 123   |
-| English        | 9-12   | 4 + 46 of 76    | 4 + 46 of 76     |
-| Science        | K-2    | 3 + 28 of 38    | 3 + 28 of 38     |
-| Science        | 3-5    | 14 + 31 of 51   | 14 + 31 of 51    |
-| Science        | 6-8    | 19 + 34 of 54   | 19 + 34 of 54    |
-| Science        | 9-12   | 19 + 46 of 71   | 19 + 46 of 71    |
-| Social studies | K-2    | 9 + 28 of 98    | 9 + 28 of 98     |
-| Social studies | 3-5    | 4 + 55 of 158   | 4 + 55 of 158    |
-| Social studies | 6-8    | 7 + 48 of 176   | 7 + 48 of 176    |
-| Social studies | 9-12   | 5 + 48 of 213   | 5 + 48 of 213    |
+| Subject          | Grades | Today                                  | With all courses                       |
+| ---------------- | ------ | -------------------------------------- | -------------------------------------- |
+| Math             | K-2    | 54 + 26 of 96, and 10 with a helper    | 54 + 26 of 96, and 10 with a helper    |
+| Math             | 3-5    | 111 + 23 of 136                        | 111 + 23 of 136                        |
+| Math             | 6-8    | 179 + 11 of 193                        | 179 + 11 of 193                        |
+| Math             | 9-12   | 128 + 10 of 142, and 2 with a helper   | 128 + 10 of 142, and 2 with a helper   |
+| English          | K-2    | 104 + 92 of 404, and 75 with a helper  | 104 + 92 of 404, and 75 with a helper  |
+| English          | 3-5    | 128 + 146 of 430, and 98 with a helper | 128 + 146 of 430, and 98 with a helper |
+| English          | 6-8    | 40 + 23 of 123, and 36 with a helper   | 40 + 23 of 123, and 36 with a helper   |
+| English          | 9-12   | 35 + 19 of 76, and 19 with a helper    | 35 + 19 of 76, and 19 with a helper    |
+| Science          | K-2    | 20 + 7 of 38, and 9 with a helper      | 20 + 7 of 38, and 9 with a helper      |
+| Science          | 3-5    | 41 + 8 of 51                           | 41 + 8 of 51                           |
+| Science          | 6-8    | 50 + 3 of 54, and 1 with a helper      | 50 + 3 of 54, and 1 with a helper      |
+| Science          | 9-12   | 61 + 2 of 71, and 8 with a helper      | 61 + 2 of 71, and 8 with a helper      |
+| Social studies   | K-2    | 17 + 38 of 98, and 2 with a helper     | 17 + 38 of 98, and 2 with a helper     |
+| Social studies   | 3-5    | 16 + 60 of 158, and 9 with a helper    | 16 + 60 of 158, and 9 with a helper    |
+| Social studies   | 6-8    | 12 + 68 of 176                         | 12 + 68 of 176                         |
+| Social studies   | 9-12   | 10 + 60 of 213                         | 10 + 60 of 213                         |
+| Personal finance | 9-12   | 45 + 13 of 73, and 1 with a helper     | 45 + 13 of 73, and 1 with a helper     |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Missouri. What they found stands in the result of each course.
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 13 of our courses with tests or program standards of Missouri. What they found stands in the result of each course.
 
 ## Standards
 
@@ -40,6 +41,7 @@ Not compared: Arts, Computing and Career and technical education. The reviewers 
 | Social studies                 | [Personal Finance Course Level Expectations](https://dese.mo.gov/college-career-readiness/curriculum/missouri-learning-standards). Grades 9 to 12. Adopted in 2017. Schools have used it since fall 2019.                                                     | 2026-12-28 |
 | Arts                           | [Missouri Learning Standards: Fine Arts](https://dese.mo.gov/college-career-readiness/curriculum/fine-arts). Kindergarten to grade 12. Based on: ncas. The state made changes. Adopted in 2019. A code looks like this: MU:Cr1A.2a                            | 2026-12-28 |
 | Computing                      | [Computer Science Performance Standards](https://dese.mo.gov/college-career-readiness/curriculum/computer-science). Kindergarten to grade 12. Adopted in 2019. Schools have used it since fall 2019. A code looks like this: K.CS.D.01                        | 2026-12-28 |
+| Personal finance               | [Personal Finance Course Level Expectations](https://dese.mo.gov/sites/g/files/zuston521/files/media/pdf/2026/04/curr-mls-personal-finance-cle-sboe_AOD.pdf). Grades 9 to 12. Written by the state itself. Adopted in 2017.                                   | 2026-12-31 |
 | Career and technical education | [Career and Technical Education program areas](https://dese.mo.gov/college-career-readiness/career-education).                                                                                                                                                | 2026-12-28 |
 
 ## Tests

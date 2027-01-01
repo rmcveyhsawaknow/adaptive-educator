@@ -1,7 +1,7 @@
 # Review of Food webs and healthy places
 
 - Verdict: passed
-- Fingerprint: fb77e581c4311d55
+- Fingerprint: dab1c7d4070974a6
 - Reviewed: 2026-12-30
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -43,3 +43,5 @@
 
 - 2026-12-29, [#1237](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1237), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), with the points from [#1226](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1226). The first review missed a wrong sentence: about 80 percent of the energy that plants catch does not fall to the ground, because the trees use up about half themselves. The lesson and the check now say this rightly. The cited paper gives 645 of 1,230 grams of carbon for the trees' own use, and less than 2 percent of the new growth for animals that eat it alive. One pair of cards in the lab and one feedback are clearer, too. The whole course was played again in 3D and flat.
 - 2026-12-30, [#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392), rechecked by the Quality team, not the author. In the goal of the task of the check, “press Check” is gone, because a task has no such button. The goal still names everything that the task asks for. Nothing else has changed.
+- 2026-12-31, [#1724](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1724), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. A new lab "Model a meadow", a new step on models in a lesson, and a new task in the check. Every change was read, each number and answer was worked out again, and each reply was tested against its wrong answer. The changed lessons and the changed checks were played with the keyboard in 3D and in flat view, and the lessons also on a screen 390 pixels wide. The lab was played in 3D and in flat view, and in code with wrong cards or values, in another order and with settings undone. Corrected before the merge: the names of the charts read badly in the replies, and the goal did not say which cards are the arrows.
+- 2026-12-31, [#1743](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1743), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. The lab “Model a meadow” now ends with a look at the whole food web, so that an animal that was taken out by mistake is noticed. Every change was read. The lab was played in 3D and in flat view, and in code with wrong cards or values, in another order and with settings undone. No fault is left.

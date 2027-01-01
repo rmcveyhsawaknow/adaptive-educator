@@ -1,0 +1,251 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "phone-laptop-and-bridge",
+  "title": "Phone, laptop and bridge",
+  "summary": "Build one program for several platforms: shared core, screens that adapt, and a plan B.",
+  "skills": ["computing.programming.many-platforms"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-refactor",
+        "type": "choice",
+        "skills": ["computing.programming.refactor-and-improve"],
+        "prompt": "What stays the same when you refactor?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the names of all functions",
+            "feedback": "They often get better names."
+          },
+          {
+            "id": "b",
+            "text": "what the program does"
+          },
+          {
+            "id": "c",
+            "text": "the number of lines",
+            "feedback": "There are often fewer."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do the tests check?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The inside gets better, and the results stay.",
+        "difficulty": 2,
+        "sources": ["colorado-refactoring"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "It works on my laptop",
+      "body": "On Noor’s laptop, the map looks great. On her grandmother’s phone, the text is tiny, and the button “Show level” only appears when the mouse is over it. A phone has no mouse. And the board at the bridge has no buttons at all."
+    },
+    {
+      "id": "platforms",
+      "type": "image",
+      "title": "One core, thin parts",
+      "image": {
+        "src": "media/platforms.svg",
+        "alt": "A core on top. Below it three platforms: phone with one column and touch, laptop with map and list and mouse, board with large text and no input."
+      },
+      "body": "A **platform** is what a program runs on: a phone, a laptop, a small computer in a board. Do not write everything three times. Put what is the same into a *core*: read, clean, compare, warn. It knows nothing about screens. For each platform, add a thin part that shows things and takes input."
+    },
+    {
+      "id": "screen",
+      "type": "text",
+      "title": "A page that adapts",
+      "body": "A web page can run on phone and laptop alike, if it adapts. This is called *responsive design*. Use sizes that depend on the screen, and not a fixed width. Start with the small screen in one column. Make the window wider until it looks bad: there, and not at the size of some brand of phone, a second column comes in.",
+      "sources": ["web-responsive"]
+    },
+    {
+      "id": "input",
+      "type": "text",
+      "title": "Finger, mouse, key",
+      "body": "The input differs, too. A finger has no “over,” and it needs larger buttons. Do not guess it from the size: there are laptops with touch and small screens with a mouse. So each action must work with a tap, a click and a key.",
+      "sources": ["web-responsive"]
+    },
+    {
+      "id": "test",
+      "type": "text",
+      "title": "Ask, and have a plan B",
+      "body": "Not every device can do everything. So *ask for the ability* and not for the name of the device: “Can you show where I am?” If yes, use it. If not, have a plan B: a list of places to choose from. The main thing must work everywhere, and extras come on top. Then test on real devices, not only on your own.",
+      "sources": ["web-pwa"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A bike club wants its tour app on phones, and on a small screen on the handlebar with two buttons. How do you build it?",
+      "work": [
+        "Core: the tour, the next turn, the distance. The same for both.",
+        "Phone: map with touch. Handlebar: one arrow, one number, two buttons for “next” and “back.”",
+        "Plan B: if there is no signal, show the last known place and the list of turns."
+      ],
+      "answer": "One core with two thin parts, and tests on both devices in bright sun."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "try-platform",
+        "type": "choice",
+        "skills": ["computing.programming.many-platforms"],
+        "prompt": "An app shows the names of the plants only when the mouse is over a picture. What must change so that it works on a phone, too?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Write “Please use a mouse” on the page.",
+            "feedback": "No one has a mouse with them on the phone."
+          },
+          {
+            "id": "b",
+            "text": "Make the pictures smaller, so that more of them fit on the small screen at once.",
+            "feedback": "The names still do not appear."
+          },
+          {
+            "id": "c",
+            "text": "Show the name with a tap or a key as well, or show it all the time."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What can a finger not do?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A finger cannot be “over” something. Each action needs a way for each kind of input.",
+        "difficulty": 2,
+        "sources": ["web-responsive"]
+      },
+      "others": [
+        {
+          "id": "try-platform-easy",
+          "type": "choice",
+          "skills": ["computing.programming.many-platforms"],
+          "prompt": "What belongs into the shared core of River Watch?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the rule for when to warn"
+            },
+            {
+              "id": "b",
+              "text": "the size of the button on the phone",
+              "feedback": "That is only for the phone."
+            },
+            {
+              "id": "c",
+              "text": "the color of the lamps on the board",
+              "feedback": "That is only for the board."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is the same on all platforms?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The rule is the same everywhere. So write it once.",
+          "difficulty": 1.5
+        },
+        {
+          "id": "try-platform-hard",
+          "type": "choice",
+          "skills": ["computing.programming.many-platforms"],
+          "prompt": "A program asks, “Is this phone brand A?” and only then offers the camera. What is the weak point of this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Brand A could be offended.",
+              "feedback": "That is not a problem of the program."
+            },
+            {
+              "id": "b",
+              "text": "Other phones have cameras, and some of brand A do not. Ask for the camera itself."
+            },
+            {
+              "id": "c",
+              "text": "It needs more memory than a map.",
+              "feedback": "Hardly any."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What do you really want to know?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Ask for the ability and not for the name. Then it also fits devices that do not exist yet.",
+          "difficulty": 2.5,
+          "sources": ["web-pwa"]
+        }
+      ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "Two rules",
+      "item": {
+        "id": "two-programs",
+        "type": "choice",
+        "skills": ["computing.programming.many-platforms"],
+        "prompt": "Two teams write the phone app and the board separately, each with its own rule for warnings. After a year, the phone warns at 75 cm and the board at 80. What would have prevented this?",
+        "options": [
+          {
+            "id": "a",
+            "text": "two teams of the same size",
+            "feedback": "Size does not keep rules the same."
+          },
+          {
+            "id": "b",
+            "text": "a louder siren",
+            "feedback": "Then both still say different things."
+          },
+          {
+            "id": "c",
+            "text": "one core with the rule, used by both"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How often is the rule written down?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "What is written twice drifts apart.",
+        "difficulty": 2
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Compare two devices",
+      "problem": "Take an app that you use on two devices. What is the same, and what was made for each device?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Look at the size, the input, and what is missing."],
+      "answer": "“My notes app: the same notes on both. On the watch, I can only read and speak, and on the laptop I can type and draw.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Three platforms, and maybe three languages? Next, you choose."
+    }
+  ]
+}

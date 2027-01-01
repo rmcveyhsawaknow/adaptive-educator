@@ -1,0 +1,570 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "town-and-trade-check",
+  "minutes": 16,
+  "title": "Town and trade",
+  "summary": "Fifteen questions and one task about prices, trade, rules and change.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "price",
+      "title": "Prices",
+      "domains": ["social-studies.economics.make-and-sell"],
+      "floor": 0.15
+    },
+    {
+      "id": "trade",
+      "title": "Near and far",
+      "domains": ["social-studies.economics.near-and-far"],
+      "floor": 0.15
+    },
+    {
+      "id": "lead",
+      "title": "Rules and jobs",
+      "domains": ["social-studies.civics.leaders-and-helpers"],
+      "floor": 0.15
+    },
+    {
+      "id": "place",
+      "title": "A place changes",
+      "domains": ["social-studies.civics.better-place"],
+      "floor": 0.15
+    }
+  ],
+  "items": [
+    {
+      "id": "b-melon-price",
+      "type": "choice",
+      "skills": ["social-studies.economics.make-and-sell"],
+      "prompt": "Look at the stand. What does the melon cost?",
+      "image": {
+        "src": "media/b-stand.svg",
+        "alt": "A stand with three price tags. One plum: 1 dollar. A melon: 5 dollars. A pie: 7 dollars."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1 dollar",
+          "feedback": "That is the tag of the plum."
+        },
+        {
+          "id": "b",
+          "text": "7 dollars",
+          "feedback": "That is the tag of the pie."
+        },
+        {
+          "id": "c",
+          "text": "5 dollars"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Find the melon first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The tag under the melon says 5 dollars.",
+      "difficulty": -2.4
+    },
+    {
+      "id": "b-six-dollars",
+      "type": "choice",
+      "skills": ["social-studies.economics.make-and-sell"],
+      "prompt": "You have six dollars. What can you buy at this stand?",
+      "image": {
+        "src": "media/b-stand.svg",
+        "alt": "A stand with three price tags. One plum: 1 dollar. A melon: 5 dollars. A pie: 7 dollars."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "a melon and a plum"
+        },
+        {
+          "id": "b",
+          "text": "a pie",
+          "feedback": "7 is more than 6."
+        },
+        {
+          "id": "c",
+          "text": "a melon and a pie",
+          "feedback": "5 and 7 are more than 6."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Add the prices.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5 and 1 are 6. That is just enough.",
+      "difficulty": -1.9
+    },
+    {
+      "id": "b-pay-less",
+      "type": "choice",
+      "skills": ["social-studies.economics.make-and-sell"],
+      "prompt": "The same ball costs 8 dollars, 6 dollars and 9 dollars in three shops. Which price is the lowest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "8 dollars",
+          "feedback": "Is there a smaller number?"
+        },
+        {
+          "id": "b",
+          "text": "6 dollars"
+        },
+        {
+          "id": "c",
+          "text": "9 dollars",
+          "feedback": "That is the highest one."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look for the smallest number.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "6 is less than 8 and 9.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-service",
+      "type": "choice",
+      "skills": ["social-studies.economics.near-and-far"],
+      "prompt": "Which one is a **service**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a new red bike",
+          "feedback": "You can hold it."
+        },
+        {
+          "id": "b",
+          "text": "a woman teaches you to swim"
+        },
+        {
+          "id": "c",
+          "text": "a bag of rice",
+          "feedback": "You can hold it."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one can you not hold?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "She does something for you.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-town-does",
+      "type": "choice",
+      "skills": ["social-studies.economics.near-and-far"],
+      "prompt": "In Hill Town, people make chairs and give train rides. They buy fish from the coast. Which goods does Hill Town make **itself**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "chairs"
+        },
+        {
+          "id": "b",
+          "text": "fish",
+          "feedback": "They buy the fish."
+        },
+        {
+          "id": "c",
+          "text": "train rides",
+          "feedback": "That is a service, not goods."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What can you hold, and who makes it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They make the chairs in the town. The fish come from another place.",
+      "difficulty": -1.9
+    },
+    {
+      "id": "b-buy-sell",
+      "type": "match",
+      "skills": ["social-studies.economics.near-and-far"],
+      "prompt": "We are in the United States. Do we buy it from far away, or do we sell it to a far land?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "A shop in Peru gets books that we made.",
+          "right": "We sell them."
+        },
+        {
+          "id": "p2",
+          "left": "Boots made in Italy come to our store.",
+          "right": "We buy them."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Does it go out or come in?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What goes out, we sell. What comes in, we buy.",
+      "difficulty": -1.9
+    },
+    {
+      "id": "b-why-lands-trade",
+      "type": "choice",
+      "skills": ["social-studies.economics.near-and-far"],
+      "prompt": "Two lands can both make shoes and hats. Hill Land is fast at shoes and slow at hats. Lake Land is fast at hats and slow at shoes. Why do they trade?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Then no one in the two lands has to work.",
+          "feedback": "Who makes the shoes and the hats?"
+        },
+        {
+          "id": "b",
+          "text": "Each land makes what it is good at, and both get shoes and hats."
+        },
+        {
+          "id": "c",
+          "text": "They can not make any hats on their own.",
+          "feedback": "Read it again. Can they both make hats?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is each land good at?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Hill Land makes a lot of shoes, and Lake Land makes a lot of hats. They trade, and so both lands have more of each.",
+      "difficulty": -1.9
+    },
+    {
+      "id": "b-city-farm-play",
+      "type": "choice",
+      "skills": ["social-studies.economics.near-and-far"],
+      "prompt": "Lena lives in a big city. Paul lives on a farm. Both want to see a play in a big theater. How do they get there?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both have a theater next door.",
+          "feedback": "Is there a big theater next to a farm?"
+        },
+        {
+          "id": "b",
+          "text": "Paul walks there. Lena has a long drive.",
+          "feedback": "Who lives in the city?"
+        },
+        {
+          "id": "c",
+          "text": "Lena walks there. Paul has a long drive."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where are big theaters?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A big theater is near for Lena and far away for Paul.",
+      "difficulty": -1.9
+    },
+    {
+      "id": "b-daily-need",
+      "type": "match",
+      "skills": ["social-studies.economics.near-and-far"],
+      "prompt": "Mona lives in a tall home in a big city. Otis lives on an apple farm. How does each one get it?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Mona eats an apple.",
+          "right": "A truck brings it from a farm far away."
+        },
+        {
+          "id": "p2",
+          "left": "Otis eats an apple.",
+          "right": "He picks it right next to his home."
+        },
+        {
+          "id": "p3",
+          "left": "Otis needs new glasses.",
+          "right": "He has a long drive to a shop in the city."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Where do apples grow?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both need food and other things each day. What is near for one can be far away for the other.",
+      "difficulty": -1.6
+    },
+    {
+      "id": "b-bean-way",
+      "type": "task",
+      "skills": ["social-studies.economics.near-and-far"],
+      "prompt": "Show how corn gets from our farm to a far land.",
+      "explanation": "We grow it here, a ship takes it, and people far away buy and eat it.",
+      "difficulty": -1.9,
+      "points": 1,
+      "goal": "On the train, show how corn gets from our farm to people in a far land. Put the three blocks in order, first to last. At the end, look closely at the train.",
+      "materials": [
+        {
+          "id": "t-way",
+          "name": "Train",
+          "equipment": "row",
+          "values": {
+            "train": 1
+          }
+        },
+        {
+          "id": "field",
+          "name": "Corn grows on our farm",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "boat",
+          "name": "A ship takes it over the sea",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "eat",
+          "name": "People in a far land eat it",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "go",
+          "title": "On the way",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-corn",
+              "instruction": "Put the three blocks on the train, first to last. Then look closely at the train.",
+              "action": "inspect",
+              "target": "t-way",
+              "check": {
+                "type": "equals",
+                "property": "order",
+                "value": "field-boat-eat"
+              },
+              "feedback": "It starts on our farm. It ends with the people who eat it.",
+              "until": ["field", "boat", "eat"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "b-share-fair",
+      "type": "choice",
+      "skills": ["social-studies.civics.leaders-and-helpers"],
+      "prompt": "Your class makes a big card for a sick friend. How do you share the job so that it gets done?",
+      "options": [
+        {
+          "id": "a",
+          "text": "All of you draw the same star.",
+          "feedback": "Who writes the words?"
+        },
+        {
+          "id": "b",
+          "text": "One cuts, one draws and one writes."
+        },
+        {
+          "id": "c",
+          "text": "One child does it all.",
+          "feedback": "Is that sharing?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which way has all the parts?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each one does a part, and no part is left out.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-rule-good",
+      "type": "choice",
+      "skills": ["social-studies.civics.leaders-and-helpers"],
+      "prompt": "The rule at the zoo is: “Do not feed the animals.” What is this rule good for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The animals do not get sick from the wrong food."
+        },
+        {
+          "id": "b",
+          "text": "The zoo gets more trash.",
+          "feedback": "Does the rule make trash?"
+        },
+        {
+          "id": "c",
+          "text": "The kids get hungry.",
+          "feedback": "Is the rule about the kids?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What could the wrong food do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The rule keeps the animals well.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-mayor-rule",
+      "type": "choice",
+      "skills": ["social-studies.civics.leaders-and-helpers"],
+      "prompt": "The rule says: “Dogs must be on a leash.” The mayor walks a dog. What does the mayor do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The mayor lets the dog run.",
+          "feedback": "Who is the rule for?"
+        },
+        {
+          "id": "b",
+          "text": "The mayor takes down the sign.",
+          "feedback": "Is that fair?"
+        },
+        {
+          "id": "c",
+          "text": "The mayor puts the dog on a leash."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who is the rule for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A rule is for all, for leaders too.",
+      "difficulty": -1.6
+    },
+    {
+      "id": "b-then-now",
+      "type": "match",
+      "skills": ["social-studies.civics.better-place"],
+      "prompt": "People made a town better. What came of each problem?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Then: a man with a wheelchair could not get into the library.",
+          "right": "Now: there is a ramp at the door."
+        },
+        {
+          "id": "p2",
+          "left": "Then: the river was full of trash.",
+          "right": "Now: people clean it each spring."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What helps with each problem?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "People saw a problem and did something about it.",
+      "difficulty": -1.9
+    },
+    {
+      "id": "b-river-wall",
+      "type": "choice",
+      "skills": ["social-studies.civics.better-place"],
+      "prompt": "A town needs water. So people build a high wall across a river. Who has a problem now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the people who drink the water",
+          "feedback": "They get what they need."
+        },
+        {
+          "id": "b",
+          "text": "the birds in the sky",
+          "feedback": "They can fly over the wall."
+        },
+        {
+          "id": "c",
+          "text": "the fish that swim up the river"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who can not get past the wall?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The wall is good for the town. But the fish can not get up the river any more.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-culture-street",
+      "type": "choice",
+      "skills": ["social-studies.civics.better-place"],
+      "prompt": "On Lake Street, people hang up paper lamps. They cook the food of their families and sing old songs. What do they give the street?",
+      "options": [
+        {
+          "id": "a",
+          "text": "its own look and way of life"
+        },
+        {
+          "id": "b",
+          "text": "more rain and less sun",
+          "feedback": "Can songs make rain?"
+        },
+        {
+          "id": "c",
+          "text": "a new hill at the end of it",
+          "feedback": "Do lamps make a hill?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What can you see and hear there?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "People bring their culture, and it changes how a place looks and sounds.",
+      "difficulty": -1.6
+    }
+  ]
+}

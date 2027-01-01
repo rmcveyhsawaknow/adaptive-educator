@@ -1,0 +1,465 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "method-seven",
+  "minutes": 20,
+  "title": "Method 7",
+  "summary": "Carry out a procedure with a condition on the stream table, draw the results, and explain them with the text.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["ela.informational.hard-procedures"],
+  "difficulty": 2.6,
+  "goal": "**Method 7: Sand loss on a slope.** (Made up, and true for this stream table.) Read all of it before you begin.\n\n**1** Slope: 6 degrees, for all runs. **2** *Control run:* bare sand, flow Q = 2 L a minute, time t = 5 minutes. Read m, the sand at the low end, in grams. **3** *Before each new run, set the time back to 0, and look closely at the table: the sand has to be smooth again.* **4** *Cover run:* plants, the same Q and t. *If this first reading is less than 50 g, do the run once more with t doubled, and halve the new reading.* **5** *Storm run:* bare sand again, Q = 5 L a minute, and a time at which the volume V = Q · t is the same as in the control run. **6** Draw the results.\n\n*Why it works:* On this table, m grows in step with V, the water that runs over the sand, and with the slope. Roots and leaves hold the sand. In a real river, a fast flow carries *more* than its share. The table can’t show this.\n\nPart 1: do the runs in order. Part 2: set bar 1 to the control run, bar 2 to the cover run (the halved reading), and bar 3 to the storm run. Part 3: bring one card each to the charts “The text explains it” and “The table can’t show it”. One card stays on the table.",
+  "materials": [
+    {
+      "id": "tray",
+      "name": "Stream table",
+      "equipment": "stream-table",
+      "values": {
+        "slope": 2,
+        "flow": 1
+      }
+    },
+    {
+      "id": "bars",
+      "name": "Bar graph “Sand in grams”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 160,
+        "step": 4
+      }
+    },
+    {
+      "id": "why",
+      "name": "Chart “The text explains it”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "not",
+      "name": "Chart “The table can’t show it”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "a-none",
+      "name": "Card: Plants make no difference on this slope.",
+      "equipment": "card"
+    },
+    {
+      "id": "a-river",
+      "name": "Card: A river in flood carries far more sand than its volume tells.",
+      "equipment": "card"
+    },
+    {
+      "id": "a-same",
+      "name": "Card: Control and storm gave the same mass, since the volume was the same.",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "runs-stage",
+      "title": "The runs",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "slope",
+          "instruction": "Step 1: set the slope.",
+          "action": "set",
+          "target": "tray",
+          "check": {
+            "type": "equals",
+            "property": "slope",
+            "value": 6
+          },
+          "hint": "The method gives it for all runs.",
+          "feedback": "Method 7 wants 6 degrees."
+        },
+        {
+          "id": "flow-1",
+          "instruction": "Step 2: set the flow for the control run.",
+          "action": "set",
+          "target": "tray",
+          "check": {
+            "type": "equals",
+            "property": "flow",
+            "value": 2
+          },
+          "hint": "Q is the flow.",
+          "feedback": "Q = 2 L a minute."
+        },
+        {
+          "id": "time-1",
+          "instruction": "Step 2: let the water run.",
+          "action": "set",
+          "target": "tray",
+          "check": {
+            "type": "equals",
+            "property": "minutes",
+            "value": 5
+          },
+          "hint": "t is the time.",
+          "feedback": "t = 5 minutes."
+        },
+        {
+          "id": "read-1",
+          "instruction": "Read the sand at the low end. Write it down.",
+          "action": "inspect",
+          "target": "tray",
+          "check": {
+            "type": "range",
+            "property": "eroded",
+            "min": 120,
+            "max": 120
+          },
+          "hint": "Look at the tray. It says how much sand lies at the low end.",
+          "feedback": "Slope 6, flow 2, time 5, bare sand."
+        },
+        {
+          "id": "back-1",
+          "instruction": "Step 3: what do you do before each new run?",
+          "action": "set",
+          "target": "tray",
+          "check": {
+            "type": "equals",
+            "property": "minutes",
+            "value": 0
+          },
+          "hint": "Read step 3 again.",
+          "feedback": "Set the time back to 0. The sand is smooth again."
+        },
+        {
+          "id": "smooth-1",
+          "instruction": "Step 3: look closely at the table. Is the sand smooth again?",
+          "action": "inspect",
+          "target": "tray",
+          "check": {
+            "type": "range",
+            "property": "eroded",
+            "min": 0,
+            "max": 0
+          },
+          "hint": "With the time at 0, no sand lies at the low end.",
+          "feedback": "Set the time back to 0 first, and then look."
+        },
+        {
+          "id": "plants",
+          "instruction": "Step 4: put on the cover.",
+          "action": "set",
+          "target": "tray",
+          "check": {
+            "type": "equals",
+            "property": "cover",
+            "value": "plants"
+          },
+          "hint": "The ground is a setting of the stream table.",
+          "feedback": "This run needs plants."
+        },
+        {
+          "id": "time-2",
+          "instruction": "Step 4: the same flow and time as before. Let the water run.",
+          "action": "set",
+          "target": "tray",
+          "check": {
+            "type": "equals",
+            "property": "minutes",
+            "value": 5
+          },
+          "hint": "The same t as in the control run.",
+          "feedback": "t = 5 minutes again."
+        },
+        {
+          "id": "read-2",
+          "instruction": "Read the sand. Then look at the condition in step 4.",
+          "action": "inspect",
+          "target": "tray",
+          "check": {
+            "type": "range",
+            "property": "eroded",
+            "min": 24,
+            "max": 24
+          },
+          "hint": "Look at the tray. It says how much sand lies at the low end.",
+          "feedback": "Slope 6, flow 2, time 5, with plants."
+        },
+        {
+          "id": "back-2",
+          "instruction": "Is it less than 50 g? Then the condition tells you to do the run again. First, step 3.",
+          "action": "set",
+          "target": "tray",
+          "check": {
+            "type": "equals",
+            "property": "minutes",
+            "value": 0
+          },
+          "hint": "Step 3 holds for *each* new run.",
+          "feedback": "Back to 0 first."
+        },
+        {
+          "id": "smooth-2",
+          "instruction": "Step 3: look closely at the table. Is the sand smooth again?",
+          "action": "inspect",
+          "target": "tray",
+          "check": {
+            "type": "range",
+            "property": "eroded",
+            "min": 0,
+            "max": 0
+          },
+          "hint": "With the time at 0, no sand lies at the low end.",
+          "feedback": "Set the time back to 0 first, and then look."
+        },
+        {
+          "id": "time-3",
+          "instruction": "Now run it with the time that the condition asks for.",
+          "action": "set",
+          "target": "tray",
+          "check": {
+            "type": "equals",
+            "property": "minutes",
+            "value": 10
+          },
+          "hint": "“With t doubled.”",
+          "feedback": "Double 5 minutes."
+        },
+        {
+          "id": "read-3",
+          "instruction": "Read the sand, and halve it. Write down the half.",
+          "action": "inspect",
+          "target": "tray",
+          "check": {
+            "type": "range",
+            "property": "eroded",
+            "min": 48,
+            "max": 48
+          },
+          "hint": "Look at the tray. It says how much sand lies at the low end.",
+          "feedback": "Slope 6, flow 2, time 10, with plants."
+        },
+        {
+          "id": "back-3",
+          "instruction": "Step 3 once more.",
+          "action": "set",
+          "target": "tray",
+          "check": {
+            "type": "equals",
+            "property": "minutes",
+            "value": 0
+          },
+          "hint": "A new run is coming.",
+          "feedback": "Back to 0."
+        },
+        {
+          "id": "smooth-3",
+          "instruction": "Step 3: look closely at the table. Is the sand smooth again?",
+          "action": "inspect",
+          "target": "tray",
+          "check": {
+            "type": "range",
+            "property": "eroded",
+            "min": 0,
+            "max": 0
+          },
+          "hint": "With the time at 0, no sand lies at the low end.",
+          "feedback": "Set the time back to 0 first, and then look."
+        },
+        {
+          "id": "bare",
+          "instruction": "Step 5: which ground does the storm run need?",
+          "action": "set",
+          "target": "tray",
+          "check": {
+            "type": "equals",
+            "property": "cover",
+            "value": "bare-sand"
+          },
+          "hint": "Read the first words after “Storm run”.",
+          "feedback": "Bare sand again."
+        },
+        {
+          "id": "flow-4",
+          "instruction": "Step 5: set the flow.",
+          "action": "set",
+          "target": "tray",
+          "check": {
+            "type": "equals",
+            "property": "flow",
+            "value": 5
+          },
+          "hint": "Q for the storm run",
+          "feedback": "Q = 5 L a minute."
+        },
+        {
+          "id": "time-4",
+          "instruction": "Step 5: set the time at which V is the same as in the control run.",
+          "action": "set",
+          "target": "tray",
+          "check": {
+            "type": "equals",
+            "property": "minutes",
+            "value": 2
+          },
+          "hint": "The control run had V = 2 · 5 liters. Divide by 5.",
+          "feedback": "V = Q · t has to be 10 liters."
+        },
+        {
+          "id": "read-4",
+          "instruction": "Read the sand.",
+          "action": "inspect",
+          "target": "tray",
+          "check": {
+            "type": "range",
+            "property": "eroded",
+            "min": 120,
+            "max": 120
+          },
+          "hint": "Look at the tray. It says how much sand lies at the low end.",
+          "feedback": "Slope 6, flow 5, time 2, bare sand."
+        }
+      ]
+    },
+    {
+      "id": "draw-stage",
+      "title": "Draw it",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "bar-control",
+          "instruction": "Set bar 1 to the control run.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 120
+          },
+          "hint": "Your first reading",
+          "feedback": "Look at your notes of step 2."
+        },
+        {
+          "id": "bar-cover",
+          "instruction": "Set bar 2 to the cover run, with the halved reading.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 24
+          },
+          "hint": "Half of 48",
+          "feedback": "Did you halve the last reading with plants?"
+        },
+        {
+          "id": "bar-storm",
+          "instruction": "Set bar 3 to the storm run.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 120
+          },
+          "hint": "Your last reading",
+          "feedback": "Look at your notes of step 5."
+        },
+        {
+          "id": "look-bars",
+          "instruction": "Look once more: do all three bars stand where your notes say?",
+          "action": "inspect",
+          "target": "bars",
+          "check": {
+            "type": "done"
+          },
+          "feedback": "Compare each bar with your notes.",
+          "given": [
+            {
+              "target": "bars",
+              "check": {
+                "type": "range",
+                "property": "bar-1",
+                "min": 120,
+                "max": 120
+              },
+              "feedback": "Bar 1 is the control run."
+            },
+            {
+              "target": "bars",
+              "check": {
+                "type": "range",
+                "property": "bar-2",
+                "min": 24,
+                "max": 24
+              },
+              "feedback": "Bar 2 is half of the last reading with plants."
+            },
+            {
+              "target": "bars",
+              "check": {
+                "type": "range",
+                "property": "bar-3",
+                "min": 120,
+                "max": 120
+              },
+              "feedback": "Bar 3 is the storm run."
+            }
+          ],
+          "until": ["bars"],
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "explain-stage",
+      "title": "Explain it",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-why",
+          "instruction": "Which card is true, and explained by the text? Bring it to “The text explains it”.",
+          "action": "place",
+          "target": "a-same",
+          "to": "why",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Compare bars 1 and 3.",
+          "feedback": "“m grows in step with V.” Both runs had 10 liters.",
+          "find": true
+        },
+        {
+          "id": "put-not",
+          "instruction": "Which card does the text name as a limit? Bring it to “The table can’t show it”.",
+          "action": "place",
+          "target": "a-river",
+          "to": "not",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Read the last two sentences of the method.",
+          "feedback": "A real river is different from the table.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 20,
+    "passScore": 0.7
+  },
+  "place": {
+    "room": "science-lab",
+    "bay": "discovery-table"
+  },
+  "sources": ["nps-plants"]
+}

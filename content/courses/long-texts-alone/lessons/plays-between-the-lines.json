@@ -1,0 +1,307 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "plays-between-the-lines",
+  "title": "Plays between the lines",
+  "summary": "Read two plays, and work out what is going on from speech and brackets.",
+  "skills": ["ela.literature.longer-story-alone"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-core",
+        "type": "choice",
+        "skills": ["ela.literature.longer-story-alone"],
+        "prompt": "What is the core of a long sentence?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the longest word in it",
+            "feedback": "A long word can stand anywhere."
+          },
+          {
+            "id": "b",
+            "text": "the part before the first comma",
+            "feedback": "Often this only says when or why."
+          },
+          {
+            "id": "c",
+            "text": "who does what"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Think of the cook and the potato.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Everything else hangs on this small part.",
+        "difficulty": -1.0
+      }
+    },
+    {
+      "id": "how",
+      "type": "text",
+      "title": "Nobody explains it",
+      "body": "In a play, no storyteller helps you. Ask at each speech:\n\n- What does this person **want**?\n\n- Does this person know **less** than I do, or more?\n\n- Do the brackets fit what is said?\n\nA play is often funny, or sad, because we in the seats understand something that someone on the stage does not."
+    },
+    {
+      "id": "play-one",
+      "type": "text",
+      "title": "The case of the missing moon",
+      "body": "**People:** JUDGE HERON, who takes herself seriously. FROG, who has a complaint. OTTER, who is accused. MOLE, a witness with thick glasses.\n\n**Scene 1. A clearing by a pond, at night. Clouds. JUDGE HERON stands on one leg on a tree stump.**\n\nJUDGE HERON: Silence! Frog, what has been stolen?\n\nFROG: The moon, Your Honor. Every night it lies in our pond, round and bright. Tonight Otter jumped in, and when the water was smooth again, the moon was gone.\n\nOTTER: I only went for a swim!\n\nFROG: With such a large splash? He broke it, and then he hid the pieces!\n\nJUDGE HERON (to OTTER): Turn out your pockets.\n\nOTTER: I am an otter. I have no pockets.\n\nJUDGE HERON (writes): The accused refuses to show his pockets.\n\n**Scene 2. The same place, a little later. MOLE is led to the stump.**\n\nJUDGE HERON: Did you see the crime?\n\nMOLE: I have never seen anything farther away than my own nose, Your Honor. But I heard something.\n\nFROG: The splash!\n\nMOLE: Before the splash. I heard the wind change, high up in the trees. It smelled of rain. And then it was cooler on my back, as if someone had closed a curtain.\n\n(Everybody is silent. OTTER slowly looks up. FROG does not.)\n\nOTTER: Your Honor, may I ask Frog a question? Where does the moon live when it is not in the pond?\n\nFROG: What a foolish question. Nowhere! It is **our** moon.\n\nJUDGE HERON (looks up as well, and quickly down again; she coughs): The court will… wait. The court will wait for more evidence.\n\n**Scene 3. Much later. Everybody is half asleep. A breeze. The clearing grows slowly brighter.**\n\nMOLE (lifts his head): Somebody has opened the curtain.\n\nFROG (jumps up, staring at the water): It is back! He has put it back! You see, he was afraid of the court!\n\n(OTTER opens his mouth. JUDGE HERON shakes her head at him, very slightly.)\n\nJUDGE HERON: Otter, you are free to go. Frog, your moon has been returned. (She climbs down from the stump and walks past MOLE, and says quietly.) Thank you. I had forgotten to look up.\n\n(All leave, except FROG. He sits down at the edge of the water and guards the moon until the lights go out.)\n\n**The end.**"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Where has the moon gone, and who understands it first?",
+      "work": [
+        "The stage is under **clouds**.",
+        "Mole feels the wind, and then it is cooler, “as if someone had closed a curtain.”",
+        "(OTTER slowly looks up.) So he understands it first. Judge Heron looks up later."
+      ],
+      "answer": "A cloud has moved in front of the moon. Otter sees it first, and Frog never does."
+    },
+    {
+      "id": "try-judge",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "judge-shakes",
+        "type": "choice",
+        "skills": ["ela.literature.longer-story-alone"],
+        "prompt": "Otter opens his mouth, but Judge Heron shakes her head. What does she **not** want him to say?",
+        "options": [
+          {
+            "id": "a",
+            "text": "that he has hidden the moon in his pockets",
+            "feedback": "He has no pockets, and he did not do it."
+          },
+          {
+            "id": "b",
+            "text": "that Mole cannot see well",
+            "feedback": "Mole has said so himself."
+          },
+          {
+            "id": "c",
+            "text": "that the moon was never in the pond"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What could Otter explain to Frog now?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Frog is happy, and no one is accused any more. She wants to leave him his moon.",
+        "difficulty": -0.3
+      },
+      "others": [
+        {
+          "id": "judge-otter",
+          "type": "choice",
+          "skills": ["ela.literature.longer-story-alone"],
+          "prompt": "Why does Frog believe that Otter has stolen the moon?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It was gone after Otter’s jump."
+            },
+            {
+              "id": "b",
+              "text": "Mole has seen Otter do it.",
+              "feedback": "What can Mole see?"
+            },
+            {
+              "id": "c",
+              "text": "Otter has said so.",
+              "feedback": "He says that he only went for a swim."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What happened just before the moon was gone?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Both things happened one after the other. But the jump was not the reason.",
+          "difficulty": -1.0
+        },
+        {
+          "id": "judge-pockets",
+          "type": "choice",
+          "skills": ["ela.literature.longer-story-alone"],
+          "prompt": "Judge Heron writes, “The accused refuses to show his pockets.” What does this tell us about her at the start?",
+          "options": [
+            {
+              "id": "a",
+              "text": "She has made up her mind before she has looked closely."
+            },
+            {
+              "id": "b",
+              "text": "She is careful, and she writes down only what is true.",
+              "feedback": "Is it true that he refuses?"
+            },
+            {
+              "id": "c",
+              "text": "She wants to help Otter, and so she writes this.",
+              "feedback": "Would this line help him?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Why can Otter not turn out his pockets?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "An otter has no pockets. She writes it as if it were a proof against him.",
+          "difficulty": 0.1
+        }
+      ]
+    },
+    {
+      "id": "alone",
+      "type": "text",
+      "title": "Now on your own",
+      "body": "The next play takes place at night, in a museum. Read it alone, and mind the brackets."
+    },
+    {
+      "id": "play-two",
+      "type": "text",
+      "title": "After closing time",
+      "body": "**People:** A GUARD on her last night of work. THE KNIGHT, a suit of armor. THE LADY, a portrait in a gold frame. NOOR, the guard’s granddaughter, eight years old.\n\n**Scene 1. A hall in an old museum, ten minutes to midnight. The GUARD walks through with a flashlight. NOOR follows her.**\n\nNOOR: Do you say good night to all of them?\n\nGUARD: For thirty-one years. Good night, sir. (She nods to THE KNIGHT.) Good night, my lady. It is only a habit.\n\nNOOR: And do they answer?\n\nGUARD (laughs): You have been reading too much. Sit here. I will fetch my coat and my keys. (She leaves. It is dark, except for one lamp.)\n\n**Scene 2. The same hall. A clock strikes twelve.**\n\nTHE KNIGHT (without moving): Is she gone?\n\nTHE LADY: She is only fetching her coat. Keep your voice down, you rattle.\n\nTHE KNIGHT: Thirty-one years, and you still have not told her.\n\nTHE LADY: What should I tell her? That I have been looking at the wall behind her all this time, because I did not want to frighten her with my eyes? She would never have come back.\n\nTHE KNIGHT: And now she never will.\n\n(NOOR, who has been holding her breath, sneezes. Silence.)\n\nNOOR: You could tell **me**.\n\nTHE KNIGHT: That is a chair speaking. I am certain it is a chair.\n\nNOOR (stands up): I am not a chair. And she thinks that it was only a habit. She thinks that nobody ever heard her.\n\n(Steps outside. The light of a flashlight moves over the floor.)\n\n**Scene 3. The GUARD comes back in her coat. Everything looks as it did before.**\n\nGUARD: Ready? (She looks around the hall once more, and her voice is not quite steady.) Well, then. Good night, sir. Good night, my lady.\n\n(Nothing happens. The GUARD turns to go. NOOR looks at THE KNIGHT, and then at THE LADY, and waits.)\n\n(Very slowly, with a terrible creak, THE KNIGHT bows his head.)\n\n(The GUARD stops, but she does not turn around.)\n\nGUARD (after a long moment): These old floors. They do move the furniture.\n\nNOOR: Grandma, the lady in the picture is looking at you.\n\nGUARD (still with her back to the hall, smiling): Of course she is. She always was very polite. She only needed thirty-one years.\n\n(They leave hand in hand. The lamp goes out.)\n\n**The end.**"
+    },
+    {
+      "id": "try-museum",
+      "type": "check",
+      "title": "The Lady",
+      "item": {
+        "id": "museum-why",
+        "type": "choice",
+        "skills": ["ela.literature.longer-story-alone"],
+        "prompt": "Why has the Lady never looked at the guard in all these years?",
+        "options": [
+          {
+            "id": "a",
+            "text": "She did not like the guard and waited for another one.",
+            "feedback": "How does she speak of her?"
+          },
+          {
+            "id": "b",
+            "text": "She is only a picture and has no idea of who walks by.",
+            "feedback": "She talks about it with the Knight."
+          },
+          {
+            "id": "c",
+            "text": "She was afraid that the guard would run away."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does the Lady say that the guard would have done?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“She would never have come back.” She wanted the guard to come again.",
+        "difficulty": -0.2
+      }
+    },
+    {
+      "id": "try-museum-floor",
+      "type": "check",
+      "title": "The old floors",
+      "item": {
+        "id": "museum-floors",
+        "type": "choice",
+        "skills": ["ela.literature.longer-story-alone"],
+        "prompt": "“These old floors. They do move the furniture.” Does the guard believe what she says?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes. She has heard nothing but the floor.",
+            "feedback": "Why does she stop, and why is she silent for a long moment?"
+          },
+          {
+            "id": "b",
+            "text": "No. She knows who has moved, and this is her way of being polite."
+          },
+          {
+            "id": "c",
+            "text": "Yes. She wants the floor to be mended before she goes.",
+            "feedback": "Does she speak of mending?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Look at what she says to Noor right at the end.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "She smiles, and then she says that the Lady “only needed thirty-one years.” So she has understood.",
+        "difficulty": -0.1
+      }
+    },
+    {
+      "id": "try-museum-sad",
+      "type": "check",
+      "title": "Only a habit?",
+      "item": {
+        "id": "museum-habit",
+        "type": "choice",
+        "skills": ["ela.literature.longer-story-alone"],
+        "prompt": "At the beginning the guard laughs, “It is only a habit.” How do we know that it was more to her?",
+        "options": [
+          {
+            "id": "a",
+            "text": "She says good night in a very loud voice.",
+            "feedback": "Do the brackets say this?"
+          },
+          {
+            "id": "b",
+            "text": "She has told Noor to answer for the others.",
+            "feedback": "Noor asks them by herself."
+          },
+          {
+            "id": "c",
+            "text": "In Scene 3 her voice shakes when she says good night."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which brackets tell you about her voice?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The brackets say that her voice “is not quite steady.” This last good night is hard for her.",
+        "difficulty": 0.0
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "In both plays, somebody keeps something to themselves at the end, to be kind. Who, and what?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Judge Heron does not tell Frog where the moon really is.",
+        "The guard hears who has moved, but she only speaks of the old floors."
+      ],
+      "answer": "Judge Heron lets Frog keep his moon. The guard keeps the secret of the knight and the lady."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Poems say much in few words. In the next one, somebody writes a letter to a house."
+    }
+  ]
+}

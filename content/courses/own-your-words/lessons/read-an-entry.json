@@ -1,0 +1,284 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "read-an-entry",
+  "title": "What an entry tells you",
+  "summary": "Say it, know its job, and find the exact meaning in the right book.",
+  "skills": ["ela.vocabulary.check-the-entry"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From last time",
+      "item": {
+        "id": "recall-dict",
+        "type": "choice",
+        "skills": ["ela.vocabulary.old-roots"],
+        "prompt": "*Contra* means *against*, and *dict* means *say*. “The two letters **contradict** each other.” What do we know?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They say the same thing.",
+            "feedback": "*Contra* means *against*."
+          },
+          {
+            "id": "b",
+            "text": "One letter was written a long time after the other.",
+            "feedback": "No part of the word has to do with time."
+          },
+          {
+            "id": "c",
+            "text": "What one says cannot be true if the other is right."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "They speak *against* each other.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "They say opposite things. Both cannot be right.",
+        "difficulty": 0.95,
+        "sources": ["siu-parts"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One word, two sounds",
+      "body": "Tomas reads the log aloud: “We lowered the lead from the bow.” He says *leed*, and he says *bow* as in *bow and arrow*. The old sailor at the door smiles. Both words sound different here. How could Tomas have known?"
+    },
+    {
+      "id": "entry",
+      "type": "image",
+      "title": "Read one entry",
+      "image": {
+        "src": "media/entry.svg",
+        "alt": "A dictionary entry with four labels. sal-vage: the word. SAL-vij: how to say it. noun: its job. Meanings 1 and 2: what it can mean."
+      },
+      "body": "A **dictionary entry** has a fixed order: the word, how you say it, its job, and then its meanings with numbers. This one is written for our museum.",
+      "sources": ["mw-salvage"]
+    },
+    {
+      "id": "say",
+      "type": "text",
+      "title": "How to say it",
+      "body": "Here we show the sound in simple letters, and the part in CAPITALS is the loud one: *SAL-vij*. Many dictionaries put a small mark (ˈ) before the loud part: *ˈsal-vij*. Both mean the same. On a screen, you can often tap a speaker and hear the word.",
+      "sources": ["mw-pron"]
+    },
+    {
+      "id": "two-entries",
+      "type": "text",
+      "title": "Two entries for one spelling",
+      "body": "Some spellings have more than one entry.\n\n- **lead** (LEED), *verb*: go in front\n\n- **lead** (LED), *noun*: a heavy metal; also a weight of it on a line, used to find out how deep the sea is\n\nIn “We lowered the *lead*,” the word stands after *the*. It is a noun, and you can lower it on a line. So it is the second one. Say *led*. And *bow*, as the front of a ship, rhymes with *cow*.",
+      "sources": ["mw-lead", "mw-bow"]
+    },
+    {
+      "id": "which-book",
+      "type": "text",
+      "title": "Take the right book",
+      "body": "- A **dictionary** tells you the sound, the job and the meanings of a word.\n\n- A **glossary** explains the words of one book or one subject. On a page about tides, *range* has one exact meaning: how far the water rises from low to high. A general dictionary gives you ten others first.\n\n- A **thesaurus** gives words with nearly the same meaning. It helps you to write, and it does not explain the difference.",
+      "sources": ["noaa-tides"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A label says: “The crew earned a *salvage* of 200 dollars.” Meanings of the noun: 1. money paid for saving a ship or its goods 2. things saved from a wreck or a fire. Which one fits?",
+      "work": [
+        "Its job: it stands after *a*. So it is the noun.",
+        "Put in meaning 1: “The crew earned *money for saving a ship*, 200 dollars.” That fits.",
+        "Put in meaning 2: “The crew earned *things saved from a wreck* of 200 dollars.” That does not work."
+      ],
+      "answer": "Meaning 1. The crew was paid because it had saved a ship or its goods.",
+      "sources": ["mw-salvage"]
+    },
+    {
+      "id": "try-say",
+      "type": "check",
+      "title": "Which sound?",
+      "item": {
+        "id": "say-bow",
+        "type": "choice",
+        "skills": ["ela.vocabulary.check-the-entry"],
+        "prompt": "“**bow** 1. (BOH) *noun*: a weapon that shoots arrows 2. (rhymes with *cow*) *noun*: the front of a ship 3. (rhymes with *cow*) *verb*: bend your head or body.” How do you say it in “The wave broke over the bow of the ferry”?",
+        "options": [
+          {
+            "id": "a",
+            "text": "like *BOH*, because it is a noun",
+            "feedback": "Two of the meanings are nouns. Which one has to do with a ferry?"
+          },
+          {
+            "id": "b",
+            "text": "so that it rhymes with *cow*"
+          },
+          {
+            "id": "c",
+            "text": "either way, since the spelling is the same",
+            "feedback": "The entry gives each meaning its own sound."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which meaning fits a ferry? Then look at the sound next to it.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The wave broke over the front of the ship. That is meaning 2, and it rhymes with *cow*.",
+        "difficulty": 0.95,
+        "sources": ["mw-bow"]
+      },
+      "others": [
+        {
+          "id": "loud-part",
+          "type": "choice",
+          "skills": ["ela.vocabulary.check-the-entry"],
+          "prompt": "A dictionary shows how to say *chronometer*: *kruh-NOM-uh-ter*. Which part do you say loudest?",
+          "options": [
+            {
+              "id": "a",
+              "text": "*kruh*",
+              "feedback": "Look for the part in capital letters."
+            },
+            {
+              "id": "b",
+              "text": "*ter*",
+              "feedback": "Look for the part in capital letters."
+            },
+            {
+              "id": "c",
+              "text": "*NOM*"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "One part looks different from the others.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The loud part is written in capitals: *NOM*.",
+          "difficulty": 0.45,
+          "sources": ["mw-chronometer"]
+        },
+        {
+          "id": "job-from-entry",
+          "type": "choice",
+          "skills": ["ela.vocabulary.check-the-entry"],
+          "prompt": "“**object** 1. (OB-jekt) *noun*: a thing 2. (ub-JEKT) *verb*: say that you are against something.” Which sentence do you read with a loud **JEKT**?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“This object is made of bone and wood.”",
+              "feedback": "Here it stands after *this*. It is a thing."
+            },
+            {
+              "id": "b",
+              "text": "“Two visitors object to the new price.”"
+            },
+            {
+              "id": "c",
+              "text": "“Each object has a number.”",
+              "feedback": "Here it stands after *each*. It is a thing."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which sentence uses the verb?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Visitors *do* something here: they say that they are against the price. That is the verb.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try-meaning",
+      "type": "check",
+      "title": "Which meaning?",
+      "item": {
+        "id": "current-meaning",
+        "type": "choice",
+        "skills": ["ela.vocabulary.check-the-entry"],
+        "prompt": "“**current** 1. *adjective*: of today 2. *noun*: water or air that moves in one direction 3. *noun*: a flow of electricity.” Which one fits? “A strong *current* pulled the raft past the island.”",
+        "options": [
+          {
+            "id": "a",
+            "text": "1, since it happened on that day",
+            "feedback": "Here it stands after *a strong*. So it is a noun."
+          },
+          {
+            "id": "b",
+            "text": "3, since it was strong",
+            "feedback": "Electricity does not pull a raft past an island."
+          },
+          {
+            "id": "c",
+            "text": "2, since it moved the raft along"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "First the job, and then the meaning.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is a noun, and it moves a raft. So it is moving water.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "try-book",
+      "type": "check",
+      "title": "Which book?",
+      "item": {
+        "id": "right-book",
+        "type": "match",
+        "skills": ["ela.vocabulary.check-the-entry"],
+        "prompt": "What do you take? Match each question with its helper.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "How do I say *quay*?",
+            "right": "a dictionary"
+          },
+          {
+            "id": "p2",
+            "left": "What does *set* mean in this book about tides?",
+            "right": "the glossary of the book"
+          },
+          {
+            "id": "p3",
+            "left": "I have written *big* five times. What else could I write?",
+            "right": "a thesaurus"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which helper shows sounds? Which one keeps to one subject? Which one gives you words that mean nearly the same?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A dictionary gives the sound, a glossary the meaning in one subject, and a thesaurus words with nearly the same meaning.",
+        "difficulty": 0.8
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Why does a book about tides have its own glossary, when there are good dictionaries?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now you have three tools. Which one do you take first? And how do you check your guess?"
+    }
+  ]
+}

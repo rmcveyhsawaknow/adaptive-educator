@@ -5,7 +5,7 @@
   "summary": "Tell sources from the time from later ones, and compare how two authors write about one event.",
   "skills": ["ela.informational.first-and-second-hand"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 9,
+  "minutes": 14,
   "place": {
     "bay": "desk"
   },
@@ -63,6 +63,12 @@
       "type": "text",
       "title": "It depends on what you ask",
       "body": "The same text can be both. It depends on your question. Snow’s book from 1855 is a primary source for *what Snow thought*. For the question “What happened in the workhouse?” it is less close, because others told him."
+    },
+    {
+      "id": "built",
+      "type": "text",
+      "title": "Look at how it is built",
+      "body": "Before you read a source from start to end, look at how it is **built**. A list or a table lets you find one number fast. A report with a table of contents takes you to the right chapter. A diary goes by date: good if you know the day, slow if you do not. Notes at the end tell where the writer got the facts. So ask two things: Does it know what I want to know? And can I find it there?"
     },
     {
       "id": "whitehead",
@@ -189,6 +195,83 @@
           "difficulty": 1.45
         }
       ]
+    },
+    {
+      "id": "try-built",
+      "type": "check",
+      "title": "Which one do you open?",
+      "item": {
+        "id": "built-for-it",
+        "type": "choice",
+        "skills": ["ela.informational.first-and-second-hand"],
+        "prompt": "You want to know **on which day** of September 1854 the most people of a parish fell ill. All four sources come from that time. Which one is built best for your question?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a priest’s diary of 300 pages, without an index",
+            "feedback": "He may have seen much. How would you find the day with the most?"
+          },
+          {
+            "id": "b",
+            "text": "a table with a line for each day"
+          },
+          {
+            "id": "c",
+            "text": "a speech about the courage of the doctors and the nurses",
+            "feedback": "What is a speech made for?"
+          },
+          {
+            "id": "d",
+            "text": "a map with a mark for each house in which someone died",
+            "feedback": "It shows *where*. What do you want to know?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "You want to compare days. Which source is sorted by day?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The table is sorted by day and gives a number for each one. You run down the lines and find the highest. The map would be best for the question “Where?”",
+        "difficulty": 1
+      }
+    },
+    {
+      "id": "try-adds",
+      "type": "check",
+      "title": "What does the later one add?",
+      "item": {
+        "id": "later-adds",
+        "type": "choice",
+        "skills": ["ela.informational.first-and-second-hand"],
+        "prompt": "Two made-up texts. *A letter from 1862:* “The bridge is down again. We cannot get to the market.” *A book from 1995:* “The bridge fell three times in ten years, because the town had bought cheap wood.” What does the later text add?",
+        "options": [
+          {
+            "id": "a",
+            "text": "how the writer of the letter felt on that day",
+            "feedback": "Which text comes from that day?"
+          },
+          {
+            "id": "b",
+            "text": "a longer view, and a cause that the letter does not name"
+          },
+          {
+            "id": "c",
+            "text": "nothing, since both of them say that the bridge fell down again",
+            "feedback": "Read the second half of the book’s sentence again."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What can someone know who looks back at ten years?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The letter shows one day, close up. The book puts several events side by side and names a reason. You need both.",
+        "difficulty": 1.1
+      }
     },
     {
       "id": "try-authors",

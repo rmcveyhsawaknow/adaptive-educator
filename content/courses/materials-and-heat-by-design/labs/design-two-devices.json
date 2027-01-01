@@ -1,0 +1,239 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "design-two-devices",
+  "guidance": ["guided", "hinted", "independent"],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 16,
+    "passScore": 0.7
+  },
+  "minutes": 16,
+  "title": "Design two devices",
+  "summary": "Turn a story into limits. Then design a cold pack and a cooler for a lamp, and improve them after a test.",
+  "skills": [
+    "science.practices.define-and-compare",
+    "science.matter.heat-from-reactions",
+    "science.energy.thermal-design"
+  ],
+  "difficulty": 1.2,
+  "goal": "Now you make the plans yourself, from the list to the second version. All numbers are made up for this lab.\n\n1. **The list.** A class of 30 students camps for one night of 9 hours. Each student gets one hand warmer. The class can spend 60 dollars. On the line “Hours warm, at least”, set the criterion. On the line “Dollars for each, at most”, set the constraint.\n2. **A cold pack for a lunch box.** It has 100 mL of water at 22 °C, and it should get to 7 °C. Three powders were tested. Powder K: 10 g make the water 5 degrees colder. Powder L: 10 g make it 4 degrees warmer. Powder M: 10 g make it 1 degree colder, and at most 40 g dissolve. Lay the right powder on “My powder”. Then set the grams on the line “First pack”.\n3. **The test.** Your first pack only got down to 12 °C, because the bag passed in heat. So each 3 g brought only 1 degree. Set the grams that should reach 7 °C now on the line “Second pack”.\n4. **A cooler for a lamp.** Without a cooler, the lamp gets to 90 °C. It must stay at 60 °C or less. The cooler may weigh at most 100 g. Lay the best part on “On the lamp”. Each thin sheet of metal, a fin, makes the lamp 4 degrees cooler and weighs 10 g. Set a number of fins that meets both limits on the line “Fins”. More than one number is right.",
+  "materials": [
+    {
+      "id": "hours",
+      "name": "Hours warm, at least",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 12,
+        "step": 1,
+        "start": 0
+      }
+    },
+    {
+      "id": "dollars",
+      "name": "Dollars for each, at most",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 10,
+        "step": 1,
+        "start": 0
+      }
+    },
+    {
+      "id": "powder-chart",
+      "name": "My powder",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "powder-k",
+      "name": "Powder K",
+      "equipment": "card"
+    },
+    {
+      "id": "powder-l",
+      "name": "Powder L",
+      "equipment": "card"
+    },
+    {
+      "id": "powder-m",
+      "name": "Powder M",
+      "equipment": "card"
+    },
+    {
+      "id": "first-pack",
+      "name": "First pack",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 60,
+        "step": 5,
+        "start": 0,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "second-pack",
+      "name": "Second pack",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 60,
+        "step": 5,
+        "start": 0,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "lamp-chart",
+      "name": "On the lamp",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "metal-fins",
+      "name": "a metal plate with fins",
+      "equipment": "card"
+    },
+    {
+      "id": "foam-block",
+      "name": "a thick block of foam",
+      "equipment": "card"
+    },
+    {
+      "id": "wool-sleeve",
+      "name": "a sleeve made of wool",
+      "equipment": "card"
+    },
+    {
+      "id": "fins",
+      "name": "Fins",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 15,
+        "step": 1,
+        "start": 0
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "design",
+      "title": "Design, test and improve",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "set-hours",
+          "instruction": "The class camps for one night of 9 hours. How long must a hand warmer stay warm? Set it on “Hours warm, at least”.",
+          "action": "set",
+          "target": "hours",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 9
+          },
+          "hint": "It has to last until morning.",
+          "feedback": "The night lasts 9 hours. If the warmer stops earlier, the students are cold.",
+          "stays": true
+        },
+        {
+          "id": "set-dollars",
+          "instruction": "The class has 60 dollars for 30 hand warmers. How much may each one cost? Set it on “Dollars for each, at most”.",
+          "action": "set",
+          "target": "dollars",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 2
+          },
+          "hint": "Share the money among all students.",
+          "feedback": "60 dollars for 30 students is 60 ÷ 30.",
+          "stays": true
+        },
+        {
+          "id": "lay-powder",
+          "instruction": "With 10 g of powder K, the water gets 5 degrees colder. With 10 g of L, it gets 4 degrees warmer. With 10 g of M, it gets 1 degree colder, and at most 40 g dissolve. Which powder can bring the water from 22 °C to 7 °C? Lay it on “My powder”.",
+          "action": "place",
+          "target": "powder-k",
+          "to": "powder-chart",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How many degrees colder must it get? Can each powder do that?",
+          "feedback": "The water must get 15 degrees colder. L makes it warmer. M brings at most 4 degrees, because no more than 40 g dissolve."
+        },
+        {
+          "id": "set-first",
+          "instruction": "The water is at 22 °C and should get to 7 °C. Each 10 g of powder K should bring 5 degrees. Set the grams on “First pack”.",
+          "action": "set",
+          "target": "first-pack",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 30
+          },
+          "hint": "10 g bring 5 degrees. You need 15.",
+          "feedback": "15 degrees are three times 5 degrees. So take three times 10 g.",
+          "stays": true
+        },
+        {
+          "id": "set-second",
+          "instruction": "In the test, the first pack got down to only 12 °C. Each 3 g brought 1 degree. Set the grams that should bring the water from 22 °C to 7 °C on “Second pack”.",
+          "action": "set",
+          "target": "second-pack",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 45
+          },
+          "hint": "How many degrees must it get colder in all?",
+          "feedback": "From 22 °C to 7 °C are 15 degrees. In the real pack, each degree took 3 g. 15 × 3 = 45.",
+          "stays": true
+        },
+        {
+          "id": "lay-cooler",
+          "instruction": "Heat should get out of the lamp as fast as it can. Lay the best part on “On the lamp”.",
+          "action": "place",
+          "target": "metal-fins",
+          "to": "lamp-chart",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which one passes heat on, and touches a lot of air?",
+          "feedback": "Foam and wool hold still air, so they keep the heat in. Metal passes heat on, and fins touch a lot of air."
+        },
+        {
+          "id": "set-fins",
+          "instruction": "Without a cooler, the lamp gets to 90 °C. Each fin makes it 4 degrees cooler and weighs 10 g. Set a number of fins that keeps it at 60 °C or less and weighs at most 100 g.",
+          "action": "set",
+          "target": "fins",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 8,
+            "max": 10
+          },
+          "hint": "How many degrees must it get cooler? How many fins are 100 g?",
+          "feedback": "The lamp must get at least 30 degrees cooler, and 7 fins bring only 28. With more than 10 fins, the cooler weighs more than 100 g.",
+          "stays": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "weigh-check",
-  "minutes": 18,
+  "minutes": 25,
   "title": "Show what you can do",
-  "summary": "Twelve questions on evidence, on texts that disagree, on sources and on discussions. They show if you know good moves. Only a real talk shows how you use them.",
+  "summary": "Seventeen questions on evidence, on texts that disagree, on sources and on discussions. They show if you know good moves. Only a real talk shows how you use them.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -43,6 +43,42 @@
       "explanation": "Both show what the kitchen did not have to buy. You could still ask if the garden itself cost something.",
       "difficulty": 0.45,
       "answers": ["b", "d"]
+    },
+    {
+      "id": "check-trace",
+      "type": "match",
+      "skills": ["ela.informational.evaluate-claims"],
+      "prompt": "Read this text. “Our town should plant a hedge along the main road. It would keep out the noise. In a test on Oak Road, it was quieter behind a thick hedge, says the town office. My aunt has a hedge with small red berries.” What is the job of each sentence? Match.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Our town should plant a hedge along the main road.",
+          "right": "the claim"
+        },
+        {
+          "id": "p2",
+          "left": "It would keep out the noise.",
+          "right": "the reason"
+        },
+        {
+          "id": "p3",
+          "left": "In a test on Oak Road, it was quieter behind a thick hedge.",
+          "right": "the evidence"
+        },
+        {
+          "id": "p4",
+          "left": "My aunt has a hedge with small red berries.",
+          "right": "none: it does not support the claim"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What does the writer want? Why? What was tested?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The writer wants a hedge, says why, and gives a test that you could check. The red berries have nothing to do with noise. (The town and the test are made up.)",
+      "difficulty": 1
     },
     {
       "id": "check-sample",
@@ -360,6 +396,42 @@
       "difficulty": 0.45
     },
     {
+      "id": "check-join",
+      "type": "choice",
+      "skills": ["ela.speaking.discuss-evidence"],
+      "prompt": "A class plans a fair. Ida says: “Last year, the line for food was much too long.” Paul says: “The older students have nothing to do at noon.” Which sentence **builds on both** ideas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Could the older students open a second food stand at noon?”"
+        },
+        {
+          "id": "b",
+          "text": "“The line was long because everyone wanted the soup.”",
+          "feedback": "That explains Ida’s point. What about Paul’s?"
+        },
+        {
+          "id": "c",
+          "text": "“Both of these are good points, and we should write them down.”",
+          "feedback": "That keeps them. What new idea do they make together?"
+        },
+        {
+          "id": "d",
+          "text": "“The older students should do their homework at noon, then.”",
+          "feedback": "That answers Paul. Does it help with the line?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "One names a problem. The other names people with time.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It uses the time of the older students to make the line shorter.",
+      "difficulty": 1
+    },
+    {
       "id": "check-steer",
       "type": "choice",
       "skills": ["ela.speaking.discuss-evidence"],
@@ -393,6 +465,37 @@
         }
       ],
       "explanation": "It takes the others seriously and brings the group back to its question.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-rules",
+      "type": "choice",
+      "skills": ["ela.speaking.discuss-evidence"],
+      "prompt": "Your group has agreed: “Nobody speaks twice before all have spoken once.” You have just spoken, and you have another good idea. Sam and Ana have said nothing yet. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Say it at once, since a good idea is more important than a rule.",
+          "feedback": "You all agreed on the rule. What would happen if each one did that?"
+        },
+        {
+          "id": "b",
+          "text": "Write it down, and ask Sam and Ana what they think."
+        },
+        {
+          "id": "c",
+          "text": "Give up on the idea, since your turn is over for today.",
+          "feedback": "Your turn comes again. How can you keep the idea until then?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How can you keep both the rule and the idea?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You keep the rule, the others get their turn, and your idea is not lost.",
       "difficulty": 0.95
     },
     {
@@ -430,6 +533,68 @@
       ],
       "explanation": "It accepts the new evidence and asks a question that shows how good the survey is.",
       "difficulty": 1.45
+    },
+    {
+      "id": "check-prepared",
+      "type": "choice",
+      "skills": ["ela.speaking.discuss-evidence"],
+      "prompt": "Your group will discuss a text on food waste. What is the best way to prepare?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Think about what you had for lunch on each day of this week.",
+          "feedback": "Will that help the others with the text?"
+        },
+        {
+          "id": "b",
+          "text": "Learn the whole text by heart.",
+          "feedback": "What will you *say* about it?"
+        },
+        {
+          "id": "c",
+          "text": "Mark two facts in the text, and write down a question."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What can you put on the table when it is your turn?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With two marked facts, you can show the group where they stand. And a real question gives the group something to work on.",
+      "difficulty": 1
+    },
+    {
+      "id": "check-goal",
+      "type": "choice",
+      "skills": ["ela.speaking.discuss-evidence"],
+      "prompt": "A group wants to choose *one* project for the garden and has 30 minutes. After 20 minutes, it has a list of nine ideas. What should the one who watches the time say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Ten minutes left. Let us pick the best two and compare them.”"
+        },
+        {
+          "id": "b",
+          "text": "“We have nine ideas already. Who can think of a tenth one for our list?”",
+          "feedback": "What does the group want to have at the end?"
+        },
+        {
+          "id": "c",
+          "text": "“The time is nearly over, so we have failed.”",
+          "feedback": "What could the group still do in ten minutes?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is the goal? What is the shortest way to it from nine ideas?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It says where the group stands, and what has to happen to reach the goal in time.",
+      "difficulty": 1.1
     }
   ],
   "parts": [

@@ -5,7 +5,7 @@
   "summary": "Tell what happened, so that the reader is there.",
   "skills": ["ela.writing.narrative"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 11,
+  "minutes": 15,
   "steps": [
     {
       "id": "recall",
@@ -58,6 +58,12 @@
         "alt": "Five boxes, one below the other. 1: Who and where? 2: Something happens. 3: It gets harder. 4: It is solved. 5: How do they feel?"
       },
       "body": "Most stories go like this. First we meet someone in a place. Then something happens, and it gets harder. In the end it is solved, and we see how they feel."
+    },
+    {
+      "id": "begin",
+      "type": "text",
+      "title": "Let the reader in",
+      "body": "Begin with who is there, where they are, and what is going on: “Ela and her brother sat on the roof of the shed. The ladder had just fallen over.” Now the reader wants to know what comes next."
     },
     {
       "id": "show",
@@ -230,6 +236,119 @@
       ]
     },
     {
+      "id": "try-order",
+      "type": "check",
+      "title": "In what order?",
+      "item": {
+        "id": "order-hat",
+        "type": "order",
+        "skills": ["ela.writing.narrative"],
+        "prompt": "Put the story in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Nia and her father walked along the river."
+          },
+          {
+            "id": "b",
+            "text": "Suddenly, the wind blew her hat onto the water."
+          },
+          {
+            "id": "c",
+            "text": "They ran to the bridge, but the hat was faster."
+          },
+          {
+            "id": "d",
+            "text": "“May I help?” called a woman in a boat, and she fished it out with her net."
+          },
+          {
+            "id": "e",
+            "text": "At last Nia walked home, with a wet hat and a big smile."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who is there, and where? That comes first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First we meet Nia. Then something happens. They try something, and it is solved.",
+        "difficulty": -1.3
+      }
+    },
+    {
+      "id": "try-speech",
+      "type": "check",
+      "title": "Let him speak",
+      "item": {
+        "id": "speech-hungry",
+        "type": "choice",
+        "skills": ["ela.writing.narrative"],
+        "prompt": "“Bo came home. He was hungry.” Which line lets the reader **hear** that he is hungry?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Is that soup? I could eat the pot!” called Bo."
+          },
+          {
+            "id": "b",
+            "text": "Bo was as hungry as he had ever been in all his life.",
+            "feedback": "That tells it. Can you hear Bo?"
+          },
+          {
+            "id": "c",
+            "text": "“Good evening,” said Bo. “It rained today.”",
+            "feedback": "He speaks. But do you know that he is hungry?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Look for what Bo says himself.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You hear Bo, and he does not have to say “I am hungry.”",
+        "difficulty": -1.2
+      }
+    },
+    {
+      "id": "try-end",
+      "type": "check",
+      "title": "How does it end?",
+      "item": {
+        "id": "end-kite",
+        "type": "choice",
+        "skills": ["ela.writing.narrative"],
+        "prompt": "Ella’s kite is stuck in a tree. She tries a stick, and then a ladder. At last she gets it. Which **ending** fits best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Trees have many green leaves in summer, and in winter most of them have none.",
+            "feedback": "That is a fact. What about Ella?"
+          },
+          {
+            "id": "b",
+            "text": "Then Ella saw a dog, and the dog saw a cat, and the cat ran up another tree.",
+            "feedback": "That begins a new story."
+          },
+          {
+            "id": "c",
+            "text": "Ella held the kite tight all the way home, and she chose a field without trees."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How does Ella feel now? What will she do next time?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Her trouble is over, and we see what she has learned.",
+        "difficulty": -1.2
+      }
+    },
+    {
       "id": "write",
       "type": "text",
       "title": "Write your own",
@@ -245,7 +364,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "Your first draft is never your last. Next, you make it better."
+      "body": "Next, you show what you can do so far. And since a first draft is never the last one, you then learn to make it better."
     }
   ]
 }

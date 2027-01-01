@@ -1,0 +1,247 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "small-first-then-better",
+  "title": "Small first, then better",
+  "summary": "Design a program with events for people near you, and improve it in rounds.",
+  "skills": ["computing.programming.react-to-events"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-handler",
+        "type": "choice",
+        "skills": ["computing.programming.react-to-events"],
+        "prompt": "What does `on(\"new value\", new_value)` do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It runs `new_value` right away.",
+            "feedback": "It only ties the two together."
+          },
+          {
+            "id": "b",
+            "text": "It makes a new value for the gauge.",
+            "feedback": "The gauge does that."
+          },
+          {
+            "id": "c",
+            "text": "It says which function runs when a value comes in."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Does anything come in at this moment?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The handler waits for its event.",
+        "difficulty": 2,
+        "sources": ["mdn-events"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "23 ideas",
+      "body": "Tasha has a list of 23 ideas for River Watch: photos, a chat, a game for kids, prizes … “If we build all of it, we will be ready next fall,” says Sam. The next flood may come in March."
+    },
+    {
+      "id": "purpose",
+      "type": "text",
+      "title": "What is it for?",
+      "body": "Start with the *purpose*. A program can do a practical job, let you express something, or help with a problem of your town. For River Watch it is the last one: people in the low streets get the warning too late. Write down who they are, and what should be different for them."
+    },
+    {
+      "id": "rounds",
+      "type": "image",
+      "title": "Round after round",
+      "image": {
+        "src": "media/rounds.svg",
+        "alt": "A circle of four boxes. 1 plan one small step, 2 build so that it runs, 3 try it with real people, 4 learn what to change."
+      },
+      "body": "Then go round after round. Each round ends with something that runs, even if it is small. After it, watch people use it. What you learn there decides what comes next. Problems show up early, when they are cheap to mend.",
+      "sources": ["uw-lifecycles"]
+    },
+    {
+      "id": "events-plan",
+      "type": "text",
+      "title": "A table of events",
+      "body": "For each round, write a small table of events: *what happens*, *which handler runs*, *what people see*. Round 1 of River Watch has one row: a new value above the limit → `warn()` → a message to the low streets. Round 2 adds a tap on the map. The table shows at a glance if an event has been forgotten."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Round 1 is done. The team watches five neighbors. Two did not notice the message, since the phone lay in the kitchen. Three asked, “And when may I go back?” What goes into round 2?",
+      "work": [
+        "Not noticed: add a new handler for the same event. It sounds a siren at the bridge.",
+        "When back? A new event: the level has been below the limit for an hour. Its handler sends “all clear.”",
+        "Photos and prizes: no one asked for them. They wait."
+      ],
+      "answer": "Two changes, both from what people did or asked: a siren, and an “all clear.”"
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "try-round",
+        "type": "choice",
+        "skills": ["computing.programming.react-to-events"],
+        "prompt": "A student builds an app for a food bank that tells people when fresh bread has come in. What is the best **first** round?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Accounts, photos, a map and a chat, so that all wishes are met.",
+            "feedback": "It would take months, and you would learn nothing until then."
+          },
+          {
+            "id": "b",
+            "text": "One button for the helper. It sends “Bread is here” to ten people who try it."
+          },
+          {
+            "id": "c",
+            "text": "A nice logo and the right colors, so that people like it.",
+            "feedback": "No one has bread sooner through a logo."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is the smallest thing that already helps?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It runs, it serves the purpose, and ten people can say what is missing.",
+        "difficulty": 2,
+        "sources": ["uw-lifecycles"]
+      },
+      "others": [
+        {
+          "id": "try-round-easy",
+          "type": "choice",
+          "skills": ["computing.programming.react-to-events"],
+          "prompt": "What do you do at the end of each round?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Delete the program and start again.",
+              "feedback": "You build on what works."
+            },
+            {
+              "id": "b",
+              "text": "Keep it secret until all is perfect, so that no one sees a mistake.",
+              "feedback": "Then you learn nothing."
+            },
+            {
+              "id": "c",
+              "text": "Let people try it, and choose the next step from what you see."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who can tell you what is missing?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "So each round makes the program fit better.",
+          "difficulty": 1.5,
+          "sources": ["uw-lifecycles"]
+        },
+        {
+          "id": "try-round-hard",
+          "type": "match",
+          "skills": ["computing.programming.react-to-events"],
+          "prompt": "What did people do, and which event does the next round need?",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "a clock, each morning at seven",
+              "right": "“I forget to look at the menu before I leave for school.”"
+            },
+            {
+              "id": "p2",
+              "left": "a change of the place",
+              "right": "“Tell me when I am near a stop, not all day.”"
+            },
+            {
+              "id": "p3",
+              "left": "a form that is sent",
+              "right": "“I would like to tell you when a machine is broken.”"
+            }
+          ],
+          "hints": [
+            {
+              "text": "When should the program wake up?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each wish names a moment. That moment is the event.",
+          "difficulty": 2.5,
+          "sources": ["mdn-events"]
+        }
+      ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "What is it for?",
+      "item": {
+        "id": "what-purpose",
+        "type": "choice",
+        "skills": ["computing.programming.react-to-events"],
+        "prompt": "Which plan is for a **problem of the town**, and uses events?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a program that draws a new pattern in new colors with each tap on the screen, just for the fun of it",
+            "feedback": "That is personal expression. It is fine, too."
+          },
+          {
+            "id": "b",
+            "text": "a list of all bus stops, printed once",
+            "feedback": "It helps, but nothing happens in it."
+          },
+          {
+            "id": "c",
+            "text": "a page where people report a dark street lamp, and the city gets a message at once"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Who is helped? What starts the action?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The report is the event, and the message is what the handler does. Dark streets are a problem for many.",
+        "difficulty": 2
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Your own program",
+      "problem": "What would you build? Write its purpose, and the one event of your first round.\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "a practical job, something of your own, or a problem near you",
+        "What happens, and what do people see then?"
+      ],
+      "answer": "“In our street, bins stay out for days. Event: the clock on Monday at 6 p.m. Handler: a message to those who signed up.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you trace, sort and wire up River Watch."
+    }
+  ]
+}

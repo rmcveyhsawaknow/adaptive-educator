@@ -5,7 +5,7 @@
   "summary": "Find the key features of a graph and say what they mean.",
   "skills": ["math.functions.read-graphs"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 14,
+  "minutes": 20,
   "steps": [
     {
       "id": "recall",
@@ -87,6 +87,19 @@
         "Symmetry: both halves are mirror images. The mirror line goes through 5."
       ],
       "answer": "“It rises from the ground at 0 to a height of 8 meters at 5. Then it falls back to the ground at 10. The two halves are mirror images.”"
+    },
+    {
+      "id": "from-a-table",
+      "type": "example",
+      "title": "From a table",
+      "problem": "A ball is thrown up from a roof. Its height in meters after 0, 1, 2, 3, 4 and 5 seconds is 25, 40, 45, 40, 25 and 0. What do you read from this list?",
+      "work": [
+        "Start: 25 meters at 0 seconds. This is the intercept on the vertical axis.",
+        "The heights go up to 45 and then down. So the maximum is 45 meters, after 2 seconds.",
+        "The height is 0 after 5 seconds. This is the x-intercept: the ball lands.",
+        "40 stands on both sides of 45, and 25 too. The heights are mirror images, with the mirror line at 2 seconds."
+      ],
+      "answer": "It rises for 2 seconds to 45 meters, falls for 3 seconds, and lands after 5 seconds."
     },
     {
       "id": "try-tide",
@@ -291,6 +304,104 @@
       ]
     },
     {
+      "id": "try-table",
+      "type": "check",
+      "title": "Read a table",
+      "item": {
+        "id": "table-negative",
+        "type": "choice",
+        "skills": ["math.functions.read-graphs"],
+        "prompt": "The temperature at a mountain hut, in °C, at 0, 4, 8, 12, 16, 20 and 24 hours: −6, −8, −3, 2, 4, 0 and −5. Which sentence is true?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The temperature is below zero only at hour 4.",
+            "feedback": "At hours 0, 8 and 24 it is below zero, too."
+          },
+          {
+            "id": "b",
+            "text": "The minimum in the table is at hour 4, and the maximum at hour 16."
+          },
+          {
+            "id": "c",
+            "text": "The temperature is increasing from hour 0 to hour 16.",
+            "feedback": "From hour 0 to hour 4 it goes down."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Find the smallest and the largest number first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "−8 at hour 4 is the smallest value, and 4 at hour 16 is the largest.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "try-mirror",
+      "type": "check",
+      "title": "Use the mirror line",
+      "item": {
+        "id": "mirror-height",
+        "type": "numeric",
+        "skills": ["math.functions.read-graphs"],
+        "prompt": "The cable of a hanging bridge is symmetric. Its lowest point is 50 meters from the left end. At 20 meters from the left end, the cable is 9 meters high. At how many meters from the left end is it 9 meters high again?",
+        "answer": 80,
+        "mistakes": [
+          {
+            "answer": 70,
+            "feedback": "You went 20 meters past the middle. How far is it from 20 to 50?"
+          },
+          {
+            "answer": 30,
+            "feedback": "This is the distance to the mirror line."
+          }
+        ],
+        "hints": [
+          {
+            "text": "How far is 20 from the mirror line at 50?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "20 lies 30 meters before the mirror line. The mirror image lies 30 meters behind it, at 80.",
+        "difficulty": 1.7,
+        "unit": "m"
+      }
+    },
+    {
+      "id": "try-period",
+      "type": "check",
+      "title": "How long until it repeats?",
+      "item": {
+        "id": "light-period",
+        "type": "numeric",
+        "skills": ["math.functions.read-graphs"],
+        "prompt": "The light of a lighthouse gets brighter and darker, again and again. It is brightest at 2, 7, 12 and 17 seconds. What is the period, in seconds?",
+        "answer": 5,
+        "mistakes": [
+          {
+            "answer": 2,
+            "feedback": "That is when it is brightest for the first time."
+          },
+          {
+            "answer": 2.5,
+            "feedback": "That is half of a repeat. How long is it from one brightest moment to the next?"
+          }
+        ],
+        "hints": [
+          {
+            "text": "How long is it from one highest point to the next one?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "From 2 to 7 seconds, one full repeat goes by: 5 seconds.",
+        "difficulty": 1.7,
+        "unit": "s"
+      }
+    },
+    {
       "id": "why",
       "type": "text",
       "title": "Sketch a day",
@@ -300,7 +411,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "Next: “Add or multiply?” Two kinds of growth start alike, and end far apart."
+      "body": "In the lab that comes next, you name axes and draw two stories. After it comes “Add or multiply?” Two kinds of growth start alike, and end far apart."
     }
   ]
 }

@@ -1,4 +1,5 @@
 import type { Setting } from '../env/registry.ts'
+import { shownAs } from '../env/study/model.ts'
 import type { StudyRequest } from '../env/study/world.ts'
 import type { Course, Lab, Lesson } from '../schema/content.ts'
 import type { Content } from './content.ts'
@@ -15,13 +16,18 @@ export async function studyOf(
   content: Content,
   shown: string | Lab['materials'] | undefined,
 ): Promise<StudyRequest | undefined> {
-  const { id, name, model } =
+  const { id, name, model, stepNames } =
     typeof shown === 'string'
-      ? { id: shown, name: undefined, model: shown }
+      ? { id: shown, name: undefined, model: shown, stepNames: undefined }
       : (shown?.find(({ model }) => model !== undefined) ?? {})
   if (id === undefined || model === undefined) return undefined
   try {
-    return { id, name, model: await content.model(model), media: (file) => content.modelMedia(model, file) }
+    return {
+      id,
+      name,
+      model: shownAs(await content.model(model), { stepNames }),
+      media: (file) => content.modelMedia(model, file),
+    }
   } catch (error) {
     if (typeof shown !== 'string') throw error
     console.warn('The study model did not load, so the room has none.', error)

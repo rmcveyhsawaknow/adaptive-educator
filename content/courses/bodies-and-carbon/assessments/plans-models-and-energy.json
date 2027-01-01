@@ -1,0 +1,501 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "plans-models-and-energy",
+  "minutes": 22,
+  "title": "Plans, models and energy",
+  "summary": "Eleven tasks: plan a test of a loop, make a model of carbon with four stores, and work out energy.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "t-plan-loop",
+      "type": "task",
+      "skills": ["science.life.homeostasis"],
+      "prompt": "Put a plan together, with no hints.",
+      "explanation": "One change, all else the same, a number from before the test on, and a control in water that does not cool.",
+      "difficulty": 2.4,
+      "points": 2,
+      "goal": "The question: **Do the vessels in the skin get narrow when the feet stand in cool water?** Put one card on each of the four charts. Two cards are left over.",
+      "materials": [
+        {
+          "id": "t-change",
+          "name": "Chart “I change”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-same",
+          "name": "Chart “I keep the same”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-measure",
+          "name": "Chart “I measure”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-control",
+          "name": "Chart “My control”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-cool",
+          "name": "Card: Feet in water of 18 °C",
+          "equipment": "card"
+        },
+        {
+          "id": "t-room",
+          "name": "Card: The room, the clothes and the time",
+          "equipment": "card"
+        },
+        {
+          "id": "t-skin",
+          "name": "Card: The temperature of the skin of the hand, from before the test on",
+          "equipment": "card"
+        },
+        {
+          "id": "t-warm",
+          "name": "Card: Feet in water that is as warm as the skin",
+          "equipment": "card"
+        },
+        {
+          "id": "t-like",
+          "name": "Card: Whether the person likes cool water",
+          "equipment": "card"
+        },
+        {
+          "id": "t-two",
+          "name": "Card: Cool water and a cold room at once",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-plan-stage",
+          "title": "My plan",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-p-change",
+              "instruction": "Put a card on the chart “I change”.",
+              "action": "place",
+              "target": "t-cool",
+              "to": "t-change",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Only the thing that the question asks about: cool water at the feet."
+            },
+            {
+              "id": "t-p-same",
+              "instruction": "Put a card on the chart “I keep the same”.",
+              "action": "place",
+              "target": "t-room",
+              "to": "t-same",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Room, clothes and time change the skin, too."
+            },
+            {
+              "id": "t-p-measure",
+              "instruction": "Put a card on the chart “I measure”.",
+              "action": "place",
+              "target": "t-skin",
+              "to": "t-measure",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Less blood in the skin makes it cooler. That can be measured, and it has to start before the change."
+            },
+            {
+              "id": "t-p-control",
+              "instruction": "Put a card on the chart “My control”.",
+              "action": "place",
+              "target": "t-warm",
+              "to": "t-control",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "The same test without the cool."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-catch-return",
+      "type": "choice",
+      "skills": ["science.life.homeostasis"],
+      "prompt": "A pulse is 70 at rest. After exercise, it is 140, and it needs 6 minutes to come back. A group measures at rest, right after, and after 2 minutes: 70, 140, 110. What can they say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The loop has failed, since the pulse is not back at 70.",
+          "feedback": "They stopped too early."
+        },
+        {
+          "id": "b",
+          "text": "The pulse is falling, but they must measure longer to see whether it comes back to 70."
+        },
+        {
+          "id": "c",
+          "text": "The set point of the loop has moved from 70 up to 110, and it will stay there from now on.",
+          "feedback": "The value was still falling when they stopped."
+        }
+      ],
+      "answer": "b",
+      "explanation": "To show a loop, the data have to reach the point where the value is steady again.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-control-loop",
+      "type": "choice",
+      "skills": ["science.life.homeostasis"],
+      "prompt": "A drink is said to calm the heart after sport. A group gives it to 10 people after a run. The pulse falls from 150 to 80 in 5 minutes. What is missing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a stronger drink, so that the effect on the heart gets larger and can be seen much better",
+          "feedback": "How would you know that the drink did it?"
+        },
+        {
+          "id": "b",
+          "text": "more exercise, so that the pulse is higher at the start",
+          "feedback": "150 is high enough."
+        },
+        {
+          "id": "c",
+          "text": "the same people after the same run with plain water, since the pulse falls anyway"
+        }
+      ],
+      "answer": "c",
+      "explanation": "The loop brings the pulse back with or without the drink. Only the difference counts.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-limit-loop",
+      "type": "choice",
+      "skills": ["science.life.homeostasis"],
+      "prompt": "Three tries with one student show that breathing is back at rest after 4, 5 and 4 minutes. Which conclusion is honest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“For this student, it took about 4 to 5 minutes. Others may differ.”"
+        },
+        {
+          "id": "b",
+          "text": "“Breathing is back after 4 minutes in all people.”",
+          "feedback": "Only one person was tested."
+        },
+        {
+          "id": "c",
+          "text": "“Three tries prove nothing, so we know no more than before the test.”",
+          "feedback": "They lie close together, so they do tell you something."
+        }
+      ],
+      "answer": "a",
+      "explanation": "Say what was measured, how exact it is, and for whom.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-model",
+      "type": "task",
+      "skills": ["science.life.carbon-cycle"],
+      "prompt": "Finish the model, with no hints.",
+      "explanation": "Photosynthesis in, respiration out, shells to stone, and burning coal back into the air. A fox that eats a rabbit keeps the carbon in the same box.",
+      "difficulty": 2.4,
+      "points": 2,
+      "goal": "Each chart stands for an arrow of the carbon cycle. Put the card on it that says what moves the carbon this way. Two cards are left over.",
+      "materials": [
+        {
+          "id": "t-air-life",
+          "name": "Chart “Air to living things”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-life-air",
+          "name": "Chart “Living things to air”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-water-rock",
+          "name": "Chart “Water to rock”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-rock-air",
+          "name": "Chart “Rock to air”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-photo",
+          "name": "Card: Photosynthesis",
+          "equipment": "card"
+        },
+        {
+          "id": "t-resp",
+          "name": "Card: Cellular respiration",
+          "equipment": "card"
+        },
+        {
+          "id": "t-shells",
+          "name": "Card: Shells pile up and harden",
+          "equipment": "card"
+        },
+        {
+          "id": "t-coal",
+          "name": "Card: Coal burns in a power plant",
+          "equipment": "card"
+        },
+        {
+          "id": "t-rain",
+          "name": "Card: Rain fills a lake",
+          "equipment": "card"
+        },
+        {
+          "id": "t-eat",
+          "name": "Card: A fox eats a rabbit",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-model-stage",
+          "title": "The arrows",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-m-one",
+              "instruction": "Put a card on “Air to living things”.",
+              "action": "place",
+              "target": "t-photo",
+              "to": "t-air-life",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Which process builds sugar from carbon dioxide?"
+            },
+            {
+              "id": "t-m-two",
+              "instruction": "Put a card on “Living things to air”.",
+              "action": "place",
+              "target": "t-resp",
+              "to": "t-life-air",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Which process breaks sugar down and gives off carbon dioxide?"
+            },
+            {
+              "id": "t-m-three",
+              "instruction": "Put a card on “Water to rock”.",
+              "action": "place",
+              "target": "t-shells",
+              "to": "t-water-rock",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Which one takes carbon that was dissolved and turns it into stone?"
+            },
+            {
+              "id": "t-m-four",
+              "instruction": "Put a card on “Rock to air”.",
+              "action": "place",
+              "target": "t-coal",
+              "to": "t-rock-air",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "What comes out of the ground and ends as a gas?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-missing-arrow",
+      "type": "choice",
+      "skills": ["science.life.carbon-cycle"],
+      "prompt": "In a model, carbon goes air → plants → animals → air, and air ⇄ water → rock. After a million years in the model, the air is empty. Which arrow is missing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "animals → plants, because animals are also food for plants",
+          "feedback": "This would keep carbon among the living."
+        },
+        {
+          "id": "b",
+          "text": "water → air, because water gives carbon dioxide back",
+          "feedback": "The arrow ⇄ goes both ways already."
+        },
+        {
+          "id": "c",
+          "text": "rock → air, through volcanoes"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Carbon can get into the rock, but not out. So the rock slowly takes all of it.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-box-change",
+      "type": "numeric",
+      "skills": ["science.life.carbon-cycle"],
+      "prompt": "A model in made-up units for one year: photosynthesis 50, respiration and decay 48, burning 7 (rock → air), dissolving 3 (air → water, net). By how much does the carbon in the **air** grow?",
+      "answer": 2,
+      "mistakes": [
+        {
+          "answer": 55,
+          "feedback": "Two arrows take carbon out of the air."
+        },
+        {
+          "answer": 7,
+          "feedback": "That is only what comes from burning."
+        },
+        {
+          "answer": 5,
+          "feedback": "Dissolving takes carbon out of the air, too."
+        }
+      ],
+      "explanation": "In: 48 + 7 = 55. Out: 50 + 3 = 53. So the air gains 2.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-two-roles",
+      "type": "choice",
+      "skills": ["science.life.carbon-cycle"],
+      "prompt": "Why does the carbon in the air stay almost the same from year to year where people burn nothing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Photosynthesis takes out about as much as respiration and decay give back."
+        },
+        {
+          "id": "b",
+          "text": "Plants and animals do not use any carbon from the air, so nothing can change there.",
+          "feedback": "They move very large amounts."
+        },
+        {
+          "id": "c",
+          "text": "All carbon stays in the rock for good, and none of it ever gets out.",
+          "feedback": "Volcanoes give some back."
+        }
+      ],
+      "answer": "a",
+      "explanation": "Two large flows in opposite directions nearly cancel each other.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-energy-steps",
+      "type": "numeric",
+      "skills": ["science.life.carbon-cycle"],
+      "prompt": "Plants in a marsh store 60,000 kJ. 10% moves on at each step: plants → snails → ducks → a hawk. How many kilojoules reach the hawk?",
+      "answer": 60,
+      "mistakes": [
+        {
+          "answer": 600,
+          "feedback": "That is what the ducks get."
+        },
+        {
+          "answer": 6000,
+          "feedback": "That is what the snails get."
+        }
+      ],
+      "explanation": "60,000 → 6,000 → 600 → 60.",
+      "difficulty": 2.4,
+      "unit": "kJ"
+    },
+    {
+      "id": "t-matter-energy",
+      "type": "choice",
+      "skills": ["science.life.carbon-cycle"],
+      "prompt": "A deer eats plants with 1,000 g of carbon and 40,000 kJ. A year later, which sum is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Carbon: some of the 1,000 g is used up. Energy: all 40,000 kJ are in the deer.",
+          "feedback": "It is the other way around."
+        },
+        {
+          "id": "b",
+          "text": "Carbon: all 1,000 g are in deer, droppings and air. Energy: most of the 40,000 kJ has left as heat."
+        },
+        {
+          "id": "c",
+          "text": "Both carbon and energy are used up, so new carbon has to come from space.",
+          "feedback": "Atoms do not get lost."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Matter is kept and can be used again. Energy is kept, too, but as heat that no food web can use.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-pyramid",
+      "type": "choice",
+      "skills": ["science.life.carbon-cycle"],
+      "prompt": "In a lake, fish that eat other fish are rare. Which explanation uses the numbers in the right way?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Large fish are slower than small ones, so only few of them get old.",
+          "feedback": "This says nothing about energy."
+        },
+        {
+          "id": "b",
+          "text": "Each fish of prey takes the energy of ten others and stores it, so nothing is left for more of them.",
+          "feedback": "It stores only a tenth of it."
+        },
+        {
+          "id": "c",
+          "text": "About a tenth moves on at each step, so after three steps only a thousandth is left to live on."
+        }
+      ],
+      "answer": "c",
+      "explanation": "0.1 × 0.1 × 0.1 = 0.001.",
+      "difficulty": 2.4
+    }
+  ],
+  "parts": [
+    {
+      "id": "loop",
+      "title": "Plan a test of a loop",
+      "domains": ["science.life.homeostasis"],
+      "floor": 0.3
+    },
+    {
+      "id": "carbon",
+      "title": "Carbon and energy",
+      "domains": ["science.life.carbon-cycle"],
+      "floor": 0.15
+    }
+  ]
+}

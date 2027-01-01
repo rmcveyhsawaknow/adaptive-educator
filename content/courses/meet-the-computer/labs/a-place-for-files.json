@@ -1,0 +1,184 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-place-for-files",
+  "minutes": 8,
+  "title": "A place for each file",
+  "summary": "Put files in folders, find a copy and delete a file.",
+  "skills": ["computing.data.first-files"],
+  "difficulty": -2.1,
+  "goal": "Each file is in its place. The cat and the dog are in the folder Pets. The boat is in the folder Trips. A copy of the cat is in the folder For Grandma. The black photo is in the trash.",
+  "materials": [
+    {
+      "id": "pets",
+      "name": "Folder “Pets”",
+      "equipment": "place-folder",
+      "only": true
+    },
+    {
+      "id": "trips",
+      "name": "Folder “Trips”",
+      "equipment": "place-folder",
+      "only": true
+    },
+    {
+      "id": "grandma",
+      "name": "Folder “For Grandma”",
+      "equipment": "place-folder",
+      "only": true
+    },
+    {
+      "id": "bin",
+      "name": "Trash",
+      "equipment": "place-trash",
+      "only": true
+    },
+    {
+      "id": "cat",
+      "name": "File “cat”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "dog",
+      "name": "File “dog”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "boat",
+      "name": "File “boat”",
+      "equipment": "thing-sailboat"
+    },
+    {
+      "id": "cat-copy",
+      "name": "File “cat copy”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "photo",
+      "name": "File “black photo”",
+      "equipment": "word-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "store",
+      "title": "Save files in folders",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-cat",
+          "instruction": "The file “cat” is a picture of a cat. In which folder will you look for it later?",
+          "action": "place",
+          "target": "cat",
+          "to": "pets",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What is in the file? Its name tells you. Then read the names of the folders.",
+          "feedback": "A cat is a pet. It is not a trip, and it is not trash.",
+          "stays": true
+        },
+        {
+          "id": "put-dog",
+          "instruction": "The file “dog” is a picture of a dog. In which folder will you look for it later?",
+          "action": "place",
+          "target": "dog",
+          "to": "pets",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What is in the file? Its name tells you. Then read the names of the folders.",
+          "feedback": "A dog is a pet. It is not a trip, and it is not trash.",
+          "stays": true
+        },
+        {
+          "id": "put-boat",
+          "instruction": "The file “boat” is from a boat trip. In which folder will you look for it later?",
+          "action": "place",
+          "target": "boat",
+          "to": "trips",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What is in the file? Its name tells you. Then read the names of the folders.",
+          "feedback": "You went on a trip with the boat.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "find",
+      "title": "Find a file",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "find-cat",
+          "instruction": "Grandma wants a cat, too. You made a copy of the cat. Find the copy and take a close look.",
+          "action": "inspect",
+          "target": "cat-copy",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Two files show a cat. Read the names.",
+          "feedback": "That is not the copy of the cat. Read the name of the file.",
+          "find": true
+        },
+        {
+          "id": "put-cat-copy",
+          "instruction": "Now put the copy in the folder “For Grandma”. Your own cat stays in the folder “Pets”.",
+          "action": "place",
+          "target": "cat-copy",
+          "to": "grandma",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Read the names of the folders.",
+          "feedback": "This is the copy. It is for Grandma.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "delete",
+      "title": "Delete a file",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-photo",
+          "instruction": "One photo is all black. You do not need it. Which file is it? Delete it: put it in the trash.",
+          "action": "place",
+          "target": "photo",
+          "to": "bin",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Read the name before you delete it.",
+          "feedback": "Only the black photo goes in the trash. The other files stay.",
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  },
+  "sources": ["csta"]
+}

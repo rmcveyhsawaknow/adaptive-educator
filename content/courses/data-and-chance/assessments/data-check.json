@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "data-check",
-  "minutes": 50,
+  "minutes": 38,
   "title": "Show what you can do",
-  "summary": "Thirty-eight questions about data, samples, chance and trends.",
+  "summary": "Twenty-eight questions about data, scatter plots, trends and tables.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -77,6 +77,161 @@
           "feedback": "You left out the group 5–9."
         }
       ]
+    },
+    {
+      "id": "check-make-dots",
+      "type": "task",
+      "skills": ["math.data.summarize-data"],
+      "prompt": "Finish a dot plot.",
+      "goal": "Nine families tell how many people live in their home: 3, 5, 4, 3, 6, 4, 5, 4 and 7. On the graph “Dot plot”, the numbers go across, and one dot stands for one family. The dots of the first five families are there. Add the last four, one after the other: point A is the 4, point B the 5, point C the next 4, and point D the 7. Put each one right above the pile that is there, or at height 1 if there is none.",
+      "materials": [
+        {
+          "id": "plot",
+          "name": "Dot plot",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": 0,
+            "x-to": 10,
+            "y-from": 0,
+            "y-to": 6,
+            "points": 4,
+            "dot-1-x": 3,
+            "dot-1-y": 1,
+            "dot-2-x": 3,
+            "dot-2-y": 2,
+            "dot-3-x": 5,
+            "dot-3-y": 1,
+            "dot-4-x": 4,
+            "dot-4-y": 1,
+            "dot-5-x": 6,
+            "dot-5-y": 1,
+            "start-x1": 1,
+            "start-y1": 5,
+            "start-x2": 2,
+            "start-y2": 5,
+            "start-x3": 8,
+            "start-y3": 5,
+            "start-x4": 9,
+            "start-y4": 5
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "dots",
+          "title": "Four more dots",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "dot-x-a",
+              "instruction": "Move point A to its number.",
+              "action": "set",
+              "target": "plot",
+              "check": {
+                "type": "equals",
+                "property": "x1",
+                "value": 4
+              },
+              "hint": "The numbers of people go across.",
+              "feedback": "Point A stands for a family of 4. It belongs above the 4."
+            },
+            {
+              "id": "dot-y-a",
+              "instruction": "Move point A to its height in the pile.",
+              "action": "set",
+              "target": "plot",
+              "check": {
+                "type": "equals",
+                "property": "y1",
+                "value": 2
+              },
+              "hint": "How many dots stand there already?",
+              "feedback": "One 4 is there already, so this dot goes to height 2."
+            },
+            {
+              "id": "dot-x-b",
+              "instruction": "Move point B to its number.",
+              "action": "set",
+              "target": "plot",
+              "check": {
+                "type": "equals",
+                "property": "x2",
+                "value": 5
+              },
+              "hint": "The numbers of people go across.",
+              "feedback": "Point B stands for a family of 5. It belongs above the 5."
+            },
+            {
+              "id": "dot-y-b",
+              "instruction": "Move point B to its height in the pile.",
+              "action": "set",
+              "target": "plot",
+              "check": {
+                "type": "equals",
+                "property": "y2",
+                "value": 2
+              },
+              "hint": "How many dots stand there already?",
+              "feedback": "One 5 is there already, so this dot goes to height 2."
+            },
+            {
+              "id": "dot-x-c",
+              "instruction": "Move point C to its number.",
+              "action": "set",
+              "target": "plot",
+              "check": {
+                "type": "equals",
+                "property": "x3",
+                "value": 4
+              },
+              "hint": "The numbers of people go across.",
+              "feedback": "Point C stands for a family of 4. It belongs above the 4."
+            },
+            {
+              "id": "dot-y-c",
+              "instruction": "Move point C to its height in the pile.",
+              "action": "set",
+              "target": "plot",
+              "check": {
+                "type": "equals",
+                "property": "y3",
+                "value": 3
+              },
+              "hint": "How many dots stand there already?",
+              "feedback": "With point A, two dots stand at 4. So this one goes to height 3."
+            },
+            {
+              "id": "dot-x-d",
+              "instruction": "Move point D to its number.",
+              "action": "set",
+              "target": "plot",
+              "check": {
+                "type": "equals",
+                "property": "x4",
+                "value": 7
+              },
+              "hint": "The numbers of people go across.",
+              "feedback": "Point D stands for a family of 7. It belongs above the 7."
+            },
+            {
+              "id": "dot-y-d",
+              "instruction": "Move point D to its height in the pile.",
+              "action": "set",
+              "target": "plot",
+              "check": {
+                "type": "equals",
+                "property": "y4",
+                "value": 1
+              },
+              "hint": "How many dots stand there already?",
+              "feedback": "No dot stands at 7 yet, so this one goes to height 1."
+            }
+          ]
+        }
+      ],
+      "hazards": [],
+      "explanation": "The 4 now has three dots, the 5 has two, the 3 has two, and the 6 and the 7 have one each. That makes nine dots for nine families.",
+      "difficulty": 0.7
     },
     {
       "id": "check-median",
@@ -241,376 +396,6 @@
       "difficulty": 0.75
     },
     {
-      "id": "check-sample",
-      "type": "choice",
-      "skills": ["math.data.sampling"],
-      "prompt": "A city wants to know if people want more bike lanes. Which sample is fair?",
-      "options": [
-        {
-          "id": "a",
-          "text": "200 people drawn at random from the whole city"
-        },
-        {
-          "id": "b",
-          "text": "200 people who ride past on a bike",
-          "feedback": "They already ride a bike."
-        },
-        {
-          "id": "c",
-          "text": "the first 200 people who answer on a website for drivers",
-          "feedback": "Mostly drivers visit this website."
-        }
-      ],
-      "answer": "a",
-      "hints": [
-        {
-          "text": "In which sample has everyone the same chance?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Each person in the city has the same chance to be chosen.",
-      "difficulty": 0.45
-    },
-    {
-      "id": "check-estimate",
-      "type": "numeric",
-      "skills": ["math.data.sampling"],
-      "prompt": "A farm has 1,200 apples in boxes. In a random sample of 80 apples, 6 are bad. About how many of all apples are bad?",
-      "answer": 90,
-      "unit": "apples",
-      "hints": [
-        {
-          "text": "What part of the sample is bad?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "6 ÷ 80 = 0.075, and 0.075 × 1,200 = 90.",
-      "difficulty": 0.9,
-      "mistakes": [
-        {
-          "answer": 72,
-          "feedback": "You took 6%. But 6 of 80 is more than 6 of 100."
-        },
-        {
-          "answer": 1110,
-          "feedback": "Those are the good ones."
-        },
-        {
-          "answer": 15,
-          "feedback": "You divided 1,200 by 80. Now multiply by 6."
-        }
-      ]
-    },
-    {
-      "id": "check-vary",
-      "type": "choice",
-      "skills": ["math.data.sampling"],
-      "prompt": "Two people take random samples from the same large bag of beads. One finds 8 red beads in 10. The other finds 118 red beads in 200. What part of the bag is probably red?",
-      "options": [
-        {
-          "id": "a",
-          "text": "about 80%",
-          "feedback": "10 beads are very few. Such a sample varies a lot."
-        },
-        {
-          "id": "b",
-          "text": "exactly 59%, no more and no less",
-          "feedback": "Even a large sample gives only an estimate."
-        },
-        {
-          "id": "c",
-          "text": "about 60%"
-        }
-      ],
-      "answer": "c",
-      "hints": [
-        {
-          "text": "Which sample do you trust more, and why?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "118 ÷ 200 = 59%. Results of large samples lie closer to the truth.",
-      "difficulty": 1.15
-    },
-    {
-      "id": "check-mads",
-      "type": "numeric",
-      "skills": ["math.data.sampling"],
-      "prompt": "Look at the plants in Garden A and Garden B. In each garden, the dots are the same on both sides of the mean. The MAD is 0.8 in both. How many times the MAD are the means apart?",
-      "image": {
-        "src": "media/test-groups.svg",
-        "alt": "Two dot plots of heights in centimeters. Garden A: 10 to 14, most at 12. Garden B: 12 to 16, most at 14."
-      },
-      "answer": 2.5,
-      "hints": [
-        {
-          "text": "How far apart are the means? How many times does 0.8 go into that?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "14 − 12 = 2, and 2 ÷ 0.8 = 2.5.",
-      "difficulty": 1,
-      "mistakes": [
-        {
-          "answer": 2,
-          "feedback": "That is the difference. Divide it by the MAD."
-        },
-        {
-          "answer": 1.6,
-          "feedback": "You multiplied. Divide by the MAD."
-        },
-        {
-          "answer": 0.4,
-          "feedback": "You divided the wrong way around."
-        }
-      ]
-    },
-    {
-      "id": "check-infer",
-      "type": "choice",
-      "skills": ["math.data.sampling"],
-      "prompt": "Random samples of two kinds of batteries: Kind A has a median of 20 hours and an IQR of 8. Kind B has a median of 22 hours and an IQR of 8. What can you say?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Every battery of Kind B lasts longer.",
-          "feedback": "The groups overlap a lot."
-        },
-        {
-          "id": "b",
-          "text": "The two kinds overlap a lot."
-        },
-        {
-          "id": "c",
-          "text": "Kind B lasts more than twice as long.",
-          "feedback": "22 is just a little more than 20."
-        }
-      ],
-      "answer": "b",
-      "hints": [
-        {
-          "text": "Compare the difference with the spread.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "The medians are only 2 hours apart. That is a quarter of the IQR.",
-      "difficulty": 1.4
-    },
-    {
-      "id": "check-scale",
-      "type": "multi",
-      "skills": ["math.data.probability"],
-      "prompt": "Which of these numbers can be a probability? Pick every right answer.",
-      "options": [
-        {
-          "id": "a",
-          "text": "0"
-        },
-        {
-          "id": "b",
-          "text": "0.03"
-        },
-        {
-          "id": "c",
-          "text": "1.2",
-          "feedback": "That is more than 1. Nothing is more than sure."
-        },
-        {
-          "id": "d",
-          "text": "−0.5",
-          "feedback": "A probability is never below 0."
-        }
-      ],
-      "hints": [
-        {
-          "text": "What are the smallest and the largest probability?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "A probability lies between 0 and 1. 0 means impossible, and 1 means sure.",
-      "difficulty": 0.45,
-      "answers": ["a", "b"]
-    },
-    {
-      "id": "check-wheel",
-      "type": "numeric",
-      "skills": ["math.data.probability"],
-      "prompt": "All ten parts of the wheel are equal. What is the probability that it does **not** stop at B? Type a decimal.",
-      "image": {
-        "src": "media/test-wheel.svg",
-        "alt": "A wheel with ten equal parts. One part shows A, six parts show B and three parts show C."
-      },
-      "answer": 0.4,
-      "hints": [
-        {
-          "text": "How many parts show something else?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "6 of the 10 parts show B. So 4 parts do not. 4 ÷ 10 = 0.4.",
-      "difficulty": 0.8,
-      "mistakes": [
-        {
-          "answer": 0.6,
-          "feedback": "That is the probability of B."
-        },
-        {
-          "answer": 0.67,
-          "feedback": "There are 3 letters, but B has more parts than the others."
-        },
-        {
-          "answer": 0.3,
-          "feedback": "You counted only C. A is not B, either."
-        }
-      ]
-    },
-    {
-      "id": "check-expect",
-      "type": "numeric",
-      "skills": ["math.data.probability"],
-      "prompt": "A machine makes 5,000 screws a day. In a test, 9 of 300 screws were bad. About how many bad screws does it make in a day?",
-      "answer": 150,
-      "unit": "screws",
-      "hints": [
-        {
-          "text": "What is the relative frequency of a bad screw?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "9 ÷ 300 = 0.03, and 0.03 × 5,000 = 150.",
-      "difficulty": 1,
-      "mistakes": [
-        {
-          "answer": 450,
-          "feedback": "You took 9%. But the test had 300 screws, not 100."
-        },
-        {
-          "answer": 4850,
-          "feedback": "Those are the good screws."
-        }
-      ]
-    },
-    {
-      "id": "check-long-run",
-      "type": "choice",
-      "skills": ["math.data.probability"],
-      "prompt": "The probability of a win in a game is 0.25. Mia plays 8 times and wins 4 times. What fits best?",
-      "options": [
-        {
-          "id": "a",
-          "text": "With so few games, this can happen by luck."
-        },
-        {
-          "id": "b",
-          "text": "The probability must be wrong.",
-          "feedback": "8 games are too few to say that."
-        },
-        {
-          "id": "c",
-          "text": "Mia will lose the next games to make up for it.",
-          "feedback": "The game does not remember what happened before."
-        }
-      ],
-      "answer": "a",
-      "hints": [
-        {
-          "text": "How many games did Mia play?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "You expect about 2 wins in 8 games. But with few tries, the result can be far away from that.",
-      "difficulty": 1.1
-    },
-    {
-      "id": "check-dice",
-      "type": "numeric",
-      "skills": ["math.data.probability"],
-      "prompt": "You flip a coin and spin a wheel with five equal parts, 1 to 5. What is the probability of heads *and* a number greater than 3? Type a decimal.",
-      "answer": 0.2,
-      "hints": [
-        {
-          "text": "List all outcomes. How many are there?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "There are 2 × 5 = 10 outcomes. Heads–4 and heads–5 fit. 2 ÷ 10 = 0.2.",
-      "difficulty": 1.25,
-      "mistakes": [
-        {
-          "answer": 0.4,
-          "feedback": "That is only for the wheel. The coin must show heads, too."
-        },
-        {
-          "answer": 0.9,
-          "feedback": "You added 0.5 and 0.4. Count the outcomes that fit both."
-        },
-        {
-          "answer": 0.3,
-          "feedback": "3 is not greater than 3."
-        }
-      ]
-    },
-    {
-      "id": "check-tree",
-      "type": "numeric",
-      "skills": ["math.data.probability"],
-      "prompt": "A family has three children. Boys and girls are equally likely. What is the probability of all girls or all boys? Type a decimal.",
-      "answer": 0.25,
-      "hints": [
-        {
-          "text": "Write all outcomes, such as GGB.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "There are 2 × 2 × 2 = 8 outcomes. GGG and BBB fit. 2 ÷ 8 = 0.25.",
-      "difficulty": 1.4,
-      "mistakes": [
-        {
-          "answer": 0.125,
-          "feedback": "That is only for all girls. All boys fits, too."
-        },
-        {
-          "answer": 0.33,
-          "feedback": "All girls, all boys and mixed are not equally likely. Six of the 8 outcomes are mixed."
-        },
-        {
-          "answer": 0.5,
-          "feedback": "You listed 0, 1, 2 or 3 girls. These are not equally likely. Write all 8 outcomes."
-        }
-      ]
-    },
-    {
-      "id": "check-simulation",
-      "type": "choice",
-      "skills": ["math.data.probability"],
-      "prompt": "One of four yogurt cups holds a prize. You want to simulate buying a cup. Which plan fits?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Flip a coin. Heads is a prize.",
-          "feedback": "That is a chance of one half."
-        },
-        {
-          "id": "b",
-          "text": "Spin a wheel with 4 equal parts. One is a prize."
-        },
-        {
-          "id": "c",
-          "text": "Roll a die with the numbers 1 to 6. A 4 is a prize.",
-          "feedback": "That is a chance of one sixth."
-        }
-      ],
-      "answer": "b",
-      "hints": [
-        {
-          "text": "What is the probability of a prize?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "The prize must have the probability ¼.",
-      "difficulty": 1.2
-    },
-    {
       "id": "check-describe",
       "type": "choice",
       "skills": ["math.data.scatter-plots"],
@@ -744,6 +529,37 @@
       ],
       "explanation": "For x = 0, the line gives 40.",
       "difficulty": 1.4
+    },
+    {
+      "id": "check-slope-meaning",
+      "type": "choice",
+      "skills": ["math.data.scatter-plots"],
+      "prompt": "A trend line for used phones is y = 400 − 90x. x is the age in years, and y is the price in dollars. What does −90 mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A phone costs about 90 dollars at the end of its life.",
+          "feedback": "The line gives other prices for other ages."
+        },
+        {
+          "id": "b",
+          "text": "Each year, the price falls by about 90 dollars."
+        },
+        {
+          "id": "c",
+          "text": "A new phone costs 90 dollars less than 400.",
+          "feedback": "For x = 0, the line gives 400."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What happens to y when x goes up by 1?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The slope tells the change for one more year. It is negative, so the price falls.",
+      "difficulty": 1.35
     },
     {
       "id": "check-fit",
@@ -1025,35 +841,6 @@
       "difficulty": 1.65
     },
     {
-      "id": "check-use-simulation",
-      "type": "numeric",
-      "skills": ["math.data.probability"],
-      "prompt": "One of four cups holds a prize. You simulate buying 3 cups, and you do this 40 times. In 22 of the tries, there is at least one prize. What probability do you estimate for at least one prize in 3 cups? Type a decimal.",
-      "answer": 0.55,
-      "hints": [
-        {
-          "text": "In what part of the tries was there a prize?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "22 ÷ 40 = 0.55.",
-      "difficulty": 1.15,
-      "mistakes": [
-        {
-          "answer": 0.45,
-          "feedback": "Those are the tries without a prize."
-        },
-        {
-          "answer": 0.25,
-          "feedback": "That is the chance for one cup."
-        },
-        {
-          "answer": 0.75,
-          "feedback": "You added ¼ three times. Two of the cups can both have a prize."
-        }
-      ]
-    },
-    {
       "id": "check-box-plot",
       "type": "numeric",
       "skills": ["math.data.summarize-data"],
@@ -1086,6 +873,157 @@
           "feedback": "You went only from the left side of the box to the median."
         }
       ]
+    },
+    {
+      "id": "check-make-box",
+      "type": "task",
+      "skills": ["math.data.summarize-data"],
+      "prompt": "Set the five marks of a box plot.",
+      "goal": "Eight buses are late by 14, 5, 19, 9, 17, 7, 15 and 10 minutes. Set the five marks of a box plot, one on each line: the left end, the left side of the box, the line in the box, the right side of the box, and the right end.",
+      "materials": [
+        {
+          "id": "t-low",
+          "name": "Left end",
+          "equipment": "number-line",
+          "values": {
+            "from": 0,
+            "to": 20,
+            "step": 1,
+            "start": 0,
+            "label-every": 5
+          }
+        },
+        {
+          "id": "t-q1",
+          "name": "Left side of the box",
+          "equipment": "number-line",
+          "values": {
+            "from": 0,
+            "to": 20,
+            "step": 1,
+            "start": 0,
+            "label-every": 5
+          }
+        },
+        {
+          "id": "t-mid",
+          "name": "Line in the box",
+          "equipment": "number-line",
+          "values": {
+            "from": 0,
+            "to": 20,
+            "step": 1,
+            "start": 0,
+            "label-every": 5
+          }
+        },
+        {
+          "id": "t-q3",
+          "name": "Right side of the box",
+          "equipment": "number-line",
+          "values": {
+            "from": 0,
+            "to": 20,
+            "step": 1,
+            "start": 0,
+            "label-every": 5
+          }
+        },
+        {
+          "id": "t-high",
+          "name": "Right end",
+          "equipment": "number-line",
+          "values": {
+            "from": 0,
+            "to": 20,
+            "step": 1,
+            "start": 0,
+            "label-every": 5
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-marks",
+          "title": "Five marks",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-set-low",
+              "instruction": "Set the left end.",
+              "action": "set",
+              "target": "t-low",
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "at",
+                "value": 5
+              },
+              "hint": "Put the numbers in order first.",
+              "feedback": "The left end is the least number, 5."
+            },
+            {
+              "id": "t-set-q1",
+              "instruction": "Set the left side of the box.",
+              "action": "set",
+              "target": "t-q1",
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "at",
+                "value": 8
+              },
+              "hint": "Look at the lower four numbers.",
+              "feedback": "The lower four are 5, 7, 9 and 10. Halfway between 7 and 9 is 8."
+            },
+            {
+              "id": "t-set-mid",
+              "instruction": "Set the line in the box.",
+              "action": "set",
+              "target": "t-mid",
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "at",
+                "value": 12
+              },
+              "hint": "Two numbers are in the middle.",
+              "feedback": "The median lies halfway between 10 and 14: at 12."
+            },
+            {
+              "id": "t-set-q3",
+              "instruction": "Set the right side of the box.",
+              "action": "set",
+              "target": "t-q3",
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "at",
+                "value": 16
+              },
+              "hint": "Look at the upper four numbers.",
+              "feedback": "The upper four are 14, 15, 17 and 19. Halfway between 15 and 17 is 16."
+            },
+            {
+              "id": "t-set-high",
+              "instruction": "Set the right end.",
+              "action": "set",
+              "target": "t-high",
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "at",
+                "value": 19
+              },
+              "hint": "Which number is the last in order?",
+              "feedback": "The right end is the greatest number, 19."
+            }
+          ]
+        }
+      ],
+      "hazards": [],
+      "explanation": "In order: 5, 7, 9, 10, 14, 15, 17, 19. The median is 12, and the quartiles are 8 and 16. So the box goes from 8 to 16, with a line at 12.",
+      "difficulty": 1
     },
     {
       "id": "check-report",
@@ -1215,18 +1153,6 @@
       "id": "summarize-data",
       "title": "Describe data",
       "domains": ["math.data.summarize-data"],
-      "floor": 0.15
-    },
-    {
-      "id": "sampling",
-      "title": "Samples",
-      "domains": ["math.data.sampling"],
-      "floor": 0.15
-    },
-    {
-      "id": "probability",
-      "title": "Chance",
-      "domains": ["math.data.probability"],
       "floor": 0.15
     },
     {

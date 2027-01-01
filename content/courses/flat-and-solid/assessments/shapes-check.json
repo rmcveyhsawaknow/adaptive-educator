@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "shapes-check",
-  "minutes": 40,
+  "minutes": 42,
   "title": "Show what you can do",
-  "summary": "Twenty-seven questions and tasks about areas, nets, circles and volumes.",
+  "summary": "Twenty-eight questions and tasks about areas, nets, circles and volumes.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -331,6 +331,37 @@
           "feedback": "You left out the height."
         }
       ]
+    },
+    {
+      "id": "check-cubes-edges",
+      "type": "choice",
+      "skills": ["math.geometry.solids"],
+      "prompt": "A box is $2$ feet long, $1\\frac{1}{2}$ feet wide and $\\frac{1}{2}$ foot high. Ada fills it with cubes that have edges of $\\frac{1}{2}$ foot. It takes 4 × 3 × 1 = 12 cubes. Ben multiplies the edges: 2 × $1\\frac{1}{2}$ × $\\frac{1}{2}$ = $1\\frac{1}{2}$ cubic feet. Why do **both** tell the same volume?",
+      "options": [
+        {
+          "id": "a",
+          "text": "12 is always the same as $1\\frac{1}{2}$.",
+          "feedback": "12 of what? Look at the size of one of the cubes."
+        },
+        {
+          "id": "b",
+          "text": "Each cube is $\\frac{1}{8}$ cubic foot, and 12 of them are $1\\frac{1}{2}$."
+        },
+        {
+          "id": "c",
+          "text": "Each cube is $\\frac{1}{2}$ cubic foot, and 12 of them are 6.",
+          "feedback": "A cube with edges of 1 foot holds 2 × 2 × 2 small ones."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How many of the small cubes fit into 1 cubic foot?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "8 small cubes fit into 1 cubic foot, so each is $\\frac{1}{8}$. And $\\frac{12}{8} = 1\\frac{1}{2}$. Counting and multiplying give the same volume.",
+      "difficulty": 1.0
     },
     {
       "id": "check-prism-volume",
@@ -777,11 +808,11 @@
       "type": "task",
       "skills": ["math.geometry.round-solids"],
       "prompt": "Find a thing by its volume, with no hints.",
-      "explanation": "The can holds 3.14 × 4 × 4 × 8, about 402 cubic centimeters. The cone holds one third of that, about 134. The ball takes up two thirds, about 268.",
+      "explanation": "The can holds 3.14 × 5 × 5 × 10 = 785 cubic centimeters. The cone holds one third of that, about 262. The ball takes up two thirds, about 523.",
       "difficulty": 1.4,
       "points": 2,
       "sources": ["wiki-cone", "wiki-sphere"],
-      "goal": "The model shows a can, a cone and a ball. Inside, the can is 8 centimeters wide and 8 centimeters high, and the cone is, too. The ball is just as wide. One of the three takes up or holds about 134 cubic centimeters. Work out which one, with 3.14 for π. Set the view to cut open, and look closely at that thing. Then set the step that shows how its volume compares with the can.",
+      "goal": "The model shows a can, a cone and a ball. Think of the same three shapes in a larger size: inside, the can is 10 centimeters wide and 10 centimeters high, and the cone is, too. The ball is just as wide. One of the three takes up or holds about 262 cubic centimeters. Work out which one, with 3.14 for π. Set the view to cut open, and look closely at that thing. Then set the step that shows how its volume compares with the can.",
       "materials": [
         {
           "id": "vessels",
@@ -810,13 +841,13 @@
             },
             {
               "id": "t-third",
-              "instruction": "Which one takes up or holds about 134 cubic centimeters: the can, the cone or the ball? Look closely at it.",
+              "instruction": "Which one takes up or holds about 262 cubic centimeters: the can, the cone or the ball? Look closely at it.",
               "action": "inspect",
               "target": "vessels-cone",
               "check": {
                 "type": "done"
               },
-              "feedback": "Work out all three volumes. The radius is 4 centimeters, and the height is 8 centimeters."
+              "feedback": "Work out all three volumes. The radius is 5 centimeters, and the height is 10 centimeters."
             },
             {
               "id": "t-full",

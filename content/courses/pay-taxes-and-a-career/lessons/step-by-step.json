@@ -1,0 +1,356 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "step-by-step",
+  "title": "Step by step",
+  "summary": "Find taxable income, use tax brackets, and see how different kinds of income are taxed.",
+  "skills": ["social-studies.economics.income-taxes"],
+  "modalities": ["read", "interact"],
+  "minutes": 19,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "“The raise makes me poorer!”",
+      "body": "Uncle Joe turns down a raise. “It puts me in a higher bracket. Then they take 22% of *everything*!” Is he right?"
+    },
+    {
+      "id": "three",
+      "type": "text",
+      "title": "Three kinds of income",
+      "body": "**Gross income** is all that you earned in the year. Before the tax is worked out, you may take off a **deduction**. The simplest one is the *standard deduction*. For a single person in 2026, it is \\$16,100. We round it to \\$16,000 in the exercises. What is left is the **taxable income**.\n\nDo not mix this up with net pay. Net pay is what arrives. Taxable income is the number that the tax is worked out from.",
+      "sources": ["standard", "deduction-2026", "gross"]
+    },
+    {
+      "id": "steps",
+      "type": "image",
+      "title": "The federal steps for a single person, 2026",
+      "image": {
+        "src": "media/steps.svg",
+        "alt": "Three steps. 10 percent on taxable income up to 12,400 dollars, 12 percent on the part up to 50,400, 22 percent on the part up to 105,700."
+      },
+      "body": "Each percent counts only for the part of the income that stands *on its step*. These steps are called **brackets**. Four higher ones follow, up to 37%. The borders move a little each year.",
+      "sources": ["brackets"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Work out a tax",
+      "problem": "Nina is single and earned \\$40,000 in 2026. What is her federal income tax?",
+      "work": [
+        "Taxable: 40,000 − 16,000 = \\$24,000.",
+        "First step: 10% of 12,400 = \\$1,240.",
+        "Second step: 24,000 − 12,400 = 11,600. 12% of it = \\$1,392.",
+        "1,240 + 1,392 = \\$2,632."
+      ],
+      "answer": "Nina pays \\$2,632. That is less than 7% of what she earned, although she stands on the 12% step."
+    },
+    {
+      "id": "try-tax",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "tax-single",
+        "type": "numeric",
+        "skills": ["social-studies.economics.income-taxes"],
+        "prompt": "Leo is single and earned \\$36,000 in 2026. Take off \\$16,000 as the standard deduction. What is his federal income tax, in dollars?",
+        "answer": 2152,
+        "mistakes": [
+          {
+            "answer": 2400,
+            "feedback": "12% counts only for the part above 12,400."
+          },
+          {
+            "answer": 2000,
+            "feedback": "10% counts only up to 12,400."
+          },
+          {
+            "answer": 4072,
+            "feedback": "Take off the \\$16,000 first."
+          },
+          {
+            "answer": 912,
+            "feedback": "Add the first step."
+          }
+        ],
+        "hints": [
+          {
+            "text": "His taxable income is 20,000. Put 12,400 on the first step.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "10% of 12,400 is 1,240. 12% of the other 7,600 is 912. Together 2,152.",
+        "difficulty": 2.3,
+        "unit": "dollars"
+      },
+      "others": [
+        {
+          "id": "taxable-only",
+          "type": "numeric",
+          "skills": ["social-studies.economics.income-taxes"],
+          "prompt": "Mira earned \\$28,500. Take off \\$16,000 as the standard deduction. What is her taxable income, in dollars?",
+          "answer": 12500,
+          "mistakes": [
+            {
+              "answer": 44500,
+              "feedback": "Take it off. Do not add it."
+            },
+            {
+              "answer": 28500,
+              "feedback": "This is her gross income."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Gross income minus the deduction.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "28,500 − 16,000 = 12,500.",
+          "difficulty": 1.8,
+          "unit": "dollars"
+        },
+        {
+          "id": "tax-three-steps",
+          "type": "numeric",
+          "skills": ["social-studies.economics.income-taxes"],
+          "prompt": "Aya is single, and her *taxable* income in 2026 is \\$60,400. What is her federal income tax, in dollars?",
+          "answer": 8000,
+          "mistakes": [
+            {
+              "answer": 13288,
+              "feedback": "22% counts only for the part above 50,400."
+            },
+            {
+              "answer": 5800,
+              "feedback": "Add the third step."
+            },
+            {
+              "answer": 7248,
+              "feedback": "There are three steps, and not one."
+            }
+          ],
+          "hints": [
+            {
+              "text": "10% of 12,400, 12% of the part up to 50,400, and 22% of the rest.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1,240 + 12% of 38,000 = 4,560, and 22% of 10,000 = 2,200. Together 8,000.",
+          "difficulty": 2.75,
+          "unit": "dollars"
+        }
+      ]
+    },
+    {
+      "id": "try-joe",
+      "type": "check",
+      "title": "Answer Uncle Joe",
+      "item": {
+        "id": "raise-myth",
+        "type": "choice",
+        "skills": ["social-studies.economics.income-taxes"],
+        "prompt": "Joe’s taxable income would go from \\$50,000 to \\$52,000. What do you tell him?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“You are right. 22% of \\$52,000 is a lot.”",
+            "feedback": "Only a small part stands on that step."
+          },
+          {
+            "id": "b",
+            "text": "“Only the last \\$1,600 are taxed at 22%.”"
+          },
+          {
+            "id": "c",
+            "text": "“You pay nothing on a raise.”",
+            "feedback": "The raise is taxed, but not all at 22%."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How much of his income is above 50,400?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "52,000 − 50,400 = 1,600. A raise never makes his income after federal tax smaller.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "kinds",
+      "type": "text",
+      "title": "Income that you did not work for",
+      "body": "Wages are **earned income**. Interest, dividends and gains from selling something are **unearned**. The rules differ:\n\n- *Wages*: income tax by the steps, *plus* 7.65% for Social Security and Medicare\n- *Interest*: income tax by the same steps, but no payroll tax\n- *Long-term capital gains*, from things held more than a year: own rates of 0%, 15% or 20%. For many people they are lower than the rate on wages\n\nStates have their own rules. Pennsylvania takes 3.07% of wages, interest, dividends and gains alike. Other states have steps, as the US does. A few tax no wages at all. So the same raise can leave more in one state than in another.",
+      "sources": ["unearned", "gains", "fica", "pa-income"]
+    },
+    {
+      "id": "try-state",
+      "type": "check",
+      "title": "What does the state take?",
+      "item": {
+        "id": "state-tax",
+        "type": "numeric",
+        "skills": ["social-studies.economics.income-taxes"],
+        "prompt": "Ed lives in Pennsylvania. In a year, he earns \\$40,000 in wages and gets \\$1,000 in interest. The state takes 3.07% of both. How many dollars is this?",
+        "answer": 1258.7,
+        "mistakes": [
+          {
+            "answer": 1228,
+            "feedback": "The state taxes the interest, too."
+          },
+          {
+            "answer": 30.7,
+            "feedback": "This is the tax on the interest alone."
+          },
+          {
+            "answer": 1259,
+            "feedback": "Give the cents as well."
+          }
+        ],
+        "hints": [
+          {
+            "text": "3.07% of 41,000.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.0307 × 41,000 = 1,258.70. In a state without an income tax it would be 0, but other taxes may be higher there.",
+        "difficulty": 2.3,
+        "unit": "dollars",
+        "sources": ["pa-income"]
+      }
+    },
+    {
+      "id": "try-kinds",
+      "type": "check",
+      "title": "Same money, other tax",
+      "item": {
+        "id": "income-kinds",
+        "type": "match",
+        "skills": ["social-studies.economics.income-taxes"],
+        "prompt": "Three people each get \\$1,000 more. Match the money with its federal tax.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "for extra hours at work",
+            "right": "income tax and payroll tax"
+          },
+          {
+            "id": "b",
+            "left": "interest on savings",
+            "right": "income tax, but no payroll tax"
+          },
+          {
+            "id": "c",
+            "left": "profit on a share held for five years",
+            "right": "a special rate of 0%, 15% or 20%"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Did they work for it? How long did they hold it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Work is taxed twice, in a way: by income tax and payroll tax. Long-term gains have their own, often lower rates.",
+        "difficulty": 2.3,
+        "sources": ["gains", "fica"]
+      }
+    },
+    {
+      "id": "active",
+      "type": "text",
+      "title": "Active, passive and more",
+      "body": "People also speak of **active** income, from work, and **passive** income, such as rent or a share in a business that others run. Prizes, tips and profits from an online shop are income, too. A gift from your aunt usually is not taxed as income for you.\n\nMoney from the *government* can count, too. Pay for people who lost their job is taxed like wages by the US, but without payroll tax. A part of Social Security can be taxed, too.",
+      "sources": ["jobless-pay"]
+    },
+    {
+      "id": "try-names",
+      "type": "check",
+      "title": "Name the income",
+      "item": {
+        "id": "income-names",
+        "type": "match",
+        "skills": ["social-studies.economics.income-taxes"],
+        "prompt": "Match each sum with the kind of income.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "wages from a hospital",
+            "right": "earned, or active"
+          },
+          {
+            "id": "b",
+            "left": "rent from an apartment that others look after",
+            "right": "passive"
+          },
+          {
+            "id": "c",
+            "left": "what is left of an online shop after all costs",
+            "right": "business profit"
+          },
+          {
+            "id": "d",
+            "left": "weekly money after losing a job",
+            "right": "government payment"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who pays it, and what for?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "All four can count for income tax. Payroll tax falls only on work, for an employer or for yourself.",
+        "difficulty": 2.3,
+        "sources": ["unearned", "own-work", "jobless-pay"]
+      }
+    },
+    {
+      "id": "try-passive",
+      "type": "check",
+      "title": "Active or passive?",
+      "item": {
+        "id": "passive-income",
+        "type": "multi",
+        "skills": ["social-studies.economics.income-taxes"],
+        "prompt": "Which are *passive* or unearned income? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "rent from a garage that Zoe owns"
+          },
+          {
+            "id": "b",
+            "text": "tips that she gets as a waiter",
+            "feedback": "She works for them."
+          },
+          {
+            "id": "c",
+            "text": "dividends from her shares"
+          },
+          {
+            "id": "d",
+            "text": "pay for painting a fence",
+            "feedback": "This is work."
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "For which ones does she not work in that hour?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Rent and dividends come from things that she owns. Tips and pay come from work.",
+        "difficulty": 2.75
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Credits and the W-4”. One form decides how much comes off each check."
+    }
+  ]
+}

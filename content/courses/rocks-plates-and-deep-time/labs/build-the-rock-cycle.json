@@ -1,0 +1,276 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "build-the-rock-cycle",
+  "guidance": ["guided", "hinted", "independent"],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 12,
+    "passScore": 0.7
+  },
+  "minutes": 12,
+  "title": "Build the rock cycle",
+  "summary": "Build one model with a path of rock, its shortcuts and the energy behind each step.",
+  "skills": ["science.earth.rock-cycle"],
+  "difficulty": 1.0,
+  "place": {
+    "bay": "discovery-table"
+  },
+  "goal": "You build a model of the rock cycle. Do parts 1 to 4 in any order.\n\n1. **Wear it down.** The sand on the stream table stands for a mountain. Let the water run until it has carried at least 100 grams of sand to the low end.\n2. **One path.** Follow a piece of granite from a mountain. Lay the cards on the rack “Path of the rock”, from left to right: granite, sand, sandstone, quartzite, magma. Quartzite is what sandstone becomes by heat and pressure, without melting.\n3. **The engines.** What drives each step? Lay each card with a step on “Steps driven by the Sun” or on “Steps driven by heat inside the Earth”.\n4. **A shortcut.** The sandstone does not have to go deeper. Three cards begin with “Next”. Lay the one that can also happen to it on the chart “Other way for the sandstone”. Two cards stay on the table.",
+  "materials": [
+    {
+      "id": "stream",
+      "name": "Stream table",
+      "equipment": "stream-table"
+    },
+    {
+      "id": "path",
+      "name": "Path of the rock",
+      "equipment": "row"
+    },
+    {
+      "id": "quartzite",
+      "name": "Card “quartzite”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "sand",
+      "name": "Card “sand”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "magma",
+      "name": "Card “magma”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "granite",
+      "name": "Card “granite”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "sandstone",
+      "name": "Card “sandstone”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "sun",
+      "name": "Steps driven by the Sun",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "heat",
+      "name": "Steps driven by heat inside the Earth",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "other",
+      "name": "Other way for the sandstone",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "e-melt",
+      "name": "rock melts deep down",
+      "equipment": "card"
+    },
+    {
+      "id": "e-rain",
+      "name": "rain and ice break a cliff",
+      "equipment": "card"
+    },
+    {
+      "id": "e-lift",
+      "name": "plates push up a mountain",
+      "equipment": "card"
+    },
+    {
+      "id": "e-wind",
+      "name": "wind blows sand along",
+      "equipment": "card"
+    },
+    {
+      "id": "e-press",
+      "name": "sandstone is changed into quartzite",
+      "equipment": "card"
+    },
+    {
+      "id": "e-river",
+      "name": "a river carries sand to the sea",
+      "equipment": "card"
+    },
+    {
+      "id": "n-granite",
+      "name": "Next: granite, without melting",
+      "equipment": "card"
+    },
+    {
+      "id": "n-sand",
+      "name": "Next: it rises, and wears down to sand",
+      "equipment": "card"
+    },
+    {
+      "id": "n-gone",
+      "name": "Next: it is used up and gone",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "model",
+      "title": "Build the model",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "run-water",
+          "instruction": "Let the water run on the stream table until it has carried away at least 100 grams of sand.",
+          "action": "set",
+          "target": "stream",
+          "check": {
+            "type": "range",
+            "property": "eroded",
+            "min": 100,
+            "max": 2000
+          },
+          "hint": "Give the water more time.",
+          "feedback": "The water carries more sand the longer it runs. Real rivers do this for millions of years.",
+          "stays": true
+        },
+        {
+          "id": "row-path",
+          "instruction": "Lay the cards on the rack in the order of the path. Begin with the granite. Then press Check.",
+          "action": "set",
+          "target": "path",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "granite-sand-sandstone-quartzite-magma"
+          },
+          "hint": "What does water do to a mountain? What becomes of the pieces?",
+          "feedback": "The granite wears down to sand. The sand is buried and becomes sandstone. Heat and pressure make it quartzite. If it gets even hotter, it melts.",
+          "stays": true
+        },
+        {
+          "id": "lay-rain",
+          "instruction": "What drives this step: rain and ice break a cliff? Lay the card.",
+          "action": "place",
+          "target": "e-rain",
+          "to": "sun",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What lifts the water into the air?",
+          "feedback": "The Sun warms water, and the water rises. Without it, there would be no rain."
+        },
+        {
+          "id": "lay-wind",
+          "instruction": "What drives this step: wind blows sand along? Lay the card.",
+          "action": "place",
+          "target": "e-wind",
+          "to": "sun",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What makes the wind blow?",
+          "feedback": "The Sun warms the air, and this makes the wind blow."
+        },
+        {
+          "id": "lay-river",
+          "instruction": "What drives this step: a river carries sand to the sea? Lay the card.",
+          "action": "place",
+          "target": "e-river",
+          "to": "sun",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How did the water get up into the hills?",
+          "feedback": "The Sun lifts the water into the air. It falls on the hills, and gravity pulls it down again."
+        },
+        {
+          "id": "lay-melt",
+          "instruction": "What drives this step: rock melts deep down? Lay the card.",
+          "action": "place",
+          "target": "e-melt",
+          "to": "heat",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does sunlight reach this place?",
+          "feedback": "Deep down, there is no sunlight. The heat inside the Earth does this."
+        },
+        {
+          "id": "lay-lift",
+          "instruction": "What drives this step: plates push up a mountain? Lay the card.",
+          "action": "place",
+          "target": "e-lift",
+          "to": "heat",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What moves the plates?",
+          "feedback": "The heat inside the Earth moves the plates, and they push up mountains."
+        },
+        {
+          "id": "lay-press",
+          "instruction": "What drives this step: sandstone is changed into quartzite? Lay the card.",
+          "action": "place",
+          "target": "e-press",
+          "to": "heat",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Where does this happen?",
+          "feedback": "It happens deep down, where it is hot and the pressure is high."
+        },
+        {
+          "id": "lay-next",
+          "instruction": "What can also happen to the sandstone? Lay one card that begins with “Next”.",
+          "action": "place",
+          "target": "n-sand",
+          "to": "other",
+          "find": true,
+          "stays": true,
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can matter be gone? Can granite form without magma?",
+          "feedback": "Rock is never used up, and granite needs magma that cools. But sandstone can rise and wear down."
+        }
+      ]
+    }
+  ],
+  "sources": ["ugc-cycle", "usgs-water"]
+}

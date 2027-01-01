@@ -1,0 +1,724 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "read-and-think-check",
+  "minutes": 22,
+  "title": "Read it and think",
+  "summary": "Twenty-one questions. You read some pages on your own.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "sounds",
+      "title": "All the sounds",
+      "domains": ["ela.foundations.blend-and-split"],
+      "floor": 0.15
+    },
+    {
+      "id": "read",
+      "title": "Reading a page",
+      "domains": ["ela.foundations.first-fluency"],
+      "floor": 0.15
+    },
+    {
+      "id": "story",
+      "title": "Stories and tales",
+      "domains": ["ela.literature.story-problem"],
+      "floor": 0.25
+    },
+    {
+      "id": "facts",
+      "title": "Texts that tell facts",
+      "domains": ["ela.informational.parts-and-reasons"],
+      "floor": 0.15
+    }
+  ],
+  "items": [
+    {
+      "id": "b-code-lip",
+      "type": "choice",
+      "skills": ["ela.foundations.blend-and-split"],
+      "prompt": "Take the start of “leaf”, the middle of “pig” and the end of “cup”. Which word is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "lip"
+        },
+        {
+          "id": "b",
+          "text": "lap",
+          "feedback": "Listen to the middle of “pig”."
+        },
+        {
+          "id": "c",
+          "text": "pig",
+          "feedback": "The start is the start of “leaf”."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Say the three sounds. Then say them fast.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Start, middle, end: “lip”.",
+      "difficulty": -3.1
+    },
+    {
+      "id": "b-code-train",
+      "type": "choice",
+      "skills": ["ela.foundations.blend-and-split"],
+      "prompt": "Take the start of “ten”, the start of “red”, the middle of “cake” and the end of “sun”. Which word is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ten",
+          "feedback": "That is just the word at the start."
+        },
+        {
+          "id": "b",
+          "text": "train"
+        },
+        {
+          "id": "c",
+          "text": "tan",
+          "feedback": "A sound is missing. Two sounds come at the start."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Say the first two sounds together.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Four sounds: “train”.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "b-sounds-crab",
+      "type": "order",
+      "skills": ["ela.foundations.blend-and-split"],
+      "prompt": "Say “plug” slowly. Put its four sounds in order.",
+      "entries": [
+        {
+          "id": "p",
+          "text": "the start of “pig”"
+        },
+        {
+          "id": "l",
+          "text": "the start of “leaf”"
+        },
+        {
+          "id": "u",
+          "text": "the middle of “bus”"
+        },
+        {
+          "id": "g",
+          "text": "the end of “dog”"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Say it very slowly. What comes first?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Plug”: “pig”, “leaf”, “bus”, “dog”.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "b-where-sounds",
+      "type": "match",
+      "skills": ["ela.foundations.blend-and-split"],
+      "prompt": "Say “boat” slowly. Which sound is where?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "first",
+          "right": "the start of “bus”"
+        },
+        {
+          "id": "p2",
+          "left": "middle",
+          "right": "the middle of “soap”"
+        },
+        {
+          "id": "p3",
+          "left": "last",
+          "right": "the end of “hat”"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Say it slowly. Stop at each sound.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Boat”: first as in “bus”, the middle as in “soap”, the last as in “hat”.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "b-shed-hear",
+      "type": "choice",
+      "skills": ["ela.foundations.first-fluency"],
+      "prompt": "Read page one of the story. What do Sam and Dad hear at the shed?",
+      "image": {
+        "src": "media/b-shed-1.svg",
+        "alt": "Page one of a story to read: A Light in the Shed."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "the cat, who cries for food",
+          "feedback": "The cat is gone. Read the last line."
+        },
+        {
+          "id": "b",
+          "text": "the rain on the roof",
+          "feedback": "Read the last line again."
+        },
+        {
+          "id": "c",
+          "text": "someone who hums a song"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Read the end of the page.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Inside, someone was humming a quiet song.”",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-shed-why",
+      "type": "choice",
+      "skills": ["ela.foundations.first-fluency"],
+      "prompt": "Now read page two. Why did the cat stay in the shed?",
+      "image": {
+        "src": "media/b-shed-2.svg",
+        "alt": "Page two of a story to read: A Light in the Shed."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "It was dry there, and she had her kittens."
+        },
+        {
+          "id": "b",
+          "text": "Mr. Ott shut the door, so she could not get out.",
+          "feedback": "Page one says that the door was open."
+        },
+        {
+          "id": "c",
+          "text": "She did not like Sam and his dad any more.",
+          "feedback": "The page does not say that."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Read what Mr. Ott says.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "She came in out of the rain, and her kittens were there.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-shed-voice",
+      "type": "choice",
+      "skills": ["ela.foundations.first-fluency"],
+      "prompt": "Read page two again. How do you read “Shh” and “Now we have four cats!”?",
+      "image": {
+        "src": "media/b-shed-2.svg",
+        "alt": "Page two of a story to read: A Light in the Shed."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Both are loud and mad.",
+          "feedback": "Who is mad here?"
+        },
+        {
+          "id": "b",
+          "text": "The first is soft. The next one is loud and glad."
+        },
+        {
+          "id": "c",
+          "text": "The first is loud. The next one is soft and sad.",
+          "feedback": "Is Sam sad about the kittens?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who says it, and how does he feel?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Mr. Ott does not want to wake them, so he is soft. Sam calls, and he is glad.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-shed-slip",
+      "type": "choice",
+      "skills": ["ela.foundations.first-fluency"],
+      "prompt": "Jo reads: “The door was open just a letter.” What should Jo do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stop, and look at the last word again."
+        },
+        {
+          "id": "b",
+          "text": "Go on. It is just one little word.",
+          "feedback": "Does it make sense?"
+        },
+        {
+          "id": "c",
+          "text": "Skip the page and start a new one.",
+          "feedback": "You can fix it! Look at one word."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Does it make sense?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Open just a letter” makes no sense. The word is “little”.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-crow-questions",
+      "type": "match",
+      "skills": ["ela.literature.story-problem"],
+      "prompt": "“A thirsty crow finds a tall jug. There is water in it, but just at the bottom. The crow can not reach it. It thinks. Then it drops stones into the jug, one by one. The water goes up and up. Now the crow can drink.” Find the answer to each question.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Who is thirsty?",
+          "right": "the crow"
+        },
+        {
+          "id": "p2",
+          "left": "Where is the water?",
+          "right": "at the bottom of a jug"
+        },
+        {
+          "id": "p3",
+          "left": "How does it get the water up?",
+          "right": "with stones"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Listen again to the part you need.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Who: the crow. Where: at the bottom of the jug. How: it drops in stones.",
+      "difficulty": -2.1,
+      "sources": ["loc-crow"]
+    },
+    {
+      "id": "b-crow-order",
+      "type": "order",
+      "skills": ["ela.literature.story-problem"],
+      "prompt": "Tell the tale of the crow again. Put it in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "The crow finds a jug."
+        },
+        {
+          "id": "b",
+          "text": "It can not reach the water."
+        },
+        {
+          "id": "c",
+          "text": "It drops in stones."
+        },
+        {
+          "id": "d",
+          "text": "It drinks."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What does the crow do last?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "First the jug, then the problem, then the stones, then the drink.",
+      "difficulty": -2.1,
+      "sources": ["loc-crow"]
+    },
+    {
+      "id": "b-crow-lesson",
+      "type": "choice",
+      "skills": ["ela.literature.story-problem"],
+      "prompt": "“A thirsty crow finds a tall jug. There is water in it, but just at the bottom. The crow can not reach it. It thinks. Then it drops stones into the jug, one by one. The water goes up and up. Now the crow can drink.” What does the tale teach?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Never drink water from a tall jug.",
+          "feedback": "The crow drinks, and it is fine."
+        },
+        {
+          "id": "b",
+          "text": "Stones taste good when you are thirsty.",
+          "feedback": "The crow does not eat them."
+        },
+        {
+          "id": "c",
+          "text": "Stop and think. You may find a way."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What helps the crow?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The crow does not give up. It thinks, and it finds a way.",
+      "difficulty": -2.1,
+      "sources": ["loc-crow"]
+    },
+    {
+      "id": "b-start-does",
+      "type": "choice",
+      "skills": ["ela.literature.story-problem"],
+      "prompt": "“Mole had a new red boat. But he could not swim.” What does this start do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It tells who, and what the problem may be."
+        },
+        {
+          "id": "b",
+          "text": "It tells how it all comes out at the end.",
+          "feedback": "That is what the end does."
+        },
+        {
+          "id": "c",
+          "text": "It tells what Mole learned from his boat trip.",
+          "feedback": "That is what the end does."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do you know now?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You meet Mole, and you know what may go wrong.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-end-does",
+      "type": "choice",
+      "skills": ["ela.literature.story-problem"],
+      "prompt": "A story starts: “Mole is afraid of the water. He can not swim.” What must the end of this story do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Say one more time where Mole lives.",
+          "feedback": "The start can do that. What do you want to know about Mole?"
+        },
+        {
+          "id": "b",
+          "text": "Tell how it goes for Mole and the water."
+        },
+        {
+          "id": "c",
+          "text": "Start with a new mole who likes to sing.",
+          "feedback": "Then you never find out about this Mole."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do you want to find out about Mole?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The start tells the problem. The end tells what came of it.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-voices-dark",
+      "type": "match",
+      "skills": ["ela.literature.story-problem"],
+      "prompt": "The sun goes down. Who says what?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Owl, who hunts at night",
+          "right": "“Now I can fly out!”"
+        },
+        {
+          "id": "p2",
+          "left": "Hen, who sleeps at night",
+          "right": "“Good night to all!”"
+        },
+        {
+          "id": "p3",
+          "left": "Pup, who wants to play on",
+          "right": "“Oh no, not yet!”"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What does each one want to do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each one thinks about the night in a new way.",
+      "difficulty": -1.6
+    },
+    {
+      "id": "b-ask-letter",
+      "type": "choice",
+      "skills": ["ela.literature.story-problem"],
+      "prompt": "“Nadia got a letter. She read it and put it under her bed. No one should see it!” You make a question to find out more. Which one asks for something that you do **not** know yet?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Where did she put it?",
+          "feedback": "The text tells you that."
+        },
+        {
+          "id": "b",
+          "text": "What did the letter say?"
+        },
+        {
+          "id": "c",
+          "text": "Who got a letter?",
+          "feedback": "The text tells you that."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look for each answer in the text.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The text does not tell what the letter said. You have to read on.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-bus-who",
+      "type": "choice",
+      "skills": ["ela.informational.parts-and-reasons"],
+      "prompt": "Read both pages. Who had the idea for the bus, and why?",
+      "image": {
+        "src": "media/b-bus-1.svg",
+        "alt": "The first page of a text: The Book Bus. The heading is: No Library."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Rosa, because the next library is far away"
+        },
+        {
+          "id": "b",
+          "text": "some kids, because they like to paint buses",
+          "feedback": "They painted it. But who had the idea?"
+        },
+        {
+          "id": "c",
+          "text": "the town, because the bus was so very old",
+          "feedback": "Read the first page again."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Look under “No Library”.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The first page says it: no library in Elm, and the next one is far away.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-bus-when",
+      "type": "choice",
+      "skills": ["ela.informational.parts-and-reasons"],
+      "prompt": "When and where does the bus stop?",
+      "image": {
+        "src": "media/b-bus-2.svg",
+        "alt": "The second page of the text. The headings are: A New Look, and On the Road."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "each day, at the school",
+          "feedback": "Look under “On the Road”."
+        },
+        {
+          "id": "b",
+          "text": "in 2019, at a shop",
+          "feedback": "That is when Rosa had the idea."
+        },
+        {
+          "id": "c",
+          "text": "each Friday, at the park"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which heading helps you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It says so under “On the Road”.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-bus-parts",
+      "type": "match",
+      "skills": ["ela.informational.parts-and-reasons"],
+      "prompt": "What is each part about?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "No Library",
+          "right": "why there is a bus"
+        },
+        {
+          "id": "p2",
+          "left": "A New Look",
+          "right": "how the bus was changed"
+        },
+        {
+          "id": "p3",
+          "left": "On the Road",
+          "right": "how people use it"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Look at both pages in your head. What comes under each heading?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each part has its own small topic.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-bus-topic",
+      "type": "choice",
+      "skills": ["ela.informational.parts-and-reasons"],
+      "prompt": "What is the **whole** text about?",
+      "image": {
+        "src": "media/b-bus-1.svg",
+        "alt": "The first page of a text: The Book Bus. The heading is: No Library."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "how to paint a bus",
+          "feedback": "That is just in one part."
+        },
+        {
+          "id": "b",
+          "text": "a bus that brings books to a town"
+        },
+        {
+          "id": "c",
+          "text": "a park in Elm",
+          "feedback": "The park is just in the last part."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one fits all parts?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All parts tell about the bus with the books.",
+      "difficulty": -1.6
+    },
+    {
+      "id": "b-ask-ants",
+      "type": "match",
+      "skills": ["ela.informational.parts-and-reasons"],
+      "prompt": "“Ants live in the ground. They dig long halls. In winter, they stay deep down, where it is not so cold.” You make questions about this text. Which question word goes with each answer?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "___ do ants live? In the ground.",
+          "right": "Where"
+        },
+        {
+          "id": "p2",
+          "left": "___ do they dig? Long halls.",
+          "right": "What"
+        },
+        {
+          "id": "p3",
+          "left": "___ do they stay deep down? In winter.",
+          "right": "When"
+        },
+        {
+          "id": "p4",
+          "left": "___ do they go so deep? It is not so cold there.",
+          "right": "Why"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Look at the answer first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Where” asks for a place, “what” for a thing, “when” for a time, “why” for a reason.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-reason-helps",
+      "type": "choice",
+      "skills": ["ela.informational.parts-and-reasons"],
+      "prompt": "“Our school needs a new gate. The old one does not shut, and dogs run in.” How does the second sentence help the first one?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It tells what a new gate costs.",
+          "feedback": "Does it talk about money?"
+        },
+        {
+          "id": "b",
+          "text": "It tells who will make the gate.",
+          "feedback": "Does it name a person?"
+        },
+        {
+          "id": "c",
+          "text": "It shows what goes wrong with the old gate."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What happens with the old gate?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The writer says that the school needs a new gate. You read what goes wrong with the old one. So you see why a new one is needed.",
+      "difficulty": -1.9
+    }
+  ]
+}

@@ -1,0 +1,418 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "run-the-tank",
+  "minutes": 25,
+  "title": "Run the tank",
+  "summary": "Plan the station, write its program, run it, and collect data to make it better.",
+  "skills": ["computing.data.data-cycle", "computing.systems.hardware-with-software"],
+  "difficulty": 1,
+  "goal": "The rack “Data” shows the way of the data from the water to the tablet. The program on the microcontroller keeps tank A between two limits. You ran two programs and counted how often the pump starts in each. The chart shows both counts, and the better program is on the tray “We keep it.”",
+  "materials": [
+    {
+      "id": "demo",
+      "name": "Model of a small computer",
+      "equipment": "study-model",
+      "model": "controller-board"
+    },
+    {
+      "id": "data-rack",
+      "name": "Rack “Data”",
+      "equipment": "row"
+    },
+    {
+      "id": "radio",
+      "name": "Radio",
+      "equipment": "word-card"
+    },
+    {
+      "id": "sensor",
+      "name": "Level sensor",
+      "equipment": "word-card"
+    },
+    {
+      "id": "printer",
+      "name": "Printer",
+      "equipment": "word-card"
+    },
+    {
+      "id": "clubtab",
+      "name": "Tablet of the club",
+      "equipment": "word-card"
+    },
+    {
+      "id": "computer",
+      "name": "Small computer with program",
+      "equipment": "word-card"
+    },
+    {
+      "id": "brain",
+      "name": "Microcontroller",
+      "equipment": "microcontroller"
+    },
+    {
+      "id": "line-1",
+      "name": "Program line 1",
+      "equipment": "program-line"
+    },
+    {
+      "id": "line-2",
+      "name": "Program line 2",
+      "equipment": "program-line"
+    },
+    {
+      "id": "tank-a",
+      "name": "Tank A",
+      "equipment": "tank-rig"
+    },
+    {
+      "id": "logger",
+      "name": "Data logger",
+      "equipment": "data-logger"
+    },
+    {
+      "id": "starts-chart",
+      "name": "Chart “Starts of the pump”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 2,
+        "most": 10,
+        "step": 1
+      }
+    },
+    {
+      "id": "keep",
+      "name": "Tray “We keep it”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "narrow",
+      "name": "Card “On at 50 cm, off at 60 cm”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "wide",
+      "name": "Card “On at 30 cm, off at 80 cm”",
+      "equipment": "word-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "look",
+      "title": "Inside the small computer",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut",
+          "instruction": "Set the view of the model so that it is cut open.",
+          "action": "set",
+          "target": "demo",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of the settings of the model.",
+          "feedback": "It is still closed. Choose the view that is cut open."
+        },
+        {
+          "id": "to-number",
+          "instruction": "Stop the model at the step in which the voltage turns into a number.",
+          "action": "set",
+          "target": "demo",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 2
+          },
+          "hint": "It comes right after the sensor has felt the level.",
+          "feedback": "Read what this step does. Does a number come out?"
+        },
+        {
+          "id": "find-converter",
+          "instruction": "Which part makes the number? Find it, and take a close look.",
+          "action": "inspect",
+          "target": "demo-converter",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is lit in this step.",
+          "feedback": "That part does not make the number. Look for the one that is lit in this step.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "title": "The way of the data",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "lay-data",
+          "instruction": "How do the data get from the water to the people of the club? Lay the parts on the rack “Data” in this order. One part is not needed.",
+          "action": "set",
+          "target": "data-rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "sensor-computer-radio-clubtab"
+          },
+          "hint": "Who feels the water? Who works with the number? Who carries it, and who shows it?",
+          "feedback": "Read the rack from the left. Each part must get its data from the one before it."
+        }
+      ]
+    },
+    {
+      "id": "first",
+      "title": "The first program",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "on-50",
+          "instruction": "Line 1 switches the pump on when the tank is below 50 cm. At 50 cm the pin reads 614. Set the number of line 1 to 614.",
+          "action": "set",
+          "target": "line-1",
+          "check": {
+            "type": "range",
+            "property": "reading",
+            "min": 614,
+            "max": 614
+          },
+          "hint": "The number is a setting of the line.",
+          "feedback": "At 50 cm the pin reads 614."
+        },
+        {
+          "id": "power-1",
+          "instruction": "Let line 1 set the pump to full power, 255.",
+          "action": "set",
+          "target": "line-1",
+          "check": {
+            "type": "range",
+            "property": "value",
+            "min": 255,
+            "max": 255
+          },
+          "hint": "The value goes from 0 to 255.",
+          "feedback": "Full power is 255.",
+          "stays": true
+        },
+        {
+          "id": "put-1",
+          "instruction": "Place line 1 on the microcontroller.",
+          "action": "place",
+          "target": "line-1",
+          "to": "brain",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The microcontroller takes the lines in the order in which you place them.",
+          "feedback": "The line belongs on the microcontroller.",
+          "stays": true
+        },
+        {
+          "id": "above",
+          "instruction": "Line 2 switches the pump off. Let it act when the pin reads *above* its number.",
+          "action": "set",
+          "target": "line-2",
+          "check": {
+            "type": "equals",
+            "property": "when",
+            "value": "above"
+          },
+          "hint": "The side is a setting of the line.",
+          "feedback": "Choose “above.”",
+          "stays": true
+        },
+        {
+          "id": "off-60",
+          "instruction": "Line 2 acts at 60 cm. There the pin reads 696. Set the number of line 2. Its value is 0 already, so the pump goes off.",
+          "action": "set",
+          "target": "line-2",
+          "check": {
+            "type": "range",
+            "property": "reading",
+            "min": 696,
+            "max": 696
+          },
+          "hint": "At 60 cm the pin reads 696.",
+          "feedback": "At 60 cm the pin reads 696."
+        },
+        {
+          "id": "put-2",
+          "instruction": "Place line 2 below line 1.",
+          "action": "place",
+          "target": "line-2",
+          "to": "brain",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "It goes on the microcontroller, too.",
+          "feedback": "The line belongs on the microcontroller.",
+          "stays": true
+        },
+        {
+          "id": "join",
+          "instruction": "Let the microcontroller control tank A.",
+          "action": "set",
+          "target": "tank-a",
+          "check": {
+            "type": "equals",
+            "property": "controlled-by",
+            "value": "microcontroller"
+          },
+          "hint": "“Controlled by” is a setting of the tank.",
+          "feedback": "Choose the microcontroller.",
+          "stays": true
+        },
+        {
+          "id": "run",
+          "instruction": "Start the trial of tank A. It lasts 400 seconds, and you see the result at once.",
+          "action": "switch-on",
+          "target": "tank-a",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The trial is a switch on the tank.",
+          "feedback": "The trial has not started yet."
+        },
+        {
+          "id": "count-1",
+          "instruction": "Read tank A with the data logger. How often did the pump start?",
+          "action": "measure",
+          "target": "tank-a",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "starts",
+            "min": 8,
+            "max": 8
+          },
+          "hint": "Take the data logger to the tank, and look for the starts of the pump.",
+          "feedback": "Check the two numbers of your program: 614 and 696."
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "title": "The second program",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "on-30",
+          "instruction": "The pump hums in the reading room next door, so it should start less often. Leave more room between the limits. Set line 1 to 30 cm: the pin reads 450.",
+          "action": "set",
+          "target": "line-1",
+          "check": {
+            "type": "range",
+            "property": "reading",
+            "min": 450,
+            "max": 450
+          },
+          "hint": "At 30 cm the pin reads 450.",
+          "feedback": "At 30 cm the pin reads 450.",
+          "stays": true
+        },
+        {
+          "id": "off-80",
+          "instruction": "Set line 2 to 80 cm: the pin reads 859.",
+          "action": "set",
+          "target": "line-2",
+          "check": {
+            "type": "range",
+            "property": "reading",
+            "min": 859,
+            "max": 859
+          },
+          "hint": "At 80 cm the pin reads 859.",
+          "feedback": "At 80 cm the pin reads 859.",
+          "stays": true
+        },
+        {
+          "id": "count-2",
+          "instruction": "The trial ran again with the new program. Read tank A once more. How often did the pump start now?",
+          "action": "measure",
+          "target": "tank-a",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "starts",
+            "min": 3,
+            "max": 3
+          },
+          "hint": "Read it with the data logger, as before.",
+          "feedback": "Check the two numbers of your program: 450 and 859.",
+          "until": ["brain", "line-1", "line-2", "tank-a"],
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "show",
+      "title": "Show what you found",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "bar-first",
+          "instruction": "Bar 1 of the chart stands for the first program. Set it to the number of starts you read.",
+          "action": "set",
+          "target": "starts-chart",
+          "check": {
+            "type": "range",
+            "property": "bar-1",
+            "min": 8,
+            "max": 8
+          },
+          "hint": "It was the program with 50 cm and 60 cm.",
+          "feedback": "Look at your notes: how often did the pump start with 50 cm and 60 cm?"
+        },
+        {
+          "id": "bar-second",
+          "instruction": "Bar 2 stands for the second program. Set it, too.",
+          "action": "set",
+          "target": "starts-chart",
+          "check": {
+            "type": "range",
+            "property": "bar-2",
+            "min": 3,
+            "max": 3
+          },
+          "hint": "It was the program with 30 cm and 80 cm.",
+          "feedback": "Look at your notes: how often did the pump start with 30 cm and 80 cm?"
+        },
+        {
+          "id": "put-wide",
+          "instruction": "Which program should the club keep, so that the pump starts less often? Place its card on the tray “We keep it.”",
+          "action": "place",
+          "target": "wide",
+          "to": "keep",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "A lower bar means fewer starts.",
+          "feedback": "Compare the two bars. Which program has the lower one?",
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "passScore": 0.7,
+    "targetMinutes": 25
+  },
+  "sources": ["csta"]
+}

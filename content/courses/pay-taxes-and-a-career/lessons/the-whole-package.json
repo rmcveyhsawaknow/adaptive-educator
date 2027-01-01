@@ -1,0 +1,275 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-whole-package",
+  "title": "The whole package",
+  "summary": "Add wages and benefits, and see who pays for which benefit.",
+  "skills": ["social-studies.economics.pay-package"],
+  "modalities": ["read", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The higher number",
+      "body": "Amara has two offers. Hotel A pays \\$44,000 a year. Clinic B pays \\$40,000. She wants to say yes to the hotel. What has she not looked at yet? (The numbers are made up.)"
+    },
+    {
+      "id": "forms",
+      "type": "text",
+      "title": "Many ways to be paid",
+      "body": "Pay comes in many forms: an hourly **wage**, a yearly **salary**, a **commission** for each sale, tips, or a **bonus** at the end of a good year. On top of that, many employers give **benefits**: a health plan, paid days off, money for retirement, or help with school costs. Every benefit has a value in dollars.",
+      "sources": ["benefits"]
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "Two offers, side by side",
+      "image": {
+        "src": "media/offers.svg",
+        "alt": "Table for a year. Hotel A: pay 44,000 dollars, nothing else. Clinic B: pay 40,000, health plan 4,800, retirement match 1,600, together 46,400."
+      },
+      "body": "The clinic pays \\$400 a month for a health plan. It also adds up to 4% of her pay to a retirement plan, if she pays in 4% herself."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "What is offer B worth?",
+      "problem": "Add the parts of offer B.",
+      "work": [
+        "Health plan: 12 × \\$400 = \\$4,800.",
+        "Match: 4% of \\$40,000 = \\$1,600.",
+        "40,000 + 4,800 + 1,600 = \\$46,400."
+      ],
+      "answer": "Clinic B gives \\$46,400 in value, which is \\$2,400 more than the hotel. But part of it is no cash in hand."
+    },
+    {
+      "id": "try-package",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "package-value",
+        "type": "numeric",
+        "skills": ["social-studies.economics.pay-package"],
+        "prompt": "A job pays \\$36,000. The employer pays \\$350 a month for the health plan and matches 5% of the pay for retirement. How many dollars is the package worth in a year?",
+        "answer": 42000,
+        "mistakes": [
+          {
+            "answer": 36000,
+            "feedback": "This is only the pay."
+          },
+          {
+            "answer": 40200,
+            "feedback": "Add the retirement match, too."
+          },
+          {
+            "answer": 37800,
+            "feedback": "Add the health plan, too."
+          },
+          {
+            "answer": 38150,
+            "feedback": "The \\$350 is for one month."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Health plan: 12 months. Match: 5% of 36,000.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "12 × 350 = 4,200, and 5% of 36,000 = 1,800. 36,000 + 4,200 + 1,800 = 42,000.",
+        "difficulty": 2.0,
+        "unit": "dollars"
+      },
+      "others": [
+        {
+          "id": "form-of-pay",
+          "type": "choice",
+          "skills": ["social-studies.economics.pay-package"],
+          "prompt": "Omar sells phones. He gets \\$15 for every phone that he sells. What is this kind of pay called?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a salary, paid by the year",
+              "feedback": "A salary does not depend on sales."
+            },
+            {
+              "id": "b",
+              "text": "a commission"
+            },
+            {
+              "id": "c",
+              "text": "a retirement benefit",
+              "feedback": "This is money for later, and not for each sale."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does his pay depend on?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A commission is paid for each sale, so a slow week means little pay.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "match-miss",
+          "type": "numeric",
+          "skills": ["social-studies.economics.pay-package"],
+          "prompt": "Dana earns \\$42,000. Her employer matches what she pays in, up to 4% of her pay. She pays in only 1%. How many dollars of match does she miss in a year?",
+          "answer": 1260,
+          "mistakes": [
+            {
+              "answer": 1680,
+              "feedback": "This is the full match. She gets a part of it."
+            },
+            {
+              "answer": 420,
+              "feedback": "This is what she gets."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Which percent does she not use?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "4% − 1% = 3%, and 3% of 42,000 is 1,260. That is part of her pay that she leaves with the employer.",
+          "difficulty": 2.45,
+          "unit": "dollars"
+        }
+      ]
+    },
+    {
+      "id": "who-pays",
+      "type": "text",
+      "title": "Who pays for it?",
+      "body": "Some benefits cost you nothing. The employer pays all, such as paid holidays or a small life insurance. They are **non-contributory**. For others, you pay a share out of your check, such as a health plan with \\$45 a week. They are **contributory**. So ask two questions: “What do I get?” and “What do I pay?”\n\nWhere do you find out? Many ads name the benefits. Large employers, public offices and nonprofits often have a page about them on their own site. If not, ask the person who hires for a list."
+    },
+    {
+      "id": "try-contrib",
+      "type": "check",
+      "title": "Sort them",
+      "item": {
+        "id": "contributory",
+        "type": "match",
+        "skills": ["social-studies.economics.pay-package"],
+        "prompt": "Who pays? Match each benefit with its kind.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "The company pays for ten paid holidays.",
+            "right": "non-contributory"
+          },
+          {
+            "id": "b",
+            "left": "You pay \\$45 a week toward the health plan, and the company pays the rest.",
+            "right": "contributory"
+          },
+          {
+            "id": "c",
+            "left": "You may buy company caps at full price.",
+            "right": "no benefit at all"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Does something come out of your check?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If you pay a share, the benefit is contributory. If the employer pays all, it is not.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "accounts",
+      "type": "text",
+      "title": "Two accounts worth asking for",
+      "body": "In a **401(k)**, money goes from your paycheck into a retirement plan before income tax. Many employers add a match. If you do not pay in, you lose the match.\n\nA **health savings account** goes with some health plans that have a high deductible. You put in money before tax, and take it out free of tax for medical bills. What you do not use stays yours, also when you change jobs. Some employers put money in, too.",
+      "sources": ["k401", "hsa"]
+    },
+    {
+      "id": "try-hsa",
+      "type": "check",
+      "title": "A plan with an account",
+      "item": {
+        "id": "hsa-why",
+        "type": "choice",
+        "skills": ["social-studies.economics.pay-package"],
+        "prompt": "Rosa is healthy and rarely sees a doctor. Her new job offers a health plan with a high deductible and a health savings account. The employer puts \\$600 a year into the account. What is the *advantage* for her?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The money can grow for later bills, free of tax."
+          },
+          {
+            "id": "b",
+            "text": "She pays no part of any doctor’s bill.",
+            "feedback": "With a high deductible, she pays the first bills herself."
+          },
+          {
+            "id": "c",
+            "text": "She has to spend the \\$600 by the end of the year.",
+            "feedback": "What she does not use stays hers."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What happens to money that she does not use?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The account is hers. The money goes in before tax, can grow, and pays medical bills later, free of tax. But in a bad year, she pays a lot before the plan does.",
+        "difficulty": 2.0,
+        "sources": ["hsa"]
+      }
+    },
+    {
+      "id": "try-research",
+      "type": "check",
+      "title": "How to find out",
+      "item": {
+        "id": "research-benefits",
+        "type": "multi",
+        "skills": ["social-studies.economics.pay-package"],
+        "prompt": "You want to know what new employees get at a company, an agency and a nonprofit. Which are good ways? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Read the benefits page on each employer’s own site."
+          },
+          {
+            "id": "b",
+            "text": "Ask the person who hires for a list of benefits."
+          },
+          {
+            "id": "c",
+            "text": "Compare only the hourly pay in the ads.",
+            "feedback": "The benefits are what you want to find out."
+          },
+          {
+            "id": "d",
+            "text": "Look at job ads that name benefits."
+          }
+        ],
+        "answers": ["a", "b", "d"],
+        "hints": [
+          {
+            "text": "Who knows what the employer gives?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Ads, the employer’s own site and the person who hires can all tell you. Large employers and agencies often list all their benefits.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “What money does not show”. Two jobs with the same package can feel very different."
+    }
+  ]
+}

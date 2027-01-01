@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "my-place-check",
-  "minutes": 13,
+  "minutes": 17,
   "title": "Show what you know about places",
-  "summary": "Thirteen questions, and one of them is with a street.",
+  "summary": "Seventeen questions, and one of them is with a street.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -232,6 +232,142 @@
       ],
       "explanation": "A globe is round, like the Earth. A flat map shows all sides at once.",
       "difficulty": -1.6
+    },
+    {
+      "id": "b-globe-find",
+      "type": "choice",
+      "skills": ["geography.maps.map-symbols"],
+      "prompt": "You look at a globe. What can it tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "if the shop on your street is open",
+          "feedback": "A globe is too small to show one shop."
+        },
+        {
+          "id": "b",
+          "text": "what the weather is today",
+          "feedback": "A globe does not change from day to day."
+        },
+        {
+          "id": "c",
+          "text": "if there is land or sea at the bottom of the Earth"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "A globe is a model of the whole Earth.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A globe shows the land and the sea of the whole Earth.",
+      "difficulty": -1.9
+    },
+    {
+      "id": "b-globe-island",
+      "type": "choice",
+      "skills": ["geography.maps.map-symbols"],
+      "prompt": "Look at the globe. An island is land with water all around. People there often use boats. Which place is on a small island?",
+      "image": {
+        "src": "media/b-globe-island.svg",
+        "alt": "A globe with blue sea, one big green land and one small green land. Place 1 is in the sea, place 2 is on the big land, place 3 is on the small land."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "place 1",
+          "feedback": "Place 1 is in the sea. Is there land?"
+        },
+        {
+          "id": "b",
+          "text": "place 2",
+          "feedback": "Place 2 is on a big land. Look for a small one."
+        },
+        {
+          "id": "c",
+          "text": "place 3"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Look for a small green part with blue all around.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Place 3 is on a small land with blue all around. So it is on an island.",
+      "difficulty": -1.9
+    },
+    {
+      "id": "b-map-sea-mountains",
+      "type": "choice",
+      "skills": ["geography.maps.map-symbols"],
+      "prompt": "Look at the map and its key. The dots with numbers are towns. You want to swim in the sea in the morning. Which town is closest to the sea?",
+      "image": {
+        "src": "media/b-island-map.svg",
+        "alt": "A map with a key. The sea is at the bottom. Mountains are at the top left. Town 1 is by the mountains, town 2 is in the middle, town 3 is by the sea."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "town 1",
+          "feedback": "Town 1 is next to the mountains."
+        },
+        {
+          "id": "b",
+          "text": "town 2",
+          "feedback": "Town 2 is in the middle. Look for a town next to the blue part."
+        },
+        {
+          "id": "c",
+          "text": "town 3"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which color is the sea? Look at the key.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Blue is the sea. Town 3 is right next to it.",
+      "difficulty": -1.9
+    },
+    {
+      "id": "b-map-work",
+      "type": "choice",
+      "skills": ["geography.maps.map-symbols"],
+      "prompt": "Look at the map. The dots with numbers are towns. In the key, you see a small boat, and a field with rows. What do people do at town 2?",
+      "image": {
+        "src": "media/b-work-map.svg",
+        "alt": "A map with a key for boats, field and town. Town 1 is by the sea, next to a boat. Town 2 is next to a field with rows. Town 3 is by the mountains."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "They catch fish in boats.",
+          "feedback": "The boat is at town 1."
+        },
+        {
+          "id": "b",
+          "text": "They grow food in a field."
+        },
+        {
+          "id": "c",
+          "text": "They swim in the sea.",
+          "feedback": "Is there blue next to town 2?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Find town 2. Which small picture is next to it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The rows next to town 2 stand for a field. People made it, and they grow food there.",
+      "difficulty": -1.9
     },
     {
       "id": "a-home-lake",

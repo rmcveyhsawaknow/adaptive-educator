@@ -74,6 +74,13 @@ const COST = { danger: 0.5, caution: 0.25 }
 /** Doing these before their turn does no harm, and preparing well is good work. */
 const FREE: ReadonlySet<LabAction> = new Set(['inspect', 'pick-up', 'wear', 'measure', 'set', 'switch-off'])
 
+/** Both steps ask for a value of the same setting. */
+const isSame = (one: Step, other: Step) =>
+  one.target === other.target &&
+  'property' in one.check &&
+  'property' in other.check &&
+  one.check.property === other.check.property
+
 const round = (seconds: number) => Math.round(seconds * 10) / 10
 
 /** Properties that describe the result of one attempt, and not of work that grows. */
@@ -126,6 +133,16 @@ export class ProcedureSession {
   readonly #ranInto: Hazard[] = []
   /** The setting that was changed last, or the thing on which something was put or taken away. A check is about it. */
   #changedLast: { target: string; property?: string } | undefined
+  /** What each setting step reads now, and the steps whose reading changed last and since the last check. */
+  #readings = new Map<string, string>()
+  #touchedLast = new Set<string>()
+  #touched = new Set<string>()
+  /** The same since a step was done, each with the things and settings that were moved. */
+  #worked = new Map<string, Set<string>>()
+  /** The thing with the setting that was changed since a step was done and since the last check. */
+  #moved: string | undefined
+  /** What a step read when the learner heard that it fits a later one. Another such value is a wrong try. */
+  #heardLater = new Map<string, string>()
   /** Steps that have to stay as they are, and were right before the deed that is going on. */
   #stayed: Step[] = []
   /** What each thing was on before its last deed. Taking one thing puts another back first, which is a deed too. */
@@ -243,6 +260,7 @@ export class ProcedureSession {
       if (action === 'place' && to)
         for (const one of [target, ...also]) homes.set(one, (homes.get(one) ?? new Set()).add(to))
     world.expect(homes)
+    this.#compareReadings()
     const removeGuard = world.addGuard(this.#guard)
     const unsubscribe = world.subscribe((outcome) => outcome && this.#follow(outcome))
     this.#detach = () => {
@@ -444,14 +462,105 @@ export class ProcedureSession {
     } else if (isAgain && !this.#changedLast) {
       // The step has just opened again, so this is no new try.
       this.#feedback = { kind: 'miss', text: this.#whatIsWrong(step) }
-    } else {
+    } else if (isAgain || !this.#isAboutLater(open)) {
       const { target, property } = this.#changedLast ?? {}
-      const about = open.filter((one) => one.target === target && !this.#isSet(one))
-      this.#miss(
-        about.find(({ check }) => 'property' in check && check.property === property) ?? about[0] ?? step,
-      )
+      // What nobody has worked on is no wrong answer.
+      const tried = open.filter((one) => !this.#isSet(one) && (isAgain || this.#worked.has(one.id)))
+      const about = tried.filter((one) => one.target === target)
+      const wrong =
+        about.find(({ check }) => 'property' in check && check.property === property) ??
+        about[0] ??
+        (isAgain ? step : tried[0])
+      if (!wrong) this.#feedback = { kind: 'order', text: this.#whatIsLeft(step) }
+      else if (!isAgain && this.#isBegun(wrong))
+        // It says the same for right and wrong cards, so nobody can try them out.
+        this.#feedback = {
+          kind: 'order',
+          text: `Not finished yet. More belongs ${this.#where(wrong.target)} the ${this.#nameOf(wrong.target)}.`,
+        }
+      else if (isAgain || !this.#isForLater(wrong)) this.#miss(wrong)
     }
+    this.#touched.clear()
+    this.#moved = undefined
     this.#changed()
+  }
+
+  /** For a check when nothing that is open was set since the last step that is done. */
+  #whatIsLeft({ target, find, instruction }: Step): string {
+    const nothing = this.#moved
+      ? 'What you changed is not what is asked for yet.'
+      : 'There is nothing new to check yet.'
+    if (this.#guidance !== 'independent') return `${nothing} Next: ${instruction}`
+    // The name of what the learner has to find would give it away.
+    if (find) return `${nothing} Something else is still to be done.`
+    const name = this.#nameOf(target)
+    return `${nothing} ${this.#moved === target ? `Try another setting of the ${name}.` : `Work on the ${name} next.`}`
+  }
+
+  /** A row of cards that has fewer than it needs, or one for a word that is empty. */
+  #isBegun({ target, check }: Step): boolean {
+    if (check.type !== 'equals' || typeof check.value !== 'string') return false
+    const world = this.#world!
+    const [unit = target] = this.#checks!.units(target)
+    // A word with a letter too few is a wrong spelling, and "more belongs there" would give that away.
+    if (check.property === 'spells') return world.value(unit, 'pieces') === 0
+    if (check.property !== 'order') return false
+    // A wrong card can have a hyphen in its id, so the order itself does not say how many there are.
+    const laid = world.things.filter(({ id }) => {
+      const place = world.placeOf(id)
+      return place.at === 'on' && place.id === unit
+    })
+    return typeof world.value(unit, 'order') === 'string' && laid.length < check.value.split('-').length
+  }
+
+  /**
+   * The learner worked on a later part and on none of the `open` ones, so the check is about that part. Goals often
+   * name several parts and no order. A right one is no miss, and words about another thing would not help.
+   */
+  #isAboutLater(open: readonly Step[]): boolean {
+    if (open.some(({ id }) => this.#touched.has(id) || this.#touchedLast.has(id))) return false
+    // Of two steps with the same setting, only the first counts. The other one asks for it later on.
+    const later = this.#steps
+      .filter((step) => isSetting(step) && !this.#counted.has(step.id) && this.#touchedLast.has(step.id))
+      .filter((step, i, all) => all.findIndex((one) => isSame(one, step)) === i)
+    const first = this.step
+    if (!later.length || !first) return false
+    if (this.#guidance !== 'independent')
+      // The step on the page names the part. It says the same for a right and a wrong one, so nobody can try them out.
+      this.#feedback = { kind: 'order', text: `That comes later. First: ${first.instruction}` }
+    else if (later.some((step) => this.#isSet(step)))
+      this.#feedback = {
+        kind: 'order',
+        text: later.some(({ target }) => target === first.target)
+          ? `That fits. Another setting of the ${this.#nameOf(first.target)} comes first.`
+          : `That fits. Another part comes first: the ${this.#nameOf(first.target)}.`,
+      }
+    else this.#miss(later[0]!)
+    return true
+  }
+
+  /** The value is right for a later step of this stage, which asks for another value of the same setting. */
+  #isForLater(open: Step): boolean {
+    const now = this.#checks!.reading(open)
+    if (!this.#worked.has(open.id) || (this.#heardLater.get(open.id) ?? now) !== now) return false
+    const later = this.stage?.steps.find(
+      (step) =>
+        step !== open &&
+        isSetting(step) &&
+        !this.#counted.has(step.id) &&
+        isSame(open, step) &&
+        this.#checks!.passes(step),
+    )
+    if (!later) return false
+    this.#heardLater.set(open.id, now)
+    this.#feedback = {
+      kind: 'order',
+      text:
+        this.#guidance === 'independent'
+          ? `That fits later on. Another value of the ${this.#nameOf(open.target)} comes first.`
+          : `That comes later. First: ${open.instruction}`,
+    }
+    return true
   }
 
   /** Steps that are left and have nothing before them but settings that are right. */
@@ -536,7 +645,9 @@ export class ProcedureSession {
         if (free) return null
         // Something much later says nothing about the setting, so its feedback would only give it away.
         if (!goesOn) break
-        this.#miss(step)
+        // One that nobody has worked on is no wrong answer, only left out.
+        if (!this.#worked.has(step.id)) break
+        if (!this.#isForLater(step)) this.#miss(step)
         this.#changed()
         return speakable(this.#feedback!.text)
       }
@@ -549,15 +660,58 @@ export class ProcedureSession {
     if (free) return null
     this.#outOfOrder.add(later.id)
     const first = this.step!
+    const isSameThing = [deed.target, deed.to].some(
+      (id) => id !== undefined && this.#checks!.material(id) === first.target,
+    )
     this.#feedback = {
       kind: 'order',
       text:
         this.#guidance === 'independent'
-          ? 'Something else has to be done before that.'
+          ? // The name of a card, or of what the learner has to find, would give it away.
+            isSetting(first) && !first.find
+            ? isSameThing
+              ? `Another setting of the ${this.#nameOf(first.target)} comes first.`
+              : `Another part comes first: the ${this.#nameOf(first.target)}.`
+            : 'Something else has to be done before that.'
           : `That comes later. First: ${first.instruction}`,
     }
     this.#changed()
     return speakable(this.#feedback.text)
+  }
+
+  /** Steps whose reading is another one than before. What was only looked at has not changed. */
+  #compareReadings(): string[] {
+    const changed: string[] = []
+    for (const step of this.#steps) {
+      if (!isSetting(step)) continue
+      const now = this.#checks!.reading(step)
+      if (this.#readings.get(step.id) !== now) changed.push(step.id)
+      this.#readings.set(step.id, now)
+    }
+    return changed
+  }
+
+  #noteTouched({ action, target, to, property }: Deed, open: readonly Step[]) {
+    const changed = this.#compareReadings()
+    // Work on the thing of an open step counts as work on that step, also when its reading stays the same. A step that
+    // reads one control of it is left out where another control was moved.
+    if (action === 'set' || action === 'place') {
+      const isOther = (id: string, { check }: Step) =>
+        'property' in check &&
+        check.property !== property &&
+        this.#world!.thing(id).controls?.some((control) => control.property === check.property)
+      for (const id of to === undefined ? [target] : [target, to])
+        for (const step of open)
+          if (isSetting(step) && step.target === this.#checks!.material(id) && !isOther(id, step))
+            changed.push(step.id)
+    }
+    if (!changed.length) return
+    this.#touchedLast = new Set(changed)
+    for (const id of changed) {
+      this.#touched.add(id)
+      const moved = this.#worked.get(id) ?? new Set()
+      this.#worked.set(id, moved.add(`${this.#checks!.material(target)} ${property ?? ''}`))
+    }
   }
 
   #follow(outcome: Outcome) {
@@ -579,6 +733,12 @@ export class ProcedureSession {
     for (const id of this.#proofs.lapsed) this.#early.delete(id)
     this.#checkLimits()
     const steps = this.#openSteps()
+    this.#noteTouched(deed, steps)
+    if (['set', 'switch-on', 'switch-off'].includes(deed.action) && deed.property !== 'running')
+      // What some step asks for, such as a finished setting that is put back, needs no words.
+      this.#moved = this.#steps.some((one) => this.#checks!.matches(one, deed) && this.#checks!.passes(one))
+        ? undefined
+        : this.#checks!.material(deed.target)
     for (const id of [deed.to, deed.target, from]) {
       const target = id === undefined ? undefined : this.#checks!.material(id)
       if (!target || !steps.some((step) => isSetting(step) && step.target === target)) continue
@@ -837,6 +997,23 @@ export class ProcedureSession {
   }
 
   #complete(step: Step, byLearner = true) {
+    // The next step with the same control asks for another value, and nobody has worked on that yet. The same is so
+    // for a setting that only moved along, such as the column of a house that was put on a map.
+    const own = `${step.target} ${isSetting(step) && 'property' in step.check ? step.check.property : ''}`
+    const moved = new Set(this.#worked.get(step.id)).add(own)
+    for (const one of this.#steps)
+      if (
+        one === step ||
+        isSame(one, step) ||
+        [...(this.#worked.get(one.id) ?? [])].every((id) => moved.has(id))
+      )
+        for (const ids of [this.#worked, this.#touched, this.#touchedLast]) ids.delete(one.id)
+    this.#moved = undefined
+    // What was changed last has its answer now.
+    if (isSetting(step)) {
+      this.#touchedLast.clear()
+      this.#touched.clear()
+    }
     this.#tick()
     this.#done.add(step.id)
     if (step.action === 'set') this.#world?.markRight(step.target)

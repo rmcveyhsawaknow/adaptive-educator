@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "living-things-check",
-  "minutes": 9,
+  "minutes": 12,
   "title": "Show what you know about living things",
-  "summary": "Seven questions, and one of them is with a plant.",
+  "summary": "Eleven questions, and one of them is with a plant.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -105,6 +105,68 @@
       ],
       "explanation": "A goat is an animal, so it must eat. A bush makes its own food.",
       "difficulty": -3.8
+    },
+    {
+      "id": "b-shade-plant",
+      "type": "choice",
+      "skills": ["science.life.needs"],
+      "prompt": "You bring a small plant to a room with no window. You water it well. After some weeks it is pale and weak. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It had no light."
+        },
+        {
+          "id": "b",
+          "text": "It had no lunch.",
+          "feedback": "Does a plant eat?"
+        },
+        {
+          "id": "c",
+          "text": "It had no water.",
+          "feedback": "You watered it well."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is not in this room?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A plant needs light, water and air. In this room there was no light.",
+      "difficulty": -3.8
+    },
+    {
+      "id": "b-people-boat",
+      "type": "choice",
+      "skills": ["science.life.needs"],
+      "prompt": "Three people go on a long trip in a small boat. What must they have to live?",
+      "options": [
+        {
+          "id": "a",
+          "text": "light, so that they can make food",
+          "feedback": "People can not make food with light."
+        },
+        {
+          "id": "b",
+          "text": "a radio and a ball",
+          "feedback": "They can live without these."
+        },
+        {
+          "id": "c",
+          "text": "food and water"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do you need each day?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "People need food, water and air. There is air all around the boat.",
+      "difficulty": -4.3
     },
     {
       "id": "a-plant-task",
@@ -264,6 +326,72 @@
         }
       ],
       "explanation": "They are the same kind as their parent. But they are not exactly the same.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "b-find-parent",
+      "type": "choice",
+      "skills": ["science.life.parents-offspring"],
+      "prompt": "Look at the small plant A. Which big plant is of the same kind?",
+      "image": {
+        "src": "media/b-plants.svg",
+        "alt": "Three big plants. 1 has leaves with sharp points. 2 has long, thin leaves. 3 has round leaves. Below is a small plant, A. Its leaves have sharp points."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "number 1"
+        },
+        {
+          "id": "b",
+          "text": "number 2",
+          "feedback": "Look at the points on A. Does 2 have them?"
+        },
+        {
+          "id": "c",
+          "text": "number 3",
+          "feedback": "Look at the points on A. Does 3 have them?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Look at the shape of the leaves.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A has leaves with sharp points. Plant 1 has them, too.",
+      "difficulty": -3.1
+    },
+    {
+      "id": "b-how-know-foal",
+      "type": "choice",
+      "skills": ["science.life.parents-offspring"],
+      "prompt": "“This young one belongs to the zebra, not to the cow.” Which one shows best how you know?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is smaller than the zebra.",
+          "feedback": "It is smaller than the cow, too."
+        },
+        {
+          "id": "b",
+          "text": "It has stripes like the zebra."
+        },
+        {
+          "id": "c",
+          "text": "It stands next to a tree.",
+          "feedback": "That does not tell what kind it is."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do the two have that the cow does not have?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The stripes are a part that you can see on both.",
       "difficulty": -2.6
     }
   ]

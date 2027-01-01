@@ -1,0 +1,447 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "credit-check",
+  "minutes": 25,
+  "title": "Show what you know: the price of credit",
+  "summary": "Fourteen questions about loans, cards, pledges and fast money.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "t-cost",
+      "type": "numeric",
+      "skills": ["social-studies.economics.credit-offers"],
+      "prompt": "A loan of \\$2,000 is paid back in 24 payments of \\$95. How many dollars does it cost?",
+      "answer": 280,
+      "mistakes": [
+        {
+          "answer": 2280,
+          "feedback": "This is all that is paid back."
+        },
+        {
+          "answer": 95,
+          "feedback": "This is one payment."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Multiply, and then take away the loan.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "24 × 95 = 2,280, and 2,280 − 2,000 = 280.",
+      "difficulty": 1.2,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-1000",
+      "type": "choice",
+      "skills": ["social-studies.economics.credit-offers"],
+      "prompt": "You need \\$1,000 for a year. Which offer is the cheapest? (The numbers are made up.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "a loan with 12 payments of \\$86 and a \\$75 fee on the first day",
+          "feedback": "1,032 + 75 − 1,000 = \\$107."
+        },
+        {
+          "id": "b",
+          "text": "a card with 24% a year, paid off in 12 months for \\$1,135 in all",
+          "feedback": "That costs \\$135."
+        },
+        {
+          "id": "c",
+          "text": "a credit union loan with 12 payments of \\$90 and no fee"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Work out what each one costs above the \\$1,000.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "12 × 90 = 1,080, so it costs \\$80. The others cost \\$107 and \\$135.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "t-apr",
+      "type": "choice",
+      "skills": ["social-studies.economics.credit-offers"],
+      "prompt": "A lender advertises “Only 6% interest!” In small letters it says “set-up fee \\$150”. What should you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Trust the 6%, because it is printed large.",
+          "feedback": "The fee is a part of the price."
+        },
+        {
+          "id": "b",
+          "text": "Ask how long the lender has been in business.",
+          "feedback": "This does not tell you the price."
+        },
+        {
+          "id": "c",
+          "text": "Look for the APR, and compare it with others."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which number includes the fee?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The APR counts the fee as well, so it can be far above 6%.",
+      "difficulty": 1.7,
+      "sources": ["apr"]
+    },
+    {
+      "id": "t-average",
+      "type": "numeric",
+      "skills": ["social-studies.economics.credit-offers"],
+      "prompt": "A balance is \\$800 for 15 days and \\$200 for 15 days. The card uses the average daily balance and charges 2% a month. How many dollars of interest is that?",
+      "answer": 10,
+      "mistakes": [
+        {
+          "answer": 16,
+          "feedback": "This counts from \\$800 for the whole month."
+        },
+        {
+          "answer": 4,
+          "feedback": "This counts from \\$200 for the whole month."
+        },
+        {
+          "answer": 500,
+          "feedback": "Now take 2% of it."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Both balances last equally long.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The average is 500, and 2% of 500 is 10.",
+      "difficulty": 2.2,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-grace",
+      "type": "choice",
+      "skills": ["social-studies.economics.credit-offers"],
+      "prompt": "Two friends each buy a \\$200 jacket by card. Both cards have a grace period. Who pays no interest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ben, who pays \\$190 by the due date",
+          "feedback": "\\$10 are left, so the free time does not hold."
+        },
+        {
+          "id": "b",
+          "text": "Ada, who pays \\$200 by the due date"
+        },
+        {
+          "id": "c",
+          "text": "Cem, who pays \\$200 two weeks after the due date",
+          "feedback": "The free time is over by then."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who has nothing left to pay in time?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The grace period saves the interest only when the whole balance is paid in time.",
+      "difficulty": 1.2,
+      "sources": ["grace"]
+    },
+    {
+      "id": "t-method",
+      "type": "choice",
+      "skills": ["social-studies.economics.credit-offers"],
+      "prompt": "Card X counts from the balance at the *start* of the month. Card Y counts from the average daily balance. The rate is the same. Who gains with card Y?",
+      "options": [
+        {
+          "id": "a",
+          "text": "someone who pays a large part early in the month"
+        },
+        {
+          "id": "b",
+          "text": "someone who pays nothing at all in the whole month",
+          "feedback": "Then both balances are the same."
+        },
+        {
+          "id": "c",
+          "text": "someone who pays only on the last day",
+          "feedback": "Then the average is almost the balance at the start."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What makes the average smaller than the start?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An early payment lowers the balance for many days, so the average falls.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "t-secured",
+      "type": "match",
+      "skills": ["social-studies.economics.credit-offers"],
+      "prompt": "What happens when the payments stop? Match each debt with the result.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "car loan",
+          "right": "the car is taken and sold"
+        },
+        {
+          "id": "b",
+          "left": "mortgage",
+          "right": "the home can be lost"
+        },
+        {
+          "id": "c",
+          "left": "credit card",
+          "right": "fees grow, and a collector or a court may follow"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which debts have a thing behind them?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A car and a home are collateral. A card has none, so the lender has to collect the money in other ways.",
+      "difficulty": 1.7,
+      "sources": ["repo", "foreclose", "garnish"]
+    },
+    {
+      "id": "t-why-rate",
+      "type": "choice",
+      "skills": ["social-studies.economics.credit-offers"],
+      "prompt": "Why does a loan with a car as collateral usually have a lower rate than a loan without any?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because cars never lose value.",
+          "feedback": "They do lose value."
+        },
+        {
+          "id": "b",
+          "text": "Because the lender would lose less."
+        },
+        {
+          "id": "c",
+          "text": "Because the borrower earns more.",
+          "feedback": "Collateral does not change the income."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Think of the loss when somebody stops paying.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Less risk for the lender means a lower price for the borrower.",
+      "difficulty": 1.7,
+      "sources": ["basics"]
+    },
+    {
+      "id": "t-payday",
+      "type": "numeric",
+      "skills": ["social-studies.economics.credit-offers"],
+      "prompt": "Leo renews a \\$200 payday loan for a fee of \\$29 every two weeks. He does this for 12 weeks. How many dollars in fees does he pay?",
+      "answer": 174,
+      "mistakes": [
+        {
+          "answer": 348,
+          "feedback": "He pays every *two* weeks."
+        },
+        {
+          "answer": 29,
+          "feedback": "This is one fee."
+        },
+        {
+          "answer": 374,
+          "feedback": "Count the fees only."
+        }
+      ],
+      "hints": [
+        {
+          "text": "How many two-week periods are there?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "12 weeks hold 6 periods, and 6 × 29 = 174. He still owes the \\$200.",
+      "difficulty": 1.7,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-alt",
+      "type": "choice",
+      "skills": ["social-studies.economics.credit-offers"],
+      "prompt": "Which is a *good* reason that people use a check-cashing shop, even though a bank account would cost them less?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The shop pays them interest on the money.",
+          "feedback": "It takes a part of the check."
+        },
+        {
+          "id": "b",
+          "text": "The shop builds their credit record.",
+          "feedback": "Cashing a check is not reported as credit."
+        },
+        {
+          "id": "c",
+          "text": "It is open late, and it is fast."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the shop offer that a bank may not?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Speed and hours are the benefit. The fee on every check is the cost. Both belong in the comparison.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "t-alt-which",
+      "type": "choice",
+      "skills": ["social-studies.economics.credit-offers"],
+      "prompt": "Which list names only *alternative* financial services?",
+      "options": [
+        {
+          "id": "a",
+          "text": "bank loan, credit union card, savings account",
+          "feedback": "These come from banks and credit unions."
+        },
+        {
+          "id": "b",
+          "text": "payday loan, pawnshop, rent-to-own"
+        },
+        {
+          "id": "c",
+          "text": "car loan from a bank, payday loan, mortgage",
+          "feedback": "Only one of the three is."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which ones do not come from a bank or a credit union?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "These businesses offer quick money outside of banks, and they cost more.",
+      "difficulty": 1.2,
+      "sources": ["payday", "basics"]
+    },
+    {
+      "id": "t-loop",
+      "type": "choice",
+      "skills": ["social-studies.economics.credit-offers"],
+      "prompt": "Why do many people who take one payday loan soon take another one?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The second loan is cheaper than the first.",
+          "feedback": "The fee is the same again."
+        },
+        {
+          "id": "b",
+          "text": "All of it is due at once, and leaves a hole."
+        },
+        {
+          "id": "c",
+          "text": "The law makes them borrow at least twice.",
+          "feedback": "No law does."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What has to be paid on payday, and what is left then?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Somebody who had no \\$300 two weeks ago seldom has \\$342 now. So a new loan pays the old one, and the fees go on.",
+      "difficulty": 2.2,
+      "sources": ["payday"]
+    },
+    {
+      "id": "t-repo-rest",
+      "type": "numeric",
+      "skills": ["social-studies.economics.credit-offers"],
+      "prompt": "Eva owes \\$7,400 on her car and stops paying. The lender sells it for \\$5,900. Taking and selling it cost \\$350. How many dollars does she still owe?",
+      "answer": 1850,
+      "mistakes": [
+        {
+          "answer": 1500,
+          "feedback": "The costs are added, too."
+        },
+        {
+          "answer": 1150,
+          "feedback": "The costs are added to the debt, and not taken off."
+        }
+      ],
+      "hints": [
+        {
+          "text": "The sale pays a part. The costs come on top.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "7,400 − 5,900 = 1,500, and 1,500 + 350 = 1,850.",
+      "difficulty": 2.2,
+      "unit": "dollars",
+      "sources": ["shortfall"]
+    },
+    {
+      "id": "t-repo-right",
+      "type": "multi",
+      "skills": ["social-studies.economics.credit-offers"],
+      "prompt": "A lender wants to take back a car. What is true in most US states? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "It may take the car without going to court first."
+        },
+        {
+          "id": "b",
+          "text": "It may break a door to reach the car.",
+          "feedback": "That breaks the peace."
+        },
+        {
+          "id": "c",
+          "text": "It has to tell the owner before it sells the car."
+        },
+        {
+          "id": "d",
+          "text": "The owner has no more rights after a missed payment.",
+          "feedback": "The owner can still pay the debt and get the car back before the sale."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "What may each side do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The lender has a right to the car, but not to use force. The owner has a right to know, and to pay and get the car back.",
+      "difficulty": 1.7,
+      "sources": ["repo", "before-sale", "redeem"]
+    }
+  ]
+}

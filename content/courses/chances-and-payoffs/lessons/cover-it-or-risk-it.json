@@ -1,0 +1,282 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "cover-it-or-risk-it",
+  "title": "Cover it or risk it?",
+  "summary": "Compare two plans by their expected cost, and see what the expected cost leaves out.",
+  "skills": ["math.data.expected-value"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-payoff",
+        "type": "numeric",
+        "skills": ["math.data.expected-value"],
+        "prompt": "A game pays 6 dollars with the chance 0.5, and otherwise nothing. It costs 5 dollars. How many dollars is the expected payoff, with the price taken off?",
+        "answer": -2,
+        "mistakes": [
+          {
+            "answer": 3,
+            "feedback": "That is the mean prize. Take off the price."
+          },
+          {
+            "answer": 1,
+            "feedback": "That is what you have when you win."
+          }
+        ],
+        "hints": [
+          {
+            "text": "6 × 0.5 − 5",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3 − 5 = −2.",
+        "difficulty": 1.85
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two offers on the table",
+      "body": "Somebody needs insurance for a car. Plan A costs 900 dollars a year, and plan B 1,100. Plan B is clearly more expensive. Or is it? In plan A you pay more yourself when something happens."
+    },
+    {
+      "id": "words",
+      "type": "text",
+      "title": "Two words",
+      "body": "The **premium** is what you pay each year, also when nothing happens. The **deductible** is the part of a damage that you pay yourself before the insurance pays the rest. With a deductible of 1,000 dollars, you pay a damage of 600 dollars alone. Of a damage of 5,000 dollars, you pay 1,000.",
+      "sources": ["wex-deductible"]
+    },
+    {
+      "id": "two-plans",
+      "type": "example",
+      "title": "Compare the expected costs",
+      "problem": "A year without an accident has the chance 0.85. A small damage of 600 dollars has the chance 0.10, and a large one of 5,000 dollars 0.05. Plan A: premium 900, deductible 1,000. Plan B: premium 1,100, deductible 250. (All numbers are made up.)",
+      "work": [
+        "Plan A, what you pay for damage: 0 in 85% of the years, 600 in 10%, 1,000 in 5%. Expected: 60 + 50 = 110. With the premium: 1,010.",
+        "Plan B: 0, 250 and 250. Expected: 25 + 12.50 = 37.50. With the premium: 1,137.50.",
+        "Plan A costs 127.50 dollars less in an average year.",
+        "But look at the worst year. Plan A: 900 + 1,000 = 1,900. Plan B: 1,100 + 250 = 1,350."
+      ],
+      "answer": "Plan A is cheaper in the long run. Plan B protects better in a bad year.",
+      "sources": ["mit-ev"]
+    },
+    {
+      "id": "not-all",
+      "type": "text",
+      "title": "What the mean leaves out",
+      "body": "With **no** insurance, the expected damage is 60 + 250 = 310 dollars a year, far less than any premium. An insurance company has to pay its people, too, so on average you pay more than you get back.\n\nWhy do people buy it anyway? Because a mean helps only those who can wait for many years. One damage of 5,000 dollars can cost somebody the car, and with it the job. So: cover what would ruin you, and carry yourself what you can pay."
+    },
+    {
+      "id": "try-bike",
+      "type": "check",
+      "title": "Which plan for a bike?",
+      "item": {
+        "id": "bike-plan",
+        "type": "numeric",
+        "skills": ["math.data.expected-value"],
+        "prompt": "A bike is stolen with the chance 0.2 in a year. Plan X costs 40 dollars a year, and you pay the first 100 dollars of the loss yourself. How many dollars is the expected cost of plan X for a year, all together?",
+        "answer": 60,
+        "mistakes": [
+          {
+            "answer": 140,
+            "feedback": "That is the cost in a year with a theft. It happens in one year of five."
+          },
+          {
+            "answer": 20,
+            "feedback": "That is without the premium."
+          },
+          {
+            "answer": 80,
+            "feedback": "The 100 dollars are paid only with the chance 0.2."
+          }
+        ],
+        "hints": [
+          {
+            "text": "The premium is certain. The 100 dollars have the chance 0.2.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "40 + 0.2 × 100 = 60.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "bike-easy",
+          "type": "numeric",
+          "skills": ["math.data.expected-value"],
+          "prompt": "A phone breaks with the chance 0.1 in a year, and a repair costs 200 dollars. How many dollars do you expect to pay for repairs in a year?",
+          "answer": 20,
+          "mistakes": [
+            {
+              "answer": 200,
+              "feedback": "That is a year in which it breaks."
+            },
+            {
+              "answer": 180,
+              "feedback": "You subtracted. Multiply by the chance."
+            }
+          ],
+          "hints": [
+            {
+              "text": "200 × 0.1",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "200 × 0.1 = 20.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "bike-hard",
+          "type": "numeric",
+          "skills": ["math.data.expected-value"],
+          "prompt": "Plan X: premium 40, and you pay 100 yourself after a theft. Plan Y: premium 70, and you pay nothing. At which chance of a theft do both cost the same? Type a decimal.",
+          "answer": 0.3,
+          "mistakes": [
+            {
+              "answer": 0.7,
+              "feedback": "You divided by the premium. The plans differ by 30 in the premium, and by 100 after a theft."
+            },
+            {
+              "answer": 0.2,
+              "feedback": "Then X costs 60, and Y costs 70."
+            }
+          ],
+          "hints": [
+            {
+              "text": "40 + 100p = 70",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "100p = 30, so p = 0.3.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "try-compare",
+      "type": "check",
+      "title": "Now compare",
+      "item": {
+        "id": "compare-plans",
+        "type": "choice",
+        "skills": ["math.data.expected-value"],
+        "prompt": "The bike costs 500 dollars, and the chance of a theft is 0.2. Plan X costs 60 dollars on average, all together. Plan Y costs 70 dollars, and then you pay nothing. What is true?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Y is cheapest on average, as you pay nothing after a theft.",
+            "feedback": "You pay 70 each year. That is more than 60."
+          },
+          {
+            "id": "b",
+            "text": "It is cheapest on average to buy neither, as then you save both premiums.",
+            "feedback": "0.2 × 500 = 100 dollars of loss on average."
+          },
+          {
+            "id": "c",
+            "text": "X is cheapest on average, and it costs the most to buy neither."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "With neither plan: 0.2 × 500.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "On average, X costs 60, Y costs 70, and buying neither costs 100.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-frost",
+      "type": "check",
+      "title": "Cover the plants?",
+      "item": {
+        "id": "frost",
+        "type": "choice",
+        "skills": ["math.data.expected-value"],
+        "prompt": "A grower can cover the plants tonight for 200 dollars. The chance of frost is 0.3. Frost destroys plants worth 900 dollars when they are not covered. What costs less on average?",
+        "options": [
+          {
+            "id": "a",
+            "text": "leaving them open, as frost is not likely",
+            "feedback": "Not likely, but expensive: what is 0.3 × 900?"
+          },
+          {
+            "id": "b",
+            "text": "covering them, for 200 instead of 270"
+          },
+          {
+            "id": "c",
+            "text": "it makes no difference, as nobody knows the weather",
+            "feedback": "You know the chance, and this is enough to compare."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is the expected loss without a cover?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.3 × 900 = 270. The cover costs 200. On nights like this, covering saves 70 dollars on average.",
+        "difficulty": 2.35
+      }
+    },
+    {
+      "id": "try-reason",
+      "type": "check",
+      "title": "More than the mean",
+      "item": {
+        "id": "worst-case",
+        "type": "choice",
+        "skills": ["math.data.expected-value"],
+        "prompt": "A family has 800 dollars saved. Plan A costs 30 dollars less on average, but in a bad year they would have to pay 2,000 dollars at once. With plan B, it is 400 dollars. What speaks for plan B?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It has the lower expected cost.",
+            "feedback": "Plan A has the lower expected cost."
+          },
+          {
+            "id": "b",
+            "text": "They could pay 400 dollars in a bad year, but not 2,000."
+          },
+          {
+            "id": "c",
+            "text": "Bad years do not come when you are insured.",
+            "feedback": "The chance of a damage is the same with both."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What can they pay from their 800 dollars?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The mean speaks for A. But a family lives through one year after the other, and 2,000 dollars at once are more than they have.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A city has 3,000 bikes of its own, and a theft of one costs 500 dollars. The chance is 0.2.\n\nShould the city insure the bikes as a single rider might do?",
+      "work": ["What does the city pay in an average year? And in a bad one?"],
+      "answer": "Hardly. The city expects about 600 thefts each year, and with so many bikes the number hardly changes. For the city, the mean is nearly what really happens. So it can put the money aside itself, and it saves what the insurance company would keep."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Is that fair?”. Chance can also make a decision for you."
+    }
+  ]
+}

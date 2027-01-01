@@ -1,0 +1,152 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "model-a-storm",
+  "minutes": 9,
+  "title": "A model of a storm",
+  "summary": "Build a model with arrows that shows how the four parts of the Earth act on each other.",
+  "skills": ["science.earth.four-spheres"],
+  "difficulty": 0.1,
+  "guidance": ["guided", "hinted", "independent"],
+  "goal": "A storm comes to an island. Build a model of it. On the table lie four parts of the Earth: the air, the water, the living things and the land. Each card holds an arrow. The arrow starts at the part that **acts** and ends at the part that **is changed**.\n\nOn four cards the arrow goes the right way, one for each part of the Earth. Put these four cards on the part where their arrow **starts**. On the three other cards the arrow goes the wrong way. Leave those three on the table.",
+  "materials": [
+    {
+      "id": "air",
+      "name": "Air",
+      "equipment": "scene-rain-cloud",
+      "only": true
+    },
+    {
+      "id": "water-part",
+      "name": "Water",
+      "equipment": "land-lake",
+      "only": true
+    },
+    {
+      "id": "life",
+      "name": "Living things",
+      "equipment": "scene-otter",
+      "only": true
+    },
+    {
+      "id": "land",
+      "name": "Land",
+      "equipment": "land-desert",
+      "only": true
+    },
+    {
+      "id": "air-water",
+      "name": "Air → water: the strong wind makes high waves",
+      "equipment": "card"
+    },
+    {
+      "id": "water-land",
+      "name": "Water → land: the waves wash sand off the beach",
+      "equipment": "card"
+    },
+    {
+      "id": "life-land",
+      "name": "Living things → land: roots hold the soil on the hill",
+      "equipment": "card"
+    },
+    {
+      "id": "land-air",
+      "name": "Land → air: the mountain pushes the damp wind up",
+      "equipment": "card"
+    },
+    {
+      "id": "water-air",
+      "name": "Water → air: the strong wind makes high waves",
+      "equipment": "card"
+    },
+    {
+      "id": "land-water",
+      "name": "Land → water: the waves wash sand off the beach",
+      "equipment": "card"
+    },
+    {
+      "id": "land-life",
+      "name": "Land → living things: roots hold the soil on the hill",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "model-stage",
+      "title": "Build the model",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-wind",
+          "instruction": "The wind makes high waves. Which card has the right arrow? Put it on the part where the arrow starts.",
+          "action": "place",
+          "target": "air-water",
+          "to": "air",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Read the sentence on your card. Who acts in it? The card goes on that part, and its arrow has to start there, too. If the arrow starts somewhere else, leave the card out.",
+          "find": true,
+          "stays": true
+        },
+        {
+          "id": "put-waves",
+          "instruction": "The waves wash sand off the beach. Put the right card on the part where the arrow starts.",
+          "action": "place",
+          "target": "water-land",
+          "to": "water-part",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Read the sentence on your card. Who acts in it? The card goes on that part, and its arrow has to start there, too. If the arrow starts somewhere else, leave the card out.",
+          "find": true,
+          "stays": true
+        },
+        {
+          "id": "put-roots",
+          "instruction": "Roots hold the soil on the hill. Put the right card on the part where the arrow starts.",
+          "action": "place",
+          "target": "life-land",
+          "to": "life",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Read the sentence on your card. Who acts in it? The card goes on that part, and its arrow has to start there, too. If the arrow starts somewhere else, leave the card out.",
+          "find": true,
+          "stays": true
+        },
+        {
+          "id": "put-mountain",
+          "instruction": "The mountain pushes the damp wind up. Put the right card on the part where the arrow starts.",
+          "action": "place",
+          "target": "land-air",
+          "to": "land",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Read the sentence on your card. Who acts in it? The card goes on that part, and its arrow has to start there, too. If the arrow starts somewhere else, leave the card out.",
+          "find": true,
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 9,
+    "passScore": 0.7
+  }
+}

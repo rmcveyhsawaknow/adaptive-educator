@@ -5,7 +5,7 @@
   "summary": "See what people and companies do when interest rates rise or fall.",
   "skills": ["social-studies.economics.borrowing", "social-studies.economics.supply-demand"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 15,
   "steps": [
     {
       "id": "recall",
@@ -55,8 +55,44 @@
       "id": "market",
       "type": "text",
       "title": "A market for loans",
-      "body": "You know this pattern. The *interest rate* is the price of borrowed money. People who borrow are the demand, and people who save are the supply. At a higher rate, people want to borrow less and save more. That is one more market with two lines.",
+      "body": "You know this pattern. The *interest rate* is the price of borrowed money. People who borrow are the demand, and people who save are the supply. At a higher rate, people want to borrow less and save more. That is one more market with two lines.\n\nThe lines move here, too. When more people *save*, banks have more to lend: the rate falls, and more loans are made. When more people want to *borrow*, the rate rises, and more loans are made, too. When people save *less*, the rate rises, and fewer loans are made.",
       "sources": ["fed-loans"]
+    },
+    {
+      "id": "try-savers",
+      "type": "check",
+      "title": "Move a line",
+      "item": {
+        "id": "savers-borrowers",
+        "type": "match",
+        "skills": ["social-studies.economics.supply-demand"],
+        "prompt": "What happens in the market for loans? In each case, nothing else changes.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Many families begin to save more.",
+            "right": "a lower rate, and more loans"
+          },
+          {
+            "id": "p2",
+            "left": "Many companies want to build and borrow.",
+            "right": "a higher rate, and more loans"
+          },
+          {
+            "id": "p3",
+            "left": "Many families take money out of their savings.",
+            "right": "a higher rate, and fewer loans"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is there more money to lend, or less? Or do more people want it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "More saving means more supply: the rate falls. More borrowing means more demand: the rate rises. Less saving means less supply: the rate rises, and fewer loans are made.",
+        "difficulty": 1.2
+      }
     },
     {
       "id": "fed",
@@ -81,6 +117,42 @@
         "9,000 is more than 7,200."
       ],
       "answer": "Yes. She saves 1,800 shillings more than the interest costs. At 18%, the interest would be 10,800, and it would not be worth it. (The numbers are made up.)"
+    },
+    {
+      "id": "try-invest",
+      "type": "check",
+      "title": "Does it still pay?",
+      "item": {
+        "id": "bike-machine",
+        "type": "choice",
+        "skills": ["social-studies.economics.borrowing"],
+        "prompt": "(Made up.) A bike shop can buy a machine for \\$20,000. It would bring in \\$1,400 a year. In spring, a loan costs 5% a year. In fall, it costs 9%. What makes sense?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Borrow in spring. In fall, wait."
+          },
+          {
+            "id": "b",
+            "text": "Borrow at any time. \\$1,400 is a lot of money.",
+            "feedback": "Work out the interest for one year at 9%."
+          },
+          {
+            "id": "c",
+            "text": "Wait at both times. A loan always costs more than it brings.",
+            "feedback": "Work out the interest for one year at 5%."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What is 5% of 20,000? What is 9% of 20,000?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "At 5%, the interest is \\$1,000 a year, which is less than \\$1,400. At 9%, it is \\$1,800, and that is more. So the higher rate stops the plan.",
+        "difficulty": 1.2
+      }
     },
     {
       "id": "try-who",

@@ -5,7 +5,7 @@
   "summary": "Write your opinion, and give reasons.",
   "skills": ["ela.writing.opinion"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 14,
   "steps": [
     {
       "id": "recall",
@@ -70,6 +70,12 @@
       "type": "text",
       "title": "Join and close",
       "body": "Join an opinion to its reasons with words such as *because, since, therefore* and *for example*. At the end, say your opinion once more, in new words."
+    },
+    {
+      "id": "parts",
+      "type": "text",
+      "title": "In what order?",
+      "body": "1. **Start:** say what it is about, and what you think.\n\n2. **Reasons:** give one after the other. *One reason is… Another reason is…*\n\n3. **Close:** say it again in new words, or say what should be done."
     },
     {
       "id": "worked",
@@ -192,6 +198,110 @@
           "difficulty": -0.8
         }
       ]
+    },
+    {
+      "id": "try-tell-apart",
+      "type": "check",
+      "title": "Fact or opinion?",
+      "item": {
+        "id": "fact-opinion-pool",
+        "type": "match",
+        "skills": ["ela.writing.opinion"],
+        "prompt": "Fact or opinion?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "The pool is 25 yards long.",
+            "right": "a fact: you can measure it"
+          },
+          {
+            "id": "b",
+            "left": "The pool is the best place in town.",
+            "right": "an opinion: others may not think so"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which one could you check?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You can measure a pool. But which place is best? People do not agree on that.",
+        "difficulty": -1.4
+      }
+    },
+    {
+      "id": "try-parts",
+      "type": "check",
+      "title": "Put it in order",
+      "item": {
+        "id": "opinion-order",
+        "type": "order",
+        "skills": ["ela.writing.opinion"],
+        "prompt": "Build a short opinion text. Put it in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Our class should go on a trip to the farm."
+          },
+          {
+            "id": "b",
+            "text": "One reason is that we grow beans and have many questions about them."
+          },
+          {
+            "id": "c",
+            "text": "Another reason is that the farm is near, so we need no bus."
+          },
+          {
+            "id": "d",
+            "text": "For these reasons, I hope that we will go there in May."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which sentence says what the writer wants?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First the opinion, then “one reason,” then “another reason,” then the close.",
+        "difficulty": -1.2
+      }
+    },
+    {
+      "id": "try-join",
+      "type": "check",
+      "title": "Join opinion and reason",
+      "item": {
+        "id": "join-opinion",
+        "type": "choice",
+        "skills": ["ela.writing.opinion"],
+        "prompt": "“I think we should sing each morning, ___ it wakes us up.” Which word joins the opinion to its **reason**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "but",
+            "feedback": "“But” shows that something is different."
+          },
+          {
+            "id": "b",
+            "text": "because"
+          },
+          {
+            "id": "c",
+            "text": "or",
+            "feedback": "“Or” gives a choice."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does “it wakes us up” tell you?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“It wakes us up” tells why. So “because” fits.",
+        "difficulty": -1.2
+      }
     },
     {
       "id": "write",

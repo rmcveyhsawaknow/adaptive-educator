@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "trade-check",
-  "minutes": 21,
+  "minutes": 29,
   "title": "Show what you can do",
-  "summary": "Nineteen questions about choices, money, trade, taxes and interest.",
+  "summary": "Twenty-six questions about choices, money, trade, taxes, interest, profit and savings.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -44,6 +44,12 @@
       "title": "Interest",
       "domains": ["social-studies.economics.interest"],
       "floor": 0.25
+    },
+    {
+      "id": "money-plan",
+      "title": "Plan your money",
+      "domains": ["social-studies.economics.money-plan"],
+      "floor": 0.12
     }
   ],
   "items": [
@@ -548,6 +554,36 @@
       "difficulty": 0
     },
     {
+      "id": "check-kinds-taxes",
+      "type": "match",
+      "skills": ["social-studies.economics.public-services"],
+      "prompt": "A town and a state get money in these ways. Match each one with its name.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "A shop adds 6 cents to each dollar of the price of a lamp.",
+          "right": "sales tax"
+        },
+        {
+          "id": "b",
+          "left": "A driver pays 2 dollars to cross a bridge.",
+          "right": "fee"
+        },
+        {
+          "id": "c",
+          "left": "A farmer pays each year for the land that he owns.",
+          "right": "property tax"
+        },
+        {
+          "id": "d",
+          "left": "A teacher gives the government a part of each paycheck.",
+          "right": "income tax"
+        }
+      ],
+      "explanation": "Price of a lamp: sales tax. One crossing: fee. Land that somebody owns: property tax. A part of the paycheck: income tax.",
+      "difficulty": 0.1
+    },
+    {
       "id": "check-rate",
       "type": "choice",
       "skills": ["social-studies.economics.interest"],
@@ -633,6 +669,190 @@
       ],
       "explanation": "When you save, the bank pays you. Bank B adds \\$3, and Bank A adds only \\$1.",
       "difficulty": 0.5
+    },
+    {
+      "id": "check-fixed",
+      "type": "choice",
+      "skills": ["social-studies.economics.money-plan"],
+      "prompt": "A baker pays for flour, sugar, boxes and the rent of the shop. Which one is a **fixed** expense?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the flour",
+          "feedback": "More bread needs more flour. So this one changes."
+        },
+        {
+          "id": "b",
+          "text": "the rent of the shop"
+        },
+        {
+          "id": "c",
+          "text": "the boxes",
+          "feedback": "More cakes need more boxes. So this one changes."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one costs the same in a week with few customers?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The rent is the same each month. Flour, sugar and boxes change with how much the baker makes.",
+      "difficulty": -0.9
+    },
+    {
+      "id": "check-variable",
+      "type": "choice",
+      "skills": ["social-studies.economics.money-plan"],
+      "prompt": "Which one is a **variable** expense of a family?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the rent of \\$900 each month",
+          "feedback": "It is the same each month. So it is fixed."
+        },
+        {
+          "id": "b",
+          "text": "a bus pass for \\$30 each month",
+          "feedback": "It is the same each month. So it is fixed."
+        },
+        {
+          "id": "c",
+          "text": "the food that they buy"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one changes from month to month?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "How much a family pays for food changes. The rent and the pass stay the same.",
+      "difficulty": -0.7
+    },
+    {
+      "id": "check-profit",
+      "type": "numeric",
+      "skills": ["social-studies.economics.money-plan"],
+      "prompt": "Zoe washes 15 cars for \\$8 each. Soap and sponges cost her \\$22, and she pays \\$10 for a sign. How many dollars of profit does she make?",
+      "answer": 88,
+      "hints": [
+        {
+          "text": "Find the income first. Then add up the expenses.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The income is 15 × 8 = 120. The expenses are 22 + 10 = 32. 120 − 32 = 88.",
+      "difficulty": 0.2,
+      "mistakes": [
+        {
+          "answer": 120,
+          "feedback": "That is the income. Take the expenses away."
+        },
+        {
+          "answer": 98,
+          "feedback": "You took away the soap and the sponges. What about the sign?"
+        },
+        {
+          "answer": 152,
+          "feedback": "You added the expenses. They go out."
+        }
+      ]
+    },
+    {
+      "id": "check-allowance",
+      "type": "choice",
+      "skills": ["social-studies.economics.money-plan"],
+      "prompt": "Finn gets \\$15 a week. He wants to buy a ball soon, save for college, and give to a food bank. Which plan fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\\$5 to spend, \\$4 for the ball, \\$4 for college, \\$2 to share"
+        },
+        {
+          "id": "b",
+          "text": "\\$9 to spend, \\$6 for the ball, \\$5 for college, \\$2 to share",
+          "feedback": "That is \\$22 in all. Finn gets only \\$15."
+        },
+        {
+          "id": "c",
+          "text": "\\$8 to spend, \\$7 for the ball",
+          "feedback": "The parts make \\$15, but there is nothing for college or for the food bank."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Do the parts make \\$15? Is every wish in the plan?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5 + 4 + 4 + 2 = 15, and each of Finn’s wishes has a part.",
+      "difficulty": -0.3
+    },
+    {
+      "id": "check-ways",
+      "type": "choice",
+      "skills": ["social-studies.economics.money-plan"],
+      "prompt": "Grandma puts \\$200 into a CD for two years. What is good about it, and what is not?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She can take it out at any time, but it earns nothing.",
+          "feedback": "That is a jar at home."
+        },
+        {
+          "id": "b",
+          "text": "It earns interest, but she has to leave it there for two years."
+        },
+        {
+          "id": "c",
+          "text": "It earns interest, and she can take it out for free tomorrow.",
+          "feedback": "If you take money out of a CD early, you usually pay a fee."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do you promise the bank with a CD?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With a CD, you promise to leave the money for a set time. For that, the bank pays interest.",
+      "difficulty": 0.1
+    },
+    {
+      "id": "check-bank",
+      "type": "choice",
+      "skills": ["social-studies.economics.money-plan"],
+      "prompt": "Lia saves \\$100 in a bank. Mr. Cruz borrows \\$100 from the same bank. What does the bank do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It keeps Lia’s money in a box with her name.",
+          "feedback": "A bank lends a part of the money that people save."
+        },
+        {
+          "id": "b",
+          "text": "It gives Mr. Cruz the money for free.",
+          "feedback": "A loan has to be paid back, with interest."
+        },
+        {
+          "id": "c",
+          "text": "It keeps savings safe, and it lends money."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does Lia need from the bank? What does Mr. Cruz need?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Lia’s savings are safe, and she earns interest. Mr. Cruz gets a loan and pays it back with interest.",
+      "difficulty": -0.1
     }
   ]
 }

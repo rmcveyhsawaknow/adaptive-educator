@@ -1,0 +1,389 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "who-says-so",
+  "title": "Who says so?",
+  "summary": "Judge information before a purchase, see how posts make you spend, and weigh buying online.",
+  "skills": ["social-studies.economics.check-before-you-sign"],
+  "modalities": ["read", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two million fans, one pan",
+      "body": "A cook with two million fans holds up a pan. “I use it every day! Code COOK15 takes 15% off.” By evening, 9,000 people have bought it. What did they not ask?"
+    },
+    {
+      "id": "worth",
+      "type": "text",
+      "title": "What a search costs, and what it brings",
+      "body": "To look for facts takes time, and sometimes money. It pays when a lot is at stake. Ten minutes for a \\$4 pen is too much. Two evenings for a \\$9,000 car can save a thousand dollars.\n\nIt also protects you from an **impulse buy**, a thing you never planned. Between the first wish and the purchase lies some time, and the wish often fades. A good rule: sleep on it.",
+      "sources": ["buying-tips"]
+    },
+    {
+      "id": "ask",
+      "type": "image",
+      "title": "Four questions for any source",
+      "image": {
+        "src": "media/sources.svg",
+        "alt": "Table. Who pays the writer? Good sign: not the seller. How do they know? A test, real numbers. How old is it? This year. Who else says so? Two others agree."
+      },
+      "body": "A source is **objective** if it gains nothing from your choice. Government sites, test labs that take no ads, and a mechanic whom *you* pay come close. A seller’s site is good for size and weight, but not for “the best”."
+    },
+    {
+      "id": "what-first",
+      "type": "text",
+      "title": "Which decision comes first?",
+      "body": "Often the question is not *which car*, but *what first*: a car, a course, or the debt on the card? For such a question, one source is not enough. Take at least three, each for what it knows.\n\n- *Your own records*: what is left each month?\n- *A public office or a school*: what does the course cost, and what do people earn after it?\n- *Your contracts*: what does the debt cost in a year?\n\nLook at the date on each one. Then put the decisions in order: what costs you the most if you wait?"
+    },
+    {
+      "id": "try-first",
+      "type": "check",
+      "title": "What first?",
+      "item": {
+        "id": "what-first-q",
+        "type": "choice",
+        "skills": ["social-studies.economics.check-before-you-sign"],
+        "prompt": "Jo finds three facts. Her card statement (this month): \\$2,000 at 26%. A state site (this year): the welding course starts in January and in June. A blog (six years old): “Buy a car now, prices will jump!” What should come first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the car, because prices will jump",
+            "feedback": "The blog is six years old, and nobody knows its reasons."
+          },
+          {
+            "id": "b",
+            "text": "the course in January, on the same card",
+            "feedback": "That adds to a debt at 26%."
+          },
+          {
+            "id": "c",
+            "text": "the card debt now, and the course in June"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which facts are new and checked? What costs the most if she waits?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The debt costs about \\$43 each month. The course comes again in June. Three sources, read with their dates, give an order.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "social",
+      "type": "text",
+      "title": "How posts make you spend",
+      "body": "A person who gets money or free goods for a post must say so clearly. Shops may not write or buy false reviews. Both still happen.\n\nLook for these:\n\n- “#ad”, “partner”, or a code\n- “Only 3 left!” or a clock that counts down\n- an ad that follows you after one search\n- ten reviews with five stars, all from the same day",
+      "sources": ["paid-posts", "fake-reviews"]
+    },
+    {
+      "id": "try-posts",
+      "type": "check",
+      "title": "What is the trick?",
+      "item": {
+        "id": "post-tricks",
+        "type": "match",
+        "skills": ["social-studies.economics.check-before-you-sign"],
+        "prompt": "Match each thing on your screen with what it does.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "“Only 2 left! 09:59 … 09:58 …”",
+            "right": "makes you hurry"
+          },
+          {
+            "id": "b",
+            "left": "the bike that you looked at yesterday, on every page",
+            "right": "follows you, so that you give in"
+          },
+          {
+            "id": "c",
+            "left": "“My favorite cream! Code LILY10”",
+            "right": "an ad that looks like a tip from a friend"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does each one want you to feel?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A clock, an ad that follows you, and a code all push you to buy before you think. Sleep on it, and the push is gone.",
+        "difficulty": 1.8,
+        "sources": ["paid-posts"]
+      }
+    },
+    {
+      "id": "try-impulse",
+      "type": "check",
+      "title": "What does the search bring?",
+      "item": {
+        "id": "impulse-why",
+        "type": "choice",
+        "skills": ["social-studies.economics.check-before-you-sign"],
+        "prompt": "Why does looking for facts protect you from an impulse buy?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because shops close while you search.",
+            "feedback": "Many are open day and night."
+          },
+          {
+            "id": "b",
+            "text": "Because time passes, and the wish may fade."
+          },
+          {
+            "id": "c",
+            "text": "Because facts always speak against buying.",
+            "feedback": "Often they show the better thing to buy."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What happens between the wish and the purchase?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A search puts time between the wish and the click. Then you buy what you need, or nothing.",
+        "difficulty": 1.8
+      }
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Is the search worth it?",
+      "problem": "Tom wants a used car for \\$8,000. A check by a mechanic costs \\$150. In about one of ten cars like this, it finds a fault that costs \\$3,000.",
+      "work": [
+        "Chance of a hidden fault: 10%.",
+        "What the check saves on average: 10% of 3,000 = \\$300.",
+        "300 − 150 = \\$150 more than it costs."
+      ],
+      "answer": "On average, the check pays. And it can keep him from a loss that he can’t carry."
+    },
+    {
+      "id": "try-source",
+      "type": "check",
+      "title": "Which one do you trust?",
+      "item": {
+        "id": "source-kinds",
+        "type": "match",
+        "skills": ["social-studies.economics.check-before-you-sign"],
+        "prompt": "You want to know if a car is safe. Match each source with what to think of it.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "crash tests by a government office, this year",
+            "right": "use it"
+          },
+          {
+            "id": "b",
+            "left": "the maker’s ad with a smiling family",
+            "right": "it wants to sell"
+          },
+          {
+            "id": "c",
+            "left": "a test of the same model from 2009",
+            "right": "too old"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who gains? How old is it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Use several sources. If a crash test, a mechanic and an owner agree, you can lean on it.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "ad-post",
+          "type": "choice",
+          "skills": ["social-studies.economics.check-before-you-sign"],
+          "prompt": "What tells you that a post is an ad?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It has nice pictures and music.",
+              "feedback": "Many posts have these."
+            },
+            {
+              "id": "b",
+              "text": "It says “#ad” and has a code."
+            },
+            {
+              "id": "c",
+              "text": "It comes from somebody you like.",
+              "feedback": "This says nothing about money."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Who gets money?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A code often means that the person earns something when you buy.",
+          "difficulty": 1.8,
+          "sources": ["paid-posts"]
+        },
+        {
+          "id": "search-worth",
+          "type": "numeric",
+          "skills": ["social-studies.economics.check-before-you-sign"],
+          "prompt": "A home inspection costs \\$450. In 1 of 8 homes it finds a fault that costs \\$12,000. By how many dollars is the average saving larger than the cost?",
+          "answer": 1050,
+          "mistakes": [
+            {
+              "answer": 1500,
+              "feedback": "Take off the cost of the inspection."
+            },
+            {
+              "answer": 11550,
+              "feedback": "Most homes have no such fault."
+            }
+          ],
+          "hints": [
+            {
+              "text": "12,000 ÷ 8, then minus the cost.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "12,000 ÷ 8 = 1,500, and 1,500 − 450 = 1,050.",
+          "difficulty": 2.75,
+          "unit": "dollars"
+        }
+      ]
+    },
+    {
+      "id": "online",
+      "type": "text",
+      "title": "Online, or in a shop?",
+      "body": "*For online*: more choice, easy to compare, open at night, no trip.\n\n*Against*: you can’t touch it, delivery costs, returns are harder, a false shop may take your money, and one click is too easy.\n\n*Online auctions*: you may find a rare or cheap thing. But bidding is a contest, and people pay too much to win. Learn what the thing is worth, set your top price before you bid, and stop there. Check how you can return it, and never pay with a gift card.\n\nSort first: is it a *need* or a *want*? A want can wait a week in the cart.",
+      "sources": ["nine-tips", "auctions", "handbook"]
+    },
+    {
+      "id": "try-online",
+      "type": "check",
+      "title": "For or against?",
+      "item": {
+        "id": "online-pros",
+        "type": "multi",
+        "skills": ["social-studies.economics.check-before-you-sign"],
+        "prompt": "Which are real *advantages* of buying online? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "You can compare many shops in minutes."
+          },
+          {
+            "id": "b",
+            "text": "You can try it on first.",
+            "feedback": "You can’t."
+          },
+          {
+            "id": "c",
+            "text": "You save a trip to the store."
+          },
+          {
+            "id": "d",
+            "text": "It is easy to spend without thinking.",
+            "feedback": "This is a danger."
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "Would it help you to choose well?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Choice and time are the gain. Size, returns and quick clicks are the price.",
+        "difficulty": 2.3,
+        "sources": ["nine-tips"]
+      }
+    },
+    {
+      "id": "try-bid",
+      "type": "check",
+      "title": "The last minute",
+      "item": {
+        "id": "auction",
+        "type": "numeric",
+        "skills": ["social-studies.economics.check-before-you-sign"],
+        "prompt": "Yuki, in Osaka, wants a used camera. In a shop, it costs 24,000 yen. In an online auction, shipping is 1,800 yen, and the site takes 5% of the bid from the buyer. What is the highest bid, in yen, that does not cost more than the shop? Round down to a whole hundred.",
+        "answer": 21100,
+        "mistakes": [
+          {
+            "answer": 22200,
+            "feedback": "The site takes 5% on top of the bid."
+          },
+          {
+            "answer": 22800,
+            "feedback": "Take off the shipping, too."
+          },
+          {
+            "answer": 21000,
+            "feedback": "The next hundred still fits."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Bid × 1.05 + 1,800 may not be more than 24,000.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "24,000 − 1,800 = 22,200. 22,200 ÷ 1.05 = 21,142.86. So the top bid is 21,100.",
+        "difficulty": 2.75,
+        "unit": "yen"
+      }
+    },
+    {
+      "id": "try-need",
+      "type": "check",
+      "title": "Need or want?",
+      "item": {
+        "id": "needs-online",
+        "type": "choice",
+        "skills": ["social-studies.economics.check-before-you-sign"],
+        "prompt": "Four things are in the cart: medicine, school shoes that fit, a third pair of headphones, and a game skin. The budget is tight. What should you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Buy the first two. Let the rest wait."
+          },
+          {
+            "id": "b",
+            "text": "Buy all, because the shipping is then free.",
+            "feedback": "Two wants cost more than the shipping."
+          },
+          {
+            "id": "c",
+            "text": "Buy the headphones first, because they are on sale today.",
+            "feedback": "A sale does not make it a need."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What would hurt if you did not have it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Medicine and shoes are needs. The other two are wants, and they can wait a week.",
+        "difficulty": 1.8
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Sign here”. What happens if you click “I agree”?"
+    }
+  ]
+}

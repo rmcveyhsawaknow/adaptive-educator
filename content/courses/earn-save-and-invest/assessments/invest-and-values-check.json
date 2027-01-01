@@ -1,0 +1,522 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "invest-and-values-check",
+  "minutes": 27,
+  "title": "Show what you know: worth and values",
+  "summary": "Seventeen questions about net worth, plans, values and giving.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "t-worth",
+      "type": "numeric",
+      "skills": ["social-studies.economics.worth-and-values"],
+      "prompt": "Assets: savings \\$1,200, car \\$6,000, tools \\$500. Liabilities: car loan \\$4,000, card \\$900. What is the net worth in dollars?",
+      "answer": 2800,
+      "mistakes": [
+        {
+          "answer": 7700,
+          "feedback": "Take off what is owed."
+        },
+        {
+          "answer": 3700,
+          "feedback": "Take off the card, too."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Own minus owe.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "7,700 − 4,900 = 2,800.",
+      "difficulty": 0.95,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-income-worth",
+      "type": "choice",
+      "skills": ["social-studies.economics.worth-and-values"],
+      "prompt": "Dr. Fox earns \\$20,000 a month and has a net worth of −\\$50,000. How can this be?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She owes more than she owns."
+        },
+        {
+          "id": "b",
+          "text": "Net worth is the same as income.",
+          "feedback": "One flows, and one stays."
+        },
+        {
+          "id": "c",
+          "text": "A net worth can’t be below zero.",
+          "feedback": "It can."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is in the tub, and what comes from the tap?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "She may have large school loans. With this income, it can change fast.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "t-raise",
+      "type": "multi",
+      "skills": ["social-studies.economics.worth-and-values"],
+      "prompt": "What raises net worth? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "You pay \\$100 of this month’s pay on a loan."
+        },
+        {
+          "id": "b",
+          "text": "You take a loan for a party.",
+          "feedback": "Now you owe more."
+        },
+        {
+          "id": "c",
+          "text": "You put \\$50 of this month’s pay into savings."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Own more, or owe less?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both work. Paying off costly debt mostly works best.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "t-stage",
+      "type": "match",
+      "skills": ["social-studies.economics.worth-and-values"],
+      "prompt": "Match each person with the next big decision.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Finn, 18, ends high school",
+          "right": "which training?"
+        },
+        {
+          "id": "b",
+          "left": "Gail, 34, has two small children",
+          "right": "which life insurance?"
+        },
+        {
+          "id": "c",
+          "left": "Hugo, 63, is tired of work",
+          "right": "when to stop?"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What does this stage of life ask?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Stages differ, and so do plans.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "t-incomes",
+      "type": "numeric",
+      "skills": ["social-studies.economics.worth-and-values"],
+      "prompt": "Steady income: \\$2,200 and \\$700. A weekend job brings \\$0 to \\$500. Must bills: \\$2,600. How many dollars are left in the worst month?",
+      "answer": 300,
+      "mistakes": [
+        {
+          "answer": 800,
+          "feedback": "This is in the best month."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Count only what is steady.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2,900 − 2,600 = 300.",
+      "difficulty": 0.95,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-values",
+      "type": "choice",
+      "skills": ["social-studies.economics.worth-and-values"],
+      "prompt": "Of \\$150, Cal spends \\$90 on trips to see his brother. What does this show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "He is bad with money.",
+          "feedback": "You can’t tell from this."
+        },
+        {
+          "id": "b",
+          "text": "Family matters to him."
+        },
+        {
+          "id": "c",
+          "text": "He does not like to save.",
+          "feedback": "You can’t tell from this."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is the money for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Spending shows values.",
+      "difficulty": 0.95,
+      "sources": ["ok-money"]
+    },
+    {
+      "id": "t-culture",
+      "type": "choice",
+      "skills": ["social-studies.economics.worth-and-values"],
+      "prompt": "In Fatou’s group, ten friends each pay \\$50 a month, and one of them gets all of it. Which sentence is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is wrong, because they use no bank.",
+          "feedback": "It is another way, and many people use it."
+        },
+        {
+          "id": "b",
+          "text": "Each of them gets richer by \\$450.",
+          "feedback": "Over ten months, each pays in what she gets."
+        },
+        {
+          "id": "c",
+          "text": "It helps them to save together."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does each one pay, and what does she get?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each pays 10 × 50 = \\$500, and gets \\$500 once. The group makes it easier to stick to it. The risk: somebody may stop paying.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "t-give",
+      "type": "match",
+      "skills": ["social-studies.economics.worth-and-values"],
+      "prompt": "Match each act with the word.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Teens teach old people to use a phone, for free.",
+          "right": "volunteering"
+        },
+        {
+          "id": "b",
+          "left": "A singer pays for a new children’s hospital.",
+          "right": "philanthropy"
+        },
+        {
+          "id": "c",
+          "left": "A group runs a soup kitchen and makes no profit.",
+          "right": "charity"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Time, a large gift, or a group?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each has its own strength.",
+      "difficulty": 0.95,
+      "sources": ["charity"]
+    },
+    {
+      "id": "t-impact",
+      "type": "choice",
+      "skills": ["social-studies.economics.worth-and-values"],
+      "prompt": "How did the gift of the Choctaw people in 1847 reach beyond their own community?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It paid for a hospital in Oklahoma.",
+          "feedback": "That came much later, and was for their own people."
+        },
+        {
+          "id": "b",
+          "text": "It helped people across the sea."
+        },
+        {
+          "id": "c",
+          "text": "It was a loan to a king.",
+          "feedback": "It was a gift for hungry people."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where did the money go?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They knew hunger and loss, and helped people in Ireland whom they had never met.",
+      "difficulty": 1.45,
+      "sources": ["irish-gift"]
+    },
+    {
+      "id": "t-two-ways",
+      "type": "choice",
+      "skills": ["social-studies.economics.worth-and-values"],
+      "prompt": "Jo owns \\$6,000 and owes \\$2,000. She has \\$500 left from this month’s pay. Which two ways raise her net worth by \\$500?",
+      "options": [
+        {
+          "id": "a",
+          "text": "buy a phone, or go on a trip",
+          "feedback": "The money is then gone, or nearly."
+        },
+        {
+          "id": "b",
+          "text": "borrow \\$500, or lend \\$500",
+          "feedback": "Neither one changes own minus owe."
+        },
+        {
+          "id": "c",
+          "text": "save it, or pay it on her debt"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Own more, or owe less?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both make \\$4,500. If the debt has a high rate, paying it is better over the year.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "t-change-plan",
+      "type": "match",
+      "skills": ["social-studies.economics.worth-and-values"],
+      "prompt": "Match each person with the best change of plan.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Moe, 26, gets a raise of \\$400.",
+          "right": "save a part of it before getting used to it"
+        },
+        {
+          "id": "b",
+          "left": "Nan, 62, wants to stop work at 65.",
+          "right": "move some money from stocks to safer places"
+        },
+        {
+          "id": "c",
+          "left": "Oz, 35, has twins.",
+          "right": "more life insurance, and less for travel"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What has changed: income, time or people?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A plan is never finished. Look at it after each big change.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "t-values-loan",
+      "type": "choice",
+      "skills": ["social-studies.economics.worth-and-values"],
+      "prompt": "Bess says: “I never want to owe anybody.” She needs a \\$1,800 bike for work in half a year. What fits her value?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a loan with a low rate",
+          "feedback": "She would still owe."
+        },
+        {
+          "id": "b",
+          "text": "a card that she pays off in a year",
+          "feedback": "She would still owe."
+        },
+        {
+          "id": "c",
+          "text": "\\$300 a month into savings"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which way has no debt in it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "For another person, a loan may be right. Values lead to different good answers.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "t-two-groups",
+      "type": "match",
+      "skills": ["social-studies.economics.worth-and-values"],
+      "prompt": "Two families, two habits. Match each habit with its effect on money.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Everybody helps to pay for a cousin’s school.",
+          "right": "less for each one now, more help later"
+        },
+        {
+          "id": "b",
+          "left": "Each child must save half of any gift.",
+          "right": "children learn early to wait"
+        },
+        {
+          "id": "c",
+          "left": "A big feast each year for 200 guests.",
+          "right": "a large sum has to be saved for one day"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What does the habit cost, and what does it bring?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What people learn at home shapes how they save, spend and borrow. And in one group, people still differ.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "t-goal-spend",
+      "type": "multi",
+      "skills": ["social-studies.economics.worth-and-values"],
+      "prompt": "Tia’s goal is to study in Spain. What fits it? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "a Spanish course for \\$15 a month"
+        },
+        {
+          "id": "b",
+          "text": "\\$40 a month to a travel fund"
+        },
+        {
+          "id": "c",
+          "text": "a new game each month on credit",
+          "feedback": "It takes money from the goal."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "What brings her closer?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A budget shows if your spending and your goal pull the same way.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "t-money-values",
+      "type": "choice",
+      "skills": ["social-studies.economics.worth-and-values"],
+      "prompt": "Two friends have the same \\$1,000. Al puts it in a fund that leaves out tobacco firms. Bo gives \\$200 of it to a school, and saves the rest. What do you see?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Al is good with money, and Bo is not.",
+          "feedback": "Both have a plan."
+        },
+        {
+          "id": "b",
+          "text": "Values shape both investing and giving."
+        },
+        {
+          "id": "c",
+          "text": "Both will have the same sum in ten years.",
+          "feedback": "Nothing shows this."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does each one care about?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You can live your values when you earn, spend, save, invest and give.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "t-sort-worth",
+      "type": "numeric",
+      "skills": ["social-studies.economics.worth-and-values"],
+      "prompt": "Moe’s list, in no order: a \\$900 bike that is paid, a \\$250 dentist bill, \\$1,400 in savings, \\$600 still to pay on a laptop, and the laptop, worth \\$700. What is his net worth in dollars?",
+      "answer": 2150,
+      "mistakes": [
+        {
+          "answer": 3000,
+          "feedback": "This is what he owns. What does he owe?"
+        },
+        {
+          "answer": 1450,
+          "feedback": "The laptop is his, even if he still owes money for it."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Make two lists first: own and owe.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Own: 900 + 1,400 + 700 = 3,000. Owe: 250 + 600 = 850. So 3,000 − 850 = 2,150.",
+      "difficulty": 1.45,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-give-ways",
+      "type": "match",
+      "skills": ["social-studies.economics.worth-and-values"],
+      "prompt": "People give in different ways. Match each custom with what is special about it.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "The whole village works on one family’s roof.",
+          "right": "gift of work, paid back in work"
+        },
+        {
+          "id": "b",
+          "left": "A faith names a part of your goods to give each year.",
+          "right": "a duty with a fixed rule"
+        },
+        {
+          "id": "c",
+          "left": "Coins go into a box, with no names.",
+          "right": "nobody knows the giver"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who gives, what, and who knows of it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All three help people in need. What differs is the rule, the gift, and if anybody sees it.",
+      "difficulty": 0.95
+    }
+  ]
+}

@@ -84,6 +84,21 @@ A lesson has `skills`, `modalities`, `minutes`, an optional `place` (`room`, `va
 | `widget` | `widget` id, `settings`, and a `fallback` that teaches the same idea in text. Available: `fraction-bar` (`parts`, `max-parts` up to 24) |
 | `scene` | `cue` (`focus`, `highlight`, `show`, `hide`, `play`), `target` object id, and a `body` that also makes sense in 2D mode. Optional `model` with `view` and `step`, to show a [study model](#study-model). The target is then the model or one of its parts. The view stays for later steps with the model until one names another. The step does not. `play` without a `step` sets the model in motion |
 | `check` | A quick check holding one `item`, and optional `others` the app may use in its place. See [Lessons that adapt](../adaptive/lessons.md#writing-quick-checks) |
+| `helper` | A task that a person beside the learner checks, for what the app cannot judge: speaking, reading aloud, a long text, building something. Only as the last step of a lesson. See below |
+
+A `helper` step has:
+
+| Field | Meaning |
+| --- | --- |
+| `body` | What to do, in steps. Texts are written on paper. The app has no field for them and records nothing |
+| `minutes`, `things` | How long it takes, and what it takes, such as `["paper", "a pencil"]` |
+| `skills`, `difficulty` | As in an item. The skills count as tested |
+| `lookFor` | Three to six points that a helper can see or hear, each with an `id`, a `text` and `back`, the step of this lesson to go back to when it is missing. `"must": true` when the task is not done without it |
+| `enough` | How many points are needed. All of them unless set |
+| `grownUp` | `true` when only a grown-up may help. In K-2 that is always so. `"home"` when it must be a grown-up at home and nobody else |
+| `optional` | `true` when the family may say no. The learner can then leave the task out, and the lesson is finished without it. A try that a helper checked before still counts. Its skills do not count as tested |
+
+The app adds who can help, in words for the age, so do not write that. `lessons/tell-a-helper.json` in the sample course shows one.
 
 ## Lab
 
@@ -92,13 +107,13 @@ A lesson has `skills`, `modalities`, `minutes`, an optional `place` (`room`, `va
 | `goal` | What the learner is trying to do |
 | `difficulty` | How hard the lab is for its grade, on the same scale as items |
 | `materials` | `id`, `name`, `equipment` id, and `quantity`, which is 1 unless set. Optional `values`, such as `{ "length": 2.375 }`, say how large each piece is. `"only": true` on a chart or a tray says that [nothing else may lie on it](../environments/labs.md#only-the-right-things) at the end. [Labs](../environments/labs.md) lists them |
-| `materials` with a model | `"equipment": "study-model"` with `"model": "petrol-engine"` puts a [study model](#study-model) in the room, one for each lab |
+| `materials` with a model | `"equipment": "study-model"` with `"model": "petrol-engine"` puts a [study model](#study-model) in the room, one for each lab. `"stepNames": false` keeps [the names of its steps](../environments/labs.md#study-models) out of the room |
 | `stages` | Groups of steps, done one group after another. `ordered` says whether the steps in the group must be done in order |
 | `hazards` | `name`, `severity` (`caution` or `danger`), `teaching`, and a `rule` that detects it. Trade labs need at least one. Use `[]` when there are none |
 | `guidance` | Levels offered: `guided`, `hinted`, `independent` |
 | `rubric` | `weights` for `accuracy`, `order`, `safety` and `time` that add up to 1, `targetMinutes`, `passScore` |
 
-Each **step** has an `instruction`, an `action`, a `target` material, and a `check`. Optional are the tool it is done `with` and the material it is placed on or connected `to`. Add a `hint` and `feedback` that explains what to do differently. A `use`, `mark`, `measure` or `inspect` step can also say what must be true of other things, in [`given`](../environments/labs.md#what-must-be-true-first). With `"find": true`, finding the right thing is the task, so the room does not point at the target. `also` lists other things that are right too in such an `inspect` step. With `"stays": true`, what the step put in place, put on, switched or set is [looked at again at the end](../environments/labs.md#what-has-to-stay-as-it-is). What is set on a drawing, such as a bar chart, or on a row of cards is so without it. `until` lists the things that [end what the step showed](../environments/labs.md#a-proof-that-ends) when they are changed, such as the breaker after a zero test. In a practical task, `"critical": true` marks a step [without which the assessment is not passed](../environments/assessments.md#critical-steps-and-dangers). See [How steps are checked](../environments/labs.md#how-steps-are-checked).
+Each **step** has an `instruction`, an `action`, a `target` material, and a `check`. Optional are the tool it is done `with` and the material it is placed on or connected `to`. Add a `hint` and `feedback` that explains what to do differently. A `use`, `mark`, `measure` or `inspect` step can also say what must be true of other things, in [`given`](../environments/labs.md#what-must-be-true-first). A `switch-on` step, and in a lab a `set` step, can do so for other results of the same single [simulation](../environments/labs.md#simulations). With `"find": true`, finding the right thing is the task, so the room does not point at the target. `also` lists other things that are right too in such an `inspect` step. With `"stays": true`, what the step put in place, put on, switched or set is [looked at again at the end](../environments/labs.md#what-has-to-stay-as-it-is). What is set on a drawing, such as a bar chart, or on a row of cards is so without it. `until` lists the things that [end what the step showed](../environments/labs.md#a-proof-that-ends) when they are changed, such as the breaker after a zero test. In a practical task, `"critical": true` marks a step [without which the assessment is not passed](../environments/assessments.md#critical-steps-and-dangers). See [How steps are checked](../environments/labs.md#how-steps-are-checked).
 
 | Check | Passes when |
 | --- | --- |
@@ -235,7 +250,7 @@ Choose labs that are fun to start with and need no reading beforehand. Cover the
 - Every field, industry and source that is named exists, and at least two fields lead to every industry.
 - Every course has at least one lab and one assessment.
 - Every activity in `course.json` has a file, and every file is used exactly once.
-- Every course skill is taught by a lesson or lab and covered by an assessment item. Items may also use the course prerequisites.
+- Every course skill is taught by a lesson or lab and covered by an assessment item or a task for a helper. Items may also use the course prerequisites.
 - Item ids are used once per course, across lesson checks and assessments, because saved answers refer to them.
 - Every source, material, step and media file that is named exists.
 - Every skill id named in a course, lesson, lab, item or bank exists in the [skill graph](../adaptive/skill-graph.md).

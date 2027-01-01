@@ -1,0 +1,313 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "first-day-first-form",
+  "minutes": 15,
+  "title": "First day, first form",
+  "summary": "Fill in a W-4 for a new worker, work out a federal tax, and see how a credit changes it.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["social-studies.economics.income-taxes"],
+  "difficulty": 2.35,
+  "goal": "Farah starts a new job. The people and numbers are made up. The steps of the tax are the federal ones for 2026.\n\n1. *Her W-4.* Six things stand for facts about her. Bring each to the step of the form where it belongs: “Step 1: who I am”, “Step 2: more than one job”, “Step 3: children” or “Step 4: other wishes”. What the form does not ask goes to the wastebasket, “Not on the form”.\n2. *Children.* Farah has one child, 5 years old. The form counts \\$2,200 for each child under 17. Set the line “Step 3 amount”.\n3. *Her tax.* She earns \\$38,400 in the year. Set the line “Taxable income” to what is left after a deduction of \\$16,000. Then set the chart “Tax”: bar 1 to 10% of the first \\$12,400, bar 2 to 12% of the rest of her taxable income, both in dollars.\n4. *The credit.* Set the line “Tax after credit” to what is left when the credit from part 2 comes off her tax of \\$2,440.\n\n(To keep it short, the lab uses the steps for a single person. A parent who keeps the home for a child can often file as *head of household*, and then pays less.)",
+  "materials": [
+    {
+      "id": "s1",
+      "name": "Form “Step 1: who I am”",
+      "equipment": "place-form",
+      "only": true
+    },
+    {
+      "id": "s2",
+      "name": "Mail tray “Step 2: more than one job”",
+      "equipment": "place-mail-tray",
+      "only": true
+    },
+    {
+      "id": "s3",
+      "name": "Playground “Step 3: children”",
+      "equipment": "place-playground",
+      "only": true
+    },
+    {
+      "id": "s4",
+      "name": "Desk “Step 4: other wishes”",
+      "equipment": "place-desk",
+      "only": true
+    },
+    {
+      "id": "no",
+      "name": "Wastebasket “Not on the form”",
+      "equipment": "place-trash",
+      "only": true
+    },
+    {
+      "id": "f-name",
+      "name": "ID card “Farah Haddad, single”",
+      "equipment": "thing-id-card"
+    },
+    {
+      "id": "f-job",
+      "name": "Laptop “She also works online on Saturdays”",
+      "equipment": "thing-laptop"
+    },
+    {
+      "id": "f-kids",
+      "name": "Swing “One child, 5”",
+      "equipment": "thing-swing"
+    },
+    {
+      "id": "f-extra",
+      "name": "Coins “Take off $15 more each week, please”",
+      "equipment": "thing-coins"
+    },
+    {
+      "id": "f-vote",
+      "name": "Portrait “Whom she voted for”",
+      "equipment": "thing-portrait"
+    },
+    {
+      "id": "f-addr",
+      "name": "Building “Her address”",
+      "equipment": "thing-building"
+    },
+    {
+      "id": "three",
+      "name": "Line “Step 3 amount”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 6000,
+        "step": 200,
+        "start": 0,
+        "label-every": 5
+      }
+    },
+    {
+      "id": "taxable",
+      "name": "Line “Taxable income”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 40000,
+        "step": 400,
+        "start": 0,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "tax",
+      "name": "Chart “Tax”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 2,
+        "most": 2000,
+        "step": 20
+      }
+    },
+    {
+      "id": "after",
+      "name": "Line “Tax after credit”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 3000,
+        "step": 60,
+        "start": 0,
+        "label-every": 10
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "form-stage",
+      "title": "Her W-4",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-name",
+          "instruction": "“Farah Haddad, single”. Bring it to the step of the form where it belongs, or to the wastebasket, “Not on the form”.",
+          "action": "place",
+          "target": "f-name",
+          "to": "s1",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which step asks for this?",
+          "feedback": "Name and status stand in step 1."
+        },
+        {
+          "id": "put-job",
+          "instruction": "“She also works online on Saturdays”. Bring it to the step of the form where it belongs, or to the wastebasket, “Not on the form”.",
+          "action": "place",
+          "target": "f-job",
+          "to": "s2",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which step asks for this?",
+          "feedback": "A second job goes into step 2. Otherwise too little tax would come off."
+        },
+        {
+          "id": "put-kids",
+          "instruction": "“One child, 5”. Bring it to the step of the form where it belongs, or to the wastebasket, “Not on the form”.",
+          "action": "place",
+          "target": "f-kids",
+          "to": "s3",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which step asks for this?",
+          "feedback": "Children go into step 3, and lower the tax on each check."
+        },
+        {
+          "id": "put-extra",
+          "instruction": "“Take off \\$15 more each week, please”. Bring it to the step of the form where it belongs, or to the wastebasket, “Not on the form”.",
+          "action": "place",
+          "target": "f-extra",
+          "to": "s4",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which step asks for this?",
+          "feedback": "Extra tax that she wants taken off goes into step 4."
+        },
+        {
+          "id": "put-vote",
+          "instruction": "“Whom she voted for”. Bring it to the step of the form where it belongs, or to the wastebasket, “Not on the form”.",
+          "action": "place",
+          "target": "f-vote",
+          "to": "no",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which step asks for this?",
+          "feedback": "The form does not ask for this. It has nothing to do with your tax."
+        },
+        {
+          "id": "put-addr",
+          "instruction": "“Her address”. Bring it to the step of the form where it belongs, or to the wastebasket, “Not on the form”.",
+          "action": "place",
+          "target": "f-addr",
+          "to": "s1",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which step asks for this?",
+          "feedback": "The address stands in step 1, with her name."
+        }
+      ]
+    },
+    {
+      "id": "kids-stage",
+      "title": "Children",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-three",
+          "instruction": "Farah has one child under 17. The form counts \\$2,200 for each. Set the line “Step 3 amount”.",
+          "action": "set",
+          "target": "three",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 2200
+          },
+          "hint": "How many children are there?",
+          "feedback": "1 × 2,200.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "tax-stage",
+      "title": "Her tax",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-taxable",
+          "instruction": "She earns \\$38,400. Set the line “Taxable income” to what is left after a deduction of \\$16,000.",
+          "action": "set",
+          "target": "taxable",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 22400
+          },
+          "hint": "Take the deduction off her pay.",
+          "feedback": "38,400 − 16,000.",
+          "stays": true
+        },
+        {
+          "id": "set-first",
+          "instruction": "Set bar 1 of the chart “Tax” to 10% of the first \\$12,400.",
+          "action": "set",
+          "target": "tax",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 1240
+          },
+          "hint": "Move the point one place to the left.",
+          "feedback": "A tenth of 12,400."
+        },
+        {
+          "id": "set-second",
+          "instruction": "Set bar 2 to 12% of the rest of her taxable income.",
+          "action": "set",
+          "target": "tax",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 1200
+          },
+          "hint": "How much of 22,400 is above 12,400?",
+          "feedback": "The rest is 10,000. Take 12% of it."
+        }
+      ]
+    },
+    {
+      "id": "credit-stage",
+      "title": "The credit",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-after",
+          "instruction": "Her tax is \\$2,440, and the credit for her child comes off. Set the line “Tax after credit”.",
+          "action": "set",
+          "target": "after",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 240
+          },
+          "hint": "A credit comes straight off the tax.",
+          "feedback": "2,440 − 2,200.",
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 15,
+    "passScore": 0.7
+  },
+  "sources": ["w4", "brackets", "child"]
+}

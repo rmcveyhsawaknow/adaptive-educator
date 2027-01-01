@@ -1,0 +1,262 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "help-and-your-own-boss",
+  "title": "Help, and your own boss",
+  "summary": "Know who can get help from the government, and weigh the joys and risks of a business of your own.",
+  "skills": ["social-studies.economics.work-and-take-home"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two letters on the table",
+      "body": "The Diaz family has two letters. One says: “The factory will close.” The other is an idea from Mom: “I could open a taco stand.” What do they need to know now?"
+    },
+    {
+      "id": "help",
+      "type": "text",
+      "title": "Help that people pay for together",
+      "body": "- **SNAP** helps people with low income to buy food. It works with a card.\n- **Medicaid** pays for doctors and hospitals for people with low income.\n- *TANF* gives cash for some time to poor families with children.\n- *Unemployment insurance* pays a part of the wages when a job is lost.\n\nRules differ by state, and they change. You have to ask for help and show papers.",
+      "sources": ["snap", "medicaid", "tanf"]
+    },
+    {
+      "id": "who",
+      "type": "text",
+      "title": "It can hit anybody",
+      "body": "People need help because a job ends, a parent gets ill, a baby comes, or a worker dies. Some work full time and still earn very little.\n\nTaking help is no shame. The Diaz family has paid taxes for it for years."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "What can the Diaz family ask for?",
+      "problem": "Dad’s pay has stopped. Mom earns \\$1,100 a month. They have two children, and little money for food and doctors.",
+      "work": ["Lost job: unemployment insurance.", "Food: SNAP.", "Doctors: Medicaid."],
+      "answer": "They ask at the state office for all three. The office says which rules they meet."
+    },
+    {
+      "id": "try-help",
+      "type": "check",
+      "title": "Which program?",
+      "item": {
+        "id": "help-match",
+        "type": "match",
+        "skills": ["social-studies.economics.work-and-take-home"],
+        "prompt": "Match each need with the program.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Low pay, and not enough for food.",
+            "right": "SNAP"
+          },
+          {
+            "id": "b",
+            "left": "Low pay, and the child must see a doctor.",
+            "right": "Medicaid"
+          },
+          {
+            "id": "c",
+            "left": "Dad was let go last week.",
+            "right": "unemployment insurance"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Food, doctor or lost pay?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each program is for one kind of need.",
+        "difficulty": 0.95,
+        "sources": ["snap", "medicaid"]
+      },
+      "others": [
+        {
+          "id": "snap-for",
+          "type": "choice",
+          "skills": ["social-studies.economics.work-and-take-home"],
+          "prompt": "What can a family buy with SNAP?",
+          "options": [
+            {
+              "id": "a",
+              "text": "bread, milk and fruit"
+            },
+            {
+              "id": "b",
+              "text": "shoes and coats",
+              "feedback": "SNAP is only for food."
+            },
+            {
+              "id": "c",
+              "text": "gas for the car",
+              "feedback": "SNAP is only for food."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does the N stand for? Think of “nutrition”.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is for food, and for seeds and plants that grow food.",
+          "difficulty": 0.5,
+          "sources": ["snap"]
+        },
+        {
+          "id": "snap-gap",
+          "type": "numeric",
+          "skills": ["social-studies.economics.work-and-take-home"],
+          "prompt": "A family needs \\$820 a month for food. After rent and bills, it has \\$430 left. SNAP gives \\$290. How many dollars are still missing?",
+          "answer": 100,
+          "mistakes": [
+            {
+              "answer": 390,
+              "feedback": "Count SNAP, too."
+            },
+            {
+              "answer": 530,
+              "feedback": "Two sums help: 430 and 290."
+            }
+          ],
+          "hints": [
+            {
+              "text": "820 minus both sums.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "820 − 430 − 290 = 100. Food banks and school meals can help with the rest.",
+          "difficulty": 1.45,
+          "unit": "dollars"
+        }
+      ]
+    },
+    {
+      "id": "boss",
+      "type": "text",
+      "title": "Your own boss",
+      "body": "An **entrepreneur** starts a business and takes the risk. Others do single tasks for many customers, such as driving or design. This is called *gig work*.\n\nWhy do they do it? They choose their hours, they do what they love, and all of the profit is theirs. What do they fear? A slow month without pay. No boss pays for a health plan or half of the taxes. They can lose what they put in.",
+      "sources": ["self", "contractor"]
+    },
+    {
+      "id": "why-fail",
+      "type": "text",
+      "title": "Why businesses fail",
+      "body": "Many new businesses close within a few years. Some reasons:\n\n- *No customers*: too few people want the thing.\n- *No cash*: bills come in before money does.\n- *Wrong price*: it does not cover all costs.\n- *Bad luck*: a road is closed, or the owner gets ill.\n\nA worker who loses a job loses the pay. An owner can lose the pay *and* the savings. So a business of your own carries more risk than a job.",
+      "sources": ["self", "last"]
+    },
+    {
+      "id": "try-fail",
+      "type": "check",
+      "title": "What went wrong?",
+      "item": {
+        "id": "fail-why",
+        "type": "match",
+        "skills": ["social-studies.economics.work-and-take-home"],
+        "prompt": "Match each story with the reason.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Ty sells sleds in Florida.",
+            "right": "no customers"
+          },
+          {
+            "id": "b",
+            "left": "Jo sells cakes for \\$8 that cost her \\$9.",
+            "right": "wrong price"
+          },
+          {
+            "id": "c",
+            "left": "Pam’s rent is due on May 1. Her customers pay in June.",
+            "right": "no cash"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who buys? What does it cost? When does the money come?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A plan on paper can find all three before the first dollar is spent.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "try-stand",
+      "type": "check",
+      "title": "The taco stand",
+      "item": {
+        "id": "stand-profit",
+        "type": "numeric",
+        "skills": ["social-studies.economics.work-and-take-home"],
+        "prompt": "Mom’s stand takes in \\$4,200 in May. Food costs \\$1,500, the stand \\$700 and gas \\$200. How many dollars of profit are left, before taxes?",
+        "answer": 1800,
+        "mistakes": [
+          {
+            "answer": 4200,
+            "feedback": "Take off the costs."
+          },
+          {
+            "answer": 2000,
+            "feedback": "Take off the gas, too."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Money in minus all costs.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4,200 − 2,400 = 1,800. In a rainy month, it may be much less.",
+        "difficulty": 1.45,
+        "unit": "dollars"
+      }
+    },
+    {
+      "id": "try-weigh",
+      "type": "check",
+      "title": "Joy or risk?",
+      "item": {
+        "id": "own-risks",
+        "type": "multi",
+        "skills": ["social-studies.economics.work-and-take-home"],
+        "prompt": "What are *risks* of working for yourself? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "There may be no pay in a slow month."
+          },
+          {
+            "id": "b",
+            "text": "You can lose the money that you put in."
+          },
+          {
+            "id": "c",
+            "text": "You choose your own hours.",
+            "feedback": "This is one of the joys."
+          },
+          {
+            "id": "d",
+            "text": "Nobody pays for your days off."
+          }
+        ],
+        "answers": ["a", "b", "d"],
+        "hints": [
+          {
+            "text": "What does a boss do for a worker?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "People who like freedom may find it worth the risk. Others sleep better with a steady pay.",
+        "difficulty": 0.95,
+        "sources": ["self"]
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, the lab: “The first pay slip”. You fill it in by yourself."
+    }
+  ]
+}

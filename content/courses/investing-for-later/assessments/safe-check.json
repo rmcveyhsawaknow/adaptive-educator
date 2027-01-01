@@ -1,0 +1,441 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "safe-check",
+  "minutes": 23,
+  "title": "Show what you know: safely",
+  "summary": "Thirteen questions about rules, advisers, fraud and gambling.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "u-disclosure",
+      "type": "choice",
+      "skills": ["social-studies.economics.investor-protection"],
+      "prompt": "Why must companies publish their numbers and risks?",
+      "options": [
+        {
+          "id": "a",
+          "text": "so that investors can judge for themselves"
+        },
+        {
+          "id": "b",
+          "text": "so that the state can choose the best company",
+          "feedback": "It does not choose."
+        },
+        {
+          "id": "c",
+          "text": "so that rivals can copy their products",
+          "feedback": "This is not the aim."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who has to decide with this information?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without true numbers, buying stock would be like buying a car with the hood locked.",
+      "difficulty": 1.8,
+      "sources": ["act-1933", "act-1934"]
+    },
+    {
+      "id": "u-duty",
+      "type": "match",
+      "skills": ["social-studies.economics.investor-protection"],
+      "prompt": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "fiduciary duty",
+          "right": "act in the best interest of the client"
+        },
+        {
+          "id": "b",
+          "left": "due diligence",
+          "right": "look closely before you recommend"
+        },
+        {
+          "id": "c",
+          "left": "commission",
+          "right": "pay for each sale"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which is a promise, which is work, and which is pay?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An adviser with a fiduciary duty must put you first, and must tell you about conflicts.",
+      "difficulty": 2.3,
+      "sources": ["fiduciary", "diligence", "feel-good"]
+    },
+    {
+      "id": "u-hire",
+      "type": "order",
+      "skills": ["social-studies.economics.investor-protection"],
+      "prompt": "You look for an adviser. Put the steps in a sensible order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Write down your goals, and collect some names."
+        },
+        {
+          "id": "b",
+          "text": "Check each name, and ask each one how they are paid."
+        },
+        {
+          "id": "c",
+          "text": "Compare the answers, and choose."
+        },
+        {
+          "id": "d",
+          "text": "Read the contract, and sign it."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What do you need before you can compare?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "First know what you want and whom you could ask. Record and pay come before the choice, and reading comes before signing.",
+      "difficulty": 2.3,
+      "sources": ["know"]
+    },
+    {
+      "id": "u-ponzi",
+      "type": "choice",
+      "skills": ["social-studies.economics.investor-protection"],
+      "prompt": "Which fact shows best that a fund may be a Ponzi scheme?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It lost 12% in a year when all stocks lost 15%.",
+          "feedback": "This is normal."
+        },
+        {
+          "id": "b",
+          "text": "It costs 0.9% a year, and says so.",
+          "feedback": "This is a high but open cost."
+        },
+        {
+          "id": "c",
+          "text": "It paid exactly 1% each month, even in a crash."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do real prices do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Real investments swing. A smooth line in wild times is often painted.",
+      "difficulty": 2.75,
+      "sources": ["ponzi", "flags"]
+    },
+    {
+      "id": "u-bet",
+      "type": "numeric",
+      "skills": ["social-studies.economics.investor-protection"],
+      "prompt": "You risk \\$110 to win \\$100. You win 55 of 100 bets, which very few people can do. How many dollars do you gain in 100 bets?",
+      "answer": 550,
+      "mistakes": [
+        {
+          "answer": 5500,
+          "feedback": "Take off the lost bets."
+        },
+        {
+          "answer": 1000,
+          "feedback": "A lost bet costs 110."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What do the 55 wins bring? What do the other bets cost?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5,500 − 4,950 = 550. At 52 wins, you would already lose.",
+      "difficulty": 2.75,
+      "unit": "dollars"
+    },
+    {
+      "id": "u-gamble",
+      "type": "multi",
+      "skills": ["social-studies.economics.investor-protection"],
+      "prompt": "Which are costs of problem gambling for *others*? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "debts that the family has to pay"
+        },
+        {
+          "id": "b",
+          "text": "missed work"
+        },
+        {
+          "id": "c",
+          "text": "a lower chance to win the lottery",
+          "feedback": "The odds do not change."
+        },
+        {
+          "id": "d",
+          "text": "theft to pay for more bets"
+        }
+      ],
+      "answers": ["a", "b", "d"],
+      "hints": [
+        {
+          "text": "Who else is touched?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Families, employers and victims of theft pay a part of the price.",
+      "difficulty": 1.8,
+      "sources": ["impact", "teens"]
+    },
+    {
+      "id": "u-insider",
+      "type": "choice",
+      "skills": ["social-studies.economics.investor-protection"],
+      "prompt": "Which case is insider trading?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A nurse reads in the newspaper that a firm grows, and buys its stock.",
+          "feedback": "Everybody could read it."
+        },
+        {
+          "id": "b",
+          "text": "A lawyer hears of a secret sale of a firm, and tells his brother to buy."
+        },
+        {
+          "id": "c",
+          "text": "A student buys a stock because she likes the shoes.",
+          "feedback": "This is her own opinion."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who knows something that the public can’t know yet?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "He passes on secret news for a trade. The people on the other side do not know what the brother knows, and trust in the market suffers.",
+      "difficulty": 2.3,
+      "sources": ["insider"]
+    },
+    {
+      "id": "u-reasons",
+      "type": "multi",
+      "skills": ["social-studies.economics.investor-protection"],
+      "prompt": "Which are good reasons to pay an adviser? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "a hard case, such as a firm that you inherit"
+        },
+        {
+          "id": "b",
+          "text": "no time to look after it yourself"
+        },
+        {
+          "id": "c",
+          "text": "a sure profit each year",
+          "feedback": "Nobody can promise this."
+        },
+        {
+          "id": "d",
+          "text": "someone who keeps you calm when prices fall"
+        }
+      ],
+      "answers": ["a", "b", "d"],
+      "hints": [
+        {
+          "text": "What can a person with knowledge give, and what can nobody give?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You pay for knowledge, time and calm. A guarantee is no reason, but a red flag.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "u-check",
+      "type": "match",
+      "skills": ["social-studies.economics.investor-protection"],
+      "prompt": "You check an adviser. Match each question with why it matters.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Is the person registered?",
+          "right": "only then may they do this work"
+        },
+        {
+          "id": "b",
+          "left": "Are there complaints?",
+          "right": "the past shows what may happen to you"
+        },
+        {
+          "id": "c",
+          "left": "How long, and with whom, have they worked?",
+          "right": "your case may need someone who has seen many like it"
+        },
+        {
+          "id": "d",
+          "left": "Did they earn the title by study and an exam?",
+          "right": "some titles can be bought in a weekend"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Is it about the law, the record, practice or knowledge?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Look in BrokerCheck, or call your state’s securities office. Both cost nothing.",
+      "difficulty": 2.3,
+      "sources": ["know"]
+    },
+    {
+      "id": "u-victim",
+      "type": "multi",
+      "skills": ["social-studies.economics.investor-protection"],
+      "prompt": "Mrs. Lind sees that her “investment club” was a fraud. What should she do? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "stop paying, and call her bank"
+        },
+        {
+          "id": "b",
+          "text": "save the messages and receipts"
+        },
+        {
+          "id": "c",
+          "text": "pay a “lawyer” who calls and promises the money back",
+          "feedback": "This is often the second trick."
+        },
+        {
+          "id": "d",
+          "text": "report it to the state’s securities office, the SEC and the police"
+        }
+      ],
+      "answers": ["a", "b", "d"],
+      "hints": [
+        {
+          "text": "What stops the loss, and what helps to catch the thief?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Quick steps can save a part of the money, and the report protects others. She has no reason to be ashamed.",
+      "difficulty": 2.3,
+      "sources": ["scams"]
+    },
+    {
+      "id": "u-sec",
+      "type": "multi",
+      "skills": ["social-studies.economics.investor-protection"],
+      "prompt": "What does the Securities and Exchange Commission do? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "It makes firms tell the truth about their money and risks."
+        },
+        {
+          "id": "b",
+          "text": "It goes after people who trade on secret news."
+        },
+        {
+          "id": "c",
+          "text": "It pays you back when a stock falls.",
+          "feedback": "Nobody does this."
+        },
+        {
+          "id": "d",
+          "text": "It tells you which fund to buy.",
+          "feedback": "You decide this yourself."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "Is it a referee or a player?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It sets and guards the rules. The choice and the risk stay with you.",
+      "difficulty": 1.8,
+      "sources": ["act-1934"]
+    },
+    {
+      "id": "u-harm",
+      "type": "choice",
+      "skills": ["social-studies.economics.investor-protection"],
+      "prompt": "Why is insider trading harmful, even if nobody notices it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Somebody on the other side pays a price that the insider knows to be wrong."
+        },
+        {
+          "id": "b",
+          "text": "The firm has to print new shares for each insider.",
+          "feedback": "No new shares are made."
+        },
+        {
+          "id": "c",
+          "text": "It makes prices rise for everybody, so that food costs more.",
+          "feedback": "It is about stocks, not about food."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who buys what the insider sells?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The buyer loses what the insider saves. If this were common, people would stop trusting the market, and firms would find less money.",
+      "difficulty": 2.3,
+      "sources": ["insider"]
+    },
+    {
+      "id": "u-where",
+      "type": "match",
+      "skills": ["social-studies.economics.investor-protection"],
+      "prompt": "You want to check an adviser. Match each question with the best place to look.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Is this person registered, and are there complaints?",
+          "right": "BrokerCheck, or your state’s securities office"
+        },
+        {
+          "id": "b",
+          "left": "Did the person learn this work?",
+          "right": "the office that gives the certificate"
+        },
+        {
+          "id": "c",
+          "left": "What will it cost me?",
+          "right": "the adviser, in writing"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who keeps a record of each thing?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A certificate such as “certified financial planner” stands for study and an exam. Ask the office behind it if it is still valid.",
+      "difficulty": 2.3,
+      "sources": ["know", "feel-good"]
+    }
+  ]
+}

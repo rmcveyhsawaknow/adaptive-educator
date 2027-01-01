@@ -5,7 +5,7 @@
   "summary": "Compare two groups by their middle and their spread.",
   "skills": ["math.data.sampling"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 15,
   "steps": [
     {
       "id": "recall",
@@ -64,6 +64,46 @@
       "type": "text",
       "title": "When they overlap",
       "body": "Now think of two classes. Their mean scores are 71 and 73, and the MAD is 8 in both. The difference is 2, just a quarter of the MAD. The dots of the two classes would mix almost completely. You could not guess the class from a score."
+    },
+    {
+      "id": "try-overlap",
+      "type": "check",
+      "title": "Look at the overlap",
+      "item": {
+        "id": "see-overlap",
+        "type": "choice",
+        "skills": ["math.data.sampling"],
+        "prompt": "Each dot is the score of one student. The means are 6 and 7, and the MAD is about 0.9 in both. What does the picture show?",
+        "image": {
+          "src": "media/two-classes.svg",
+          "alt": "Two dot plots of scores. Class 1: 4, 5, 5, 6, 6, 6, 7, 7, 8. Class 2: 5, 6, 6, 7, 7, 7, 8, 8, 9."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "The two classes hardly overlap.",
+            "feedback": "Look at the scores from 5 to 8. Which classes have dots there?"
+          },
+          {
+            "id": "b",
+            "text": "The two classes overlap for the most part."
+          },
+          {
+            "id": "c",
+            "text": "Every student of Class 2 has a higher score.",
+            "feedback": "Class 2 has a 5. Does Class 1 have higher scores than that?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Cover one plot with your hand. Then lay it over the other one in your mind.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "From 5 to 8, both classes have dots: 8 of 9 in each class. The means are 1 apart, and that is hardly more than one MAD.",
+        "difficulty": 1.1
+      }
     },
     {
       "id": "worked",
@@ -175,6 +215,42 @@
       ]
     },
     {
+      "id": "try-everybody",
+      "type": "check",
+      "title": "From two samples to everybody",
+      "item": {
+        "id": "all-customers",
+        "type": "choice",
+        "skills": ["math.data.sampling"],
+        "prompt": "You ask 40 random customers in each of two shops how much they spend. Shop A: mean \\$14, MAD \\$3. Shop B: mean \\$23, MAD \\$3. What can you say about *all* customers?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Every customer of Shop B spends more than every customer of Shop A.",
+            "feedback": "Some may spend little in Shop B. What does “mean” tell?"
+          },
+          {
+            "id": "b",
+            "text": "Customers of Shop B usually spend more, about \\$9 on average."
+          },
+          {
+            "id": "c",
+            "text": "Nothing, because most customers were not asked.",
+            "feedback": "The samples are random. What are they good for?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Compare the difference of the means with the MAD. Then think of the customers who were not asked.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The means are 9 dollars apart, and that is 3 times the MAD. The samples are random, so the same is probably true for all customers. But it is no rule for each single one.",
+        "difficulty": 1.3
+      }
+    },
+    {
       "id": "try-boxes",
       "type": "check",
       "title": "Which bus?",
@@ -224,7 +300,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "Next: “What are the chances?” From data to what may happen."
+      "body": "Next is the lab “Draw your own samples”. How different can five samples from one town be?"
     }
   ]
 }

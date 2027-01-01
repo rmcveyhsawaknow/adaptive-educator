@@ -1,0 +1,251 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "same-and-different",
+  "title": "Same and different",
+  "summary": "Say how two shapes are the same and how they are not.",
+  "skills": ["math.geometry.where-and-why"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-next-to",
+        "type": "choice",
+        "skills": ["math.geometry.where-and-why"],
+        "prompt": "A cup is next to a plate. Where is the plate?",
+        "options": [
+          {
+            "id": "a",
+            "text": "above the cup",
+            "feedback": "Next to means at the side."
+          },
+          {
+            "id": "b",
+            "text": "below the cup",
+            "feedback": "The cup does not stand on it. It is at the side."
+          },
+          {
+            "id": "c",
+            "text": "next to the cup"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Think of the two on a table.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Next to works both ways.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Roll it down",
+      "transcript": "You have a block, a can, a cone and a ball. You let them go on a slide. Which ones roll?"
+    },
+    {
+      "id": "look",
+      "type": "image",
+      "title": "Three things to look at",
+      "image": {
+        "src": "media/solids-four.svg",
+        "alt": "A cube, a cylinder, a cone and a sphere."
+      },
+      "body": "Look at three things. Flat faces: how many? Corners: does it have some? Round parts: can it roll?",
+      "sources": ["ccss-kg"]
+    },
+    {
+      "id": "two",
+      "type": "text",
+      "title": "Count and compare",
+      "body": "A cube has 6 flat faces and 8 corners. It has no round part. A cylinder has 2 flat faces, and they are circles. It has a round part, so it can roll. A sphere has no flat face at all.",
+      "sources": ["ccss-kg"]
+    },
+    {
+      "id": "box",
+      "type": "image",
+      "title": "Almost the same",
+      "image": {
+        "src": "media/cube-and-box.svg",
+        "alt": "A cube. Next to it, a long box with corners like the cube."
+      },
+      "body": "A cube and a long box have the same number of faces and corners. What is different? All the faces of a cube are squares. The long box has long faces.",
+      "sources": ["ccss-kg"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How are a cone and a cylinder the same? How are they not?",
+      "work": [
+        "Same: both have a round part, and both have a circle.",
+        "Not the same: the cone has a tip. The cylinder has two circles."
+      ],
+      "answer": "Both can roll. Just the cone has a tip."
+    },
+    {
+      "id": "try-same",
+      "type": "check",
+      "title": "What is the same?",
+      "item": {
+        "id": "cube-box-same",
+        "type": "choice",
+        "skills": ["math.geometry.where-and-why"],
+        "prompt": "A cube and a long box: what is the same?",
+        "image": {
+          "src": "media/cube-and-box.svg",
+          "alt": "A cube. Next to it, a long box. Both have flat faces and corners."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "All their faces are squares.",
+            "feedback": "Look at the long box. Are all its faces squares?"
+          },
+          {
+            "id": "b",
+            "text": "Both have 6 faces."
+          },
+          {
+            "id": "c",
+            "text": "Both can roll.",
+            "feedback": "They have no round part."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Count top, bottom and all the sides.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Count them: 6 faces on the cube, and 6 on the long box.",
+        "difficulty": -2.6
+      },
+      "others": [
+        {
+          "id": "which-rolls",
+          "type": "choice",
+          "skills": ["math.geometry.where-and-why"],
+          "prompt": "Which one can not roll?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a cube"
+            },
+            {
+              "id": "b",
+              "text": "a ball",
+              "feedback": "It is round on all sides."
+            },
+            {
+              "id": "c",
+              "text": "a can",
+              "feedback": "Lay it on its side."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one has no round part?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A cube has just flat faces. It can slide, but not roll.",
+          "difficulty": -3.1
+        },
+        {
+          "id": "sphere-not-cylinder",
+          "type": "choice",
+          "skills": ["math.geometry.where-and-why"],
+          "prompt": "A can and a ball both roll. What does just the can have?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a round part",
+              "feedback": "The ball has that, too."
+            },
+            {
+              "id": "b",
+              "text": "corners",
+              "feedback": "Look at the can. Do two sides meet in a corner?"
+            },
+            {
+              "id": "c",
+              "text": "flat faces"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one can stand still?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The can has two flat faces. So it can stand still. A ball has none.",
+          "difficulty": -2.1
+        }
+      ]
+    },
+    {
+      "id": "try-different",
+      "type": "check",
+      "title": "Which one is it?",
+      "item": {
+        "id": "solids-by-parts",
+        "type": "match",
+        "skills": ["math.geometry.where-and-why"],
+        "prompt": "Which solid shape is it?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "6 faces, all squares",
+            "right": "cube"
+          },
+          {
+            "id": "p2",
+            "left": "2 circles and a round part",
+            "right": "cylinder"
+          },
+          {
+            "id": "p3",
+            "left": "1 circle and a tip",
+            "right": "cone"
+          },
+          {
+            "id": "p4",
+            "left": "no flat face at all",
+            "right": "sphere"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Think of a block, a can, a party hat and a ball.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Faces, corners and round parts tell you which solid shape it is.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A square and a cube: how are they the same? Say your own answer first. Then read on.",
+      "work": ["Each face of a cube is a square.", "But the square is flat. You can not fill it."],
+      "answer": "The square is a flat shape. The cube is solid, and it is made of six squares."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you make shapes."
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import { STUDY_STAND } from '../equipment/order'
 import type { World } from '../interaction/world'
+import { stepCaption } from './model'
 import type { StudyRequest } from './world'
 
 /** How long each step stays while the model runs, in milliseconds. Slow enough to look at, and nothing flashes. */
@@ -45,7 +46,7 @@ export function mountStill(
     if (file === shown) return
     shown = file
     picture.src = media(file)
-    caption.textContent = step ? `${step}. ${steps[step - 1].name}` : ''
+    caption.textContent = step ? stepCaption(model, step) : ''
   }
   render()
   const unsubscribe = world.subscribe(render)

@@ -1,0 +1,298 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-search-step-by-step",
+  "title": "One search, step by step",
+  "summary": "Follow a small search: choose the words, use what you find to ask better, join two sources, and list them.",
+  "skills": ["ela.writing.research"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-paraphrase",
+        "type": "choice",
+        "skills": ["ela.writing.research"],
+        "prompt": "What makes a paraphrase fair?",
+        "options": [
+          {
+            "id": "a",
+            "text": "You change two or three words, and keep the rest of the sentence.",
+            "feedback": "Is it your own sentence then?"
+          },
+          {
+            "id": "b",
+            "text": "New words, the same meaning, and the name of the source"
+          },
+          {
+            "id": "c",
+            "text": "You put it into quotation marks.",
+            "feedback": "That is what a quote needs."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Think of the mill that closed in 1961.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "All three count. Without the source, readers cannot check it. Without the same meaning, it is wrong.",
+        "difficulty": 0.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The clock that stopped",
+      "body": "The clock on the old school in Hartwell stands at ten past four. Rosa wants to know: “Why did the clock stop?” She has one afternoon, a search tool, and the town library. Come along. (The town and its sources are made up.)"
+    },
+    {
+      "id": "try-terms",
+      "type": "check",
+      "title": "Choose the words",
+      "item": {
+        "id": "clock-terms",
+        "type": "choice",
+        "skills": ["ela.writing.research"],
+        "prompt": "Rosa first types *clock*. She gets shops that sell clocks. Which search terms should she try next?",
+        "options": [
+          {
+            "id": "a",
+            "text": "why did the clock stop at ten past four please",
+            "feedback": "Which of these words would stand on a page about her clock?"
+          },
+          {
+            "id": "b",
+            "text": "clock clock clock",
+            "feedback": "Does the same word three times tell the search tool more?"
+          },
+          {
+            "id": "c",
+            "text": "Hartwell “old school” clock history"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which words must stand on the page that she needs?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The name of the town brings her to the right place. The quotation marks keep “old school” together. And “history” leaves out the shops.",
+        "difficulty": 0.9
+      }
+    },
+    {
+      "id": "found",
+      "type": "text",
+      "title": "What Rosa finds",
+      "body": "A page of the town museum says: “The school clock stopped in the storm of March 1952 and was not repaired.” That is an answer, but it is not the end. A good answer opens a new question. This one makes Rosa wonder. Clocks are repaired all the time."
+    },
+    {
+      "id": "try-next",
+      "type": "check",
+      "title": "Ask again",
+      "item": {
+        "id": "clock-next",
+        "type": "choice",
+        "skills": ["ela.writing.research"],
+        "prompt": "Which new question grows out of this answer and leads the search further?",
+        "options": [
+          {
+            "id": "a",
+            "text": "How many clocks are there in the world, and who made them?",
+            "feedback": "What does that have to do with this clock?"
+          },
+          {
+            "id": "b",
+            "text": "When was the storm?",
+            "feedback": "The page has told her that already."
+          },
+          {
+            "id": "c",
+            "text": "Why did nobody repair the clock after the storm?"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which part of the answer is odd? Ask about that.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It takes up the most surprising part of the answer, and a source could know it, such as the notes of the town council.",
+        "difficulty": 1
+      }
+    },
+    {
+      "id": "second",
+      "type": "text",
+      "title": "A second source",
+      "body": "In the library, Rosa finds a book on the town. It says: “In 1952, the council voted to spend its money on a new roof for the school. The clock could wait.” Now she has two sources, and they know different things."
+    },
+    {
+      "id": "try-join",
+      "type": "check",
+      "title": "Join the two",
+      "item": {
+        "id": "clock-join",
+        "type": "choice",
+        "skills": ["ela.writing.research"],
+        "prompt": "Which sentence uses **both** sources fairly?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The museum says that the clock stopped in a storm in 1952.",
+            "feedback": "That is the first source. What does the second one add?"
+          },
+          {
+            "id": "b",
+            "text": "A storm stopped the clock, says the museum. The council paid for a roof first, says a book."
+          },
+          {
+            "id": "c",
+            "text": "The council stopped the clock in 1952 to save money for a roof, say the museum and a book.",
+            "feedback": "What stopped the clock? What did the council decide?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does each source know? Is each one named?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It says what each source knows, and it names both. Together they answer more than each one alone: how it stopped, and why it stayed that way.",
+        "difficulty": 1.2
+      }
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "List them",
+      "problem": "Rosa needs a list of her sources. The book is *Hartwell in Old Days* by Tom Reyes. Mill Press printed it in 1988. How does the entry look in the MLA pattern?",
+      "work": [
+        "The writer first, last name in front: Reyes, Tom.",
+        "Then the title: *Hartwell in Old Days*.",
+        "Then who made the book, and when: Mill Press, 1988."
+      ],
+      "answer": "Reyes, Tom. *Hartwell in Old Days*. Mill Press, 1988."
+    },
+    {
+      "id": "try-cite",
+      "type": "check",
+      "title": "Build an entry",
+      "item": {
+        "id": "build-citation",
+        "type": "order",
+        "skills": ["ela.writing.research"],
+        "prompt": "Now the page of the museum: its title is “The School Clock.” Put the parts of the entry in the MLA order for a web page.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "“The School Clock.”"
+          },
+          {
+            "id": "b",
+            "text": "*Hartwell Town Museum*,"
+          },
+          {
+            "id": "c",
+            "text": "4 May 2021,"
+          },
+          {
+            "id": "d",
+            "text": "hartwell.example."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which comes first when a page names no writer: the title of the page, or the name of the site?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The title of the page comes first, since no writer is named. Then come the name of the website, the date and the address. (The address is made up.)",
+        "difficulty": 1.1
+      },
+      "others": [
+        {
+          "id": "cite-why",
+          "type": "choice",
+          "skills": ["ela.writing.research"],
+          "prompt": "Why does an entry for a web page have a date?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The page can change, so readers must know which one you saw."
+            },
+            {
+              "id": "b",
+              "text": "It makes the list longer, and a long list looks like more work.",
+              "feedback": "How does a longer list help the reader?"
+            },
+            {
+              "id": "c",
+              "text": "Old pages are always wrong.",
+              "feedback": "A page can be old and right. What can happen to a page over time?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What can happen to a web page after a year?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Web pages are changed or taken down. The date shows what you saw.",
+          "difficulty": 0.6
+        },
+        {
+          "id": "cite-interview",
+          "type": "choice",
+          "skills": ["ela.writing.research"],
+          "prompt": "Rosa also talked with Mr. Bell, who went to the school in 1952. How should she treat this talk in her report?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Leave it out, since a talk is not a source.",
+              "feedback": "Mr. Bell was there. Could he know something?"
+            },
+            {
+              "id": "b",
+              "text": "Use what he said, but not name anyone.",
+              "feedback": "How can a reader tell where it comes from?"
+            },
+            {
+              "id": "c",
+              "text": "Name him, and say when they talked."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does a reader need to know about every source?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A person who was there is a source, too. Readers should know who said it and when.",
+          "difficulty": 1.5
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Rosa began with “Why did the clock stop?” and ended with a vote about a roof. Was her first question a bad one?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "You can search, and you can join what you find. Next, you see what to do when the question itself is wrong."
+    }
+  ]
+}

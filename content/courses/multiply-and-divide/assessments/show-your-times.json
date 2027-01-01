@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "show-your-times",
-  "minutes": 17,
+  "minutes": 26,
   "title": "Show what you can do",
-  "summary": "Seventeen questions on equal groups, times tables, stories and “times as many”.",
+  "summary": "Twenty-four questions on equal groups, times tables, stories and “times as many”.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -31,7 +31,7 @@
       "id": "times-as-many",
       "title": "Times as many",
       "domains": ["math.operations.times-as-many"],
-      "floor": 0.25
+      "floor": 0.15
     }
   ],
   "items": [
@@ -193,6 +193,36 @@
       "difficulty": -1.3
     },
     {
+      "id": "check-box-total",
+      "type": "numeric",
+      "skills": ["math.operations.multiply-meaning"],
+      "prompt": "What number goes in the box? □ ÷ 8 = 5",
+      "answer": 40,
+      "mistakes": [
+        {
+          "answer": 3,
+          "feedback": "You took 5 away from 8. The box is the number that you share into 8 groups."
+        }
+      ],
+      "explanation": "8 groups of 5 are 40. So 40 ÷ 8 = 5.",
+      "difficulty": -1
+    },
+    {
+      "id": "check-box-groups",
+      "type": "numeric",
+      "skills": ["math.operations.multiply-meaning"],
+      "prompt": "What number goes in the box? 54 ÷ □ = 9",
+      "answer": 6,
+      "mistakes": [
+        {
+          "answer": 45,
+          "feedback": "You took 9 away. Ask: what times 9 is 54?"
+        }
+      ],
+      "explanation": "6 × 9 = 54. So 54 ÷ 6 = 9.",
+      "difficulty": -0.9
+    },
+    {
       "id": "eight-times-five",
       "type": "numeric",
       "skills": ["math.operations.times-tables"],
@@ -328,6 +358,41 @@
       ]
     },
     {
+      "id": "check-mixed-facts",
+      "type": "match",
+      "skills": ["math.operations.times-tables"],
+      "prompt": "Match each fact with its product.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "7 × 6",
+          "right": "42"
+        },
+        {
+          "id": "b",
+          "left": "8 × 4",
+          "right": "32"
+        },
+        {
+          "id": "c",
+          "left": "9 × 6",
+          "right": "54"
+        },
+        {
+          "id": "d",
+          "left": "7 × 9",
+          "right": "63"
+        },
+        {
+          "id": "e",
+          "left": "8 × 6",
+          "right": "48"
+        }
+      ],
+      "explanation": "7 × 6 = 42, 8 × 4 = 32, 9 × 6 = 54, 7 × 9 = 63 and 8 × 6 = 48.",
+      "difficulty": -1
+    },
+    {
       "id": "boats",
       "type": "numeric",
       "skills": ["math.operations.multiply-stories"],
@@ -436,6 +501,68 @@
       ]
     },
     {
+      "id": "check-equation",
+      "type": "choice",
+      "skills": ["math.operations.multiply-stories"],
+      "prompt": "A farmer picks 48 melons. She puts the same number into each of 6 boxes. Then she eats 1 melon from one box. The letter m stands for the melons that are left in **that** box. Which equation fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "48 − 1 ÷ 6 = m",
+          "feedback": "She shares all 48 first. What does she take away at the end?"
+        },
+        {
+          "id": "b",
+          "text": "6 × 48 − 1 = m",
+          "feedback": "Does each box get 48 melons?"
+        },
+        {
+          "id": "c",
+          "text": "48 ÷ 6 − 1 = m"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What happens first? What happens then?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "First she shares: 48 ÷ 6 = 8 in each box. Then she takes 1 from one box. 48 ÷ 6 − 1 = m, and m is 7.",
+      "difficulty": 0.1
+    },
+    {
+      "id": "check-sense",
+      "type": "choice",
+      "skills": ["math.operations.multiply-stories"],
+      "prompt": "Leo buys 3 books for 19 dollars each. He pays with 100 dollars. He works out that he gets **83 dollars** back. Use easy numbers to check. What is true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It can’t be right: the books cost about 60 dollars."
+        },
+        {
+          "id": "b",
+          "text": "It is right, because 100 − 17 is 83.",
+          "feedback": "Where does 17 come from? What do 3 books cost?"
+        },
+        {
+          "id": "c",
+          "text": "It can’t be right, because he gets nothing back.",
+          "feedback": "What is 3 × 20? Is that more than 100?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "19 is close to 20. What is 3 × 20?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "19 is almost 20, and 3 × 20 = 60. So he gets a little more than 40 dollars back, and not 83.",
+      "difficulty": 0.2
+    },
+    {
       "id": "longer-rope",
       "type": "numeric",
       "skills": ["math.operations.times-as-many"],
@@ -520,6 +647,68 @@
           "feedback": "You took 5 away. It says 5 times as many, not 5 more."
         }
       ]
+    },
+    {
+      "id": "check-read-equation",
+      "type": "choice",
+      "skills": ["math.operations.times-as-many"],
+      "prompt": "Which sentence says the same as 42 = 6 × 7?",
+      "options": [
+        {
+          "id": "a",
+          "text": "42 is 6 more than 7.",
+          "feedback": "6 more than 7 is 13."
+        },
+        {
+          "id": "b",
+          "text": "42 is 7 times as many as 6."
+        },
+        {
+          "id": "c",
+          "text": "7 is 6 times as many as 42.",
+          "feedback": "42 is the larger number."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which number is made of groups of the other ones?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "42 is 6 times as many as 7, and it is 7 times as many as 6.",
+      "difficulty": -0.7
+    },
+    {
+      "id": "check-write-equation",
+      "type": "choice",
+      "skills": ["math.operations.times-as-many"],
+      "prompt": "Ana has 18 shells. That is 3 times as many as Ben has. Let b be the number of Ben’s shells. Which equation fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3 × b = 18"
+        },
+        {
+          "id": "b",
+          "text": "3 × 18 = b",
+          "feedback": "That says that Ben has more shells than Ana."
+        },
+        {
+          "id": "c",
+          "text": "b + 3 = 18",
+          "feedback": "That says that Ana has 3 **more** than Ben."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who has fewer shells? What do you multiply by 3?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3 times Ben’s shells are Ana’s 18 shells: 3 × b = 18. So b is 6.",
+      "difficulty": -0.4
     }
   ]
 }

@@ -41,6 +41,8 @@ const resultSchema = z.strictObject({
     z.strictObject({
       ...code,
       coverage: z.enum(['full', 'part', 'none']),
+      // The learner shows it to a helper. Only what is full can say so.
+      helper: z.literal(true).optional(),
       taught: places,
       practiced: places,
       tested: places,
@@ -48,7 +50,13 @@ const resultSchema = z.strictObject({
     }),
   ),
   alsoTeaches: z.array(
-    z.strictObject({ ...code, coverage: z.enum(['full', 'part']), where: places.min(1), note: text }),
+    z.strictObject({
+      ...code,
+      coverage: z.enum(['full', 'part']),
+      helper: z.literal(true).optional(),
+      where: places.min(1),
+      note: text,
+    }),
   ),
   tests: z.array(compared.extend({ name: text, grades })),
   notCompared: z.array(compared),
@@ -95,6 +103,8 @@ describe.each(readdirSync(RESULTS))('evaluation %s', (file) => {
   })
 
   test('says what is missing when a standard is not fully covered', () => {
+    for (const { code, coverage, helper } of [...result.coverage, ...result.alsoTeaches])
+      if (helper) expect(coverage, `${code} with a helper`).toBe('full')
     for (const { code, coverage, taught, practiced, tested, missing } of result.coverage) {
       if (coverage === 'full')
         expect(

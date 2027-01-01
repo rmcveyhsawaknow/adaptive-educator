@@ -1,0 +1,1500 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "law-and-society-check",
+  "minutes": 60,
+  "title": "Advise the county board",
+  "summary": "Forty-five questions on methods, access, the planet, laws, trends, feeds and teamwork.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "fields",
+      "title": "One idea, many fields",
+      "domains": ["computing.design.one-idea-many-fields"],
+      "floor": 0.15
+    },
+    {
+      "id": "access",
+      "title": "Who gets computing",
+      "domains": ["computing.design.access-worldwide"],
+      "floor": 0.15
+    },
+    {
+      "id": "planet",
+      "title": "Technology and the planet",
+      "domains": ["computing.design.technology-and-environment"],
+      "floor": 0.25
+    },
+    {
+      "id": "ideas",
+      "title": "Laws on ideas",
+      "domains": ["computing.design.laws-on-ideas"],
+      "floor": 0.15
+    },
+    {
+      "id": "legal",
+      "title": "Legal and right",
+      "domains": ["computing.design.legal-and-ethical"],
+      "floor": 0.15
+    },
+    {
+      "id": "debate",
+      "title": "Debate a rule",
+      "domains": ["computing.design.debate-rules"],
+      "floor": 0.25
+    },
+    {
+      "id": "trends",
+      "title": "Trends and forecasts",
+      "domains": ["computing.design.trends-and-forecasts"],
+      "floor": 0.15
+    },
+    {
+      "id": "feeds",
+      "title": "Talk and feeds",
+      "domains": ["computing.design.talk-and-feeds"],
+      "floor": 0.15
+    },
+    {
+      "id": "borders",
+      "title": "Work across borders",
+      "domains": ["computing.design.work-across-borders"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "t-distance",
+      "type": "numeric",
+      "skills": ["computing.design.one-idea-many-fields"],
+      "prompt": "What is the edit distance from *kitchen* to *chicken*?",
+      "answer": 4,
+      "hints": [
+        {
+          "text": "Which letters can stay where they are?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Seven letters each. Line them up: k→c, i→h, t→i, c stays, h→k, e and n stay. That is 4 steps, and no way needs fewer.",
+      "difficulty": 2,
+      "sources": ["stanford-edit"]
+    },
+    {
+      "id": "t-fields",
+      "type": "match",
+      "skills": ["computing.design.one-idea-many-fields"],
+      "prompt": "Three fields use methods from computing. Match each problem with its method.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Which known virus is this new one closest to?",
+          "right": "edit distance"
+        },
+        {
+          "id": "p2",
+          "left": "Which way through the building is the quickest for a robot?",
+          "right": "shortest way"
+        },
+        {
+          "id": "p3",
+          "left": "Which species do most others depend on in the end?",
+          "right": "ranking by links"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What does each problem look like when you draw it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Rows of signs, a network with lengths, a network of “who needs whom.”",
+      "difficulty": 2,
+      "sources": ["stanford-edit", "ksu-dijkstra", "food-webs"]
+    },
+    {
+      "id": "t-adapt",
+      "type": "choice",
+      "skills": ["computing.design.one-idea-many-fields"],
+      "prompt": "A city takes over a method that plans the shortest way for data in a network, for its bikes. What must people change?",
+      "options": [
+        {
+          "id": "a",
+          "text": "nothing, since a network is a network",
+          "feedback": "A bike cannot do what a signal can."
+        },
+        {
+          "id": "b",
+          "text": "the lengths: hills and busy roads should count more"
+        },
+        {
+          "id": "c",
+          "text": "the idea of the method, since bikes do not run on power",
+          "feedback": "The idea still fits."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What makes a way “long” on a bike?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The form stays the same. What “short” means is up to the new field.",
+      "difficulty": 2.5,
+      "sources": ["ksu-dijkstra"]
+    },
+    {
+      "id": "t-innovation",
+      "type": "choice",
+      "skills": ["computing.design.one-idea-many-fields"],
+      "prompt": "How does computing move **other** fields ahead?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It gives them methods for problems they could not solve by hand."
+        },
+        {
+          "id": "b",
+          "text": "It replaces the people who work in them, so that no one has to know the field.",
+          "feedback": "People who know the field are still needed."
+        },
+        {
+          "id": "c",
+          "text": "It does so only in fields that build computers.",
+          "feedback": "Ecology and medicine use it as well."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Think of genes and food webs.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Biologists compare millions of genes, and ecologists rank species. New jobs arise between two fields.",
+      "difficulty": 1.5,
+      "sources": ["stanford-edit", "food-webs"]
+    },
+    {
+      "id": "t-careers",
+      "type": "choice",
+      "skills": ["computing.design.one-idea-many-fields"],
+      "prompt": "Drones now take photos of 900 fields each week. What does this change in farming, and in the work of people?",
+      "options": [
+        {
+          "id": "a",
+          "text": "nothing but the speed, and in the end the drones will replace all of the farmers and their helpers",
+          "feedback": "Someone has to know what a sick leaf looks like."
+        },
+        {
+          "id": "b",
+          "text": "only the cameras, since plants grow as they always did",
+          "feedback": "They do, but people can now see much earlier what is wrong."
+        },
+        {
+          "id": "c",
+          "text": "Sick spots are found early, and people are needed who know both plants and programs."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What was not possible by eye? Who can read the photos?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A method from computing moves the field ahead, and a new kind of job comes up between the two.",
+      "difficulty": 2
+    },
+    {
+      "id": "t-causes",
+      "type": "match",
+      "skills": ["computing.design.access-worldwide"],
+      "prompt": "An app for doctors’ visits is hardly used in one region. Match each finding with its cause.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "regulation",
+          "right": "A law allows only one seller of Internet access."
+        },
+        {
+          "id": "p2",
+          "left": "infrastructure",
+          "right": "Half of the villages have no steady power."
+        },
+        {
+          "id": "p3",
+          "left": "audience",
+          "right": "It works only for people who can see well."
+        },
+        {
+          "id": "p4",
+          "left": "funding",
+          "right": "The data plan costs a week’s pay."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What would remove it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each cause needs another measure. A new mast does not help against a high bill.",
+      "difficulty": 2,
+      "sources": ["itu-2025", "ecs-laws", "ada-web"]
+    },
+    {
+      "id": "t-location",
+      "type": "choice",
+      "skills": ["computing.design.access-worldwide"],
+      "prompt": "Why are people in the countryside online less often, even in rich countries?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Most people there have no use for it, since they work outdoors all day.",
+          "feedback": "Many ask for it."
+        },
+        {
+          "id": "b",
+          "text": "The law forbids it there.",
+          "feedback": "In general it does not."
+        },
+        {
+          "id": "c",
+          "text": "Homes lie far apart, so a line costs more for each customer."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How many homes share one mile of cable?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "That is location. It acts together with funding: firms build where many customers share a cable.",
+      "difficulty": 1.5,
+      "sources": ["iowa-divide"]
+    },
+    {
+      "id": "t-equity",
+      "type": "choice",
+      "skills": ["computing.design.access-worldwide"],
+      "prompt": "A foundation has money to bring computing to a region in which few girls go to school. Which plan looks at access, equity **and** influence?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Give the schools there 1,000 laptops.",
+          "feedback": "Few girls are in these schools."
+        },
+        {
+          "id": "b",
+          "text": "Ask mothers and girls first. Then open a center with power, courses and safe hours for them."
+        },
+        {
+          "id": "c",
+          "text": "Give each home a coupon for a phone from the foundation’s own firm.",
+          "feedback": "The firm gains influence, and no one was asked."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who had no say so far?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It asks those without a say, gives them what they need to take part, and makes access possible.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "t-global",
+      "type": "choice",
+      "skills": ["computing.design.access-worldwide"],
+      "prompt": "A few firms in rich countries decide in which languages voice programs work. What is a likely effect in the world?",
+      "options": [
+        {
+          "id": "a",
+          "text": "People with small languages wait longer or must use another language."
+        },
+        {
+          "id": "b",
+          "text": "None, since voice programs work with sounds and do not need to know a language.",
+          "feedback": "They need one."
+        },
+        {
+          "id": "c",
+          "text": "Small languages become the most common ones online.",
+          "feedback": "The opposite is more likely."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which languages bring the most customers?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Influence shapes who gets a tool. The firms serve large markets first.",
+      "difficulty": 2
+    },
+    {
+      "id": "t-judge",
+      "type": "multi",
+      "skills": ["computing.design.access-worldwide"],
+      "prompt": "You have to judge how **fairly** health apps spread in the world. Which findings do you use? Choose **all**.",
+      "options": [
+        {
+          "id": "a",
+          "text": "In one country 8 of 10 people have a phone that can run them, and in another 2 of 10."
+        },
+        {
+          "id": "b",
+          "text": "The apps have round buttons.",
+          "feedback": "That says nothing on who can take part."
+        },
+        {
+          "id": "c",
+          "text": "People who cannot read are left out, and a voice would help them."
+        },
+        {
+          "id": "d",
+          "text": "Three firms decide in which languages the apps appear."
+        }
+      ],
+      "answers": ["a", "c", "d"],
+      "hints": [
+        {
+          "text": "Who can get it? Who needs more? Who decides?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Access, equity and influence. Together they give a judgment: it spreads, but not fairly.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "t-planet",
+      "type": "choice",
+      "skills": ["computing.design.technology-and-environment"],
+      "prompt": "Which explanation of data centers fits the **county board**, which has to vote?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Computers get hungry, too!”",
+          "feedback": "That is for small children."
+        },
+        {
+          "id": "b",
+          "text": "“PUE, TWh and MW all matter here.”",
+          "feedback": "They may not know these short forms."
+        },
+        {
+          "id": "c",
+          "text": "“The hall would use as much power as 9,000 homes. Ask the firm for a plan with wind power.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do they need for a vote?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It has a number that they can picture, and it says what they can decide.",
+      "difficulty": 2,
+      "sources": ["berkeley-lab"]
+    },
+    {
+      "id": "t-effects",
+      "type": "multi",
+      "skills": ["computing.design.technology-and-environment"],
+      "prompt": "In which ways do devices and data centers **harm** the environment? Choose **all**.",
+      "options": [
+        {
+          "id": "a",
+          "text": "They use power, and much of it still comes from coal and gas."
+        },
+        {
+          "id": "b",
+          "text": "They make the days shorter.",
+          "feedback": "They do not."
+        },
+        {
+          "id": "c",
+          "text": "Their cooling can use water where it is short."
+        },
+        {
+          "id": "d",
+          "text": "Old devices can release mercury."
+        }
+      ],
+      "answers": ["a", "c", "d"],
+      "hints": [
+        {
+          "text": "Think of the way from the mine to the trash.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Power, water and waste. On the other side, computing can also save energy, for example with sensors.",
+      "difficulty": 2.5,
+      "sources": ["mit-climate", "unitar-ewaste"]
+    },
+    {
+      "id": "t-lifetime",
+      "type": "choice",
+      "skills": ["computing.design.technology-and-environment"],
+      "prompt": "Which step does most to cut the waste from a school’s laptops?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Repair them and use them two years longer."
+        },
+        {
+          "id": "b",
+          "text": "Buy new ones each year, since new ones are lighter.",
+          "feedback": "That makes more waste."
+        },
+        {
+          "id": "c",
+          "text": "Turn the screens to the wall at night.",
+          "feedback": "That does not change the waste."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What makes less trash?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A device that lasts longer saves metal, power and trash.",
+      "difficulty": 1.5,
+      "sources": ["unitar-ewaste"]
+    },
+    {
+      "id": "t-rights",
+      "type": "match",
+      "skills": ["computing.design.laws-on-ideas"],
+      "prompt": "Which right is it?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "patent",
+          "right": "It ends after 20 years at most, and the invention is published."
+        },
+        {
+          "id": "p2",
+          "left": "copyright",
+          "right": "It starts by itself when you write code."
+        },
+        {
+          "id": "p3",
+          "left": "trademark",
+          "right": "It stops others from using your logo."
+        },
+        {
+          "id": "p4",
+          "left": "trade secret",
+          "right": "It is lost as soon as everyone knows it."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What does each one protect?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Invention, work, sign, secret.",
+      "difficulty": 2,
+      "sources": ["ucf-ip"]
+    },
+    {
+      "id": "t-help-hinder",
+      "type": "choice",
+      "skills": ["computing.design.laws-on-ideas"],
+      "prompt": "A small firm has invented a chip for hearing aids. How can patent law **help** and **hinder** it at the same time?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It helps since it is free for small firms, and it hinders since it takes a few days.",
+          "feedback": "A patent costs money, and speed is not the point."
+        },
+        {
+          "id": "b",
+          "text": "Its own patent keeps copies away, and patents of others can block its way."
+        },
+        {
+          "id": "c",
+          "text": "It cannot do both.",
+          "feedback": "It can: each right of one is a limit for another."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What if someone else has a patent on a part of it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The same law protects its idea and those of all others. That is why lawmakers look for a balance.",
+      "difficulty": 2.5,
+      "sources": ["ucf-ip", "uga-trolls"]
+    },
+    {
+      "id": "t-troll",
+      "type": "choice",
+      "skills": ["computing.design.laws-on-ideas"],
+      "prompt": "Some firms make nothing, but buy patents and sue others. What did a study find about them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They sue mostly those who copy films, and they leave makers of products alone.",
+          "feedback": "It is about patents."
+        },
+        {
+          "id": "b",
+          "text": "They are behind almost no lawsuits.",
+          "feedback": "They are behind about two thirds of patent suits."
+        },
+        {
+          "id": "c",
+          "text": "If they ask for a lot of money, other firms bring out fewer new products."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does a firm do if it must pay a lot for each idea?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "So the law hinders new ideas here. The study also saw that cheap licenses can spread ideas.",
+      "difficulty": 2,
+      "sources": ["uga-trolls"]
+    },
+    {
+      "id": "t-license",
+      "type": "choice",
+      "skills": ["computing.design.laws-on-ideas"],
+      "prompt": "A small clinic has money, but no one who can program. If its program for patient files fails at night, someone must repair it at once. Which license fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "freeware, because it has no price",
+          "feedback": "The maker owes no help, and it can end any day."
+        },
+        {
+          "id": "b",
+          "text": "open source, repaired by the nurses",
+          "feedback": "They cannot program."
+        },
+        {
+          "id": "c",
+          "text": "commercial, with a contract for help day and night"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the clinic need most?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Its greatest need is quick help. For that, it pays each year. A firm that sells help for an open program would also do.",
+      "difficulty": 2,
+      "sources": ["ncsu-ethics", "tulane-licenses"]
+    },
+    {
+      "id": "t-license-types",
+      "type": "match",
+      "skills": ["computing.design.laws-on-ideas"],
+      "prompt": "Match each license type with one advantage.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "open source",
+          "right": "You may change it to fit your needs."
+        },
+        {
+          "id": "p2",
+          "left": "shareware",
+          "right": "You can test it before you pay."
+        },
+        {
+          "id": "p3",
+          "left": "commercial with a contract",
+          "right": "The maker helps you when it fails."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who may change it? Who helps?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each type has a price, too: upkeep, a bill later, or a bill each year.",
+      "difficulty": 1.5,
+      "sources": ["ncsu-ethics", "tulane-licenses"]
+    },
+    {
+      "id": "t-boxes",
+      "type": "match",
+      "skills": ["computing.design.legal-and-ethical"],
+      "prompt": "Which box fits?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "legal and right",
+          "right": "A student quotes two lines of a song in an essay and names it."
+        },
+        {
+          "id": "p2",
+          "left": "legal, but not right",
+          "right": "In a country without a law on it, a firm sells the names of sick people."
+        },
+        {
+          "id": "p3",
+          "left": "not legal and not right",
+          "right": "Someone uses a stolen password to read a teacher’s mail."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Does a law forbid it? Whom does it harm?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The law gives one answer, and fairness gives another. You need both questions.",
+      "difficulty": 2,
+      "sources": ["law-fair-use", "law-computers"]
+    },
+    {
+      "id": "t-gray",
+      "type": "choice",
+      "skills": ["computing.design.legal-and-ethical"],
+      "prompt": "A student thinks that a firm lies about the data in its app. She breaks into its computer without permission, finds the proof, and gives it to a newspaper. What is the best judgment?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She was right about the firm, so what she did must be legal.",
+          "feedback": "The law does not follow from that."
+        },
+        {
+          "id": "b",
+          "text": "It was not legal, so nothing good can be said about it.",
+          "feedback": "Laws and ethics can differ."
+        },
+        {
+          "id": "c",
+          "text": "It was against the law, even if her aim was good. She could have asked the state to look into it."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Answer two questions, one after the other.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Keep the two questions apart. Her aim may be good, and she must still answer for the way she chose. Look for a lawful way first.",
+      "difficulty": 2.5,
+      "sources": ["law-computers"]
+    },
+    {
+      "id": "t-follows",
+      "type": "match",
+      "skills": ["computing.design.legal-and-ethical"],
+      "prompt": "What may follow in court, and who is wronged?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "A shop sells laptops with copied programs on them.",
+          "right": "a fine or a criminal case, and makers without their pay"
+        },
+        {
+          "id": "p2",
+          "left": "Someone reads the files of a clinic with a stolen password.",
+          "right": "a criminal case, and patients whose secrets are out"
+        },
+        {
+          "id": "p3",
+          "left": "A student shows ten seconds of a film in a review.",
+          "right": "most likely nothing, since it can be fair use"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Is it copied, broken into, or a short part with a comment?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each case has two sides: what a court can do, and who loses something.",
+      "difficulty": 2,
+      "sources": ["tulane-piracy", "law-computers", "law-fair-use"]
+    },
+    {
+      "id": "t-harm",
+      "type": "match",
+      "skills": ["computing.design.legal-and-ethical"],
+      "prompt": "Match each case of harmful computing with its **social** effect.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "An attack on the water works spreads fear before a vote.",
+          "right": "People no longer feel safe, and politics suffers."
+        },
+        {
+          "id": "p2",
+          "left": "Someone puts patient records on the web.",
+          "right": "People tell their doctors less."
+        },
+        {
+          "id": "p3",
+          "left": "A copied program with malware spreads in a school.",
+          "right": "Students lose their work and trust each other less."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who is afraid, and of what?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Cyberterrorism, hacking and piracy with malware. Each one has economic effects, too, such as repair and lost sales.",
+      "difficulty": 2,
+      "sources": ["westpoint", "tulane-piracy", "wku-sharing"]
+    },
+    {
+      "id": "t-economic",
+      "type": "choice",
+      "skills": ["computing.design.legal-and-ethical"],
+      "prompt": "Ransomware locks the computers of a school district for two weeks. Which effect is **economic**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The district pays 80,000 dollars for repairs."
+        },
+        {
+          "id": "b",
+          "text": "Students fear that their files are public.",
+          "feedback": "That is a social effect."
+        },
+        {
+          "id": "c",
+          "text": "Parents trust the district less.",
+          "feedback": "That is a social effect."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one is about money?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Repairs, a ransom, and new protection are about money.",
+      "difficulty": 1.5,
+      "sources": ["georgetown-pipeline"]
+    },
+    {
+      "id": "t-harm-money",
+      "type": "match",
+      "skills": ["computing.design.legal-and-ethical"],
+      "prompt": "Harmful computing costs money, too. Which kind is behind each loss?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "piracy",
+          "right": "A small studio sells 200 copies of its game, while 5,000 people play copied ones. It has to let two people go."
+        },
+        {
+          "id": "p2",
+          "left": "hacking",
+          "right": "A bank must send new cards to 80,000 customers, since someone got in and took the numbers."
+        },
+        {
+          "id": "p3",
+          "left": "cyberterrorism",
+          "right": "To force a government to give in, a group shuts down a port for a week. Food rots on the ships."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Was something copied, taken, or used to put pressure on a government?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Lost sales, repairs, work that stands still: three ways to lose money.",
+      "difficulty": 2,
+      "sources": ["tulane-piracy", "westpoint"]
+    },
+    {
+      "id": "t-policy",
+      "type": "choice",
+      "skills": ["computing.design.legal-and-ethical"],
+      "prompt": "Why does a school have an acceptable use policy, and what does it ask of you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To save paper. It asks you to type all homework.",
+          "feedback": "That is not its purpose."
+        },
+        {
+          "id": "b",
+          "text": "To protect people, data and the network. It asks you, for example, not to share your password."
+        },
+        {
+          "id": "c",
+          "text": "To sell your data. It asks you to agree.",
+          "feedback": "It protects data."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What could happen without it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It says how to use the network so that it stays safe, lawful and free for learning.",
+      "difficulty": 2,
+      "sources": ["dc-policy"]
+    },
+    {
+      "id": "t-argument",
+      "type": "order",
+      "skills": ["computing.design.debate-rules"],
+      "prompt": "Put this argument in order: claim, evidence, other side, answer, limit.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "“Makers should have to update the software of a phone for seven years.”"
+        },
+        {
+          "id": "b",
+          "text": "“Less than a quarter of the world’s e-waste is recycled well, says a UN report.”"
+        },
+        {
+          "id": "c",
+          "text": "“Makers say that updates cost a lot of money.”"
+        },
+        {
+          "id": "d",
+          "text": "“They could ask for a small fee after year four.”"
+        },
+        {
+          "id": "e",
+          "text": "“If people still threw their phones away after three years, I would think again.”"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which line says what should be done?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What you want, a fact, the best reason of the others, your answer, and what would change your mind.",
+      "difficulty": 1.5,
+      "sources": ["unitar-ewaste"]
+    },
+    {
+      "id": "t-other-side",
+      "type": "choice",
+      "skills": ["computing.design.debate-rules"],
+      "prompt": "You argue **against** a law that software must be tested by the state before anyone may sell it. Which reason of the other side should you answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“You are against it only because you want to make more money.”",
+          "feedback": "That is about a person and no reason."
+        },
+        {
+          "id": "b",
+          "text": "“All software is bad.”",
+          "feedback": "That is easy to refute and helps no one."
+        },
+        {
+          "id": "c",
+          "text": "“Faults in software for cars and hospitals can kill people.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which reason would make a fair judge think?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is the strongest reason. A fair answer could be: tests for cars and hospitals, but not for games.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "t-evidence",
+      "type": "choice",
+      "skills": ["computing.design.debate-rules"],
+      "prompt": "After the GDPR, 47% fewer new apps came out, and apps that wanted sensitive data left about twice as often as others. How do you use this in a debate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Name both, as the cost and the gain of the law."
+        },
+        {
+          "id": "b",
+          "text": "Name the one that helps your side, and hope that no one asks.",
+          "feedback": "The others will name the second one, and you lose trust."
+        },
+        {
+          "id": "c",
+          "text": "Name none, since numbers confuse people.",
+          "feedback": "A debate needs evidence."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is the gain? What is the cost?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A law can do good and harm at once. Whoever names both can say if it is worth it.",
+      "difficulty": 2,
+      "sources": ["nber-gdpr", "nber-gdpr-paper"]
+    },
+    {
+      "id": "t-moore",
+      "type": "numeric",
+      "skills": ["computing.design.trends-and-forecasts"],
+      "prompt": "A chip has 3 billion transistors. The number doubles every two years. How many billion has a new chip after 10 years, if the trend holds?",
+      "answer": 96,
+      "unit": "billion",
+      "hints": [
+        {
+          "text": "How many doublings fit into 10 years?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "10 years are 5 doublings: 6, 12, 24, 48, 96.",
+      "difficulty": 2,
+      "sources": ["chm-moore"]
+    },
+    {
+      "id": "t-trend",
+      "type": "choice",
+      "skills": ["computing.design.trends-and-forecasts"],
+      "prompt": "How did more transistors on a chip change computers over time?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They became larger and harder to use.",
+          "feedback": "The opposite is true."
+        },
+        {
+          "id": "b",
+          "text": "They became smaller, faster, and easier to use."
+        },
+        {
+          "id": "c",
+          "text": "They became faster, but could store less than before.",
+          "feedback": "They store far more."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Compare a room full of machines with a phone.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Power, capacity and speed grew, and size shrank. The spare power went into pictures, touch and speech.",
+      "difficulty": 1.5,
+      "sources": ["chm-moore"]
+    },
+    {
+      "id": "t-forecast",
+      "type": "choice",
+      "skills": ["computing.design.trends-and-forecasts"],
+      "prompt": "Smart glasses can name each person that you look at. Which forecast is the most **realistic** and well supported?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“By next year, all people wear them.”",
+          "feedback": "Smartphones took more than ten years to spread."
+        },
+        {
+          "id": "b",
+          "text": "“They will never be used by anyone.”",
+          "feedback": "Nothing supports “never.”"
+        },
+        {
+          "id": "c",
+          "text": "“40%: in ten years, one in five adults has them. Phones spread that fast, but laws on faces may slow it.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one names evidence on both sides?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It gives a date, a chance, a case from the past, and a reason against.",
+      "difficulty": 2.5,
+      "sources": ["pew-mobile", "ai-impacts"]
+    },
+    {
+      "id": "t-build-forecast",
+      "type": "order",
+      "skills": ["computing.design.trends-and-forecasts"],
+      "prompt": "Build a forecast on robots that bring parcels. Use this order: base rate, trend, reason against it, forecast.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "“In four years, they came to 3 of the 60 towns in our state.”"
+        },
+        {
+          "id": "b",
+          "text": "“Each year they get cheaper and need less help.”"
+        },
+        {
+          "id": "c",
+          "text": "“But two towns have forbidden them on the sidewalk.”"
+        },
+        {
+          "id": "d",
+          "text": "“So I say 30%: in 2033, at least 15 towns have them.”"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Start with what has been counted.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The number at the end rests on what was counted, what pushes and what holds back. In 2033, everyone can check it.",
+      "difficulty": 2,
+      "sources": ["ai-impacts", "tetlock"]
+    },
+    {
+      "id": "t-build-effects",
+      "type": "order",
+      "skills": ["computing.design.trends-and-forecasts"],
+      "prompt": "Glasses that show in your language what others say are only beginning. Build a prediction of their effects in this order: who will use them, a good effect, a bad effect, what you will watch.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "“Travelers and people who have just moved here will wear them.”"
+        },
+        {
+          "id": "b",
+          "text": "“A mother who is new here can talk with the teacher without help.”"
+        },
+        {
+          "id": "c",
+          "text": "“But fewer of us may learn the language of our neighbors.”"
+        },
+        {
+          "id": "d",
+          "text": "“I will ask each fall how many students take a language.”"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who uses them? What does that make easier, and what may get lost?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The good effect is on society: more people take part. The bad one is on culture. The number of students can show if it was right.",
+      "difficulty": 2
+    },
+    {
+      "id": "t-effect-fields",
+      "type": "match",
+      "skills": ["computing.design.trends-and-forecasts"],
+      "prompt": "Robots that care for old people at home have only begun. Match each prediction with its field.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "society",
+          "right": "“People who live alone can stay in their own home for longer.”"
+        },
+        {
+          "id": "p2",
+          "left": "culture",
+          "right": "“Children may visit less, since the robot is there.”"
+        },
+        {
+          "id": "p3",
+          "left": "economy",
+          "right": "“Care will cost less, and nurses may earn less.”"
+        },
+        {
+          "id": "p4",
+          "left": "politics",
+          "right": "“Whoever runs the robots knows what goes on in a million homes, and that is power.”"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Is it about taking part, about habits, about money, or about power?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each field shows something else, good or bad.",
+      "difficulty": 2
+    },
+    {
+      "id": "t-over-time",
+      "type": "choice",
+      "skills": ["computing.design.trends-and-forecasts"],
+      "prompt": "Small drones were first flown by armies and by a few film teams. Now anyone can buy one. How has their **effect** changed over time?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It has become smaller, since the drones are smaller and cheaper now.",
+          "feedback": "Cheaper means that there are many more of them."
+        },
+        {
+          "id": "b",
+          "text": "More people gain from them, such as farmers, and more people have a camera over their garden."
+        },
+        {
+          "id": "c",
+          "text": "It is the same, since a drone still does nothing but fly and film.",
+          "feedback": "Look at how many people use one, and where."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who used them first? Who can use them, or be filmed, now?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "As a technology gets cheap and common, its good and bad effects reach more people. That is why rules often come later.",
+      "difficulty": 2
+    },
+    {
+      "id": "t-emerging",
+      "type": "match",
+      "skills": ["computing.design.trends-and-forecasts"],
+      "prompt": "Each technology brings something good and something bad. Match each one with its pair of effects.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "artificial intelligence",
+          "right": "quick help with texts, and fakes that look real"
+        },
+        {
+          "id": "p2",
+          "left": "virtual reality",
+          "right": "practice without danger, and less time with real people"
+        },
+        {
+          "id": "p3",
+          "left": "biometrics",
+          "right": "no password to forget, and a face that cannot be changed after a theft"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which one is about your body? Which one makes texts and images?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A fair forecast names both sides for each one.",
+      "difficulty": 2,
+      "sources": ["nist-faces", "vr-surgery"]
+    },
+    {
+      "id": "t-evolve",
+      "type": "choice",
+      "skills": ["computing.design.trends-and-forecasts"],
+      "prompt": "Music went from records to files to streaming. It changed culture: people own less and hear more. What does the past suggest for a **new** kind of music service?",
+      "options": [
+        {
+          "id": "a",
+          "text": "First few use it, then it gets cheap and common, and then rules on rights follow."
+        },
+        {
+          "id": "b",
+          "text": "Nothing will change any more.",
+          "feedback": "It has changed again and again so far."
+        },
+        {
+          "id": "c",
+          "text": "People will go back to records only, since in the end old things always win over new ones.",
+          "feedback": "A few do, but the trend shows something else."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What happened each time before?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Rare, then common, then rules: many innovations have followed this pattern. It is a good first guess and no proof.",
+      "difficulty": 2
+    },
+    {
+      "id": "t-talk",
+      "type": "multi",
+      "skills": ["computing.design.talk-and-feeds"],
+      "prompt": "How did phones and social media change talk for the **better**? Choose **all**.",
+      "options": [
+        {
+          "id": "a",
+          "text": "A family in two countries sees each other each week."
+        },
+        {
+          "id": "b",
+          "text": "Rumors reach thousands in an hour.",
+          "feedback": "That is a change for the worse."
+        },
+        {
+          "id": "c",
+          "text": "People with a rare illness find each other."
+        },
+        {
+          "id": "d",
+          "text": "Work messages come in the middle of the night.",
+          "feedback": "That is a change for the worse."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Who gains?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They join people who are far apart. The same speed also carries rumors and stress.",
+      "difficulty": 2,
+      "sources": ["cfr-timeline", "surgeon-general"]
+    },
+    {
+      "id": "t-use",
+      "type": "match",
+      "skills": ["computing.design.talk-and-feeds"],
+      "prompt": "What follows from it?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Omar posts his drawings and thanks people for tips.",
+          "right": "Someone asks him to draw a poster."
+        },
+        {
+          "id": "p2",
+          "left": "Kay posts lies about a teammate.",
+          "right": "She loses her place on the team."
+        },
+        {
+          "id": "p3",
+          "left": "A town checks each warning before it posts it.",
+          "right": "People trust its warnings in a storm."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What would you do if you were the reader?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Good use builds trust and chances. Bad use costs both.",
+      "difficulty": 1.5
+    },
+    {
+      "id": "t-feed",
+      "type": "choice",
+      "skills": ["computing.design.talk-and-feeds"],
+      "prompt": "On a bad day, Nora played one sad song in her music app. Now it plays almost only sad songs. What keeps this loop going?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Musicians write more and more sad songs for her.",
+          "feedback": "No one writes them for her."
+        },
+        {
+          "id": "b",
+          "text": "Each song that she lets play tells the app that its guess was right."
+        },
+        {
+          "id": "c",
+          "text": "The app can feel that she is sad.",
+          "feedback": "It only knows what she does in it."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the app learn when she does not skip?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What she hears comes from what she played, and what she plays comes from what she hears. To break the loop, she can skip, search for other music, or clear her history.",
+      "difficulty": 2,
+      "sources": ["berkeley-feeds"]
+    },
+    {
+      "id": "t-critique-loop",
+      "type": "choice",
+      "skills": ["computing.design.talk-and-feeds"],
+      "prompt": "Before a vote, Omar’s feed is full of posts for his side. He is amazed when the other side wins. Which critique of the feed is the best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It should have shown him even more posts of the same kind, so that he could be sure of the result.",
+          "feedback": "Then the loop would turn even faster."
+        },
+        {
+          "id": "b",
+          "text": "It is to blame for how the whole town voted.",
+          "feedback": "It decided only what he saw."
+        },
+        {
+          "id": "c",
+          "text": "It showed him what he liked, so he took his own side for the whole town."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What did he not see, and did he know that?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The loop narrowed his view without telling him. Sources that do not know him would have shown the rest.",
+      "difficulty": 2.5,
+      "sources": ["berkeley-feeds", "rochester"]
+    },
+    {
+      "id": "t-ads",
+      "type": "choice",
+      "skills": ["computing.design.talk-and-feeds"],
+      "prompt": "A free game shows Lea ads for running shoes, one day after she looked at a race. Which critique is the strongest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Many firms get data on her from the auction, and she cannot see who has it."
+        },
+        {
+          "id": "b",
+          "text": "Ads for shoes are ugly.",
+          "feedback": "That is a matter of taste."
+        },
+        {
+          "id": "c",
+          "text": "The game should cost nothing and show no ads at all.",
+          "feedback": "Then someone else has to pay for it."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who took part in the auction?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Targeted ads pay for the game. The price is data that go to all bidders, and not only to the winner.",
+      "difficulty": 2.5,
+      "sources": ["eff-ads"]
+    },
+    {
+      "id": "t-tool",
+      "type": "choice",
+      "skills": ["computing.design.work-across-borders"],
+      "prompt": "Two classes in the same town write a play with a theater in Mexico. The clocks differ by one hour. The net is good. In the chat, a quarrel about the ending has gone on for a week, and some feel hurt. Which plan can you defend best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Go on in the chat, since all is in writing there",
+          "feedback": "A week of it has made things worse."
+        },
+        {
+          "id": "b",
+          "text": "Hold a video call today, and write down the result in the shared document"
+        },
+        {
+          "id": "c",
+          "text": "Let each class write its own ending on the task board",
+          "feedback": "A board shows tasks, but it settles no quarrel."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is missing in a chat when people quarrel?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All are awake, the net is good, and voices and faces help when people feel hurt. The document keeps what was agreed.",
+      "difficulty": 2,
+      "sources": ["rmit-tools", "queens-teams"]
+    },
+    {
+      "id": "t-culture",
+      "type": "choice",
+      "skills": ["computing.design.work-across-borders"],
+      "prompt": "What does a project gain when people from other cultures and jobs join in?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They see problems and ideas that the others miss."
+        },
+        {
+          "id": "b",
+          "text": "It always gets done faster.",
+          "feedback": "It may even take longer at first."
+        },
+        {
+          "id": "c",
+          "text": "No one has to explain anything any more, since all are experts.",
+          "feedback": "There is more to explain."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does a bus driver know about a bus app?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A bus driver, a nurse and a coder each know another part of the problem.",
+      "difficulty": 1.5,
+      "sources": ["queens-teams"]
+    },
+    {
+      "id": "t-criteria",
+      "type": "choice",
+      "skills": ["computing.design.work-across-borders"],
+      "prompt": "A team weighs a new chat tool. It is fun and free. But a member cannot use it with a screen reader, and the messages vanish after a week. What is the best decision?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Take it, since three of four like it.",
+          "feedback": "One member would be shut out."
+        },
+        {
+          "id": "b",
+          "text": "Take it, and send the fourth member a summary.",
+          "feedback": "Then that member is no longer part of the talk."
+        },
+        {
+          "id": "c",
+          "text": "Look for another tool, since it fails on access and on finding things again."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which criteria can no one do without?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“All can use it” is a must. Fun cannot make up for it.",
+      "difficulty": 2.5,
+      "sources": ["rmit-tools", "mit-tools"]
+    }
+  ]
+}

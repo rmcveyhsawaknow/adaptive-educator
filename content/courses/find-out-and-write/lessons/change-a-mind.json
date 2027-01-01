@@ -1,0 +1,182 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "change-a-mind",
+  "title": "Change a mind",
+  "summary": "You write an opinion text with facts, and your helper tells you if it works.",
+  "skills": ["ela.writing.opinion-with-facts", "ela.language.spell-and-repair"],
+  "modalities": ["read", "hands-on"],
+  "minutes": 44,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Someone says no",
+      "body": "Think of something that you want, and of a person who is not sure about it. What would that person say? What fact could change their mind?"
+    },
+    {
+      "id": "plan",
+      "type": "text",
+      "title": "Plan it",
+      "body": "- **Start:** what is it about, and what do you think?\n\n- **Reasons:** two or three, each with a fact or an example. Put the strongest one where it works best.\n\n- **Links:** *for instance, in order to, in addition, consequently, specifically*, and links with a verb, such as *because it is dark* or *although it costs money*\n\n- **End:** your opinion in new words, and no new reason."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "“We should walk to school.” Find a fact for a father who worries about time.",
+      "work": [
+        "He may say: “We have no time in the morning.”",
+        "Fact: “On Tuesday, the car took 14 minutes, and we took 16 on foot.”",
+        "Link: “*Specifically*, it is only two minutes more.”"
+      ],
+      "answer": "A number that he can check answers his worry."
+    },
+    {
+      "id": "try-ready",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "ready-order",
+        "type": "choice",
+        "skills": ["ela.writing.opinion-with-facts"],
+        "prompt": "You want to put your **strongest** reason last. Your text is for the town, which must save money: “We should fix the old slide.” Which reason goes last?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is red, and red looks good on a playground.",
+            "feedback": "Does that help the town to save?"
+          },
+          {
+            "id": "b",
+            "text": "Some of us have played on it for years.",
+            "feedback": "That is nice to know. What does the town care about?"
+          },
+          {
+            "id": "c",
+            "text": "Fixing it costs 200 dollars, and a new one costs 3,000."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Who will read it? What matters to them?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The town must save money. So this is the reason that counts most for them.",
+        "difficulty": -0.4
+      },
+      "others": [
+        {
+          "id": "ready-start-opinion",
+          "type": "choice",
+          "skills": ["ela.writing.opinion-with-facts"],
+          "prompt": "Which sentence can **start** the text on the slide?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Our playground has a broken slide, and I think that we should fix it."
+            },
+            {
+              "id": "b",
+              "text": "That is why we should fix it as soon as we can, and not wait.",
+              "feedback": "“That is why” needs something before it."
+            },
+            {
+              "id": "c",
+              "text": "For instance, it has a crack, and there is a hole near the top.",
+              "feedback": "An example comes later."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one needs nothing before it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It says what it is about and what the writer thinks.",
+          "difficulty": -0.9
+        },
+        {
+          "id": "ready-consequently",
+          "type": "choice",
+          "skills": ["ela.writing.opinion-with-facts"],
+          "prompt": "“The slide has been closed since May. ___, the little ones have nothing to play on.” Which link fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "For instance",
+              "feedback": "Is it an example of a closed slide?"
+            },
+            {
+              "id": "b",
+              "text": "In contrast",
+              "feedback": "Is the second sentence something different, or does it follow?"
+            },
+            {
+              "id": "c",
+              "text": "Consequently"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Does the second sentence follow from the first?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It follows from the first sentence. “Consequently” means “so.”",
+          "difficulty": 0.1
+        }
+      ]
+    },
+    {
+      "id": "opinion-with-facts",
+      "title": "Your text, and your helper",
+      "type": "helper",
+      "skills": ["ela.writing.opinion-with-facts", "ela.language.spell-and-repair"],
+      "difficulty": -0.3,
+      "body": "1. Write your text for a person you know. About one page.\n2. Your helper reads it and plays that person: “I am not sure, because…”\n3. Revise it: add a fact, change the order, or start in a new way.\n4. Edit it. Tell your helper why your reasons are in this order.\n5. Then your helper checks the points.",
+      "minutes": 35,
+      "things": ["paper or a screen to write on"],
+      "lookFor": [
+        {
+          "id": "start",
+          "text": "Said at the start what it is about and what they think",
+          "back": "plan",
+          "must": true
+        },
+        {
+          "id": "backed",
+          "text": "Backed up at least two reasons with a fact or an example each",
+          "back": "plan",
+          "must": true
+        },
+        {
+          "id": "ordered",
+          "text": "Kept each reason with its fact, and could say why the reasons are in this order",
+          "back": "plan",
+          "must": true
+        },
+        {
+          "id": "linked",
+          "text": "Joined the parts with linking words",
+          "back": "plan"
+        },
+        {
+          "id": "ending",
+          "text": "Ended with the opinion in new words, and without a new reason",
+          "back": "plan",
+          "must": true
+        },
+        {
+          "id": "revised",
+          "text": "Changed an idea or the order after the helper had said “I am not sure”",
+          "back": "worked",
+          "must": true
+        }
+      ],
+      "enough": 5
+    }
+  ]
+}

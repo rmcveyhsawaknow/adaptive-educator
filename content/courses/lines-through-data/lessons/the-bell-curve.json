@@ -5,7 +5,7 @@
   "summary": "Use a normal curve to find shares, and say when it does not fit.",
   "skills": ["math.data.bell-curve"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 15,
   "place": {
     "bay": "desk"
   },
@@ -85,14 +85,91 @@
       "id": "table",
       "type": "text",
       "title": "For all other values",
-      "body": "What about 1.35 liters? That is half a standard deviation above the mean. The three shares do not help here. A calculator, a spreadsheet or a table gives the area: about 69% of all bottles hold less than 1.35 liters."
+      "body": "What about 1.35 liters? That is half a standard deviation above the mean. The three shares do not help here. Take a spreadsheet or a table.\n\n- **Spreadsheet:** type =NORM.DIST(1.35, 1.3, 0.1, TRUE). The numbers are the value, the mean and the standard deviation. It gives about 0.69: 69% hold **less** than 1.35 liters.\n\n- **Table:** it tells which part lies below a value that is z standard deviations above the mean. For z = 0.5 it is 69%, for 0.75 it is 77%, for 1.25 it is 89%, and for 1.5 it is 93%.\n\nBelow the mean, use that both sides are equal: under z = −0.5 lie 100% − 69% = 31%.",
+      "sources": ["im-a2-7-6"]
+    },
+    {
+      "id": "try-area",
+      "type": "check",
+      "title": "From a spreadsheet or a table",
+      "item": {
+        "id": "area-below",
+        "type": "numeric",
+        "skills": ["math.data.bell-curve"],
+        "prompt": "The height of the plants in a field is normal, with the mean 80 cm and the standard deviation 8 cm. What percent are **less** than 90 cm high? Use a spreadsheet or the table above. Round to a whole percent.",
+        "answer": 89,
+        "mistakes": [
+          {
+            "answer": 11,
+            "feedback": "That is the part above 90."
+          },
+          {
+            "answer": 84,
+            "feedback": "That is for one standard deviation. Here it is 10 ÷ 8 = 1.25."
+          },
+          {
+            "answer": 90,
+            "feedback": "90 is a height, not a percent."
+          }
+        ],
+        "hints": [
+          {
+            "text": "How many standard deviations is 90 above 80? Or type =NORM.DIST(90, 80, 8, TRUE).",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "90 is 1.25 standard deviations above the mean. The area below it is about 0.89.",
+        "difficulty": 1.8,
+        "unit": "%",
+        "tolerance": 0.6
+      }
     },
     {
       "id": "fit",
       "type": "text",
       "title": "When it does not fit",
-      "body": "Not everything is normal. The waiting times in the last lesson have a long tail. One very high value can pull a tail, too. A group of adults and small children has two hills for height. If you use 68%, 95% and 99.7% there, your answer is wrong. So look at the histogram **first**.",
+      "body": "Not everything is normal. Waiting times often have a long tail: most people wait a short time, and a few wait very long. One very high value can pull a tail, too. A group of adults and small children has two hills for height. If you use 68%, 95% and 99.7% there, your answer is wrong. So look at the histogram **first**.",
       "sources": ["im-a1-1-4"]
+    },
+    {
+      "id": "try-fits",
+      "type": "check",
+      "title": "Does it fit?",
+      "item": {
+        "id": "not-normal",
+        "type": "multi",
+        "skills": ["math.data.bell-curve"],
+        "prompt": "For which data would 68%, 95% and 99.7% give **wrong** answers? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "How much people pay in a store, where a few buy for a whole month"
+          },
+          {
+            "id": "b",
+            "text": "How long one machine makes its nails, with small errors to both sides",
+            "feedback": "Small errors to both sides make a normal curve."
+          },
+          {
+            "id": "c",
+            "text": "The heights of the players and the small children at a family game"
+          },
+          {
+            "id": "d",
+            "text": "The weights of 1,000 apples of one kind",
+            "feedback": "Most are near the mean, and equally many are lighter and heavier."
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "Imagine the histogram. Does it have one hill with two equal sides?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A few very large bills make a long tail. Adults and small children make two hills. The normal curve fits neither.",
+        "difficulty": 1.8
+      }
     },
     {
       "id": "try-bell",

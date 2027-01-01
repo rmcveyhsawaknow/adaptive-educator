@@ -1,12 +1,6 @@
 import { describe, expect, test } from 'vitest'
-import {
-  coverageFor,
-  coverageOfState,
-  evaluatedCourses,
-  readLinks,
-  type Evaluated,
-  type ReadLinks,
-} from '../scripts/build-coverage.ts'
+import { coverageFor, coverageOfState, evaluatedCourses, readLinks } from '../scripts/build-coverage.ts'
+import type { Evaluated, ReadLinks } from '../scripts/state-links.ts'
 import type { Crosswalk } from '../scripts/build-crosswalk.ts'
 import { coverageSchema } from '../src/schema/coverage.ts'
 import { STATES, type StateCode } from '../src/schema/state-names.ts'
@@ -54,10 +48,18 @@ describe('the counts for a state', () => {
   test('add up several courses, and count a code of two grades once', () => {
     const [one, two] = math([course('x', { A: 'part' }), course('y', { A: 'full' })])!
     expect(one).toMatchObject({ covered: ['1.a', '1.b'], courses: ['x', 'y'], total: 4 })
-    expect(two).toBeUndefined()
+    // Linked, and no course names it.
+    expect(two).toMatchObject({ covered: [], missing: [], untaught: 1 })
   })
 
-  test('keep the standards nobody compared for a grade that was compared', () => {
+  test('do not call something missing while a changed course waits', () => {
+    const only = (changed: Evaluated[]) =>
+      coverageOfState(crosswalk, facts, [course('x', { A: 'full' })], [], {}, changed)!.subjects.math!
+    const count = (changed: Evaluated[]) => only(changed).reduce((all, one) => all + (one.untaught ?? 0), 0)
+    expect(count([course('y', { B: 'full', C: 'full' })])).toBeLessThan(count([]))
+  })
+
+  test('keep the standards nobody read for a grade that was compared', () => {
     const wide = structuredClone(crosswalk)
     wide.subjects.math!.standards = {
       ...wide.subjects.math!.standards,
@@ -66,9 +68,10 @@ describe('the counts for a state', () => {
       '2,3': { total: 1, codes: ['w.a'] },
     }
     const entries = coverageOfState(wide, facts, [course('x', { A: 'full' })])!.subjects.math!
-    expect(entries.map(({ grades }) => grades)).toEqual([[1], [1, 2]])
-    expect(entries[1]).toMatchObject({ total: 2, covered: [], part: [], missing: [] })
-    expect(entries[1]).not.toHaveProperty('courses')
+    expect(entries.map(({ grades }) => grades)).toEqual([[1], [2], [1, 2]])
+    expect(entries[2]).toMatchObject({ total: 2, covered: [], part: [], missing: [] })
+    expect(entries[2]).not.toHaveProperty('courses')
+    expect(entries[2]).not.toHaveProperty('untaught')
   })
 
   test('say missing only for a standard that was compared and is not taught', () => {

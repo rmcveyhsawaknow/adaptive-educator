@@ -1,0 +1,923 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "sketch-and-prove",
+  "minutes": 26,
+  "title": "Sketch it and prove it",
+  "summary": "Fifteen tasks: sketch two graphs, read rules and find the steps of proofs.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "expression-structure",
+      "title": "Forms and zeros",
+      "domains": ["math.algebra.expression-structure", "math.algebra.polynomial-zeros"],
+      "floor": 0.3
+    },
+    {
+      "id": "root-fraction-equations",
+      "title": "Roots, fractions and sums",
+      "domains": ["math.algebra.root-fraction-equations", "math.functions.undo-and-sum"],
+      "floor": 0.3
+    },
+    {
+      "id": "unit-circle",
+      "title": "The unit circle",
+      "domains": ["math.functions.unit-circle"],
+      "floor": 0.3
+    }
+  ],
+  "items": [
+    {
+      "id": "t-block",
+      "type": "choice",
+      "skills": ["math.algebra.expression-structure"],
+      "prompt": "A trip of d kilometers costs $\\frac{d}{100} \\cdot 7 \\cdot 1.80$ dollars. A car needs 7 liters for 100 kilometers, and a liter costs \\$1.80. What does the block $\\frac{d}{100} \\cdot 7$ tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the dollars for 100 kilometers",
+          "feedback": "That would be 7 · 1.80. Here there is no price."
+        },
+        {
+          "id": "b",
+          "text": "the liters for the whole trip"
+        },
+        {
+          "id": "c",
+          "text": "the kilometers for one liter",
+          "feedback": "For d = 100, the block is 7. What are these 7?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Try d = 200. What is the block?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$\\frac{d}{100}$ counts how many times 100 kilometers fit into the trip. Each time takes 7 liters.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-block-power",
+      "type": "choice",
+      "skills": ["math.algebra.expression-structure"],
+      "prompt": "After t years, a village has $800 \\cdot 1.02^t$ people. In a certain year, the block $1.02^t$ is 1.25. What does this say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "There are 25% more people than at the start."
+        },
+        {
+          "id": "b",
+          "text": "The village grew by 1.25% in that year.",
+          "feedback": "Each year, it grows by 2%."
+        },
+        {
+          "id": "c",
+          "text": "There are 1,250 people.",
+          "feedback": "800 is multiplied by the block."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do you multiply by 1.25?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "800 · 1.25 = 1,000. That is 25% more than 800.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-factor",
+      "type": "choice",
+      "skills": ["math.algebra.polynomial-zeros"],
+      "prompt": "You work out p(−2) = 0 for a polynomial p. What do you know?",
+      "options": [
+        {
+          "id": "a",
+          "text": "x − 2 is a factor.",
+          "feedback": "x − 2 is 0 for 2, not for −2."
+        },
+        {
+          "id": "b",
+          "text": "x + 2 is a factor."
+        },
+        {
+          "id": "c",
+          "text": "The remainder for x + 2 is −2.",
+          "feedback": "The remainder is p(−2)."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "For which x is each factor 0?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Dividing by x − (−2), which is x + 2, leaves the remainder p(−2) = 0. So nothing is left over.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-sum-proof",
+      "type": "order",
+      "skills": ["math.functions.undo-and-sum"],
+      "prompt": "Put the steps in order. They lead to the formula for $S = a + ar + ar^2 + \\dots + ar^{n-1}$.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Multiply S by r. Each term becomes the next one."
+        },
+        {
+          "id": "b",
+          "text": "Take S away from rS. The terms that are in both are gone."
+        },
+        {
+          "id": "c",
+          "text": "What is left is $S(r - 1) = a(r^n - 1)$."
+        },
+        {
+          "id": "d",
+          "text": "Divide by r − 1, which is allowed if r is not 1."
+        }
+      ],
+      "hints": [
+        {
+          "text": "First you need a second sum that shares most terms with S.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "rS and S share all terms but the first a and the last $ar^n$. So $rS - S = ar^n - a$, and you can solve for S.",
+      "difficulty": 2.8
+    },
+    {
+      "id": "t-why-sum",
+      "type": "choice",
+      "skills": ["math.algebra.root-fraction-equations"],
+      "prompt": "r is rational and q is irrational. Why must r + q be irrational?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because the decimals of an irrational number never end",
+          "feedback": "$\\frac{1}{3}$ has decimals that never end, too."
+        },
+        {
+          "id": "b",
+          "text": "Because q is larger than r",
+          "feedback": "Size does not matter here."
+        },
+        {
+          "id": "c",
+          "text": "Otherwise (r + q) − r, which is q, would be rational."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Suppose that r + q is rational. Take r away.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The difference of two rational numbers is rational. So q would be rational, and it is not.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-why-product",
+      "type": "choice",
+      "skills": ["math.algebra.root-fraction-equations"],
+      "prompt": "Someone says: “A rational number times an irrational one is **always** irrational.” What is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is true, if the rational number is not 0."
+        },
+        {
+          "id": "b",
+          "text": "It is true for all of them.",
+          "feedback": "What is 0 times π?"
+        },
+        {
+          "id": "c",
+          "text": "It is false, because $\\sqrt2 \\cdot \\sqrt2 = 2$.",
+          "feedback": "Here both numbers are irrational."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Try the smallest whole numbers.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If r is not 0 and rq were rational, then rq ÷ r = q would be, too. For r = 0, the product is 0.",
+      "difficulty": 2.8
+    },
+    {
+      "id": "t-inverse",
+      "type": "choice",
+      "skills": ["math.functions.undo-and-sum"],
+      "prompt": "Find the rule of the inverse of $f(x) = \\frac{x - 4}{3}$.",
+      "options": [
+        {
+          "id": "a",
+          "text": "$f^{-1}(x) = \\frac{x + 4}{3}$",
+          "feedback": "Undo “divided by 3” as well."
+        },
+        {
+          "id": "b",
+          "text": "$f^{-1}(x) = 3(x + 4)$",
+          "feedback": "Undo the last step first: times 3. Then add 4."
+        },
+        {
+          "id": "c",
+          "text": "$f^{-1}(x) = 3x + 4$"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Write y = f(x), and solve for x.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3y = x − 4, so x = 3y + 4.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-identity",
+      "type": "order",
+      "skills": ["math.functions.unit-circle"],
+      "prompt": "Put the steps in order. They prove $\\sin^2\\theta + \\cos^2\\theta = 1$.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Turn by θ on the circle with the radius 1. You are at (cos θ, sin θ)."
+        },
+        {
+          "id": "b",
+          "text": "This point is 1 away from (0, 0)."
+        },
+        {
+          "id": "c",
+          "text": "By the Pythagorean theorem, the squares of its two coordinates add up to 1²."
+        },
+        {
+          "id": "d",
+          "text": "So $\\cos^2\\theta + \\sin^2\\theta = 1$ for each θ."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Start with the point. What do you know about it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The distance to the middle is the radius, 1. The Pythagorean theorem turns that into the rule for the squares.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-tangent",
+      "type": "numeric",
+      "skills": ["math.functions.unit-circle"],
+      "prompt": "$\\cos\\theta = 0.8$, and θ is between 270° and 360°. What is tan θ?",
+      "answer": -0.75,
+      "mistakes": [
+        {
+          "answer": 0.75,
+          "feedback": "Between 270° and 360°, the point is below the axis."
+        },
+        {
+          "answer": -0.6,
+          "feedback": "That is the sine. Divide it by the cosine."
+        },
+        {
+          "answer": -1.33,
+          "feedback": "You divided cosine by sine."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Find the sine first. Which sign does it have?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$\\sin^2\\theta = 1 - 0.64 = 0.36$. The point is below the axis, so the sine is −0.6. And −0.6 ÷ 0.8 = −0.75.",
+      "difficulty": 2.8
+    },
+    {
+      "id": "t-rate",
+      "type": "choice",
+      "skills": ["math.algebra.expression-structure"],
+      "prompt": "A candle is 24 − 1.5h centimeters tall after h hours. What does the 1.5 tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "how many hours the candle burns in all",
+          "feedback": "For that, ask when 24 − 1.5h is 0."
+        },
+        {
+          "id": "b",
+          "text": "how many centimeters it loses in each hour"
+        },
+        {
+          "id": "c",
+          "text": "how tall the candle is after one hour",
+          "feedback": "That is 24 − 1.5 = 22.5."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Compare the height at h = 0 and at h = 1.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each hour takes 1.5 centimeters away. The 24 is the height at the start.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-why-rational",
+      "type": "choice",
+      "skills": ["math.algebra.root-fraction-equations"],
+      "prompt": "a, b, c and d are integers, and b and d are not 0. Why does $\\frac{a}{b} \\cdot \\frac{c}{d} = \\frac{ac}{bd}$ show that the product is rational?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ac and bd are integers, and bd is not 0."
+        },
+        {
+          "id": "b",
+          "text": "The product is smaller than both of the numbers.",
+          "feedback": "Not always. And size does not matter here."
+        },
+        {
+          "id": "c",
+          "text": "The decimals of a product always stop.",
+          "feedback": "$\\frac{1}{3} \\cdot \\frac{1}{3}$ has decimals that never stop."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What makes a number rational?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A product of integers is an integer. So this is an integer over an integer that is not 0.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-from-tangent",
+      "type": "numeric",
+      "skills": ["math.functions.unit-circle"],
+      "prompt": "$\\tan\\theta = \\frac{7}{24}$, and θ is between 180° and 270°. What is sin θ? Type a decimal.",
+      "answer": -0.28,
+      "mistakes": [
+        {
+          "answer": 0.28,
+          "feedback": "Between 180° and 270°, the point lies below the axis."
+        },
+        {
+          "answer": -0.96,
+          "feedback": "That is the cosine."
+        },
+        {
+          "answer": 0.96,
+          "feedback": "That is the size of the cosine."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Write $\\cos\\theta = \\frac{24}{7}\\sin\\theta$, and put it into the identity.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$\\sin^2\\theta \\cdot (1 + \\frac{576}{49}) = 1$, so $\\sin^2\\theta = \\frac{49}{625}$. The point lies below the axis, so $\\sin\\theta = -\\frac{7}{25} = -0.28$.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "sketch-polynomial",
+      "type": "task",
+      "skills": ["math.algebra.polynomial-zeros"],
+      "prompt": "Sketch a polynomial.",
+      "explanation": "The zeros are −2, 1 and 3. For x = 0, y is −6. The highest term is $-x^3$, so the graph comes from above and goes down.",
+      "difficulty": 2.8,
+      "points": 1,
+      "goal": "Sketch $y = -(x + 2)(x - 1)(x - 3)$ on the graph. Move points A, B and C to its zeros, from left to right, and point D to where it crosses the upright axis. Look closely at the graph when the points are right. Then bring one card to the chart “Far left” and one to the chart “Far right”. Leave out the card that does not fit.",
+      "materials": [
+        {
+          "id": "t-poly",
+          "name": "Graph of the polynomial",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": -6,
+            "x-to": 6,
+            "y-from": -8,
+            "y-to": 8,
+            "points": 4,
+            "start-x1": -4,
+            "start-y1": 2,
+            "start-x2": -1,
+            "start-y2": 3,
+            "start-x3": 2,
+            "start-y3": 2,
+            "start-x4": 5,
+            "start-y4": 4
+          }
+        },
+        {
+          "id": "t-left",
+          "name": "Chart “Far left”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-right",
+          "name": "Chart “Far right”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-below",
+          "name": "Card: far below the axis",
+          "equipment": "card"
+        },
+        {
+          "id": "t-above",
+          "name": "Card: far above the axis",
+          "equipment": "card"
+        },
+        {
+          "id": "t-near",
+          "name": "Card: close to the axis",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-poly-stage",
+          "title": "Sketch it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-a-x",
+              "instruction": "Move point A across to the smallest zero.",
+              "action": "set",
+              "target": "t-poly",
+              "check": {
+                "type": "equals",
+                "property": "x1",
+                "value": -2
+              },
+              "feedback": "x + 2 is 0 for −2."
+            },
+            {
+              "id": "t-a-y",
+              "instruction": "Move point A to its height.",
+              "action": "set",
+              "target": "t-poly",
+              "check": {
+                "type": "equals",
+                "property": "y1",
+                "value": 0
+              },
+              "feedback": "A zero lies on the axis."
+            },
+            {
+              "id": "t-b-x",
+              "instruction": "Move point B across to the middle zero.",
+              "action": "set",
+              "target": "t-poly",
+              "check": {
+                "type": "equals",
+                "property": "x2",
+                "value": 1
+              },
+              "feedback": "x − 1 is 0 for 1."
+            },
+            {
+              "id": "t-b-y",
+              "instruction": "Move point B to its height.",
+              "action": "set",
+              "target": "t-poly",
+              "check": {
+                "type": "equals",
+                "property": "y2",
+                "value": 0
+              },
+              "feedback": "A zero lies on the axis."
+            },
+            {
+              "id": "t-c-x",
+              "instruction": "Move point C across to the largest zero.",
+              "action": "set",
+              "target": "t-poly",
+              "check": {
+                "type": "equals",
+                "property": "x3",
+                "value": 3
+              },
+              "feedback": "x − 3 is 0 for 3."
+            },
+            {
+              "id": "t-c-y",
+              "instruction": "Move point C to its height.",
+              "action": "set",
+              "target": "t-poly",
+              "check": {
+                "type": "equals",
+                "property": "y3",
+                "value": 0
+              },
+              "feedback": "A zero lies on the axis."
+            },
+            {
+              "id": "t-d-x",
+              "instruction": "Move point D across to the upright axis.",
+              "action": "set",
+              "target": "t-poly",
+              "check": {
+                "type": "equals",
+                "property": "x4",
+                "value": 0
+              },
+              "feedback": "On the upright axis, x is 0."
+            },
+            {
+              "id": "t-d-y",
+              "instruction": "Move point D to its height.",
+              "action": "set",
+              "target": "t-poly",
+              "check": {
+                "type": "equals",
+                "property": "y4",
+                "value": -6
+              },
+              "feedback": "For x = 0, it is −(2 · (−1) · (−3)) = −6."
+            },
+            {
+              "id": "t-look-poly",
+              "instruction": "Look closely at the graph when the points are right.",
+              "action": "inspect",
+              "target": "t-poly",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "All four points have to be right when you look.",
+              "given": [
+                {
+                  "target": "t-poly",
+                  "check": {
+                    "type": "range",
+                    "property": "x1",
+                    "min": -2,
+                    "max": -2
+                  },
+                  "feedback": "All four points have to be right when you look."
+                },
+                {
+                  "target": "t-poly",
+                  "check": {
+                    "type": "range",
+                    "property": "y1",
+                    "min": 0,
+                    "max": 0
+                  },
+                  "feedback": "All four points have to be right when you look."
+                },
+                {
+                  "target": "t-poly",
+                  "check": {
+                    "type": "range",
+                    "property": "x2",
+                    "min": 1,
+                    "max": 1
+                  },
+                  "feedback": "All four points have to be right when you look."
+                },
+                {
+                  "target": "t-poly",
+                  "check": {
+                    "type": "range",
+                    "property": "y2",
+                    "min": 0,
+                    "max": 0
+                  },
+                  "feedback": "All four points have to be right when you look."
+                },
+                {
+                  "target": "t-poly",
+                  "check": {
+                    "type": "range",
+                    "property": "x3",
+                    "min": 3,
+                    "max": 3
+                  },
+                  "feedback": "All four points have to be right when you look."
+                },
+                {
+                  "target": "t-poly",
+                  "check": {
+                    "type": "range",
+                    "property": "y3",
+                    "min": 0,
+                    "max": 0
+                  },
+                  "feedback": "All four points have to be right when you look."
+                },
+                {
+                  "target": "t-poly",
+                  "check": {
+                    "type": "range",
+                    "property": "x4",
+                    "min": 0,
+                    "max": 0
+                  },
+                  "feedback": "All four points have to be right when you look."
+                },
+                {
+                  "target": "t-poly",
+                  "check": {
+                    "type": "range",
+                    "property": "y4",
+                    "min": -6,
+                    "max": -6
+                  },
+                  "feedback": "All four points have to be right when you look."
+                }
+              ],
+              "until": ["t-poly"],
+              "stays": true
+            },
+            {
+              "id": "t-end-left",
+              "instruction": "Bring a card to the chart “Far left”.",
+              "action": "place",
+              "target": "t-above",
+              "to": "t-left",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Far out, only $-x^3$ counts. For a large negative x, it is far above the axis."
+            },
+            {
+              "id": "t-end-right",
+              "instruction": "Bring a card to the chart “Far right”.",
+              "action": "place",
+              "target": "t-below",
+              "to": "t-right",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Far out, only $-x^3$ counts. For a large positive x, it is far below the axis."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-way-angle",
+      "type": "choice",
+      "skills": ["math.functions.unit-circle"],
+      "prompt": "An ant walks 2.5 along the edge of the unit circle. Through which angle has it turned, seen from the center?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2.5°",
+          "feedback": "A way of 2.5 is more than a third of the edge, which is about 6.28 long."
+        },
+        {
+          "id": "b",
+          "text": "2.5 radians"
+        },
+        {
+          "id": "c",
+          "text": "$2.5\\pi$ radians, as each radian has a π in it",
+          "feedback": "That is more than a full turn, and the ant has not walked once around."
+        }
+      ],
+      "answer": "b",
+      "explanation": "The radius is 1, so the angle in radians is the length of the way: 2.5. In degrees, it is about 143°.",
+      "difficulty": 2.1,
+      "points": 1
+    },
+    {
+      "id": "sketch-fraction",
+      "type": "task",
+      "skills": ["math.algebra.root-fraction-equations"],
+      "prompt": "Sketch a fraction with x at the bottom.",
+      "explanation": "The bottom is 0 for 4, and the top is 0 for −4. For x = 0, y is −2. Far out, 2x ÷ x = 2 is left.",
+      "difficulty": 2.8,
+      "points": 1,
+      "goal": "Sketch $y = \\frac{2x + 8}{x - 4}$ on the graph. Move point A along the axis to the gap, point B to the zero, and point C to where the graph crosses the upright axis. Set line 1 as the level asymptote. Look closely at the graph when all of it is right.",
+      "materials": [
+        {
+          "id": "t-frac",
+          "name": "Graph of the fraction",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": -8,
+            "x-to": 10,
+            "y-from": -6,
+            "y-to": 8,
+            "points": 3,
+            "lines": 1,
+            "start-slope": 0,
+            "start-x1": 2,
+            "start-y1": 0,
+            "start-x2": -6,
+            "start-y2": 2,
+            "start-x3": 3,
+            "start-y3": 4,
+            "start-start": -4
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-frac-stage",
+          "title": "Sketch it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-gap",
+              "instruction": "Move point A across to the gap.",
+              "action": "set",
+              "target": "t-frac",
+              "check": {
+                "type": "equals",
+                "property": "x1",
+                "value": 4
+              },
+              "feedback": "x − 4 is 0 for 4."
+            },
+            {
+              "id": "t-zero-x",
+              "instruction": "Move point B across to the zero.",
+              "action": "set",
+              "target": "t-frac",
+              "check": {
+                "type": "equals",
+                "property": "x2",
+                "value": -4
+              },
+              "feedback": "2x + 8 is 0 for −4."
+            },
+            {
+              "id": "t-zero-y",
+              "instruction": "Move point B to its height.",
+              "action": "set",
+              "target": "t-frac",
+              "check": {
+                "type": "equals",
+                "property": "y2",
+                "value": 0
+              },
+              "feedback": "A zero lies on the axis."
+            },
+            {
+              "id": "t-start-x",
+              "instruction": "Move point C across to the upright axis.",
+              "action": "set",
+              "target": "t-frac",
+              "check": {
+                "type": "equals",
+                "property": "x3",
+                "value": 0
+              },
+              "feedback": "On the upright axis, x is 0."
+            },
+            {
+              "id": "t-start-y",
+              "instruction": "Move point C to its height.",
+              "action": "set",
+              "target": "t-frac",
+              "check": {
+                "type": "equals",
+                "property": "y3",
+                "value": -2
+              },
+              "feedback": "For x = 0, it is 8 ÷ (−4) = −2."
+            },
+            {
+              "id": "t-level",
+              "instruction": "Set the height of line 1 at 0.",
+              "action": "set",
+              "target": "t-frac",
+              "check": {
+                "type": "equals",
+                "property": "start",
+                "value": 2
+              },
+              "feedback": "Far out, only 2x ÷ x counts, and that is 2."
+            },
+            {
+              "id": "t-look-frac",
+              "instruction": "Look closely at the graph when all of it is right.",
+              "action": "inspect",
+              "target": "t-frac",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The points and the line have to be right when you look.",
+              "given": [
+                {
+                  "target": "t-frac",
+                  "check": {
+                    "type": "range",
+                    "property": "x1",
+                    "min": 4,
+                    "max": 4
+                  },
+                  "feedback": "The points have to be right when you look."
+                },
+                {
+                  "target": "t-frac",
+                  "check": {
+                    "type": "range",
+                    "property": "y1",
+                    "min": 0,
+                    "max": 0
+                  },
+                  "feedback": "The points have to be right when you look."
+                },
+                {
+                  "target": "t-frac",
+                  "check": {
+                    "type": "range",
+                    "property": "x2",
+                    "min": -4,
+                    "max": -4
+                  },
+                  "feedback": "The points have to be right when you look."
+                },
+                {
+                  "target": "t-frac",
+                  "check": {
+                    "type": "range",
+                    "property": "y2",
+                    "min": 0,
+                    "max": 0
+                  },
+                  "feedback": "The points have to be right when you look."
+                },
+                {
+                  "target": "t-frac",
+                  "check": {
+                    "type": "range",
+                    "property": "x3",
+                    "min": 0,
+                    "max": 0
+                  },
+                  "feedback": "The points have to be right when you look."
+                },
+                {
+                  "target": "t-frac",
+                  "check": {
+                    "type": "range",
+                    "property": "y3",
+                    "min": -2,
+                    "max": -2
+                  },
+                  "feedback": "The points have to be right when you look."
+                },
+                {
+                  "target": "t-frac",
+                  "check": {
+                    "type": "range",
+                    "property": "start",
+                    "min": 2,
+                    "max": 2
+                  },
+                  "feedback": "The line has to be right when you look."
+                },
+                {
+                  "target": "t-frac",
+                  "check": {
+                    "type": "range",
+                    "property": "slope",
+                    "min": 0,
+                    "max": 0
+                  },
+                  "feedback": "The level asymptote has to be level."
+                }
+              ],
+              "until": ["t-frac"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

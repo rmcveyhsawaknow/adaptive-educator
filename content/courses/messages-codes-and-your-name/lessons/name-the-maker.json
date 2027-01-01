@@ -1,0 +1,298 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "name-the-maker",
+  "title": "Name the maker",
+  "summary": "Cite photos, sound and video, and check what a citation tool writes.",
+  "skills": ["computing.design.rights-and-licenses"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-gpl",
+        "type": "choice",
+        "skills": ["computing.design.rights-and-licenses"],
+        "prompt": "You change a program with a GPL license and share it. What does the license ask for?",
+        "options": [
+          {
+            "id": "a",
+            "text": "that you share your code under the same license"
+          },
+          {
+            "id": "b",
+            "text": "that you pay the first maker",
+            "feedback": "The GPL asks for no money."
+          },
+          {
+            "id": "c",
+            "text": "that you keep your changes secret",
+            "feedback": "It is the other way round."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does the GPL want to keep open?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The code stays open, also in the next version.",
+        "difficulty": 1,
+        "sources": ["wvu-licenses"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "From the Internet",
+      "body": "The map page of the club has a photo, a podcast and a short film by others. Under them stands “from the Internet.” Who made them? No one can find out."
+    },
+    {
+      "id": "pattern",
+      "type": "text",
+      "title": "One pattern for all",
+      "body": "To cite means to say where something is from, so that others can find it, and so that the maker gets credit. The pattern is the same for all: **maker, date, title, [what it is], site, link**. If there is no date, write *(n.d.)*, which means “no date.”",
+      "sources": ["miami-cite"]
+    },
+    {
+      "id": "photo",
+      "type": "text",
+      "title": "A photo",
+      "body": "A photo: *Ruiz, A. (2025). Old oak [Photograph]. OpenPics. openpics.example/oak*",
+      "sources": ["miami-cite"]
+    },
+    {
+      "id": "sound",
+      "type": "text",
+      "title": "Sound",
+      "body": "A podcast episode also needs the full date, the number of the episode and the show: *Osei, K. (Host). (2026, March 4). Why oaks wait (No. 12) [Audio podcast episode]. In Bark Talk. barktalk.example*",
+      "sources": ["miami-cite"]
+    },
+    {
+      "id": "video",
+      "type": "text",
+      "title": "Video",
+      "body": "For a film on a video site, the maker is the person or group that *uploaded* it: *Green City. (2026, May 2). How to plant a tree [Video]. ViewTube. viewtube.example/4711*",
+      "sources": ["miami-cite"]
+    },
+    {
+      "id": "tool",
+      "type": "text",
+      "title": "Let a tool help, and check it",
+      "body": "A **citation tool** writes the line for you: you paste the link and choose the kind. That saves time. But the tool only takes what it finds on the page. Often the maker or the date is missing, or the name of the site stands where the maker should be. So compare each line with the page."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The tool writes: “*ViewTube. (n.d.). How to plant a tree.*” What is wrong?",
+      "work": [
+        "ViewTube is the site. Under the film it says that *Green City* uploaded it.",
+        "The page shows a date: May 2, 2026.",
+        "The kind is missing, and so is the link."
+      ],
+      "answer": "“*Green City. (2026, May 2). How to plant a tree [Video]. ViewTube. viewtube.example/4711*”"
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "order-video",
+        "type": "order",
+        "skills": ["computing.design.rights-and-licenses"],
+        "prompt": "Cite a film from a video site. Put the parts in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Bay School Radio."
+          },
+          {
+            "id": "b",
+            "text": "(2026, June 9)."
+          },
+          {
+            "id": "c",
+            "text": "A day in the old orchard"
+          },
+          {
+            "id": "d",
+            "text": "[Video]."
+          },
+          {
+            "id": "e",
+            "text": "ViewTube. viewtube.example/88"
+          }
+        ],
+        "hints": [
+          {
+            "text": "It is the same pattern as for a photo.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Who uploaded it, date, title, what it is, site and link.",
+        "difficulty": 1,
+        "sources": ["miami-cite"]
+      },
+      "others": [
+        {
+          "id": "try-kind",
+          "type": "choice",
+          "skills": ["computing.design.rights-and-licenses"],
+          "prompt": "What does *[Photograph]* in a citation tell?",
+          "options": [
+            {
+              "id": "a",
+              "text": "what kind of work it is"
+            },
+            {
+              "id": "b",
+              "text": "that the photo may be used freely",
+              "feedback": "That is what the license says."
+            },
+            {
+              "id": "c",
+              "text": "the name of the person who made it",
+              "feedback": "The maker stands at the front."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What comes in square brackets?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "So a reader knows if it is a photo, sound or a film.",
+          "difficulty": 0.5,
+          "sources": ["miami-cite"]
+        },
+        {
+          "id": "try-nodate",
+          "type": "choice",
+          "skills": ["computing.design.rights-and-licenses"],
+          "prompt": "A photo page shows the maker Lin, T. and the title, but no date. What do you write?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the date of today, as if the photo were new",
+              "feedback": "Then you state something that is not true."
+            },
+            {
+              "id": "b",
+              "text": "nothing: without a date, you do not have to cite it",
+              "feedback": "The maker still deserves credit."
+            },
+            {
+              "id": "c",
+              "text": "Lin, T. (n.d.). …"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does “n.d.” stand for?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“n.d.” says honestly that there is no date.",
+          "difficulty": 1.5,
+          "sources": ["miami-cite"]
+        }
+      ]
+    },
+    {
+      "id": "podcast",
+      "type": "check",
+      "title": "Cite a podcast",
+      "item": {
+        "id": "cite-podcast",
+        "type": "choice",
+        "skills": ["computing.design.rights-and-licenses"],
+        "prompt": "Noor quotes an episode of a podcast. Which citation is complete?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Podcast on trees, heard last week.",
+            "feedback": "Who, when, which episode, where?"
+          },
+          {
+            "id": "b",
+            "text": "Bark Talk, the page on the web",
+            "feedback": "A page alone does not say which episode, or who speaks."
+          },
+          {
+            "id": "c",
+            "text": "Osei, K. (Host). (2026, March 4). Why oaks wait (No. 12) [Audio podcast episode]. In Bark Talk. barktalk.example"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Could someone find it if the link were dead?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It names the host, the full date, the episode, the kind, the show and the link.",
+        "difficulty": 1,
+        "sources": ["miami-cite"]
+      }
+    },
+    {
+      "id": "check-tool",
+      "type": "check",
+      "title": "Check the tool",
+      "item": {
+        "id": "tool-line",
+        "type": "choice",
+        "skills": ["computing.design.rights-and-licenses"],
+        "prompt": "A tool writes for a podcast: “*Bark Talk. (2026). Why oaks wait.*” The page says: host Osei, March 4, 2026, episode 12. What do you repair?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing, since a tool makes no mistakes.",
+            "feedback": "Compare it with the page."
+          },
+          {
+            "id": "b",
+            "text": "I put in the host, the full date, the number, the kind and the link."
+          },
+          {
+            "id": "c",
+            "text": "I take out the year, since it is too exact.",
+            "feedback": "A podcast even needs the full date."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which parts of the pattern are missing?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The tool put the show in the place of the host, and left out what it did not find.",
+        "difficulty": 1,
+        "sources": ["miami-cite"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Your own line",
+      "problem": "Take one photo, one sound or one film that you like. Write its line by the pattern. What was hard to find?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Who made it, or who uploaded it?", "Is there a date?"],
+      "answer": "“The film was easy. For the photo, I found no maker. So I will not use it, and take one of my own.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, 300 people help with the map. That needs a plan."
+    }
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-year-on-the-table",
+  "minutes": 14,
+  "title": "A year on the table",
+  "summary": "Sort a year of income by its papers, work out a tax return, and find the refund.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["social-studies.economics.income-taxes"],
+  "difficulty": 2.6,
+  "goal": "It is February 2027. Ravi is single and settles his taxes for 2026. All numbers are made up. The steps of the tax are the federal ones for 2026.\n\n1. *Which paper?* Five things stand for money that he got. Bring each to “W-2” if an employer paid him. Bring it to “Income without a W-2” if a customer, a bank or a renter did. If it does not count as income, bring it to “No income”.\n2. *Add up.* The restaurant paid him \\$30,000, photos brought \\$1,600, the bank paid \\$400 interest, and rent for his garage brought \\$1,000. Set the line “All income”.\n3. *Taxable.* Set the line “Taxable income” to what is left after a deduction of \\$16,000.\n4. *Tax.* Set the line “Income tax” to 10% of the first \\$12,400 and 12% of the rest.\n5. *The end.* His credit is \\$300, and \\$1,952 were taken off his checks during the year. Set the line “Refund” to what he gets back.\n\n(To keep it short, this lab leaves out the payroll tax on the photos.)",
+  "materials": [
+    {
+      "id": "w2",
+      "name": "Cabinet “W-2”",
+      "equipment": "place-cabinet",
+      "only": true
+    },
+    {
+      "id": "f99",
+      "name": "Mail tray “Income without a W-2”",
+      "equipment": "place-mail-tray",
+      "only": true
+    },
+    {
+      "id": "nope",
+      "name": "Closed door “No income”",
+      "equipment": "scene-closed-door",
+      "only": true
+    },
+    {
+      "id": "i-rest",
+      "name": "Trays “Pay from the restaurant”",
+      "equipment": "thing-food-trays"
+    },
+    {
+      "id": "i-photo",
+      "name": "Picture “A customer paid for photos”",
+      "equipment": "thing-picture"
+    },
+    {
+      "id": "i-bank",
+      "name": "Coins “Interest from the bank”",
+      "equipment": "thing-coins"
+    },
+    {
+      "id": "i-gift",
+      "name": "Parcel “A birthday gift from his aunt”",
+      "equipment": "thing-parcel"
+    },
+    {
+      "id": "i-rent",
+      "name": "Building “Rent for his garage, through a website”",
+      "equipment": "thing-building"
+    },
+    {
+      "id": "all",
+      "name": "Line “All income”",
+      "equipment": "number-line",
+      "values": {
+        "from": 20000,
+        "to": 40000,
+        "step": 500,
+        "start": 20000,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "taxable",
+      "name": "Line “Taxable income”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 30000,
+        "step": 500,
+        "start": 0,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "tax",
+      "name": "Line “Income tax”",
+      "equipment": "number-line",
+      "values": {
+        "from": 1000,
+        "to": 3000,
+        "step": 8,
+        "start": 1000,
+        "label-every": 25
+      }
+    },
+    {
+      "id": "refund",
+      "name": "Line “Refund”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 1000,
+        "step": 20,
+        "start": 0,
+        "label-every": 10
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "paper-stage",
+      "title": "Which paper?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-rest",
+          "instruction": "“Pay from the restaurant”. Bring it to “W-2”, “Income without a W-2” or “No income”.",
+          "action": "place",
+          "target": "i-rest",
+          "to": "w2",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who paid him: an employer, somebody else, or family?",
+          "feedback": "The restaurant is his employer, so it sends a W-2."
+        },
+        {
+          "id": "put-photo",
+          "instruction": "“A customer paid for photos”. Bring it to “W-2”, “Income without a W-2” or “No income”.",
+          "action": "place",
+          "target": "i-photo",
+          "to": "f99",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who paid him: an employer, somebody else, or family?",
+          "feedback": "A customer is no employer. For less than \\$2,000, he may get no paper at all, but it is income."
+        },
+        {
+          "id": "put-bank",
+          "instruction": "“Interest from the bank”. Bring it to “W-2”, “Income without a W-2” or “No income”.",
+          "action": "place",
+          "target": "i-bank",
+          "to": "f99",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who paid him: an employer, somebody else, or family?",
+          "feedback": "A bank reports interest on a 1099."
+        },
+        {
+          "id": "put-gift",
+          "instruction": "“A birthday gift from his aunt”. Bring it to “W-2”, “Income without a W-2” or “No income”.",
+          "action": "place",
+          "target": "i-gift",
+          "to": "nope",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who paid him: an employer, somebody else, or family?",
+          "feedback": "A gift is no income for the person who gets it."
+        },
+        {
+          "id": "put-rent",
+          "instruction": "“Rent for his garage, through a website”. Bring it to “W-2”, “Income without a W-2” or “No income”.",
+          "action": "place",
+          "target": "i-rent",
+          "to": "f99",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who paid him: an employer, somebody else, or family?",
+          "feedback": "Rent is income, and it does not come from an employer."
+        }
+      ]
+    },
+    {
+      "id": "sum-stage",
+      "title": "Add up",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-all",
+          "instruction": "Restaurant \\$30,000, photos \\$1,600, interest \\$400, rent \\$1,000. Set the line “All income”.",
+          "action": "set",
+          "target": "all",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 33000
+          },
+          "hint": "Add all four.",
+          "feedback": "30,000 + 1,600 + 400 + 1,000.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "taxable-stage",
+      "title": "Taxable",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-taxable",
+          "instruction": "Set the line “Taxable income” to what is left after a deduction of \\$16,000.",
+          "action": "set",
+          "target": "taxable",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 17000
+          },
+          "hint": "Take the deduction off all income.",
+          "feedback": "33,000 − 16,000.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "tax-stage",
+      "title": "Tax",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-tax",
+          "instruction": "Set the line “Income tax” to 10% of the first \\$12,400 and 12% of the rest.",
+          "action": "set",
+          "target": "tax",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 1792
+          },
+          "hint": "How much of 17,000 is above 12,400?",
+          "feedback": "10% of 12,400 is 1,240. The rest is 4,600. Take 12% of it, and add.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "refund-stage",
+      "title": "The end",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-refund",
+          "instruction": "His credit is \\$300, and \\$1,952 were taken off his checks. Set the line “Refund” to what he gets back.",
+          "action": "set",
+          "target": "refund",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 460
+          },
+          "hint": "Take the credit off the tax first.",
+          "feedback": "1,792 − 300 is what he owes. He paid 1,952.",
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 14,
+    "passScore": 0.7
+  },
+  "sources": ["brackets", "f1099", "w2"]
+}

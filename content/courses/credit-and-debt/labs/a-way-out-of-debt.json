@@ -1,0 +1,290 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-way-out-of-debt",
+  "minutes": 16,
+  "title": "A way out of debt",
+  "summary": "Build a plan for four debts, choose who can help, and sort calls into legal, illegal and fraud.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["social-studies.economics.debt-trouble", "social-studies.economics.credit-rights"],
+  "difficulty": 2.4,
+  "goal": "Sam has four debts and too little money. The people and numbers are made up. Do the parts in order.\n\n1. *Find the money.* Sam takes home \\$2,400 a month. Needs cost \\$1,900. Set the line “For debts” to what is left. The four minimums are \\$50, \\$25, \\$45 and \\$180. Set the line “Extra” to what is left after them.\n2. *The order.* Lay the four debts on the row. The one that costs the most a year for each dollar comes first, on the left. A payday loan: 390%. A blue card: 29%. A green card: 18%. A car loan: 7%.\n3. *Five calls.* Each thing stands for a call to Sam. Bring it to “Legal” if a collector may do it, to “Illegal” if a real collector breaks the law, and to “Fraud” if it is no real collector at all.\n4. *Whom to ask.* Two offers lie on the table. Bring the better one to the target “Sam’s choice”.",
+  "materials": [
+    {
+      "id": "left",
+      "name": "Line “For debts”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 1000,
+        "step": 50,
+        "start": 0,
+        "label-every": 2
+      }
+    },
+    {
+      "id": "extra",
+      "name": "Line “Extra”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 500,
+        "step": 25,
+        "start": 0,
+        "label-every": 4
+      }
+    },
+    {
+      "id": "row",
+      "name": "Row “Pay first”",
+      "equipment": "row"
+    },
+    {
+      "id": "green",
+      "name": "Card “Green card, 18%”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "payday",
+      "name": "Card “Payday loan, 390%”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "car",
+      "name": "Card “Car loan, 7%”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "blue",
+      "name": "Card “Blue card, 29%”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "legal",
+      "name": "Open door “Legal”",
+      "equipment": "scene-open-door",
+      "only": true
+    },
+    {
+      "id": "illegal",
+      "name": "Barrier “Illegal”",
+      "equipment": "place-stop",
+      "only": true
+    },
+    {
+      "id": "fraud",
+      "name": "Wastebasket “Fraud”",
+      "equipment": "place-trash",
+      "only": true
+    },
+    {
+      "id": "c-letter",
+      "name": "Parcel “A letter that says how much is owed, and to whom”",
+      "equipment": "thing-parcel"
+    },
+    {
+      "id": "c-noon",
+      "name": "Phone “A polite call at 5 p.m. about a payment plan”",
+      "equipment": "thing-phone"
+    },
+    {
+      "id": "c-night",
+      "name": "Clock “The real collector calls at 11 p.m.”",
+      "equipment": "thing-opening-hours"
+    },
+    {
+      "id": "c-boss",
+      "name": "Building “The real collector tells Sam’s boss about the debt”",
+      "equipment": "thing-building"
+    },
+    {
+      "id": "c-gift",
+      "name": "Price tag “A caller with no company name wants gift cards”",
+      "equipment": "thing-price-tag"
+    },
+    {
+      "id": "help",
+      "name": "Target “Sam’s choice”",
+      "equipment": "scene-target",
+      "only": true
+    },
+    {
+      "id": "o-free",
+      "name": "Table “Nonprofit counselor: free first talk, looks at the budget”",
+      "equipment": "thing-two-chairs"
+    },
+    {
+      "id": "o-fee",
+      "name": "Poster “Pay $900 first: debt gone, guaranteed!”",
+      "equipment": "thing-poster"
+    }
+  ],
+  "stages": [
+    {
+      "id": "money-stage",
+      "title": "Find the money",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-left",
+          "instruction": "Sam takes home \\$2,400 a month, and needs cost \\$1,900. Set the line “For debts” to what is left.",
+          "action": "set",
+          "target": "left",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 500
+          },
+          "hint": "Income minus needs.",
+          "feedback": "2,400 − 1,900.",
+          "stays": true
+        },
+        {
+          "id": "set-extra",
+          "instruction": "The minimums are \\$50, \\$25, \\$45 and \\$180. Set the line “Extra” to what is left after them.",
+          "action": "set",
+          "target": "extra",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 200
+          },
+          "hint": "Add the four minimums first.",
+          "feedback": "The minimums are 300 together. Take them away from 500.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "row-stage",
+      "title": "The order",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "lay-order",
+          "instruction": "Lay the four debts on the row. The debt with the highest rate comes first, on the left. Then press Check.",
+          "action": "set",
+          "target": "row",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "payday-blue-green-car"
+          },
+          "hint": "Which rate is the highest?",
+          "feedback": "Compare the percents, and not the names. The highest rate goes to the left.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "call-stage",
+      "title": "Five calls",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-letter",
+          "instruction": "“A letter that says how much is owed, and to whom”. Bring it to the open door, “Legal”, to the barrier, “Illegal”, or to the wastebasket, “Fraud”.",
+          "action": "place",
+          "target": "c-letter",
+          "to": "legal",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who is it, and what do they do?",
+          "feedback": "A collector even has to send this notice."
+        },
+        {
+          "id": "put-noon",
+          "instruction": "“A polite call at 5 p.m. about a payment plan”. Bring it to the open door, “Legal”, to the barrier, “Illegal”, or to the wastebasket, “Fraud”.",
+          "action": "place",
+          "target": "c-noon",
+          "to": "legal",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who is it, and what do they do?",
+          "feedback": "The time is fine, and nobody threatens or lies."
+        },
+        {
+          "id": "put-night",
+          "instruction": "“The real collector calls at 11 p.m.”. Bring it to the open door, “Legal”, to the barrier, “Illegal”, or to the wastebasket, “Fraud”.",
+          "action": "place",
+          "target": "c-night",
+          "to": "illegal",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who is it, and what do they do?",
+          "feedback": "It is a real collector, but calls after 9 p.m. are not allowed without a yes."
+        },
+        {
+          "id": "put-boss",
+          "instruction": "“The real collector tells Sam’s boss about the debt”. Bring it to the open door, “Legal”, to the barrier, “Illegal”, or to the wastebasket, “Fraud”.",
+          "action": "place",
+          "target": "c-boss",
+          "to": "illegal",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who is it, and what do they do?",
+          "feedback": "It is a real collector, but others may not be told about the debt."
+        },
+        {
+          "id": "put-gift",
+          "instruction": "“A caller with no company name wants gift cards”. Bring it to the open door, “Legal”, to the barrier, “Illegal”, or to the wastebasket, “Fraud”.",
+          "action": "place",
+          "target": "c-gift",
+          "to": "fraud",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who is it, and what do they do?",
+          "feedback": "Someone who hides their name and wants gift cards is a thief, and no collector."
+        }
+      ]
+    },
+    {
+      "id": "help-stage",
+      "title": "Whom to ask",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "choose-help",
+          "instruction": "Two offers lie on the table. Bring the better one to the target “Sam’s choice”.",
+          "action": "place",
+          "target": "o-free",
+          "to": "help",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "A guarantee, a fee before any help, and “stop paying” are warning signs.",
+          "hint": "Which one starts with Sam’s own numbers?",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 16,
+    "passScore": 0.7
+  },
+  "sources": ["calls", "abuse", "proof", "mi-debt"]
+}

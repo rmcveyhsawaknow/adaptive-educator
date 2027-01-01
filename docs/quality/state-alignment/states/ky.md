@@ -1,33 +1,33 @@
 # Kentucky
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Kentucky. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Kentucky. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Kentucky Department of Education](https://www.education.ky.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today           | With all courses |
-| -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 22 + 64 of 109  | 22 + 64 of 109   |
-| Math           | 3-5    | 55 + 68 of 160  | 55 + 68 of 160   |
-| Math           | 6-8    | 65 + 69 of 147  | 65 + 69 of 147   |
-| Math           | 9-12   | 40 + 138 of 306 | 40 + 138 of 306  |
-| English        | K-2    | 14 + 84 of 262  | 14 + 84 of 262   |
-| English        | 3-5    | 37 + 146 of 247 | 37 + 146 of 247  |
-| English        | 6-8    | 36 + 106 of 205 | 36 + 106 of 205  |
-| English        | 9-12   | 26 + 61 of 133  | 26 + 61 of 133   |
-| Science        | K-2    | 8 + 24 of 33    | 8 + 24 of 33     |
-| Science        | 3-5    | 24 + 21 of 45   | 24 + 21 of 45    |
-| Science        | 6-8    | 28 + 31 of 59   | 28 + 31 of 59    |
-| Science        | 9-12   | 33 + 35 of 71   | 33 + 35 of 71    |
-| Social studies | K-2    | 15 + 40 of 98   | 15 + 40 of 98    |
-| Social studies | 3-5    | 6 + 46 of 99    | 6 + 46 of 99     |
-| Social studies | 6-8    | 1 + 64 of 127   | 1 + 64 of 127    |
-| Social studies | 9-12   | 5 + 48 of 130   | 5 + 48 of 130    |
+| Subject        | Grades | Today                                 | With all courses                      |
+| -------------- | ------ | ------------------------------------- | ------------------------------------- |
+| Math           | K-2    | 76 + 16 of 109, and 14 with a helper  | 76 + 16 of 109, and 14 with a helper  |
+| Math           | 3-5    | 147 + 7 of 160, and 1 with a helper   | 147 + 7 of 160, and 1 with a helper   |
+| Math           | 6-8    | 137 + 7 of 147                        | 137 + 7 of 147                        |
+| Math           | 9-12   | 243 + 11 of 306, and 5 with a helper  | 243 + 11 of 306, and 5 with a helper  |
+| English        | K-2    | 72 + 51 of 262, and 64 with a helper  | 72 + 51 of 262, and 64 with a helper  |
+| English        | 3-5    | 129 + 31 of 247, and 80 with a helper | 129 + 31 of 247, and 80 with a helper |
+| English        | 6-8    | 110 + 20 of 205, and 53 with a helper | 110 + 20 of 205, and 53 with a helper |
+| English        | 9-12   | 61 + 14 of 133, and 54 with a helper  | 61 + 14 of 133, and 54 with a helper  |
+| Science        | K-2    | 23 + 2 of 33, and 7 with a helper     | 23 + 2 of 33, and 7 with a helper     |
+| Science        | 3-5    | 44 + 0 of 45, and 1 with a helper     | 44 + 0 of 45, and 1 with a helper     |
+| Science        | 6-8    | 59 + 0 of 59                          | 59 + 0 of 59                          |
+| Science        | 9-12   | 62 + 0 of 71, and 9 with a helper     | 62 + 0 of 71, and 9 with a helper     |
+| Social studies | K-2    | 29 + 45 of 98, and 2 with a helper    | 29 + 45 of 98, and 2 with a helper    |
+| Social studies | 3-5    | 21 + 48 of 99, and 5 with a helper    | 21 + 48 of 99, and 5 with a helper    |
+| Social studies | 6-8    | 14 + 63 of 127, and 3 with a helper   | 14 + 63 of 127, and 3 with a helper   |
+| Social studies | 9-12   | 31 + 72 of 130, and 6 with a helper   | 31 + 72 of 130, and 6 with a helper   |
 
-Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Kentucky itself.
+Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Kentucky itself.
 
 ## Standards
 
@@ -42,6 +42,7 @@ Not compared: Arts, Computing and Career and technical education. No course was 
 | Arts                           | [Kentucky Academic Standards for Visual and Performing Arts](https://education.ky.gov/curriculum/standards/kyacadstand/Documents/Kentucky_Academic_Standards_for_Visual_and_Performing_Arts.pdf). Kindergarten to grade 12. Written by the state itself. Adopted in 2024. Schools have used it since fall 2025. A code looks like this: DA:Cr1.1.K.a | 2026-12-28 |
 | Computing                      | [Kentucky Academic Standards for Computer Science](https://education.ky.gov/curriculum/standards/kyacadstand/Documents/Kentucky_Academic_Standards_Computer_Science.pdf). Kindergarten to grade 12. Adopted in 2019. A code looks like this: E-NI-01                                                                                                 | 2026-12-28 |
 | Computing                      | [Kentucky Academic Standards for Technology](https://education.ky.gov/curriculum/standards/kyacadstand/Documents/KAS_Technology.pdf). Based on: ISTE Student Standards. The state made changes. Adopted in 2020.                                                                                                                                     | 2026-12-28 |
+| Personal finance               | [Kentucky Academic Standards for Career Studies and Financial Literacy](https://www.education.ky.gov/curriculum/standards/kyacadstand/Documents/MIR_704_KAR_8.080_Kentucky_Academic_Standards_for_Career_Studies.pdf). Kindergarten to grade 12. Written by the state itself. Adopted in 2025. A code looks like this: ES.P.1                        | 2026-12-28 |
 | Career and technical education | [Pathway Standards Documents for career and technical education](https://www.education.ky.gov/CTE/endofprog/Pages/CTEEOPStandardsDocs.aspx).                                                                                                                                                                                                         | 2026-12-28 |
 | Career and technical education | [Kentucky Academic Standards for Career Studies and Financial Literacy](https://www.education.ky.gov/curriculum/standards/kyacadstand/Documents/MIR_704_KAR_8.080_Kentucky_Academic_Standards_for_Career_Studies.pdf). Kindergarten to grade 12. Written by the state itself. Adopted in 2025. A code looks like this: ES.P.1                        | 2026-12-28 |
 

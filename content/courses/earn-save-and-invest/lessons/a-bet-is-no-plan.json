@@ -1,0 +1,220 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-bet-is-no-plan",
+  "title": "A bet is no plan",
+  "summary": "Compare gambling with investing, and rank goals before you choose.",
+  "skills": ["social-studies.economics.first-investments"],
+  "modalities": ["read", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "“Somebody has to win!”",
+      "body": "Cousin Ray spends \\$20 a week on lottery tickets. “It is an investment,” he says. “Somebody has to win!” He is right with the second sentence. And with the first?"
+    },
+    {
+      "id": "two",
+      "type": "image",
+      "title": "Put in \\$1,000",
+      "image": {
+        "src": "media/bet.svg",
+        "alt": "Table for 1,000 dollars. Lottery: 600 come back, and after 20 tries nearly nothing. Stock fund: 1,070 after a year, about 3,870 after 20 years."
+      },
+      "body": "A game is built so that the house keeps a part. Play again and again, and you lose nearly all. An investment pays for something real: a firm bakes, builds and sells. Over many years, it can grow. (The numbers are made up.)",
+      "sources": ["teens"]
+    },
+    {
+      "id": "alike",
+      "type": "text",
+      "title": "What is alike, and what is not",
+      "body": "Alike: you put in money, nobody knows the end, and you can lose.\n\nNot alike:\n\n- *Time*: a bet is over in minutes. An investment is better with years.\n- *What you own*: after a bet, nothing. A stock is a part of a firm.\n- *On average*: gamblers lose, and long-time investors mostly gain.\n\nBuying one stock today to sell it tomorrow is close to a bet."
+    },
+    {
+      "id": "hook-you",
+      "type": "text",
+      "title": "It can hook you",
+      "body": "Games with bets are made to keep you playing. This is true of apps, sports bets and boxes in video games. Some people can’t stop, and lose money, friends and sleep. Teens are at higher risk than adults. In most places, betting is against the law for them.\n\nDo you know somebody who can’t stop? Tell an adult that you trust. There are free helplines, too.",
+      "sources": ["teens"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Ray’s “investment”",
+      "problem": "Ray plays \\$20 a week. On average, 60% comes back.",
+      "work": [
+        "A year: 52 × 20 = \\$1,040.",
+        "Back: 60% of 1,040 = \\$624.",
+        "Lost: 1,040 − 624 = \\$416."
+      ],
+      "answer": "He pays about \\$416 a year for a dream. If he calls it *fun*, it may be worth it to him. It is no plan."
+    },
+    {
+      "id": "try-lost",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "ray-loses",
+        "type": "numeric",
+        "skills": ["social-studies.economics.first-investments"],
+        "prompt": "A game gives back 90 cents for each dollar, on average. Kay plays for \\$300. How many dollars does she lose, on average?",
+        "answer": 30,
+        "mistakes": [
+          {
+            "answer": 270,
+            "feedback": "This is what comes back."
+          }
+        ],
+        "hints": [
+          {
+            "text": "10% of 300.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "300 − 270 = 30. If she plays the 270 again, she loses 27 more.",
+        "difficulty": 1.35,
+        "unit": "dollars"
+      },
+      "others": [
+        {
+          "id": "bet-or-invest",
+          "type": "choice",
+          "skills": ["social-studies.economics.first-investments"],
+          "prompt": "Which one is an investment?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a scratch ticket",
+              "feedback": "This is a bet."
+            },
+            {
+              "id": "b",
+              "text": "a fund that you keep for 20 years"
+            },
+            {
+              "id": "c",
+              "text": "five dollars on your team",
+              "feedback": "This is a bet."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one owns something real?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A fund owns parts of many firms.",
+          "difficulty": 0.9
+        },
+        {
+          "id": "play-again",
+          "type": "numeric",
+          "skills": ["social-studies.economics.first-investments"],
+          "prompt": "A game gives back 80% on average. You start with \\$500, and play all that you have three times. How many dollars are left, on average?",
+          "answer": 256,
+          "mistakes": [
+            {
+              "answer": 400,
+              "feedback": "This is after one time."
+            },
+            {
+              "answer": 200,
+              "feedback": "It is 20% of what is *left* each time."
+            }
+          ],
+          "hints": [
+            {
+              "text": "500 × 0.8 × 0.8 × 0.8.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "400, then 320, then 256.",
+          "difficulty": 1.85,
+          "unit": "dollars"
+        }
+      ]
+    },
+    {
+      "id": "try-differ",
+      "type": "check",
+      "title": "What is the difference?",
+      "item": {
+        "id": "bet-differs",
+        "type": "match",
+        "skills": ["social-studies.economics.first-investments"],
+        "prompt": "Match each fact with where it belongs.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "The longer you go on, the more you lose, on average.",
+            "right": "gambling"
+          },
+          {
+            "id": "b",
+            "left": "You own a part of something that makes things.",
+            "right": "investing"
+          },
+          {
+            "id": "c",
+            "left": "You put in money, and do not know the end.",
+            "right": "both"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is it true for one, or for both?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Risk is in both. What stands behind it is different.",
+        "difficulty": 1.35
+      }
+    },
+    {
+      "id": "try-rank",
+      "type": "check",
+      "title": "Rank the goals",
+      "item": {
+        "id": "rank-goals",
+        "type": "order",
+        "skills": ["social-studies.economics.first-investments"],
+        "prompt": "Ela’s rule: first what she needs this month, then what costs the most if it waits, then what is far away. Put her three goals in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "pay the rent and buy food"
+          },
+          {
+            "id": "b",
+            "text": "pay off the card debt at 24%"
+          },
+          {
+            "id": "c",
+            "text": "buy a fund for old age"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Follow her rule one step at a time. What can’t wait until next month?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The rent can’t wait. The card costs 24% a year, and no fund is sure to bring that much. Old age is far away, but not forgotten.",
+        "difficulty": 1.35
+      }
+    },
+    {
+      "id": "own",
+      "type": "text",
+      "title": "And yours?",
+      "body": "Write down three things that you would like money for in your life. Which one is the most important to *you*? Which one has the longest time? This order tells you what to save for, and what you might invest for."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, the lab: “Ten more years”. You see money double on a chart."
+    }
+  ]
+}

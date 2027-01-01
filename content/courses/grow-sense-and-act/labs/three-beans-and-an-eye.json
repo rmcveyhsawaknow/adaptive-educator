@@ -16,12 +16,18 @@
     {
       "id": "bean-1",
       "name": "Bean 1",
-      "equipment": "plant"
+      "equipment": "plant",
+      "values": {
+        "water": 0
+      }
     },
     {
       "id": "bean-2",
       "name": "Bean 2",
-      "equipment": "plant"
+      "equipment": "plant",
+      "values": {
+        "water": 0
+      }
     },
     {
       "id": "bean-3",
@@ -165,8 +171,22 @@
           "stays": true
         },
         {
+          "id": "water-1",
+          "instruction": "Give bean 1 40 mL of water a day.",
+          "action": "set",
+          "target": "bean-1",
+          "check": {
+            "type": "equals",
+            "property": "water",
+            "value": 40
+          },
+          "hint": "The water is a setting of the bean.",
+          "feedback": "Bean 1 gets 40 mL of water a day.",
+          "stays": true
+        },
+        {
           "id": "days-1",
-          "instruction": "Let 28 days pass for bean 1. Leave its water at 40 mL a day.",
+          "instruction": "Let 28 days pass for bean 1.",
           "action": "set",
           "target": "bean-1",
           "check": {
@@ -193,8 +213,22 @@
           "stays": true
         },
         {
+          "id": "water-2",
+          "instruction": "Bean 2 differs from bean 1 only in the light. How much water does it get?",
+          "action": "set",
+          "target": "bean-2",
+          "check": {
+            "type": "equals",
+            "property": "water",
+            "value": 40
+          },
+          "hint": "In a fair test, all else is the same.",
+          "feedback": "Bean 2 gets as much water as bean 1.",
+          "stays": true
+        },
+        {
           "id": "days-2",
-          "instruction": "Let 28 days pass for bean 2. Leave its water at 40 mL a day.",
+          "instruction": "Let 28 days pass for bean 2.",
           "action": "set",
           "target": "bean-2",
           "check": {

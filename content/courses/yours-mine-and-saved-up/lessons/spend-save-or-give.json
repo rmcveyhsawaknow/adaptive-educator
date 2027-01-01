@@ -1,0 +1,227 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "spend-save-or-give",
+  "title": "Spend, save or give",
+  "summary": "Name three things to do with money.",
+  "skills": ["social-studies.economics.needs-and-giving"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-want",
+        "type": "choice",
+        "skills": ["social-studies.economics.needs-and-giving"],
+        "prompt": "What is a want?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a thing you would like to have"
+          },
+          {
+            "id": "b",
+            "text": "a thing you must have to live",
+            "feedback": "That is a need."
+          },
+          {
+            "id": "c",
+            "text": "a thing you do not like",
+            "feedback": "You do like it."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Think of a kite.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You like it, but you can live without it.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Ten coins",
+      "transcript": "Kim gets ten coins for her work. She has three jars. Why three?"
+    },
+    {
+      "id": "jars",
+      "type": "image",
+      "title": "Three jars",
+      "image": {
+        "src": "media/three-jars.svg",
+        "alt": "Three jars. Spend has 4 coins. Save has 5 coins. Give has 1 coin."
+      },
+      "body": "Kim can **spend** some coins now. She can save some for later. And she can **give** some to help. How many she puts in each jar is up to her.",
+      "sources": ["ok-money"]
+    },
+    {
+      "id": "give",
+      "type": "text",
+      "title": "What is to give?",
+      "body": "To give means you do not get it back. You do it to help. Kim gives one coin to a home for lost dogs.",
+      "sources": ["gift"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Which jar?",
+      "problem": "A storm hit a town. People lost their homes. Kim puts a coin in the box for them. Which jar did it come from?",
+      "work": ["Did she buy a thing? No.", "Did she keep it for later? No.", "She helped."],
+      "answer": "It came from the jar “give”."
+    },
+    {
+      "id": "try-three",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "three-uses",
+        "type": "match",
+        "skills": ["social-studies.economics.needs-and-giving"],
+        "prompt": "Spend, save or give?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Leo buys a bun.",
+            "right": "spend"
+          },
+          {
+            "id": "b",
+            "left": "Leo keeps a coin for next month.",
+            "right": "save"
+          },
+          {
+            "id": "c",
+            "left": "Leo helps to buy food for a family in need.",
+            "right": "give"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Now, later, or for others?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "These are three good ways to use money.",
+        "difficulty": -3.1
+      },
+      "others": [
+        {
+          "id": "what-is-give",
+          "type": "choice",
+          "skills": ["social-studies.economics.needs-and-giving"],
+          "prompt": "Pia has 3 coins. She wants to give one. What does she do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "She buys gum with it.",
+              "feedback": "Then she spends it."
+            },
+            {
+              "id": "b",
+              "text": "She puts it in a sock under her own bed.",
+              "feedback": "Then she still has it."
+            },
+            {
+              "id": "c",
+              "text": "She puts it in the box for lost cats."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who gets the coin?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "To give is to help, and not to get it back.",
+          "difficulty": -3.6
+        },
+        {
+          "id": "third-use",
+          "type": "choice",
+          "skills": ["social-studies.economics.needs-and-giving"],
+          "prompt": "Jon says: “You can just spend money or save it.” What did he forget?",
+          "options": [
+            {
+              "id": "a",
+              "text": "You can eat it.",
+              "feedback": "No one eats money."
+            },
+            {
+              "id": "b",
+              "text": "You can give it to help others."
+            },
+            {
+              "id": "c",
+              "text": "You can buy a new thing with it.",
+              "feedback": "That is to spend."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What was in the last jar?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Spend, save and give: that makes three.",
+          "difficulty": -2.6
+        }
+      ]
+    },
+    {
+      "id": "try-help",
+      "type": "check",
+      "title": "Who gets help?",
+      "item": {
+        "id": "give-shelter",
+        "type": "choice",
+        "skills": ["social-studies.economics.needs-and-giving"],
+        "prompt": "A class gives 20 dollars to a home for lost pets. What is the money for?",
+        "options": [
+          {
+            "id": "a",
+            "text": "new toys and games for the class",
+            "feedback": "The class does not keep it."
+          },
+          {
+            "id": "b",
+            "text": "a trip to the sea",
+            "feedback": "The pets need help, not a trip."
+          },
+          {
+            "id": "c",
+            "text": "food for the dogs and cats"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What do lost pets need?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The class helps with its money.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "think",
+      "type": "text",
+      "title": "Think about it",
+      "body": "You have no coins? You can still give. How? The next lesson tells you!"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Many ways to help”. You need no money for most of them."
+    }
+  ]
+}

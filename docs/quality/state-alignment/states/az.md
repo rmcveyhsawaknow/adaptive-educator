@@ -1,29 +1,29 @@
 # Arizona
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Arizona. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Arizona. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Arizona Department of Education](https://www.azed.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today           | With all courses |
-| -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 21 + 55 of 79   | 21 + 55 of 79    |
-| Math           | 3-5    | 56 + 59 of 122  | 56 + 59 of 122   |
-| Math           | 6-8    | 62 + 61 of 129  | 62 + 61 of 129   |
-| Math           | 9-12   | 49 + 121 of 282 | 49 + 121 of 282  |
-| English        | K-2    | 40 + 84 of 292  | 40 + 84 of 292   |
-| English        | 3-5    | 71 + 155 of 286 | 71 + 155 of 286  |
-| English        | 6-8    | 61 + 94 of 232  | 61 + 94 of 232   |
-| English        | 9-12   | 26 + 63 of 149  | 26 + 63 of 149   |
-| Social studies | K-2    | 14 + 33 of 87   | 14 + 33 of 87    |
-| Social studies | 3-5    | 19 + 34 of 87   | 19 + 34 of 87    |
-| Social studies | 6-8    | 23 + 70 of 159  | 23 + 70 of 159   |
-| Social studies | 9-12   | 9 + 36 of 94    | 9 + 36 of 94     |
+| Subject        | Grades | Today                                 | With all courses                      |
+| -------------- | ------ | ------------------------------------- | ------------------------------------- |
+| Math           | K-2    | 58 + 13 of 79, and 8 with a helper    | 58 + 13 of 79, and 8 with a helper    |
+| Math           | 3-5    | 119 + 3 of 122                        | 119 + 3 of 122                        |
+| Math           | 6-8    | 127 + 1 of 129                        | 127 + 1 of 129                        |
+| Math           | 9-12   | 221 + 37 of 282, and 3 with a helper  | 221 + 37 of 282, and 3 with a helper  |
+| English        | K-2    | 123 + 40 of 292, and 43 with a helper | 123 + 40 of 292, and 43 with a helper |
+| English        | 3-5    | 166 + 5 of 286, and 105 with a helper | 166 + 5 of 286, and 105 with a helper |
+| English        | 6-8    | 125 + 9 of 232, and 84 with a helper  | 125 + 9 of 232, and 84 with a helper  |
+| English        | 9-12   | 69 + 4 of 149, and 74 with a helper   | 69 + 4 of 149, and 74 with a helper   |
+| Social studies | K-2    | 35 + 29 of 87, and 3 with a helper    | 35 + 29 of 87, and 3 with a helper    |
+| Social studies | 3-5    | 39 + 29 of 87, and 7 with a helper    | 39 + 29 of 87, and 7 with a helper    |
+| Social studies | 6-8    | 81 + 39 of 159, and 3 with a helper   | 81 + 39 of 159, and 3 with a helper   |
+| Social studies | 9-12   | 32 + 29 of 94, and 5 with a helper    | 32 + 29 of 94, and 5 with a helper    |
 
-Not compared: Science, Arts, Computing and Career and technical education. No course was compared with a test of Arizona itself.
+Not compared: Science, Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Arizona itself.
 
 ## Standards
 
@@ -36,6 +36,7 @@ Not compared: Science, Arts, Computing and Career and technical education. No co
 | Arts                           | We looked and found no answer.                                                                                                                                             | 2026-12-28 |
 | Computing                      | [Computer Science Standards](https://www.azed.gov/standards-practices/standards-computer-science).                                                                         | 2026-12-28 |
 | Computing                      | [Educational Technology Standards](https://www.azed.gov/sites/default/files/2023/04/Arizona%20Educational%20Technology%20Standards.pdf).                                   | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                             | 2026-12-31 |
 | Career and technical education | We looked and found no answer.                                                                                                                                             | 2026-12-28 |
 
 ## Tests

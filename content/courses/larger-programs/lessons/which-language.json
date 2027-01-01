@@ -1,0 +1,245 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "which-language",
+  "title": "Which language?",
+  "summary": "Compare programming languages, and choose one for each part of a system.",
+  "skills": ["computing.programming.many-platforms"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-core",
+        "type": "choice",
+        "skills": ["computing.programming.many-platforms"],
+        "prompt": "Why does a program for three devices have one shared core?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A rule that is written once cannot differ between devices."
+          },
+          {
+            "id": "b",
+            "text": "Devices can only run one program each.",
+            "feedback": "They run many."
+          },
+          {
+            "id": "c",
+            "text": "So that all screens look exactly the same, down to the last button.",
+            "feedback": "They should look different, to fit the device."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What happened to the team with two rules?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Only the thin parts for screen and input differ.",
+        "difficulty": 2
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The best language",
+      "body": "“Python is the best language,” says Sam. “No, C! It is much faster,” says Eli. They have been at it for an hour. What is wrong with the question?"
+    },
+    {
+      "id": "languages",
+      "type": "image",
+      "title": "For what?",
+      "image": {
+        "src": "media/languages.svg",
+        "alt": "Table. C: fast, tiny chips. Java: large programs, slower than C. Python: quick to write, slow to run. JavaScript: runs in browsers. R: statistics."
+      },
+      "body": "A language is a tool, so ask: for *what*? C is turned into the machine’s own commands before it runs. That makes it fast, but it hardly stops you from making dangerous mistakes. A Python program is carried out by another program, step by step. It is slow, but quick to write, and it has a library for almost everything. In a browser, you need JavaScript.",
+      "sources": ["illinois-languages"]
+    },
+    {
+      "id": "criteria",
+      "type": "text",
+      "title": "Five questions",
+      "body": "Good questions before you choose: *Where does it run?* A browser and a tiny chip leave little choice. *What matters more*, the time of the computer or the time of the team? *How large will it be*, and for how long will others have to look after it? *What does the team know already?* *What happens if it is attacked?* For programs that strangers can reach, languages that prevent memory mistakes are safer than C.",
+      "sources": ["illinois-languages"]
+    },
+    {
+      "id": "mix",
+      "type": "text",
+      "title": "More than one",
+      "body": "Large systems use several languages at once. The gauge in the creek has a tiny chip with a small battery: C. The nightly report for the city is written in Python. It runs once a day, so it does not matter if it takes three minutes. The map runs in the browser: JavaScript. Each part does one job, and they talk through data."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A hospital wants a program that finds patterns in blood tests. Two nurses who know statistics will look after it. Speed does not matter. Which language?",
+      "work": [
+        "Where? On an office computer, so all are possible.",
+        "What for? Statistics and charts: R was made for this, and Python has libraries for it.",
+        "Who? Someone has to understand it in five years. That speaks for the one that the nurses know."
+      ],
+      "answer": "R or Python, and what the nurses know decides. C would bring speed that no one needs, and much more work."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "try-language",
+        "type": "choice",
+        "skills": ["computing.programming.many-platforms"],
+        "prompt": "A thermostat has a chip with very little memory and has to run for two years on two batteries. Which language fits best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "JavaScript, since everyone has a browser",
+            "feedback": "The thermostat has none."
+          },
+          {
+            "id": "b",
+            "text": "C"
+          },
+          {
+            "id": "c",
+            "text": "R, since temperatures are data",
+            "feedback": "R needs far more memory than this chip has."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is scarce here?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is small and fast, and it is made for being close to the machine.",
+        "difficulty": 2,
+        "sources": ["illinois-languages"]
+      },
+      "others": [
+        {
+          "id": "try-language-easy",
+          "type": "match",
+          "skills": ["computing.programming.many-platforms"],
+          "prompt": "Which language fits the job?",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "JavaScript",
+              "right": "a button on a web page that opens a menu"
+            },
+            {
+              "id": "p2",
+              "left": "Python",
+              "right": "a short program that renames 300 files, written in ten minutes"
+            },
+            {
+              "id": "p3",
+              "left": "R",
+              "right": "charts and tests for a study with 4,000 patients"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Where does it run, and who has how much time?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The browser, quick writing, and statistics.",
+          "difficulty": 1.5,
+          "sources": ["illinois-languages"]
+        },
+        {
+          "id": "try-language-hard",
+          "type": "choice",
+          "skills": ["computing.programming.many-platforms"],
+          "prompt": "A team writes a server that strangers all over the world can reach. Two languages are equally known. One is C, and the other one checks each access to memory. It is a bit slower. What is the best reason to take the second one?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Slower programs use less power.",
+              "feedback": "Mostly it is the other way round."
+            },
+            {
+              "id": "b",
+              "text": "C is more than fifty years old, which is too old to be used for anything.",
+              "feedback": "C is still in use everywhere, close to the machine."
+            },
+            {
+              "id": "c",
+              "text": "A mistake like the one in Heartbleed is stopped by the language."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What could a stranger do with an unchecked length?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "For programs open to strangers, safety is worth a little speed.",
+          "difficulty": 2.5,
+          "sources": ["illinois-languages", "owasp-heartbleed"]
+        }
+      ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "Is faster better?",
+      "item": {
+        "id": "fast-enough",
+        "type": "choice",
+        "skills": ["computing.programming.many-platforms"],
+        "prompt": "A report runs once each night. In Python it takes 4 minutes, and in C 5 seconds. Writing it takes 1 day in Python and 5 days in C. What do you choose?",
+        "options": [
+          {
+            "id": "a",
+            "text": "C, since a program that is almost 50 times as fast is always better",
+            "feedback": "No one waits at night. The team would lose four days."
+          },
+          {
+            "id": "b",
+            "text": "Python, since the time of the team counts more here"
+          },
+          {
+            "id": "c",
+            "text": "both, to be on the safe side",
+            "feedback": "Then you have to look after two programs."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who waits for the result?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A language is good if it saves what is scarce. Here that is people’s time.",
+        "difficulty": 2,
+        "sources": ["illinois-languages"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Choose for yourself",
+      "problem": "Which part of your own idea from “Small first, then better” would run where, and in which language?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Use the five questions."],
+      "answer": "“The reminder runs in the browser of a phone, so JavaScript. The list of streets comes from a small Python program that runs once a week.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you repair the program of another town."
+    }
+  ]
+}

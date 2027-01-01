@@ -1,0 +1,289 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "mine-to-keep",
+  "title": "Mine to keep",
+  "summary": "Tell what is private and what is fine to say.",
+  "skills": ["computing.data.first-private"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-off",
+        "type": "choice",
+        "skills": ["computing.systems.first-passwords"],
+        "prompt": "Why do you log off at the library?",
+        "options": [
+          {
+            "id": "a",
+            "text": "So that no one gets into my files."
+          },
+          {
+            "id": "b",
+            "text": "So that the books are safe.",
+            "feedback": "Logging off does not change the books."
+          },
+          {
+            "id": "c",
+            "text": "So that the screen is clean for the next kid.",
+            "feedback": "You need a cloth for that."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Who sits there after you?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The next person uses the same computer.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "A game asks",
+      "transcript": "A game asks: “What is your name? Where do you live?” Hm! Do you tell it?"
+    },
+    {
+      "id": "private",
+      "type": "image",
+      "title": "Keep it, or say it",
+      "image": {
+        "src": "media/private.svg",
+        "alt": "Private: where you live, your phone number, your password. Fine to say: I like dogs, it is sunny, I play ball."
+      },
+      "body": "Some things are **private**: where you live, your phone number, your birthday, a photo of you, your password. Keep them. “I like dogs” is fine to say. All may know that.",
+      "sources": ["osde"]
+    },
+    {
+      "id": "ask",
+      "type": "text",
+      "title": "Stop and ask",
+      "body": "A game or a web page wants to know a private thing? Stop. Do not type it. Ask your grown-up first.",
+      "sources": ["osde"]
+    },
+    {
+      "id": "who",
+      "type": "text",
+      "title": "Who may know it",
+      "body": "Who may know a private thing? The grown-ups at home. Your teacher or your doctor may need to know where you live. A person you only know from a screen may not. Not sure? Ask at home first.",
+      "sources": ["osde"]
+    },
+    {
+      "id": "who-may",
+      "type": "check",
+      "title": "Who may know?",
+      "item": {
+        "id": "who-may-know",
+        "type": "choice",
+        "skills": ["computing.data.first-private"],
+        "prompt": "Who may know where you live?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a player in a game",
+            "feedback": "You only know this person from a screen."
+          },
+          {
+            "id": "b",
+            "text": "my teacher"
+          },
+          {
+            "id": "c",
+            "text": "all who read the class page",
+            "feedback": "You do not know who reads it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Whom do you know for real?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Your teacher is a grown-up you know, and may need it.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "stays",
+      "type": "image",
+      "title": "It can stay there",
+      "image": {
+        "src": "media/stays.svg",
+        "alt": "One phone sends a picture. Four phones send it on. Then it is on many phones."
+      },
+      "body": "You send a picture. Your friend sends it on. And so on! You cannot get it back. What you put online can stay there. So think first: who will see it?",
+      "sources": ["osde"]
+    },
+    {
+      "id": "can-stay",
+      "type": "check",
+      "title": "Is it gone?",
+      "item": {
+        "id": "joke-stays",
+        "type": "choice",
+        "skills": ["computing.data.first-private"],
+        "prompt": "You put a joke on the class page. Next week you take it down. Can you be sure that it is gone?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, I took it down.",
+            "feedback": "Someone may have saved it."
+          },
+          {
+            "id": "b",
+            "text": "Yes, no one did read it.",
+            "feedback": "It was there for a week."
+          },
+          {
+            "id": "c",
+            "text": "No, someone may have saved it."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What could a reader do with it in a week?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "What you put online can stay there. So think first.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "you",
+      "type": "text",
+      "title": "A picture of you",
+      "body": "All you do online makes a picture of you: what you say, what you like, what you send. This picture is your **digital identity**. Make it one that you like."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A page asks for the color you like and for your street. What do you do?",
+      "work": ["The color is fine. It does not tell who I am or where I live.", "The street is private."],
+      "answer": "I do not type my street. I ask my grown-up."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "match-private",
+        "type": "match",
+        "skills": ["computing.data.first-private"],
+        "prompt": "What is it? Match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "private",
+            "right": "the street you live on"
+          },
+          {
+            "id": "p2",
+            "left": "fine to say",
+            "right": "a song you like"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which one tells a stranger where you are?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The street tells where to find you. A song does not.",
+        "difficulty": -3.1
+      },
+      "others": [
+        {
+          "id": "page-asks",
+          "type": "choice",
+          "skills": ["computing.data.first-private"],
+          "prompt": "A game asks for your phone number. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Type it in fast.",
+              "feedback": "It is private."
+            },
+            {
+              "id": "b",
+              "text": "Type in the number of a friend.",
+              "feedback": "That is private, too."
+            },
+            {
+              "id": "c",
+              "text": "Stop and ask your grown-up."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Is it private?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A phone number is private.",
+          "difficulty": -3.6
+        },
+        {
+          "id": "photo-think",
+          "type": "choice",
+          "skills": ["computing.data.first-private"],
+          "prompt": "You send a photo to a friend. An hour later you want it back. What is true?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is gone when I delete it from my phone.",
+              "feedback": "Your friend still has it."
+            },
+            {
+              "id": "b",
+              "text": "It may still be out there."
+            },
+            {
+              "id": "c",
+              "text": "Photos go away at night.",
+              "feedback": "They stay where they are."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where is the photo now?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Your friend has it, and may have sent it on. So think before you send.",
+          "difficulty": -2.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Why is your birthday private, but your best snack is not? Say your own answer first. Then read on.",
+      "work": ["Your birthday tells who you are.", "Many kids like the same snack."],
+      "answer": "A snack does not tell a stranger who you are."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Say three things that are fine to tell. Then say three things you keep."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: what if something is not right?"
+    }
+  ]
+}

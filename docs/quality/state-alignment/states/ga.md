@@ -1,33 +1,33 @@
 # Georgia
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Georgia. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Georgia. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Georgia Department of Education](https://gadoe.org/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today           | With all courses |
-| -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 11 + 53 of 114  | 11 + 53 of 114   |
-| Math           | 3-5    | 21 + 64 of 135  | 21 + 64 of 135   |
-| Math           | 6-8    | 37 + 70 of 164  | 37 + 70 of 164   |
-| Math           | 9-12   | 12 + 170 of 954 | 12 + 170 of 954  |
-| English        | K-2    | 7 + 54 of 584   | 7 + 54 of 584    |
-| English        | 3-5    | 17 + 116 of 501 | 17 + 116 of 501  |
-| English        | 6-8    | 6 + 94 of 431   | 6 + 94 of 431    |
-| English        | 9-12   | 11 + 96 of 604  | 11 + 96 of 604   |
-| Science        | K-2    | 2 + 17 of 47    | 2 + 17 of 47     |
-| Science        | 3-5    | 1 + 25 of 58    | 1 + 25 of 58     |
-| Science        | 6-8    | 10 + 30 of 66   | 10 + 30 of 66    |
-| Science        | 9-12   | 6 + 60 of 427   | 6 + 60 of 427    |
-| Social studies | K-2    | 2 + 5 of 57     | 2 + 5 of 57      |
-| Social studies | 3-5    | 0 + 29 of 107   | 0 + 29 of 107    |
-| Social studies | 6-8    | 4 + 27 of 254   | 4 + 27 of 254    |
-| Social studies | 9-12   | 2 + 43 of 623   | 2 + 43 of 623    |
+| Subject        | Grades | Today                                  | With all courses                       |
+| -------------- | ------ | -------------------------------------- | -------------------------------------- |
+| Math           | K-2    | 40 + 30 of 114, and 9 with a helper    | 40 + 30 of 114, and 9 with a helper    |
+| Math           | 3-5    | 82 + 33 of 135                         | 82 + 33 of 135                         |
+| Math           | 6-8    | 120 + 16 of 164                        | 120 + 16 of 164                        |
+| Math           | 9-12   | 200 + 137 of 954, and 1 with a helper  | 200 + 137 of 954, and 1 with a helper  |
+| English        | K-2    | 78 + 143 of 584, and 43 with a helper  | 78 + 143 of 584, and 43 with a helper  |
+| English        | 3-5    | 104 + 200 of 501, and 74 with a helper | 104 + 200 of 501, and 74 with a helper |
+| English        | 6-8    | 56 + 198 of 431, and 75 with a helper  | 56 + 198 of 431, and 75 with a helper  |
+| English        | 9-12   | 96 + 234 of 604, and 166 with a helper | 96 + 234 of 604, and 166 with a helper |
+| Science        | K-2    | 10 + 22 of 47, and 2 with a helper     | 10 + 22 of 47, and 2 with a helper     |
+| Science        | 3-5    | 8 + 25 of 58                           | 8 + 25 of 58                           |
+| Science        | 6-8    | 25 + 27 of 66                          | 25 + 27 of 66                          |
+| Science        | 9-12   | 39 + 193 of 427, and 5 with a helper   | 39 + 193 of 427, and 5 with a helper   |
+| Social studies | K-2    | 6 + 14 of 80                           | 6 + 14 of 80                           |
+| Social studies | 3-5    | 8 + 45 of 113                          | 8 + 45 of 113                          |
+| Social studies | 6-8    | 19 + 83 of 299, and 7 with a helper    | 19 + 83 of 299, and 7 with a helper    |
+| Social studies | 9-12   | 28 + 159 of 719, and 12 with a helper  | 28 + 159 of 719, and 12 with a helper  |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Georgia. What they found stands in the result of each course.
+Not compared: Arts, Computing, Personal finance and Career and technical education. The reviewers compared 7 of our courses with tests or program standards of Georgia. What they found stands in the result of each course.
 
 ## Standards
 
@@ -39,6 +39,7 @@ Not compared: Arts, Computing and Career and technical education. The reviewers 
 | Social studies                 | [Georgia K-12 Social Studies Standards](https://gadoe.org/learning/social-studies/). Kindergarten to grade 12. Adopted in 2016. A code looks like this: SS5CG3.a                                                                                           | 2026-12-28 |
 | Arts                           | [Fine Arts Standards](https://gadoe.org/learning/fine-arts/). Kindergarten to grade 12. A code looks like this: VA4.CR.4.b                                                                                                                                 | 2026-12-28 |
 | Computing                      | [Georgia Standards of Excellence for Computer Science](https://gadoe.org/learning/computer-science/). Kindergarten to grade 12. A code looks like this: CSS.CT.6-8.31                                                                                      | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                             | 2026-12-31 |
 | Career and technical education | [Career Clusters and Pathways](https://gadoe.org/ctae/career-clusters-pathways/). Kindergarten to grade 12. A code looks like this: AC-WI-4                                                                                                                | 2026-12-28 |
 
 ## Tests

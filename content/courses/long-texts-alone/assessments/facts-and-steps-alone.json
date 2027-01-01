@@ -1,0 +1,316 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "facts-and-steps-alone",
+  "title": "Facts and steps: test",
+  "summary": "Nine questions on history, on science, and on a how-to. The texts are new. Read each one alone.",
+  "minutes": 26,
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "facts",
+      "title": "History and science",
+      "domains": ["ela.informational.longer-facts-alone"],
+      "floor": 0.25
+    },
+    {
+      "id": "steps",
+      "title": "A how-to",
+      "domains": ["ela.informational.longer-how-to-alone"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "t-tsunami-orphan",
+      "type": "choice",
+      "skills": ["ela.informational.longer-facts-alone"],
+      "prompt": "Read the whole text first. Its title is “The wave without a mother.”\n\nOn a January night in the year 1700, the sea suddenly rose along the coast of Japan. In the village of Kuwagasaki, water ran between the houses, a fire broke out, and many families lost their homes. At another harbor, high waves kept a boat that was loaded with rice from landing safely, and it was lost. Officials carefully wrote everything down: how many houses had been destroyed, and how much rice was given to the hungry.\n\nThey also wrote down something that puzzled them. People on that coast knew that a great wave usually follows an earthquake, but this time nobody had felt one. The head of one village wondered about it in his notes. A wave without an earthquake is like a child without parents, and so, much later, scientists gave it a fitting name: the orphan tsunami. For almost three hundred years, nobody could say where it had come from.\n\nThe other half of the story was waiting on the opposite side of the Pacific Ocean, in the salt marshes along the coast of Washington. There you can find groups of dead, gray cedars standing with their roots in salt water, where no cedar can grow. People call them ghost forests. When geologists dug in such marshes, they discovered an old forest floor buried under the mud, and in some places it was covered by a layer of sand that a huge wave must have left behind. This meant that the ground had dropped suddenly and that the sea had rushed in, and only a gigantic earthquake can do that. But when had it happened?\n\nThe trees themselves gave the answer. A tree adds one ring every year, and the pattern of wide and narrow rings is similar in all the trees of a region. When scientists compared the dead cedars with others whose age they knew, they found that the last ring had been formed in 1699. The trees had died before the next ring could grow.\n\nNow the two halves fitted together. A tsunami needs about ten hours to cross the whole ocean. By counting backward from the hour at which it had reached Japan, researchers could even name the time of the earthquake, which was about nine o’clock in the evening on January 26, 1700.\n\nNative peoples of the Pacific coast had told stories of a great earthquake and flood for many generations, and these stories fitted, too. It took careful officials in Japan, patient scientists in America, and people who read the notes of both, to find the mother of the orphan at last.\n\n**Question:** Why did scientists call the wave an “orphan”?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It had left many children on the coast without parents.",
+          "feedback": "The text speaks of lost homes. What was missing about the wave?"
+        },
+        {
+          "id": "b",
+          "text": "It was smaller than all other waves.",
+          "feedback": "Was it small?"
+        },
+        {
+          "id": "c",
+          "text": "No one in Japan had felt an earthquake just before it came."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What did the head of the village wonder about?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A wave usually has an earthquake as its “parent.” This one seemed to have none.",
+      "difficulty": -0.3,
+      "sources": ["usgs-orphan"]
+    },
+    {
+      "id": "t-tsunami-rings",
+      "type": "choice",
+      "skills": ["ela.informational.longer-facts-alone"],
+      "prompt": "Here is the text again. Its title is “The wave without a mother.”\n\nOn a January night in the year 1700, the sea suddenly rose along the coast of Japan. In the village of Kuwagasaki, water ran between the houses, a fire broke out, and many families lost their homes. At another harbor, high waves kept a boat that was loaded with rice from landing safely, and it was lost. Officials carefully wrote everything down: how many houses had been destroyed, and how much rice was given to the hungry.\n\nThey also wrote down something that puzzled them. People on that coast knew that a great wave usually follows an earthquake, but this time nobody had felt one. The head of one village wondered about it in his notes. A wave without an earthquake is like a child without parents, and so, much later, scientists gave it a fitting name: the orphan tsunami. For almost three hundred years, nobody could say where it had come from.\n\nThe other half of the story was waiting on the opposite side of the Pacific Ocean, in the salt marshes along the coast of Washington. There you can find groups of dead, gray cedars standing with their roots in salt water, where no cedar can grow. People call them ghost forests. When geologists dug in such marshes, they discovered an old forest floor buried under the mud, and in some places it was covered by a layer of sand that a huge wave must have left behind. This meant that the ground had dropped suddenly and that the sea had rushed in, and only a gigantic earthquake can do that. But when had it happened?\n\nThe trees themselves gave the answer. A tree adds one ring every year, and the pattern of wide and narrow rings is similar in all the trees of a region. When scientists compared the dead cedars with others whose age they knew, they found that the last ring had been formed in 1699. The trees had died before the next ring could grow.\n\nNow the two halves fitted together. A tsunami needs about ten hours to cross the whole ocean. By counting backward from the hour at which it had reached Japan, researchers could even name the time of the earthquake, which was about nine o’clock in the evening on January 26, 1700.\n\nNative peoples of the Pacific coast had told stories of a great earthquake and flood for many generations, and these stories fitted, too. It took careful officials in Japan, patient scientists in America, and people who read the notes of both, to find the mother of the orphan at last.\n\n**Question:** What did the tree rings add that the sand and the mud could **not** tell?",
+      "options": [
+        {
+          "id": "a",
+          "text": "when it had happened"
+        },
+        {
+          "id": "b",
+          "text": "that the sea had come in",
+          "feedback": "The layer of sand shows this."
+        },
+        {
+          "id": "c",
+          "text": "that the ground had dropped",
+          "feedback": "The old forest floor under the mud shows this."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "“But when had it happened?” Which part answers this?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The last ring was from 1699, and the next one is missing. So the trees died before they could grow again.",
+      "difficulty": -0.1,
+      "sources": ["usgs-orphan"]
+    },
+    {
+      "id": "t-tsunami-main",
+      "type": "choice",
+      "skills": ["ela.informational.longer-facts-alone"],
+      "prompt": "Here is the text again. Its title is “The wave without a mother.”\n\nOn a January night in the year 1700, the sea suddenly rose along the coast of Japan. In the village of Kuwagasaki, water ran between the houses, a fire broke out, and many families lost their homes. At another harbor, high waves kept a boat that was loaded with rice from landing safely, and it was lost. Officials carefully wrote everything down: how many houses had been destroyed, and how much rice was given to the hungry.\n\nThey also wrote down something that puzzled them. People on that coast knew that a great wave usually follows an earthquake, but this time nobody had felt one. The head of one village wondered about it in his notes. A wave without an earthquake is like a child without parents, and so, much later, scientists gave it a fitting name: the orphan tsunami. For almost three hundred years, nobody could say where it had come from.\n\nThe other half of the story was waiting on the opposite side of the Pacific Ocean, in the salt marshes along the coast of Washington. There you can find groups of dead, gray cedars standing with their roots in salt water, where no cedar can grow. People call them ghost forests. When geologists dug in such marshes, they discovered an old forest floor buried under the mud, and in some places it was covered by a layer of sand that a huge wave must have left behind. This meant that the ground had dropped suddenly and that the sea had rushed in, and only a gigantic earthquake can do that. But when had it happened?\n\nThe trees themselves gave the answer. A tree adds one ring every year, and the pattern of wide and narrow rings is similar in all the trees of a region. When scientists compared the dead cedars with others whose age they knew, they found that the last ring had been formed in 1699. The trees had died before the next ring could grow.\n\nNow the two halves fitted together. A tsunami needs about ten hours to cross the whole ocean. By counting backward from the hour at which it had reached Japan, researchers could even name the time of the earthquake, which was about nine o’clock in the evening on January 26, 1700.\n\nNative peoples of the Pacific coast had told stories of a great earthquake and flood for many generations, and these stories fitted, too. It took careful officials in Japan, patient scientists in America, and people who read the notes of both, to find the mother of the orphan at last.\n\n**Question:** What does the text show as a **whole**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "People on two sides of an ocean each had half of the answer."
+        },
+        {
+          "id": "b",
+          "text": "Trees are better at telling the truth than people are.",
+          "feedback": "The writers of the notes were right, too."
+        },
+        {
+          "id": "c",
+          "text": "Japan has many more earthquakes than the west coast of America.",
+          "feedback": "Does the text compare them?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does the last sentence name one after the other?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The notes gave the day and the hour of the wave. The trees and the ground gave the earthquake.",
+      "difficulty": 0.0,
+      "sources": ["usgs-orphan"]
+    },
+    {
+      "id": "t-salt-rivers",
+      "type": "choice",
+      "skills": ["ela.informational.longer-facts-alone"],
+      "prompt": "Read the whole text first. Its title is “Where does the salt come from?”\n\nAnyone who has ever swallowed a mouthful of ocean water knows how salty it is. If you let a bucket of it dry in the sun, a white crust remains at the bottom. About 3.5 percent of the weight of ocean water is salt, which means that 100 pounds of it contain three and a half pounds of salt. Nobody has ever poured it in, so where does it come from?\n\nThe surprising answer is that much of it comes from the land, and that the rain brings it. Rain is not quite pure water. It is very slightly acidic, which is much too little for you to taste, but enough to attack rock. Over thousands of years, rain and streams dissolve tiny amounts of the rock that they flow over, and the rivers carry what has been dissolved to the ocean. Some of it is exactly what salt is made of.\n\nAt this point, careful readers will object. If rivers carry salt, why do they not taste salty? The reason is that the amount in a river is very small, and that the river passes everything on, while the ocean is the last stop. Water can leave the ocean, because the sun warms the surface and some of the water rises into the air as vapor. The salt, however, cannot rise with it, and so it stays behind. The vapor turns into clouds, the clouds turn into rain, and when the rain falls on the land, the journey begins again.\n\nThere is a second source, and it lies in complete darkness. In some places on the ocean floor, water sinks into cracks, where it is heated by hot rock deep below. The hot water dissolves metals and other substances from the rock, and then it shoots up again through openings in the ocean floor.\n\nNot everything that arrives stays in the water, however. Living things in the ocean use up some of it, just as you use up what is in your food. Other substances are hardly used by anyone, and so they have been collecting for an enormously long time. Two of these are sodium and chlorine, and together they form exactly the kind of salt that stands on your kitchen table. In the ocean, they make up most of everything that is dissolved in the water.\n\nThe salt is not spread evenly, either. Near the equator, where a lot of rain falls, and near the poles, the surface of the ocean is less salty. In between, there are regions where the weather is dry, so that much water rises into the air and little rain falls, and there it is saltier. If you know the weather of a place, you can therefore make a good guess about the taste of its ocean.\n\n**Question:** Why do rivers not taste salty, although they carry salt to the ocean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They carry it only at night.",
+          "feedback": "Is this in the text?"
+        },
+        {
+          "id": "b",
+          "text": "The fish and the plants in the river use up all of it.",
+          "feedback": "Which living things does the text talk about, and where do they live?"
+        },
+        {
+          "id": "c",
+          "text": "It is very little, and it does not stay there."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Look for the place where “careful readers will object.”",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A river passes everything on. In the ocean, it collects.",
+      "difficulty": -0.3,
+      "sources": ["noaa-salt"]
+    },
+    {
+      "id": "t-salt-order",
+      "type": "order",
+      "skills": ["ela.informational.longer-facts-alone"],
+      "prompt": "Here is the text again. Its title is “Where does the salt come from?”\n\nAnyone who has ever swallowed a mouthful of ocean water knows how salty it is. If you let a bucket of it dry in the sun, a white crust remains at the bottom. About 3.5 percent of the weight of ocean water is salt, which means that 100 pounds of it contain three and a half pounds of salt. Nobody has ever poured it in, so where does it come from?\n\nThe surprising answer is that much of it comes from the land, and that the rain brings it. Rain is not quite pure water. It is very slightly acidic, which is much too little for you to taste, but enough to attack rock. Over thousands of years, rain and streams dissolve tiny amounts of the rock that they flow over, and the rivers carry what has been dissolved to the ocean. Some of it is exactly what salt is made of.\n\nAt this point, careful readers will object. If rivers carry salt, why do they not taste salty? The reason is that the amount in a river is very small, and that the river passes everything on, while the ocean is the last stop. Water can leave the ocean, because the sun warms the surface and some of the water rises into the air as vapor. The salt, however, cannot rise with it, and so it stays behind. The vapor turns into clouds, the clouds turn into rain, and when the rain falls on the land, the journey begins again.\n\nThere is a second source, and it lies in complete darkness. In some places on the ocean floor, water sinks into cracks, where it is heated by hot rock deep below. The hot water dissolves metals and other substances from the rock, and then it shoots up again through openings in the ocean floor.\n\nNot everything that arrives stays in the water, however. Living things in the ocean use up some of it, just as you use up what is in your food. Other substances are hardly used by anyone, and so they have been collecting for an enormously long time. Two of these are sodium and chlorine, and together they form exactly the kind of salt that stands on your kitchen table. In the ocean, they make up most of everything that is dissolved in the water.\n\nThe salt is not spread evenly, either. Near the equator, where a lot of rain falls, and near the poles, the surface of the ocean is less salty. In between, there are regions where the weather is dry, so that much water rises into the air and little rain falls, and there it is saltier. If you know the weather of a place, you can therefore make a good guess about the taste of its ocean.\n\n**Question:** Put the journey of the salt in order. Begin with the rain that falls on the land.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Rain falls on the rock of the land."
+        },
+        {
+          "id": "b",
+          "text": "The water dissolves a little of the rock."
+        },
+        {
+          "id": "c",
+          "text": "A river carries it to the ocean."
+        },
+        {
+          "id": "d",
+          "text": "Water rises as vapor, and the salt stays behind."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What must happen to the rock before a river can carry something of it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Only the water can leave the ocean again. The salt is at its last stop.",
+      "difficulty": -0.3,
+      "sources": ["noaa-salt"]
+    },
+    {
+      "id": "t-salt-place",
+      "type": "choice",
+      "skills": ["ela.informational.longer-facts-alone"],
+      "prompt": "Here is the text again. Its title is “Where does the salt come from?”\n\nAnyone who has ever swallowed a mouthful of ocean water knows how salty it is. If you let a bucket of it dry in the sun, a white crust remains at the bottom. About 3.5 percent of the weight of ocean water is salt, which means that 100 pounds of it contain three and a half pounds of salt. Nobody has ever poured it in, so where does it come from?\n\nThe surprising answer is that much of it comes from the land, and that the rain brings it. Rain is not quite pure water. It is very slightly acidic, which is much too little for you to taste, but enough to attack rock. Over thousands of years, rain and streams dissolve tiny amounts of the rock that they flow over, and the rivers carry what has been dissolved to the ocean. Some of it is exactly what salt is made of.\n\nAt this point, careful readers will object. If rivers carry salt, why do they not taste salty? The reason is that the amount in a river is very small, and that the river passes everything on, while the ocean is the last stop. Water can leave the ocean, because the sun warms the surface and some of the water rises into the air as vapor. The salt, however, cannot rise with it, and so it stays behind. The vapor turns into clouds, the clouds turn into rain, and when the rain falls on the land, the journey begins again.\n\nThere is a second source, and it lies in complete darkness. In some places on the ocean floor, water sinks into cracks, where it is heated by hot rock deep below. The hot water dissolves metals and other substances from the rock, and then it shoots up again through openings in the ocean floor.\n\nNot everything that arrives stays in the water, however. Living things in the ocean use up some of it, just as you use up what is in your food. Other substances are hardly used by anyone, and so they have been collecting for an enormously long time. Two of these are sodium and chlorine, and together they form exactly the kind of salt that stands on your kitchen table. In the ocean, they make up most of everything that is dissolved in the water.\n\nThe salt is not spread evenly, either. Near the equator, where a lot of rain falls, and near the poles, the surface of the ocean is less salty. In between, there are regions where the weather is dry, so that much water rises into the air and little rain falls, and there it is saltier. If you know the weather of a place, you can therefore make a good guess about the taste of its ocean.\n\n**Question:** A ship takes water from the surface in a hot region where it almost never rains. What would you expect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "more salt than in a rainy place"
+        },
+        {
+          "id": "b",
+          "text": "less salt than in a rainy place",
+          "feedback": "What does the text say about places with little rain?"
+        },
+        {
+          "id": "c",
+          "text": "no salt at all",
+          "feedback": "There is salt everywhere in the ocean."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What goes away there, and what stays behind?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Much water leaves as vapor, and little comes back as rain. The salt stays.",
+      "difficulty": 0.0,
+      "sources": ["noaa-salt"]
+    },
+    {
+      "id": "t-morris-first",
+      "type": "choice",
+      "skills": ["ela.informational.longer-how-to-alone"],
+      "prompt": "Read the whole text first. Its title is “Three in a row, and then the real game begins.”\n\nThree Men’s Morris looks a little like tic-tac-toe, but the pieces can move, and that makes it a much more interesting game. Two people can play it, and a game is often over in a few minutes. People have played it in different places with different rules. These are ours.\n\n**What you need:** a sheet of paper, a pencil, a ruler, and six small things that you can use as pieces, three of each kind, such as three beans and three buttons.\n\n**Drawing the board:** Draw a square with sides about as long as your hand. Draw a line from the middle of each side to the middle of the opposite side, and then draw both diagonals from corner to corner. Mark the nine points where the lines meet with a dot, which are the four corners, the four middles of the sides, and the center. The pieces stand on these **points**, and not in the spaces between the lines.\n\n**The aim of the game** is to get your three pieces in a row along one of the lines, either straight or diagonal.\n\n**The first part, placing the pieces:** Decide who begins, and then take turns putting one piece on any empty point. The player who begins is not allowed to use the center for the very first piece, because this would be too great an advantage. If somebody gets three in a row in this part, the game is already over, and that player has won.\n\n**The second part, moving the pieces:** When all six pieces are on the board and nobody has won, the players take turns moving. In each turn, you move one of your own pieces along a line to the next point, provided that this point is empty. You are not allowed to jump over other pieces, and you must move a piece in each turn.\n\n**How the game ends:** The first player who has three pieces in a row wins. If the same position comes up three times, call the game a draw and start again, and this time let the other player begin.\n\n**An example:** Imagine that your beans are on the top left corner, on the center, and on the middle of the right side, and that the bottom right corner is empty. If you move the bean from the right side down to this corner, your three beans stand on a diagonal, and you have won.\n\n**Some advice:** Beginners usually look only at their own pieces. Before each move, ask yourself what the other player wants to do next, and which point you are opening for the other player when you move away. A piece that blocks is often more useful than a piece that attacks, and many games are lost by players who were only one move away from winning.\n\n**Changing the game:** When you know the game well, try it with one new rule, so that in the second part a piece may move to any empty point on the board. You will notice that it becomes much harder to block the other player.\n\n**Question:** It is the very first turn of the game. What is **not** allowed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "putting a piece on a corner",
+          "feedback": "Any empty point is allowed, except for one."
+        },
+        {
+          "id": "b",
+          "text": "putting a piece on the middle of a side",
+          "feedback": "Any empty point is allowed, except for one."
+        },
+        {
+          "id": "c",
+          "text": "putting a piece on the center"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Look at the first part of the game.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The center would be too great an advantage for the one who begins.",
+      "difficulty": -0.4,
+      "sources": ["locus-ludi"]
+    },
+    {
+      "id": "t-morris-row",
+      "type": "choice",
+      "skills": ["ela.informational.longer-how-to-alone"],
+      "prompt": "Here is the text again. Its title is “Three in a row, and then the real game begins.”\n\nThree Men’s Morris looks a little like tic-tac-toe, but the pieces can move, and that makes it a much more interesting game. Two people can play it, and a game is often over in a few minutes. People have played it in different places with different rules. These are ours.\n\n**What you need:** a sheet of paper, a pencil, a ruler, and six small things that you can use as pieces, three of each kind, such as three beans and three buttons.\n\n**Drawing the board:** Draw a square with sides about as long as your hand. Draw a line from the middle of each side to the middle of the opposite side, and then draw both diagonals from corner to corner. Mark the nine points where the lines meet with a dot, which are the four corners, the four middles of the sides, and the center. The pieces stand on these **points**, and not in the spaces between the lines.\n\n**The aim of the game** is to get your three pieces in a row along one of the lines, either straight or diagonal.\n\n**The first part, placing the pieces:** Decide who begins, and then take turns putting one piece on any empty point. The player who begins is not allowed to use the center for the very first piece, because this would be too great an advantage. If somebody gets three in a row in this part, the game is already over, and that player has won.\n\n**The second part, moving the pieces:** When all six pieces are on the board and nobody has won, the players take turns moving. In each turn, you move one of your own pieces along a line to the next point, provided that this point is empty. You are not allowed to jump over other pieces, and you must move a piece in each turn.\n\n**How the game ends:** The first player who has three pieces in a row wins. If the same position comes up three times, call the game a draw and start again, and this time let the other player begin.\n\n**An example:** Imagine that your beans are on the top left corner, on the center, and on the middle of the right side, and that the bottom right corner is empty. If you move the bean from the right side down to this corner, your three beans stand on a diagonal, and you have won.\n\n**Some advice:** Beginners usually look only at their own pieces. Before each move, ask yourself what the other player wants to do next, and which point you are opening for the other player when you move away. A piece that blocks is often more useful than a piece that attacks, and many games are lost by players who were only one move away from winning.\n\n**Changing the game:** When you know the game well, try it with one new rule, so that in the second part a piece may move to any empty point on the board. You will notice that it becomes much harder to block the other player.\n\n**Question:** Lena has put down two beans, on the top left corner and on the middle of the top side. Nobody has moved a piece yet. Now she puts her third bean on the top right corner. What happens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She has won, and the game is over."
+        },
+        {
+          "id": "b",
+          "text": "Nothing yet, because a row only counts in the second part of the game.",
+          "feedback": "Look at the end of “placing the pieces.”"
+        },
+        {
+          "id": "c",
+          "text": "All the pieces are on the board, so now the players begin to move them.",
+          "feedback": "What do Lena’s three beans make? Look at the aim of the game."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Draw the three beans. Then read the aim of the game, and the first part once more.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Her three beans stand in a row along the top. The aim of the game and the first part say together that she has won.",
+      "difficulty": -0.1,
+      "sources": ["locus-ludi"]
+    },
+    {
+      "id": "t-morris-draw",
+      "type": "choice",
+      "skills": ["ela.informational.longer-how-to-alone"],
+      "prompt": "Here is the text again. Its title is “Three in a row, and then the real game begins.”\n\nThree Men’s Morris looks a little like tic-tac-toe, but the pieces can move, and that makes it a much more interesting game. Two people can play it, and a game is often over in a few minutes. People have played it in different places with different rules. These are ours.\n\n**What you need:** a sheet of paper, a pencil, a ruler, and six small things that you can use as pieces, three of each kind, such as three beans and three buttons.\n\n**Drawing the board:** Draw a square with sides about as long as your hand. Draw a line from the middle of each side to the middle of the opposite side, and then draw both diagonals from corner to corner. Mark the nine points where the lines meet with a dot, which are the four corners, the four middles of the sides, and the center. The pieces stand on these **points**, and not in the spaces between the lines.\n\n**The aim of the game** is to get your three pieces in a row along one of the lines, either straight or diagonal.\n\n**The first part, placing the pieces:** Decide who begins, and then take turns putting one piece on any empty point. The player who begins is not allowed to use the center for the very first piece, because this would be too great an advantage. If somebody gets three in a row in this part, the game is already over, and that player has won.\n\n**The second part, moving the pieces:** When all six pieces are on the board and nobody has won, the players take turns moving. In each turn, you move one of your own pieces along a line to the next point, provided that this point is empty. You are not allowed to jump over other pieces, and you must move a piece in each turn.\n\n**How the game ends:** The first player who has three pieces in a row wins. If the same position comes up three times, call the game a draw and start again, and this time let the other player begin.\n\n**An example:** Imagine that your beans are on the top left corner, on the center, and on the middle of the right side, and that the bottom right corner is empty. If you move the bean from the right side down to this corner, your three beans stand on a diagonal, and you have won.\n\n**Some advice:** Beginners usually look only at their own pieces. Before each move, ask yourself what the other player wants to do next, and which point you are opening for the other player when you move away. A piece that blocks is often more useful than a piece that attacks, and many games are lost by players who were only one move away from winning.\n\n**Changing the game:** When you know the game well, try it with one new rule, so that in the second part a piece may move to any empty point on the board. You will notice that it becomes much harder to block the other player.\n\n**Question:** Ben began this game. Nobody wins, and now the same position has come up for the third time. What happens next? More than one part of the text helps you.",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is a draw. Lena begins the next game, and she may start on the center.",
+          "feedback": "Who starts on the center has a great advantage. What does the first part say?"
+        },
+        {
+          "id": "b",
+          "text": "Lena wins, because Ben was the one who began the game.",
+          "feedback": "Look at “How the game ends.”"
+        },
+        {
+          "id": "c",
+          "text": "It is a draw. Lena begins the next game, but not on the center."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Two parts of the text help you: how a game ends, and how it begins.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“How the game ends” says that it is a draw and that the other player begins. The first part says where nobody may begin.",
+      "difficulty": 0.2,
+      "sources": ["locus-ludi"]
+    }
+  ]
+}

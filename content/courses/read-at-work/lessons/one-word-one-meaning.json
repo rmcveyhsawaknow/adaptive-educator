@@ -5,7 +5,7 @@
   "summary": "Work out technical words, and choose the exact word yourself.",
   "skills": ["ela.vocabulary.precise-vocabulary"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 16,
   "steps": [
     {
       "id": "recall",
@@ -183,6 +183,78 @@
       ]
     },
     {
+      "id": "try-parts",
+      "type": "check",
+      "title": "Take the word apart",
+      "item": {
+        "id": "parts-non",
+        "type": "choice",
+        "skills": ["ela.vocabulary.precise-vocabulary"],
+        "prompt": "“Use the non-corrosive cleaner on metal.” You know that *to corrode* means that metal is eaten away. What does “non-corrosive” mean?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It eats metal away faster.",
+            "feedback": "What does *non-* do?"
+          },
+          {
+            "id": "b",
+            "text": "It does not eat metal away."
+          },
+          {
+            "id": "c",
+            "text": "It cleans metal twice.",
+            "feedback": "No part of the word says “twice”."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Take it apart: *non-*, *corros-*, *-ive*.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "*Non-* means “not”. The ending *-ive* makes an adjective: “tending to do this”. So the cleaner is safe for metal.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "try-dictionary",
+      "type": "check",
+      "title": "Choose the meaning that fits",
+      "item": {
+        "id": "dictionary-gauge",
+        "type": "choice",
+        "skills": ["ela.vocabulary.precise-vocabulary"],
+        "prompt": "A dictionary says of “tap”: *1. to hit lightly. 2. a device that lets water out. 3. a tool that cuts a thread into a hole.* A guide says: “Turn the tap into the drilled hole to cut the thread for the screw.” Which meaning fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "meaning 1",
+            "feedback": "Can you turn a light hit into a hole?"
+          },
+          {
+            "id": "b",
+            "text": "meaning 2",
+            "feedback": "Does a water tap cut anything?"
+          },
+          {
+            "id": "c",
+            "text": "meaning 3"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Look at the words next to it: hole, cut, thread.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“Drilled hole”, “cut” and “thread” all belong to the tool. Check your choice by putting the meaning into the sentence.",
+        "difficulty": 1.7
+      }
+    },
+    {
       "id": "exact",
       "type": "text",
       "title": "One thing, one name",
@@ -288,6 +360,52 @@
           "difficulty": 2.15
         }
       ]
+    },
+    {
+      "id": "spelling",
+      "type": "text",
+      "title": "A spelling that costs trust",
+      "body": "A misspelled word makes a reader doubt your numbers, too. The words below are often written wrong in reports. Look at the part in the middle:\n\n- sep*a*rate, not *seperate*\n- main*te*nance, not *maintainance*\n- rec*ei*ve, not *recieve*\n- occu*rr*ed, not *occured*\n\nA spelling checker finds these. It does *not* find a real word in the wrong place, such as *lose* for *loose*. So read the page once more, and look up each word of which you are not sure."
+    },
+    {
+      "id": "try-spelling",
+      "type": "check",
+      "title": "Find the wrong spelling",
+      "item": {
+        "id": "spelling-report",
+        "type": "multi",
+        "skills": ["ela.vocabulary.precise-vocabulary"],
+        "prompt": "Read these lines from a report. Which ones have a spelling mistake? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "The leak occured on Monday."
+          },
+          {
+            "id": "b",
+            "text": "We received the new belt on Tuesday.",
+            "feedback": "After c, it is ei: received."
+          },
+          {
+            "id": "c",
+            "text": "Keep the two keys in seperate boxes."
+          },
+          {
+            "id": "d",
+            "text": "The yearly maintenance is due in June.",
+            "feedback": "Main, te, nance: this one is right."
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "Compare each longer word with the list, letter by letter.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is *occurred*, with two r’s, and *separate*, with an a in the middle. The two other lines are right.",
+        "difficulty": 1.9
+      }
     },
     {
       "id": "why",

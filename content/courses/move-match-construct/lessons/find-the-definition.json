@@ -1,0 +1,286 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "find-the-definition",
+  "title": "Find the definition",
+  "summary": "Look at what a move does to points, and find the words that say exactly what it is.",
+  "skills": ["math.geometry.rigid-motions"],
+  "modalities": ["read", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-flip-rule",
+        "type": "choice",
+        "skills": ["math.geometry.rigid-motions"],
+        "prompt": "Which rule flips every point across the x-axis?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$(x, y) → (-x, y)$",
+            "feedback": "That is across the y-axis."
+          },
+          {
+            "id": "b",
+            "text": "$(x, y) → (x, -y)$"
+          },
+          {
+            "id": "c",
+            "text": "$(x, y) → (y, x)$",
+            "feedback": "That is across the line y = x."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which number stays when you go straight up or down?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A flip across the x-axis keeps how far across a point is, and changes the sign of its height.",
+        "difficulty": 1.5
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "No grid, no numbers",
+      "body": "Rules such as $(x + 3, y - 4)$ need a grid. But a floor has no grid, and a moving door has none. What is a slide, a turn or a flip **without** numbers? Look at some points and their partners, and find what is always the same."
+    },
+    {
+      "id": "find-slide",
+      "type": "check",
+      "title": "A slide",
+      "item": {
+        "id": "slide-same",
+        "type": "choice",
+        "skills": ["math.geometry.rigid-motions"],
+        "prompt": "A slide takes A(0, 0) to A′(5, 2), B(3, 1) to B′(8, 3), and C(1, 6) to C′(6, 8). Draw the segments AA′, BB′ and CC′ in your mind. What do they share?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They are equally long, and they point the same way."
+          },
+          {
+            "id": "b",
+            "text": "They all meet in one point.",
+            "feedback": "Each one goes 5 across and 2 up. Can they meet?"
+          },
+          {
+            "id": "c",
+            "text": "They are equally long, but point in different ways.",
+            "feedback": "Work out the way across and up for each one."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How far across and how far up does each point go?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each goes 5 across and 2 up. So the segments are parallel and equally long. That is what a slide is.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "find-turn",
+      "type": "check",
+      "title": "A turn",
+      "item": {
+        "id": "turn-same",
+        "type": "choice",
+        "skills": ["math.geometry.rigid-motions"],
+        "prompt": "A turn around M takes A to A′ and B to B′. A is 4 from M, and B is 7 from M. What is true?",
+        "options": [
+          {
+            "id": "a",
+            "text": "AA′ and BB′ are equally long.",
+            "feedback": "On a merry-go-round, who moves farther: a child at the edge or one near the middle?"
+          },
+          {
+            "id": "b",
+            "text": "All points stay as far from each other as from M.",
+            "feedback": "Look at one point and its partner."
+          },
+          {
+            "id": "c",
+            "text": "A′ is 4 from M, B′ is 7 from M, and the angles AMA′ and BMB′ are equal."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Think of a door. What stays the same for its handle?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each point stays on its own circle around M, and all circles turn by the same angle.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "find-flip",
+      "type": "check",
+      "title": "A flip",
+      "item": {
+        "id": "flip-same",
+        "type": "choice",
+        "skills": ["math.geometry.rigid-motions"],
+        "prompt": "You fold a sheet along a line and press a wet dot onto the other half. How does the fold cut the segment from the dot to its print?",
+        "options": [
+          {
+            "id": "a",
+            "text": "anywhere, but always at a right angle",
+            "feedback": "Both halves of the paper lie on top of each other. So where does it cut?"
+          },
+          {
+            "id": "b",
+            "text": "in half, at a right angle"
+          },
+          {
+            "id": "c",
+            "text": "in half, at any angle",
+            "feedback": "Fold in your mind: the two angles at the fold cover each other."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "When the paper is folded, the dot lies on its print.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both parts cover each other, so they are equal. The two angles at the fold are equal, too, and make 180°. So each is 90°.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "words",
+      "type": "text",
+      "title": "Now say it exactly",
+      "body": "Now you have found all three definitions.\n\n- A **slide** moves each point by the same distance in the same direction. The segments from points to partners are parallel and equally long.\n- A **turn** around M keeps each point on its circle around M and turns all by one angle.\n- A **flip** across a line: the line is the perpendicular bisector of each segment from a point to its partner. Points on the line stay.",
+      "sources": ["im-g-1-11", "im-g-1-12", "im-g-1-14"]
+    },
+    {
+      "id": "use-it",
+      "type": "example",
+      "title": "Use the exact words",
+      "problem": "A is at (1, 5), and A′ is at (5, 1). Is A′ the flip of A across the line y = x?",
+      "work": [
+        "The line must cut AA′ **in half**. The middle of AA′ is at (3, 3). It lies on y = x. That fits.",
+        "The line must cut AA′ at a **right angle**. From A to A′, you go 4 across and 4 down: that is the diagonal of a square, at 45° to the axes. The line y = x goes 1 across and 1 up, also at 45°, but the other way. The two diagonals of a square cross at 90°. That fits, too."
+      ],
+      "answer": "Yes. The line is the perpendicular bisector of AA′, and that is exactly what a flip asks for.",
+      "sources": ["im-g-1-11"]
+    },
+    {
+      "id": "try-faulty",
+      "type": "check",
+      "title": "What is missing?",
+      "item": {
+        "id": "faulty-slide",
+        "type": "choice",
+        "skills": ["math.geometry.rigid-motions"],
+        "prompt": "Someone writes: “A slide moves every point by the same distance.” Which move fits this sentence and is **no** slide?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A flip across a line that runs through the shape",
+            "feedback": "Points near the line move less than points far away."
+          },
+          {
+            "id": "b",
+            "text": "A quarter turn around a point inside the shape",
+            "feedback": "Points near the center move less."
+          },
+          {
+            "id": "c",
+            "text": "The left half goes 3 up, the right half 3 down."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which word of the exact definition is missing?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The **direction** is missing. The same distance is not enough: all points must go the same way, too.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "move-words",
+          "type": "match",
+          "skills": ["math.geometry.rigid-motions"],
+          "prompt": "Match each move with what stays fixed.",
+          "pairs": [
+            {
+              "id": "a",
+              "left": "slide by 4 to the right",
+              "right": "no point at all"
+            },
+            {
+              "id": "b",
+              "left": "quarter turn around M",
+              "right": "only the point M"
+            },
+            {
+              "id": "c",
+              "left": "flip across a line",
+              "right": "every point of the line"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Which points do not move?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A slide moves every point. A turn leaves its center, and a flip leaves its mirror line.",
+          "difficulty": 1.5
+        },
+        {
+          "id": "turn-center",
+          "type": "choice",
+          "skills": ["math.geometry.rigid-motions"],
+          "prompt": "A turn takes A to A′. Where can its center be?",
+          "options": [
+            {
+              "id": "a",
+              "text": "only at the one point in the middle of AA′",
+              "feedback": "That works for a half turn. Other turns have other centers."
+            },
+            {
+              "id": "b",
+              "text": "on the perpendicular bisector of AA′"
+            },
+            {
+              "id": "c",
+              "text": "anywhere on the line through A and A′",
+              "feedback": "The center is equally far from A and A′."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How far is the center from A, and how far from A′?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The center is equally far from A and A′. All such points lie on the perpendicular bisector.",
+          "difficulty": 2.5
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you do several moves in a row, and find moves that change nothing."
+    }
+  ]
+}

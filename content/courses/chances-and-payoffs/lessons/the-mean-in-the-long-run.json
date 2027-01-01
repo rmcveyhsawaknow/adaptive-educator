@@ -1,0 +1,239 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-mean-in-the-long-run",
+  "title": "The mean in the long run",
+  "summary": "Work out an expected value, and say what it means.",
+  "skills": ["math.data.expected-value"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-missing",
+        "type": "numeric",
+        "skills": ["math.data.random-variables"],
+        "prompt": "X can be 0, 5 or 10. The chances of 0 and 5 are 0.45 and 0.35. What is the chance of 10?",
+        "answer": 0.2,
+        "mistakes": [
+          {
+            "answer": 0.8,
+            "feedback": "That is 0 or 5. All three add up to 1."
+          }
+        ],
+        "hints": [
+          {
+            "text": "All chances add up to 1.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1 − 0.45 − 0.35 = 0.2.",
+        "difficulty": 1.85
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "How many are broken?",
+      "body": "A farm sends out thousands of boxes of eggs. In 70% of them, no egg breaks. In 20% one breaks, and in 10% two break. How many broken eggs should the farm count on for the next 1,000 boxes? You could wait and count. Or you could calculate now."
+    },
+    {
+      "id": "thousand",
+      "type": "example",
+      "title": "Count first",
+      "problem": "Find the mean number of broken eggs in a box.",
+      "work": [
+        "700 of 1,000 boxes have 0 broken eggs, 200 have 1, and 100 have 2.",
+        "Together, that is 700 × 0 + 200 × 1 + 100 × 2 = 400 broken eggs.",
+        "Divide by the 1,000 boxes: 0.4 for each box.",
+        "Now look at the same sum with chances: 0.7 × 0 + 0.2 × 1 + 0.1 × 2 = 0.4. You never needed the 1,000."
+      ],
+      "answer": "The mean is 0.4 broken eggs in a box.",
+      "sources": ["mit-ev"]
+    },
+    {
+      "id": "expected",
+      "type": "image",
+      "title": "The balance point",
+      "image": {
+        "src": "media/balance-eggs.svg",
+        "alt": "A beam with blocks of the heights 0.7, 0.2 and 0.1 on the places 0, 1 and 2. It balances on a point at 0.4."
+      },
+      "body": "Multiply each value by its chance, and add. The result is the **expected value** of X, written E(X).\n\nIt is a mean in which likely values count more. Put the bars on a beam, like weights: the beam balances exactly at the expected value. So it is the mean of the distribution, just as a list of data has a mean.",
+      "sources": ["mit-ev"]
+    },
+    {
+      "id": "meaning",
+      "type": "text",
+      "title": "What it does not say",
+      "body": "No box ever has 0.4 broken eggs. The expected value does not tell what happens **next**. It tells where the mean goes when you do it again and again. For one box, expect 0, because that is most likely. For 1,000 boxes, count on about 400.",
+      "sources": ["mit-ev"]
+    },
+    {
+      "id": "try-value",
+      "type": "check",
+      "title": "Multiply and add",
+      "item": {
+        "id": "expected-tips",
+        "type": "numeric",
+        "skills": ["math.data.expected-value"],
+        "prompt": "A street musician gets 10, 20 or 50 dollars in an hour, with the chances 0.5, 0.3 and 0.2. How many dollars is the expected value?",
+        "answer": 21,
+        "mistakes": [
+          {
+            "answer": 26.67,
+            "feedback": "You took the plain mean. 10 comes more often than 50, so it has to count more."
+          },
+          {
+            "answer": 80,
+            "feedback": "You added the values. Multiply each one by its chance first."
+          }
+        ],
+        "hints": [
+          {
+            "text": "10 × 0.5, and then the other two. Add.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "5 + 6 + 10 = 21.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "expected-two",
+          "type": "numeric",
+          "skills": ["math.data.expected-value"],
+          "prompt": "X is 0 with the chance 0.75 and 8 with the chance 0.25. What is E(X)?",
+          "answer": 2,
+          "mistakes": [
+            {
+              "answer": 4,
+              "feedback": "Both values would have to be equally likely."
+            }
+          ],
+          "hints": [
+            {
+              "text": "0 × 0.75 + 8 × 0.25",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0 + 2 = 2.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "expected-missing",
+          "type": "numeric",
+          "skills": ["math.data.expected-value"],
+          "prompt": "X is 0, 4 or 10. The chance of 4 is 0.5, and E(X) is 5. What is the chance of 10?",
+          "answer": 0.3,
+          "mistakes": [
+            {
+              "answer": 0.5,
+              "feedback": "Then E(X) would be 2 + 5 = 7."
+            },
+            {
+              "answer": 0.2,
+              "feedback": "That is the chance of 0."
+            }
+          ],
+          "hints": [
+            {
+              "text": "4 × 0.5 = 2. What is missing to 5?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "10 × p must be 3, so p = 0.3.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "try-meaning",
+      "type": "check",
+      "title": "What does it mean?",
+      "item": {
+        "id": "meaning-deliveries",
+        "type": "choice",
+        "skills": ["math.data.expected-value"],
+        "prompt": "The expected number of flat tires for a bike courier is 0.3 a week. What does this tell you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Over 100 weeks, count on about 30 flat tires."
+          },
+          {
+            "id": "b",
+            "text": "Next week, 0.3 of a tire will be flat.",
+            "feedback": "No week has 0.3 flat tires. It is a mean over many weeks."
+          },
+          {
+            "id": "c",
+            "text": "There will be a flat tire in exactly every third week.",
+            "feedback": "Chance does not keep a calendar. It is a mean, not a plan."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Think of many weeks.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.3 × 100 = 30. It is the mean for a week when you look at very many weeks.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-balance",
+      "type": "check",
+      "title": "Where does it balance?",
+      "item": {
+        "id": "balance-point",
+        "type": "choice",
+        "skills": ["math.data.expected-value"],
+        "prompt": "X is 1, 2 or 9, with the chances 0.4, 0.5 and 0.1. Somebody says: “The middle value is 2, so E(X) is 2.” Why is that wrong?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because 9 is not likely, so it does not count",
+            "feedback": "It counts a little: with the weight 0.1."
+          },
+          {
+            "id": "b",
+            "text": "Because the mean of 1, 2 and 9 is 4",
+            "feedback": "That would be right if all three were equally likely."
+          },
+          {
+            "id": "c",
+            "text": "Because 9 lies far out and pulls the balance point up, to 2.3"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Work it out: 0.4 + 1 + 0.9.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "E(X) = 0.4 × 1 + 0.5 × 2 + 0.1 × 9 = 2.3. A small weight far out moves the balance point.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "X is the number on one throw of a fair die. Its expected value is 3.5.\n\nWhy is this no mistake, although a die never shows 3.5?",
+      "work": ["What happens to the mean of 10 throws, of 100, of 10,000?"],
+      "answer": "The expected value is the mean over many throws, and a mean may lie between the values. After 10,000 throws, the mean is very close to 3.5."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Chances you can count”. You find a whole distribution only by thinking."
+    }
+  ]
+}

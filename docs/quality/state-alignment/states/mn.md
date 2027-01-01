@@ -1,33 +1,33 @@
 # Minnesota
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Minnesota. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Minnesota. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Minnesota Department of Education](https://education.mn.gov/MDE/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today          | With all courses |
-| -------------- | ------ | -------------- | ---------------- |
-| Math           | K-2    | 7 + 46 of 79   | 7 + 46 of 79     |
-| Math           | 3-5    | 11 + 55 of 109 | 11 + 55 of 109   |
-| Math           | 6-8    | 12 + 66 of 107 | 12 + 66 of 107   |
-| Math           | 9-12   | 10 + 45 of 78  | 10 + 45 of 78    |
-| English        | K-2    | 4 + 46 of 224  | 4 + 46 of 224    |
-| English        | 3-5    | 7 + 86 of 208  | 7 + 86 of 208    |
-| English        | 6-8    | 10 + 70 of 189 | 10 + 70 of 189   |
-| English        | 9-12   | 6 + 54 of 191  | 6 + 54 of 191    |
-| Science        | K-2    | 2 + 27 of 45   | 2 + 27 of 45     |
-| Science        | 3-5    | 2 + 30 of 40   | 2 + 30 of 40     |
-| Science        | 6-8    | 16 + 35 of 57  | 16 + 35 of 57    |
-| Science        | 9-12   | 19 + 39 of 71  | 19 + 39 of 71    |
-| Social studies | K-2    | 4 + 32 of 59   | 4 + 32 of 59     |
-| Social studies | 3-5    | 1 + 39 of 68   | 1 + 39 of 68     |
-| Social studies | 6-8    | 2 + 47 of 104  | 2 + 47 of 104    |
-| Social studies | 9-12   | 0 + 48 of 167  | 0 + 48 of 167    |
+| Subject        | Grades | Today                                 | With all courses                      |
+| -------------- | ------ | ------------------------------------- | ------------------------------------- |
+| Math           | K-2    | 33 + 31 of 79, and 1 with a helper    | 33 + 31 of 79, and 1 with a helper    |
+| Math           | 3-5    | 37 + 48 of 109                        | 37 + 48 of 109                        |
+| Math           | 6-8    | 60 + 36 of 107                        | 60 + 36 of 107                        |
+| Math           | 9-12   | 48 + 23 of 78                         | 48 + 23 of 78                         |
+| English        | K-2    | 24 + 51 of 224, and 19 with a helper  | 24 + 51 of 224, and 19 with a helper  |
+| English        | 3-5    | 30 + 124 of 208, and 35 with a helper | 30 + 124 of 208, and 35 with a helper |
+| English        | 6-8    | 25 + 120 of 189, and 27 with a helper | 25 + 120 of 189, and 27 with a helper |
+| English        | 9-12   | 35 + 111 of 191, and 35 with a helper | 35 + 111 of 191, and 35 with a helper |
+| Science        | K-2    | 15 + 15 of 45, and 7 with a helper    | 15 + 15 of 45, and 7 with a helper    |
+| Science        | 3-5    | 30 + 7 of 40                          | 30 + 7 of 40                          |
+| Science        | 6-8    | 46 + 9 of 57                          | 46 + 9 of 57                          |
+| Science        | 9-12   | 45 + 11 of 71, and 6 with a helper    | 45 + 11 of 71, and 6 with a helper    |
+| Social studies | K-2    | 6 + 33 of 59                          | 6 + 33 of 59                          |
+| Social studies | 3-5    | 3 + 42 of 68                          | 3 + 42 of 68                          |
+| Social studies | 6-8    | 4 + 55 of 104                         | 4 + 55 of 104                         |
+| Social studies | 9-12   | 0 + 61 of 167, and 1 with a helper    | 0 + 61 of 167, and 1 with a helper    |
 
-Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Minnesota itself.
+Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Minnesota itself.
 
 ## Standards
 
@@ -40,6 +40,7 @@ Not compared: Arts, Computing and Career and technical education. No course was 
 | Social studies                 | [2021 Minnesota K–12 Academic Standards in Social Studies](https://education.mn.gov/mde/dse/stds/). Kindergarten to grade 12. Adopted in 2024. Schools have used it since fall 2026. A code looks like this: 3.1.4.1               | 2026-12-28 |
 | Arts                           | [2018 Minnesota K-12 Academic Standards in Arts Education](https://education.mn.gov/MDE/dse/stds/Arts/). Kindergarten to grade 12. Adopted in 2020. Schools have used it since fall 2023.                                          | 2026-12-28 |
 | Computing                      | The state says it has none.                                                                                                                                                                                                        | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                     | 2026-12-31 |
 | Career and technical education | The state says it has none.                                                                                                                                                                                                        | 2026-12-28 |
 
 ## Tests

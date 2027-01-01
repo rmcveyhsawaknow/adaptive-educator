@@ -5,7 +5,7 @@
   "summary": "Multiply and divide powers, also with zero and negative exponents.",
   "skills": ["math.numbers.scientific-notation"],
   "modalities": ["read", "interact"],
-  "minutes": 12,
+  "minutes": 15,
   "steps": [
     {
       "id": "recall",
@@ -59,10 +59,124 @@
       "body": "What is $2^0$? Look at $\\frac{2^3}{2^3}$. The rule says $2^0$. But a number divided by itself is 1. So $2^0 = 1$. Go on: $\\frac{2^3}{2^5}$ leaves two twos at the *bottom*. So $2^{-2} = \\frac{1}{2^2} = \\frac{1}{4}$. A negative exponent does not make the number negative. It makes a fraction."
     },
     {
+      "id": "try-zero",
+      "type": "check",
+      "title": "The exponent zero",
+      "item": {
+        "id": "why-zero",
+        "type": "choice",
+        "skills": ["math.numbers.scientific-notation"],
+        "prompt": "Why is $9^0 = 1$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because 9 × 0 = 1.",
+            "feedback": "9 × 0 is 0. An exponent does not say “times”."
+          },
+          {
+            "id": "b",
+            "text": "Because $\\frac{9^4}{9^4}$ is $9^0$, and it is also 1."
+          },
+          {
+            "id": "c",
+            "text": "Because an exponent of 0 takes the 9 away, and nothing is left.",
+            "feedback": "If you take all the nines away from a product, 1 is left, not nothing."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do you get when you divide a power by itself?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4 − 4 = 0, so $\\frac{9^4}{9^4} = 9^0$. And a number divided by itself is 1.",
+        "difficulty": 1.2
+      }
+    },
+    {
       "id": "power",
       "type": "text",
       "title": "A power of a power",
       "body": "And a power of a power? $(3^2)^3$ is $3^2 \\times  3^2 \\times  3^2$, so $3^6$. Here, you multiply the exponents."
+    },
+    {
+      "id": "try-power",
+      "type": "check",
+      "title": "A power of a power",
+      "item": {
+        "id": "power-power",
+        "type": "choice",
+        "skills": ["math.numbers.scientific-notation"],
+        "prompt": "Which one is equal to $(5^4)^3$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$5^7$",
+            "feedback": "You added. Write it out: $5^4 \\times 5^4 \\times 5^4$."
+          },
+          {
+            "id": "b",
+            "text": "$15^4$",
+            "feedback": "The base stays 5."
+          },
+          {
+            "id": "c",
+            "text": "$5^{12}$"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Write out the three factors, and count the fives.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$5^4 \\times 5^4 \\times 5^4$ has 4 + 4 + 4 = 12 fives.",
+        "difficulty": 1.3
+      }
+    },
+    {
+      "id": "product",
+      "type": "text",
+      "title": "A power of a product",
+      "body": "What is $(2 \\times 5)^3$? Write it in a row: 2 × 5 × 2 × 5 × 2 × 5. Put the twos together, and then the fives: $2^3 \\times 5^3$. So the exponent goes to *each* factor.\n\nIt works the other way, too. $2^3 \\times 5^3 = 10^3 = 1000$. That is much faster than 8 × 125. But the exponents must be *the same*."
+    },
+    {
+      "id": "try-product",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "product-power",
+        "type": "choice",
+        "skills": ["math.numbers.scientific-notation"],
+        "prompt": "Which one is equal to $(3 \\times 4)^2$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$3 \\times 4^2$",
+            "feedback": "The exponent goes to both factors, and not only to the last one."
+          },
+          {
+            "id": "b",
+            "text": "$3^2 \\times 4^2$"
+          },
+          {
+            "id": "c",
+            "text": "$7^2$",
+            "feedback": "In the parentheses stands 3 × 4, and not 3 + 4."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Write it in a row: 3 × 4 × 3 × 4.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3 × 4 × 3 × 4 has two threes and two fours: $3^2 \\times 4^2 = 9 \\times 16 = 144$, and $12^2 = 144$, too.",
+        "difficulty": 1.2
+      }
     },
     {
       "id": "worked",

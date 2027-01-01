@@ -1,0 +1,298 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-plan-that-grows-up",
+  "title": "A plan that grows up with you",
+  "summary": "Name money decisions at each stage of life, and plan with more than one income.",
+  "skills": ["social-studies.economics.worth-and-values"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The plan from 1998",
+      "body": "Mr. Ito finds his old plan. “Buy a surfboard. Find an apartment. Save \\$50.” He laughs. He is 55 now. Was it a bad plan?"
+    },
+    {
+      "id": "stages",
+      "type": "image",
+      "title": "Five stages",
+      "image": {
+        "src": "media/life.svg",
+        "alt": "Table. School: job, account. Young adult: training, rent, car. Family: home, children, insurance. Before old age: debt, saving. Old age: make it last."
+      },
+      "body": "It was a good plan, for that time. A plan must change when life does. Not everybody goes through all stages, or in this order. Some never want children. Some look after their parents at 20."
+    },
+    {
+      "id": "factors",
+      "type": "text",
+      "title": "What changes a plan?",
+      "body": "- *Income*: a raise, a lost job\n- *People*: a baby, a parent who needs care\n- *Health*\n- *Time*: how many years are left until the goal?\n- *Risk*: at 25, you can wait after a loss. At 64, you can’t.\n\nLook at your plan once a year, and after each big change.",
+      "sources": ["smart"]
+    },
+    {
+      "id": "try-new",
+      "type": "check",
+      "title": "A new plan",
+      "item": {
+        "id": "new-plan",
+        "type": "choice",
+        "skills": ["social-studies.economics.worth-and-values"],
+        "prompt": "Uri, 28, saves \\$300 a month for a trip around the world. His father falls ill and needs \\$250 a month. What is a good change?",
+        "options": [
+          {
+            "id": "a",
+            "text": "He keeps the whole plan, and borrows the money for his father.",
+            "feedback": "He would pay interest for a trip."
+          },
+          {
+            "id": "b",
+            "text": "He gives up all saving for ever.",
+            "feedback": "The change need not last for ever."
+          },
+          {
+            "id": "c",
+            "text": "He saves \\$50 a month, and looks again in June."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What has changed, and for how long?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "People, health, income, time and risk can each change a plan. The goal may stay, and the pace changes.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "try-risk-age",
+      "type": "check",
+      "title": "The same sum, two ages",
+      "item": {
+        "id": "age-risk",
+        "type": "choice",
+        "skills": ["social-studies.economics.worth-and-values"],
+        "prompt": "Vic, 25, and Wes, 63, each have \\$20,000 in stock funds for old age. Prices fall by 40%. Why is it worse for Wes?",
+        "options": [
+          {
+            "id": "a",
+            "text": "He can’t wait for years."
+          },
+          {
+            "id": "b",
+            "text": "He loses many more dollars than Vic does.",
+            "feedback": "Both lose \\$8,000."
+          },
+          {
+            "id": "c",
+            "text": "Funds of older people fall more.",
+            "feedback": "The fund does not know his age."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How many years does each one have?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "So many people move a part into bonds and savings as the day comes closer.",
+        "difficulty": 1.45
+      }
+    },
+    {
+      "id": "sources",
+      "type": "text",
+      "title": "More than one tap",
+      "body": "Many homes have several incomes: two jobs, a weekend job, child support, rent from a room, or a pension. Some are steady, and some are not.\n\nA good rule: pay the *must* bills from the steady income. Use the other for savings, debt and joy."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "The Okoye family",
+      "problem": "Steady: Mom’s job \\$2,600, Grandma’s pension \\$900. Not steady: Dad’s music, \\$0 to \\$800. Must bills: \\$3,200.",
+      "work": [
+        "Steady: 2,600 + 900 = \\$3,500.",
+        "After the bills: \\$300.",
+        "In a good month, Dad adds up to \\$800."
+      ],
+      "answer": "The bills are safe, even in a month without music. Dad’s money goes to savings and trips."
+    },
+    {
+      "id": "try-steady",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "steady-income",
+        "type": "numeric",
+        "skills": ["social-studies.economics.worth-and-values"],
+        "prompt": "A home has steady pay of \\$1,900 and child support of \\$400. Babysitting brings \\$0 to \\$300. Must bills are \\$2,150. How many dollars are left in the *worst* month?",
+        "answer": 150,
+        "mistakes": [
+          {
+            "answer": 450,
+            "feedback": "This is in the best month."
+          },
+          {
+            "answer": 250,
+            "feedback": "Child support is steady, too."
+          }
+        ],
+        "hints": [
+          {
+            "text": "In the worst month, babysitting brings 0.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2,300 − 2,150 = 150.",
+        "difficulty": 0.95,
+        "unit": "dollars"
+      },
+      "others": [
+        {
+          "id": "stage-match",
+          "type": "match",
+          "skills": ["social-studies.economics.worth-and-values"],
+          "prompt": "Match each stage with a money question that fits.",
+          "pairs": [
+            {
+              "id": "a",
+              "left": "a girl of 13",
+              "right": "How do I open my first account?"
+            },
+            {
+              "id": "b",
+              "left": "new parents",
+              "right": "Who pays if one of us dies?"
+            },
+            {
+              "id": "c",
+              "left": "a man of 70",
+              "right": "How long will my savings last?"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Who asks this?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each stage has its own questions.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "stage-change",
+          "type": "choice",
+          "skills": ["social-studies.economics.worth-and-values"],
+          "prompt": "The Lees save for old age. Now their first baby comes, and Mom works half the time for two years. What should change in the plan?",
+          "options": [
+            {
+              "id": "a",
+              "text": "nothing, because a plan must be kept",
+              "feedback": "Then the bills may not be paid."
+            },
+            {
+              "id": "b",
+              "text": "save less now, and more later"
+            },
+            {
+              "id": "c",
+              "text": "sell the home at once",
+              "feedback": "Nothing shows that they must."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is different for two years?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "They keep the goal, but change the pace. In two years, they look again.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "Stage by stage",
+      "item": {
+        "id": "life-order",
+        "type": "order",
+        "skills": ["social-studies.economics.worth-and-values"],
+        "prompt": "Put these money decisions in the order in which many people meet them.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "open a first account"
+          },
+          {
+            "id": "b",
+            "text": "choose a training after school"
+          },
+          {
+            "id": "c",
+            "text": "insure a home and children"
+          },
+          {
+            "id": "d",
+            "text": "decide when to stop working"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who is the youngest?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Many, but not all. Lives differ, and so do plans.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "try-factor",
+      "type": "check",
+      "title": "What is behind it?",
+      "item": {
+        "id": "factor-match",
+        "type": "match",
+        "skills": ["social-studies.economics.worth-and-values"],
+        "prompt": "Match each change in a plan with what caused it.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Rob sells his stock fund at 64 and buys CDs.",
+            "right": "little time to wait after a loss"
+          },
+          {
+            "id": "b",
+            "left": "Eve saves twice as much from May on.",
+            "right": "a raise"
+          },
+          {
+            "id": "c",
+            "left": "Al moves money from “trip” to “care”.",
+            "right": "his father is ill"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Time, income or people?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A good plan has a reason for each change.",
+        "difficulty": 1.45
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “What matters to you”. Would you skip a party to save \\$20?"
+    }
+  ]
+}

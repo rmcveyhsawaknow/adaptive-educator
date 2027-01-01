@@ -1,0 +1,326 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-graph-a-table-a-voice",
+  "title": "A graph, a table and a voice",
+  "summary": "Put three sources of three kinds together, find out where they do not agree, and decide.",
+  "skills": ["ela.speaking.weigh-media-and-speakers"],
+  "modalities": ["read", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "tld-recall-show",
+        "type": "choice",
+        "skills": ["ela.speaking.weigh-media-and-speakers"],
+        "prompt": "What can a list of numbers not tell you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "how many there were",
+            "feedback": "That is its strength."
+          },
+          {
+            "id": "b",
+            "text": "why people came"
+          },
+          {
+            "id": "c",
+            "text": "whether there were more than last year",
+            "feedback": "Two lists side by side can show this."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What did the ticket list leave open?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A list counts. For the reasons, you have to ask somebody.",
+        "difficulty": 2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Keep the bus lane?",
+      "body": "On April 1, the town of Harlow gave one lane of Main Street to the buses. (The town and all numbers are made up.) Tonight, the council decides if it stays. You have three sources: a graph from the bus company, a table from the town, and the words of somebody in the hall. None of them tells you all of it."
+    },
+    {
+      "id": "graph",
+      "type": "image",
+      "title": "Source 1: a graph",
+      "image": {
+        "src": "media/bus-riders.svg",
+        "alt": "Line graph of riders a day. January 800, February 820, March 810. The bus lane opens. April 980, May 1,100, June 1,160."
+      },
+      "body": "The **bus company** has counted its riders. Read the title of each side first, then the line: what was it like **before** the red line, and what after? Ask also what is not in the picture. Who rode before by car? Did the price of a ticket change?"
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "Source 2: a table",
+      "image": {
+        "src": "media/shops.svg",
+        "alt": "Sales from April to June against last year. More: 6 shops. About the same: 9. Less: 5. All shops on Main Street: 20."
+      },
+      "body": "The **town** asked all 20 shops. This is exact about how many, and it does not say how much more or less, or why."
+    },
+    {
+      "id": "voice",
+      "type": "text",
+      "title": "Source 3: a voice",
+      "body": "Mr. Ode sells furniture on Main Street. He stands up, and his voice shakes: “Since this bus lane, our street is *dead*. Five shops have lost customers. Five! I see it from my window, every single day. And nobody carries a sofa onto a bus.”"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Lay them side by side",
+      "problem": "Where do the three agree, and where not?",
+      "work": [
+        "**Agree**: five shops sell less. Mr. Ode says so, and the table shows it.",
+        "**Do not agree**: “the street is dead.” Six shops sell more, and nine as much as before. And the buses are fuller than before.",
+        "**Why?** He speaks of what he sees from his window. For *his* shop, it may be quite true: a sofa needs a van.",
+        "**Trust**: the table asked all shops, so I go by it for the number. For what hurts a furniture store, he knows more than the table."
+      ],
+      "answer": "“The street as a whole is not dead: 15 of 20 shops sell as much as before or more, and the buses are fuller. But shops whose goods need a van may have a real problem. Which are the five?”"
+    },
+    {
+      "id": "try-read-graph",
+      "type": "check",
+      "title": "Read the graph",
+      "item": {
+        "id": "tld-graph",
+        "type": "numeric",
+        "skills": ["ela.speaking.weigh-media-and-speakers"],
+        "prompt": "Look at the graph of the riders. How many **more** riders a day were there in June than in March?",
+        "answer": 350,
+        "mistakes": [
+          {
+            "answer": 360,
+            "feedback": "That is the difference to January. Which month stands just before the red line?"
+          },
+          {
+            "answer": 1160,
+            "feedback": "That is June alone. What was it in March?"
+          },
+          {
+            "answer": 180,
+            "feedback": "That is the difference to April, when the lane was open already. Which month stands just before the red line?"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Read both dots, and then subtract.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1,160 − 810 = 350 riders a day more.",
+        "difficulty": 2.3,
+        "image": {
+          "src": "media/bus-riders.svg",
+          "alt": "Line graph of riders a day. January 800, February 820, March 810. The bus lane opens. April 980, May 1,100, June 1,160."
+        }
+      },
+      "others": [
+        {
+          "id": "tld-graph-easy",
+          "type": "numeric",
+          "skills": ["ela.speaking.weigh-media-and-speakers"],
+          "prompt": "Look at the graph. How many riders a day were there in April, the first month with the bus lane?",
+          "answer": 980,
+          "mistakes": [
+            {
+              "answer": 810,
+              "feedback": "That is March, before the lane."
+            },
+            {
+              "answer": 1100,
+              "feedback": "That is May."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Go to *Apr*, then up to the dot, and read its number.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The dot of April stands at 980.",
+          "difficulty": 1.9,
+          "image": {
+            "src": "media/bus-riders.svg",
+            "alt": "Line graph of riders a day. January 800, February 820, March 810. The bus lane opens. April 980, May 1,100, June 1,160."
+          }
+        },
+        {
+          "id": "tld-graph-hard",
+          "type": "choice",
+          "skills": ["ela.speaking.weigh-media-and-speakers"],
+          "prompt": "The company writes under the graph: “The bus lane brought 350 new riders.” What does the graph alone **not** show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "that there were more riders in June than in March",
+              "feedback": "Read the two dots."
+            },
+            {
+              "id": "b",
+              "text": "that the lane was the reason"
+            },
+            {
+              "id": "c",
+              "text": "that the number rose in April, May and June, month by month and without a break",
+              "feedback": "Follow the line."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "After is not the same as because.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The rise begins with the lane, and this fits. But in spring, the weather or the price may have changed as well. One would have to look at last year, too.",
+          "difficulty": 3.0,
+          "image": {
+            "src": "media/bus-riders.svg",
+            "alt": "Line graph of riders a day. January 800, February 820, March 810. The bus lane opens. April 980, May 1,100, June 1,160."
+          }
+        }
+      ]
+    },
+    {
+      "id": "try-clash",
+      "type": "check",
+      "title": "Where do they clash?",
+      "item": {
+        "id": "tld-clash",
+        "type": "choice",
+        "skills": ["ela.speaking.weigh-media-and-speakers"],
+        "prompt": "Look at the table, and hear Mr. Ode again: “Our street is *dead*. Five shops have lost customers. Five!” What is the best note for the council?",
+        "options": [
+          {
+            "id": "a",
+            "text": "He has made up the five shops, as he is angry about the lane.",
+            "feedback": "Look at the third row."
+          },
+          {
+            "id": "b",
+            "text": "The five are true. He leaves out the 15 that sell as much or more."
+          },
+          {
+            "id": "c",
+            "text": "Since a table has no feelings, it is right about everything, and we need not listen to him at all.",
+            "feedback": "What does he know that the table does not ask?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which row does he name, and which ones not?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A true number can stand in a picture that is not true. 5 of 20 is a quarter.",
+        "difficulty": 2.8,
+        "image": {
+          "src": "media/shops.svg",
+          "alt": "Sales from April to June against last year. More: 6 shops. About the same: 9. Less: 5. All shops on Main Street: 20."
+        }
+      }
+    },
+    {
+      "id": "try-join-three",
+      "type": "check",
+      "title": "What holds all three?",
+      "item": {
+        "id": "tld-join",
+        "type": "multi",
+        "skills": ["ela.speaking.weigh-media-and-speakers"],
+        "prompt": "Which **two** sentences may you say to the council, if you go by **all three** sources?",
+        "options": [
+          {
+            "id": "a",
+            "text": "More people ride the bus, and most shops sell as much as before or more."
+          },
+          {
+            "id": "b",
+            "text": "The lane has helped every shop.",
+            "feedback": "Look at the third row of the table."
+          },
+          {
+            "id": "c",
+            "text": "We should ask the five shops that sell less what hurts them."
+          },
+          {
+            "id": "d",
+            "text": "The lane has made 350 people give up their cars.",
+            "feedback": "Which of the three counted cars?"
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "Check each sentence against the graph, the table and the voice.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The first sentence joins the graph and the table. The second takes the voice seriously, and names what is missing.",
+        "difficulty": 2.9
+      }
+    },
+    {
+      "id": "try-decide",
+      "type": "check",
+      "title": "Decide with a gap",
+      "item": {
+        "id": "tld-decide",
+        "type": "choice",
+        "skills": ["ela.speaking.weigh-media-and-speakers"],
+        "prompt": "The council wants to decide tonight. Which proposal fits what the three sources show, and what they leave open?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Take the lane away, since a man has lost customers and nearly cried in front of us all.",
+            "feedback": "And the other 15 shops, and the riders?"
+          },
+          {
+            "id": "b",
+            "text": "Keep it, and never talk about it again, as the graph goes up.",
+            "feedback": "What about the quarter that sells less?"
+          },
+          {
+            "id": "c",
+            "text": "Keep it for now, ask the five shops what hurts them, and decide on vans in October."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What do the riders need? What does a sofa need? What do we not know?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It goes by the numbers, takes the voice seriously, finds out what is missing, and sets a date.",
+        "difficulty": 2.9
+      }
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your turn",
+      "problem": "Speak for one minute to the council, as if you were there. Use all three sources: one number from the graph, one from the table, and what Mr. Ode said. Say where two of them do not agree, whom you go by, and why. Then say what you propose.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Did you say where each number is from?", "Were you fair to Mr. Ode?"],
+      "answer": "One example: “In March, 810 people a day took the bus, and in June 1,160. So the company has counted. The town asked all 20 shops: 15 sell as much as last year or more. Mr. Ode says that the street is dead. Here I go by the table, since it asked everybody. But on sofas, I go by him. So let us keep the lane, let vans in until ten, and ask the five shops what they need.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "You heard a voice that shook. Next, you look at how speakers do it: what they build on, which words they choose, and where the links do not hold."
+    }
+  ]
+}

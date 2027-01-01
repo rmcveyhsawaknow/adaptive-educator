@@ -73,6 +73,44 @@ function problemsAfter(edits: Record<string, Edit>): string[] {
 const problems = (files: Map<string, string>) =>
   validateContent(files).problems.map(({ file, path, message }) => `${file} ${path}: ${message}`)
 
+describe('a task for a helper', () => {
+  const file = `${root}/lessons/tell-a-helper.json`
+  const after = (edit: Edit) => problemsAfter({ [file]: edit })
+
+  it('comes last and leads back to earlier steps', () => {
+    expect(after((lesson) => lesson.steps.reverse())).toEqual(
+      expect.arrayContaining([`${file} steps[0]: A task for a helper is the last step of its lesson`]),
+    )
+    expect(after((lesson) => (lesson.steps.at(-1).lookFor[1].back = 'your-talk'))).toEqual([
+      `${file} steps[2].lookFor[1].back: No earlier step has the id "your-talk"`,
+    ])
+  })
+
+  it('asks for points that can be reached, and for all that must be there', () => {
+    for (const enough of [1, 5])
+      expect(after((lesson) => (lesson.steps.at(-1).enough = enough))).toEqual([
+        expect.stringContaining('Ask for no more than there are'),
+      ])
+    expect(after((lesson) => delete lesson.steps.at(-1).enough)).toEqual([])
+  })
+
+  it('counts as a test of its skills, unless a family may leave it out', () => {
+    const uncovered = (withHelper: boolean, optional?: true) =>
+      problemsAfter({
+        [courseFile]: (course: Course) => course.skills.push('math.fractions.equal-shares'),
+        [lessonFile]: (lesson: Lesson) => lesson.skills.push('math.fractions.equal-shares'),
+        [file]: (lesson) =>
+          withHelper &&
+          Object.assign(lesson.steps.at(-1), { skills: ['math.fractions.equal-shares'], optional }),
+      })
+    expect(uncovered(false)).toEqual([
+      expect.stringContaining('No assessment item or task for a helper covers'),
+    ])
+    expect(uncovered(true)).toEqual([])
+    expect(uncovered(true, true)).toEqual([expect.stringContaining('may be left out does not count')])
+  })
+})
+
 describe('the sample course', () => {
   it('validates and loads', () => {
     const { library, problems } = validateContent(sample())
@@ -85,10 +123,7 @@ describe('the sample course', () => {
     const types = (schema: { options: readonly { shape: { type: { value: string } } }[] }) =>
       schema.options.map((option) => option.shape.type.value).sort()
     expect(
-      lessons
-        .get('one-part')!
-        .steps.map((step) => step.type)
-        .sort(),
+      [...new Set([...lessons.values()].flatMap(({ steps }) => steps.map(({ type }) => type)))].sort(),
     ).toEqual(types(lessonStepSchema))
     expect(
       assessments
@@ -214,7 +249,7 @@ describe('rules across files', () => {
       { [lessonFile]: (l) => (l.id = 'other') },
       'must match the file or folder name "one-part"',
     ],
-    ['a wrong time total', { [courseFile]: (c) => (c.minutes = 99) }, 'add up to 25 minutes'],
+    ['a wrong time total', { [courseFile]: (c) => (c.minutes = 99) }, 'add up to 32 minutes'],
     [
       'a skill that nothing teaches',
       {
@@ -229,7 +264,7 @@ describe('rules across files', () => {
         [courseFile]: (c) => c.skills.push('math.fractions.equivalence'),
         [lessonFile]: (l) => l.skills.push('math.fractions.equivalence'),
       },
-      'No assessment item covers "math.fractions.equivalence"',
+      'No assessment item or task for a helper covers "math.fractions.equivalence"',
     ],
     [
       'an item skill missing from the course',
@@ -808,6 +843,36 @@ describe('rules across files', () => {
     expect(found(true)).not.toContainEqual(told)
     expect(found(false)).toContainEqual(told)
   })
+
+  it.each(['set', 'switch-on'])('lets a %s step ask for several results of one simulation', (action) => {
+    const found = (about: string, quantity = 1) =>
+      problemsAfter({
+        [labFile]: (l) => {
+          const values = { start: 40, limit: 1, lose: 10, 'open-lose': 1, 'cost-lose': 10 }
+          l.materials.push({
+            id: 'valley',
+            name: 'Valley',
+            equipment: 'simulation-board',
+            quantity,
+            values,
+          })
+          l.stages[0].steps.push({
+            id: 'plan',
+            instruction: 'Find a plan.',
+            action,
+            target: 'valley',
+            check: { type: 'range', property: 'failed', min: 0, max: 5 },
+            given: [
+              { target: about, check: { type: 'range', property: 'cost', min: 0, max: 40 }, feedback: 'F' },
+            ],
+          })
+        },
+      })
+    expect(found('valley')).toEqual([])
+    expect(found('whole')).toEqual([expect.stringContaining('of the same single simulation board')])
+    // Two boards could each meet one of the rules.
+    expect(found('valley', 2)).toEqual([expect.stringContaining('of the same single simulation board')])
+  })
 })
 
 describe('museum wings', () => {
@@ -1240,6 +1305,33 @@ describe('study models', () => {
       )
     expect(shipped(true)).toEqual([modelFile, 'models/media/petrol-engine/low.glbz'])
     expect(shipped(false)).toEqual([])
+  })
+
+  it('keeps the names of steps out of a lab only when their texts do not say them', () => {
+    const quiet = (edit: (m: any, lab: any) => void = () => {}) =>
+      validateContent(
+        study((m, lab) => {
+          lab.materials[0].stepNames = false
+          m.steps.forEach((step: any, i: number) => Object.assign(step, { name: `Name ${i}` }))
+          edit(m, lab)
+        }),
+      ).problems.map((problem) => JSON.stringify(problem))
+    expect(quiet()).toEqual([])
+    expect(quiet((m) => (m.steps[1].body = 'This is name 1.'))).toEqual([
+      expect.stringContaining('says the name'),
+    ])
+    expect(quiet((m) => (m.steps[0].body = 'Next comes name 1.'))).toHaveLength(1)
+    expect(quiet((m) => (m.steps[1].body = 'It has name 10.'))).toEqual([])
+    expect(
+      quiet((m, lab) => {
+        delete m.steps
+        delete m.speed
+        lab.stages[0].steps = [lab.stages[0].steps.find(({ action }: any) => action === 'inspect')]
+      }).join(),
+    ).toContain('This model has no steps')
+    expect(
+      quiet((_, lab) => lab.materials.push({ id: 'cup', name: 'Cup', equipment: 'cup', stepNames: false })),
+    ).toEqual([expect.stringContaining('has steps with names')])
   })
 
   it.each<[string, (m: any) => void, string]>([

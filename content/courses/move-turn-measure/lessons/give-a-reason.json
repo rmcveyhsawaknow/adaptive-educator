@@ -1,0 +1,256 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "give-a-reason",
+  "title": "Give a reason",
+  "summary": "Explain why the angles of a triangle make 180 degrees, and tell similar triangles by two angles.",
+  "skills": ["math.geometry.angle-relationships"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-far",
+        "type": "numeric",
+        "skills": ["math.geometry.angle-relationships"],
+        "prompt": "Two angles of a triangle measure 65° and 40°. How many degrees does the exterior angle at the third corner measure?",
+        "answer": 105,
+        "mistakes": [
+          {
+            "answer": 75,
+            "feedback": "That is the third angle inside."
+          }
+        ],
+        "unit": "degrees",
+        "hints": [
+          {
+            "text": "Which two angles are far from it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is the sum of the two far angles: 65 + 40 = 105.",
+        "difficulty": 1.2
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "“I measured it”",
+      "body": "Lina measured the angles of three triangles. Each time, she got about 180°. “So it is true for all triangles,” she says. Omar asks: “How do you know about the ones you did not measure?” What would you say?"
+    },
+    {
+      "id": "again",
+      "type": "image",
+      "title": "A reason that fits all",
+      "image": {
+        "src": "media/triangle-sum.svg",
+        "alt": "A triangle with angles a, b and c. A dashed line through the top is parallel to the base. At the top, a, c and b lie side by side."
+      },
+      "body": "Here is the picture again. It has no numbers in it, so it fits *every* triangle. A good reason goes step by step, and each step rests on something that you know already. Here you know: a line across two parallel lines makes equal angles, and a straight line is 180°."
+    },
+    {
+      "id": "try-equal-a",
+      "type": "check",
+      "title": "Why are they equal?",
+      "item": {
+        "id": "why-equal-a",
+        "type": "choice",
+        "skills": ["math.geometry.angle-relationships"],
+        "prompt": "The dashed line is parallel to the base. Why are the two angles called a equal?",
+        "image": {
+          "src": "media/triangle-sum.svg",
+          "alt": "A triangle with angles a, b and c. A dashed line through the top is parallel to the base. At the top, a, c and b lie side by side."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Because they look equally large.",
+            "feedback": "That is what you see in one picture. Is there a reason for every triangle?"
+          },
+          {
+            "id": "b",
+            "text": "Because both of the angles are in the same triangle.",
+            "feedback": "The angles of a triangle can be different. And one of these two lies outside."
+          },
+          {
+            "id": "c",
+            "text": "Because the left side cuts two parallel lines."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which line cuts both parallel lines?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The left side is a transversal of the base and the dashed line. The two angles sit between the parallel lines, on different sides of it, like 3 and 5 before. So they are equal.",
+        "difficulty": 1.4
+      }
+    },
+    {
+      "id": "try-outside",
+      "type": "check",
+      "title": "Build a reason",
+      "item": {
+        "id": "why-outside",
+        "type": "order",
+        "skills": ["math.geometry.angle-relationships"],
+        "prompt": "An exterior angle is as large as the two far angles together. Put the reason in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "In the triangle, the two far angles and the third angle make 180°."
+          },
+          {
+            "id": "b",
+            "text": "On the straight line, the exterior angle and the same third angle make 180°, too."
+          },
+          {
+            "id": "c",
+            "text": "So both times, 180° minus the third angle is left."
+          },
+          {
+            "id": "d",
+            "text": "So the exterior angle is as large as the two far angles together."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Start with the three angles inside. End with what you want to show.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both sums are 180°, and both contain the third angle. Take it away from each, and equal parts are left.",
+        "difficulty": 1.6
+      }
+    },
+    {
+      "id": "aa",
+      "type": "text",
+      "title": "Two angles are enough",
+      "body": "Two triangles have two equal angles, such as 40° and 80°. Then the third angle must be equal, too: 60°. So the triangles have the same shape. They are similar, even if one is tiny and the other is huge."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Shadows",
+      "problem": "A pole and a tree stand straight up. The Sun shines on both at the same angle, 50° from the ground. Why are the two triangles of height, shadow and light similar?",
+      "work": [
+        "Both have a right angle at the ground: 90°.",
+        "Both have the angle of 50° at the tip of the shadow.",
+        "Two angles are equal, so the third is, too: 40°."
+      ],
+      "answer": "Two equal angles are enough. So if the shadow of the tree is 4 times as long, the tree is 4 times as high as the pole."
+    },
+    {
+      "id": "try-two",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "which-similar",
+        "type": "choice",
+        "skills": ["math.geometry.angle-relationships"],
+        "prompt": "A triangle has angles of 50° and 70°. Which triangle must be similar to it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "one with angles of 50° and 80°",
+            "feedback": "Its third angle is 50°. Find the third angle of the first triangle."
+          },
+          {
+            "id": "b",
+            "text": "one with angles of 60° and 70°"
+          },
+          {
+            "id": "c",
+            "text": "one with angles of 70° and 70°",
+            "feedback": "Its third angle is 40°."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Find the third angle of each one.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The third angle of the first triangle is 60°. So both have 50°, 60° and 70°.",
+        "difficulty": 1.5
+      },
+      "others": [
+        {
+          "id": "two-given",
+          "type": "choice",
+          "skills": ["math.geometry.angle-relationships"],
+          "prompt": "Two triangles both have angles of 30° and 100°. What do you know about them?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They are similar."
+            },
+            {
+              "id": "b",
+              "text": "They are congruent.",
+              "feedback": "Their sides can have different lengths."
+            },
+            {
+              "id": "c",
+              "text": "Nothing, because the sides are missing.",
+              "feedback": "Find the third angle of both."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is the third angle of each one?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The third angle is 50° in both. All angles are equal, so the shape is the same. The size can be different.",
+          "difficulty": 1
+        },
+        {
+          "id": "tree-shadow",
+          "type": "numeric",
+          "skills": ["math.geometry.angle-relationships"],
+          "prompt": "A stick 2 feet high has a shadow of 3 feet. At the same time, a tree has a shadow of 36 feet. How many feet high is the tree?",
+          "answer": 24,
+          "mistakes": [
+            {
+              "answer": 35,
+              "feedback": "You added 33. In similar triangles, you multiply."
+            },
+            {
+              "answer": 54,
+              "feedback": "You multiplied 36 by 3 and divided by 2. Which one is shorter, the stick or its shadow?"
+            }
+          ],
+          "unit": "feet",
+          "hints": [
+            {
+              "text": "How many times as long is the shadow of the tree?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The right angle and the angle of the light are equal, so the triangles are similar. The factor is 36 ÷ 3 = 12, and 2 × 12 = 24.",
+          "difficulty": 1.9
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Try it",
+      "body": "Tear the three corners off a paper triangle. Lay them side by side at one point. What do you see? Which part of the picture does it show?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Can you build it?” Some triangles are not possible at all."
+    }
+  ]
+}

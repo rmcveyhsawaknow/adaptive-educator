@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import sample from '../../content/courses/sample-fractions/course.json'
+import clock from '../../content/models/wind-up-clock.json'
 import { World } from '../../src/env/interaction/world'
 import type { PlaceView } from '../../src/env/place-view'
 import { EnvironmentGuide, placeFor, type Room, type Setting } from '../../src/env/registry'
+import { shownAs } from '../../src/env/study/model'
+import type { StudyModel } from '../../src/schema/content'
 
 const inside = (environment: object, place?: Setting['place']) =>
   ({ course: { environment }, place }) as Setting
@@ -116,6 +119,24 @@ describe('EnvironmentGuide', () => {
     view.shown!.world.perform('travel:shelf')
     await guide.enter(lab)
     expect(view.shown!.world.station).toBe('shelf')
+  })
+
+  it('opens the room anew when the model comes without the names of its steps', async () => {
+    const { view, guide } = start()
+    const study = (stepNames?: false) => ({
+      ...inside({ kind: 'book' }),
+      study: {
+        id: 'clock',
+        model: shownAs(clock as StudyModel, { stepNames }),
+        media: (file: string) => file,
+      },
+    })
+    await guide.enter(study())
+    const { world } = view.shown!
+    await guide.enter(study())
+    expect(view.shown!.world).toBe(world)
+    await guide.enter(study(false))
+    expect(view.shown!.world).not.toBe(world)
   })
 
   it('turns movement down for an assessment in the same room, without showing it again', async () => {

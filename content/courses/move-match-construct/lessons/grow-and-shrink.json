@@ -5,7 +5,7 @@
   "summary": "Enlarge a figure from a center, and say what happens to lines and lengths.",
   "skills": ["math.geometry.similar-figures"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 11,
+  "minutes": 15,
   "place": {
     "bay": "desk"
   },
@@ -81,6 +81,76 @@
         "Both segments are level, so they are parallel."
       ],
       "answer": "Twice as long, and parallel."
+    },
+    {
+      "id": "try-lines",
+      "type": "check",
+      "title": "What happens to a line?",
+      "item": {
+        "id": "line-images",
+        "type": "match",
+        "skills": ["math.geometry.similar-figures"],
+        "prompt": "A dilation has the center (0, 0) and the factor 3. Match each line with its image.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "$y = 2x$",
+            "right": "the same line"
+          },
+          {
+            "id": "b",
+            "left": "$y = 2x + 1$",
+            "right": "$y = 2x + 3$"
+          },
+          {
+            "id": "c",
+            "left": "$y = 5$",
+            "right": "$y = 15$"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Take a point of the line, such as (0, 1), and move it.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$y = 2x$ goes through the center, so it stays. (0, 1) goes to (0, 3), and the slope stays 2. (0, 5) goes to (0, 15), and the line stays level.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "try-length",
+      "type": "check",
+      "title": "Before and after",
+      "item": {
+        "id": "segment-image",
+        "type": "numeric",
+        "skills": ["math.geometry.similar-figures"],
+        "prompt": "A(1, 2) and B(4, 6) move in a dilation from (0, 0) with the factor 4. How long is A′B′?",
+        "answer": 20,
+        "mistakes": [
+          {
+            "answer": 5,
+            "feedback": "That is AB. Now compare it with A′B′."
+          },
+          {
+            "answer": 9,
+            "feedback": "A length is multiplied by the factor, not added to it."
+          },
+          {
+            "answer": 28,
+            "feedback": "You added across and up. Use Pythagoras."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Find A′ and B′, or work out AB first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A′ is (4, 8), and B′ is (16, 24): 12 across and 16 up make 20. AB is 5, and 4 × 5 = 20.",
+        "difficulty": 2.0
+      }
     },
     {
       "id": "other-center",

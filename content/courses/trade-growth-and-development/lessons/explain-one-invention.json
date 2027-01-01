@@ -1,0 +1,184 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "explain-one-invention",
+  "title": "Explain one invention",
+  "summary": "You explain to somebody how one tool, skill or idea made an economy grow, and who lives better for it.",
+  "skills": ["social-studies.economics.growth-causes"],
+  "modalities": ["read", "interact"],
+  "minutes": 35,
+  "steps": [
+    {
+      "id": "choose",
+      "type": "text",
+      "title": "Choose one",
+      "body": "Take one that you know something about, or can read about in an encyclopedia: the refrigerator, the bicycle, reading and writing, the shipping container, the phone in your pocket, clean water from a tap. Or ask an older person which change they noticed most."
+    },
+    {
+      "id": "plan",
+      "type": "text",
+      "title": "Five things to say",
+      "body": "1. **Before**: how was it done, and how long did it take?\n2. **The change**: is it a capital good, a skill or a technology? What else did it need to work?\n3. **The hour**: why does an hour of work bring more now?\n4. **The life**: how do people live better for it? Name at least two things.\n5. **The other side**: who lost something, or who still has no part in it?"
+    },
+    {
+      "id": "sample",
+      "type": "example",
+      "title": "What it can sound like",
+      "problem": "A short explanation of the washing machine. (The hours are rough numbers, made up for this example.)",
+      "work": [
+        "**Before**: “Washing for a family took a whole day each week, with a tub and a board.”",
+        "**The change**: “The machine is a capital good. It also needed electric power and running water in the house.”",
+        "**The hour and the life**: “Now it takes an hour of work. The other hours could go into a paid job, into school, or into rest. So families earned more, and children had cleaner clothes.”",
+        "**The other side**: “People who washed for others lost this work. And where there is no power, washing still takes a day.”"
+      ],
+      "answer": "It goes from the tool to the hour to the life, and it names who was left out."
+    },
+    {
+      "id": "check-before",
+      "type": "check",
+      "title": "Before you write",
+      "item": {
+        "id": "links-in-chain",
+        "type": "choice",
+        "skills": ["social-studies.economics.growth-causes"],
+        "prompt": "“Bicycles came, and the village got richer.” Which sentence closes the hole best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Bicycles were painted in many colors, and the shop on the square sold more of them than any other in the valley.”",
+            "feedback": "This changes nothing about work or income."
+          },
+          {
+            "id": "b",
+            "text": "“People reached jobs 10 miles away, and sold their eggs in town in an hour and not in a day.”"
+          },
+          {
+            "id": "c",
+            "text": "“Everybody was happy about them.”",
+            "feedback": "This says nothing about what an hour brings."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What did an hour bring before, and what after?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It says how the bicycle changed what an hour of work could do.",
+        "difficulty": 2.5
+      },
+      "others": [
+        {
+          "id": "kind-of-change",
+          "type": "choice",
+          "skills": ["social-studies.economics.growth-causes"],
+          "prompt": "What kind of change is it when all children learn to read?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a capital good",
+              "feedback": "That is a thing, such as a machine."
+            },
+            {
+              "id": "b",
+              "text": "human capital"
+            },
+            {
+              "id": "c",
+              "text": "neither: reading has nothing to do with the economy",
+              "feedback": "Who can use a manual?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Is it a thing, or something that people can do?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is a skill that people carry with them into every job.",
+          "difficulty": 1.9
+        },
+        {
+          "id": "other-side",
+          "type": "choice",
+          "skills": ["social-studies.economics.growth-causes"],
+          "prompt": "Which sentence tells the *other side* of the shipping container best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Containers are made of steel.”",
+              "feedback": "That is a fact, but no one loses by it."
+            },
+            {
+              "id": "b",
+              "text": "“Ships can now carry far more goods, and a shirt crosses the ocean for a few cents.”",
+              "feedback": "That is the gain."
+            },
+            {
+              "id": "c",
+              "text": "“A few cranes now do what hundreds of dock workers did, and many lost their jobs.”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who paid for the gain?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Growth has winners, and often losers. An honest explanation names both.",
+          "difficulty": 2.9
+        }
+      ]
+    },
+    {
+      "id": "tell-growth",
+      "title": "Explain it",
+      "type": "helper",
+      "skills": ["social-studies.economics.growth-causes"],
+      "difficulty": 2.5,
+      "body": "1. Make notes for the five points.\n2. Write your explanation in 10 to 15 sentences.\n3. Read it to your helper. The helper asks at one place: “And why does that follow?”\n4. Answer, and add a sentence that closes the hole.",
+      "minutes": 25,
+      "things": ["paper and a pencil, or a screen to write on"],
+      "lookFor": [
+        {
+          "id": "before-after",
+          "text": "Said how it was done before, and how it is done now",
+          "must": true,
+          "back": "sample"
+        },
+        {
+          "id": "kind-need",
+          "text": "Named the kind of change, and something else that it needed to work",
+          "must": true,
+          "back": "plan"
+        },
+        {
+          "id": "hour-more",
+          "text": "Said why an hour of work brings more now",
+          "must": true,
+          "back": "sample"
+        },
+        {
+          "id": "live-better",
+          "text": "Named two ways in which people live better for it",
+          "must": true,
+          "back": "sample"
+        },
+        {
+          "id": "left-out",
+          "text": "Said who lost something or has no part in it",
+          "must": true,
+          "back": "sample"
+        },
+        {
+          "id": "closed-hole",
+          "text": "Added a sentence after the question",
+          "back": "check-before"
+        }
+      ],
+      "enough": 5
+    }
+  ]
+}

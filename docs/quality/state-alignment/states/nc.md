@@ -1,33 +1,33 @@
 # North Carolina
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of North Carolina. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of North Carolina. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [North Carolina Department of Public Instruction](https://www.dpi.nc.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today           | With all courses |
-| -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 14 + 86 of 169  | 14 + 86 of 169   |
-| Math           | 3-5    | 25 + 87 of 174  | 25 + 87 of 174   |
-| Math           | 6-8    | 44 + 123 of 234 | 44 + 123 of 234  |
-| Math           | 9-12   | 29 + 137 of 379 | 29 + 137 of 379  |
-| English        | K-2    | 36 + 76 of 186  | 36 + 76 of 186   |
-| English        | 3-5    | 41 + 144 of 215 | 41 + 144 of 215  |
-| English        | 6-8    | 57 + 83 of 196  | 57 + 83 of 196   |
-| English        | 9-12   | 23 + 59 of 131  | 23 + 59 of 131   |
-| Science        | K-2    | 0 + 22 of 49    | 0 + 22 of 49     |
-| Science        | 3-5    | 1 + 22 of 77    | 1 + 22 of 77     |
-| Science        | 6-8    | 12 + 32 of 94   | 12 + 32 of 94    |
-| Science        | 9-12   | 7 + 60 of 166   | 7 + 60 of 166    |
-| Social studies | K-2    | 11 + 26 of 75   | 11 + 26 of 75    |
-| Social studies | 3-5    | 0 + 31 of 76    | 0 + 31 of 76     |
-| Social studies | 6-8    | 0 + 35 of 80    | 0 + 35 of 80     |
-| Social studies | 9-12   | 2 + 41 of 170   | 2 + 41 of 170    |
+| Subject        | Grades | Today                                 | With all courses                      |
+| -------------- | ------ | ------------------------------------- | ------------------------------------- |
+| Math           | K-2    | 103 + 25 of 169, and 18 with a helper | 103 + 25 of 169, and 18 with a helper |
+| Math           | 3-5    | 131 + 21 of 174                       | 131 + 21 of 174                       |
+| Math           | 6-8    | 192 + 17 of 234                       | 192 + 17 of 234                       |
+| Math           | 9-12   | 224 + 70 of 379                       | 224 + 70 of 379                       |
+| English        | K-2    | 66 + 10 of 186, and 48 with a helper  | 66 + 10 of 186, and 48 with a helper  |
+| English        | 3-5    | 99 + 11 of 215, and 102 with a helper | 99 + 11 of 215, and 102 with a helper |
+| English        | 6-8    | 105 + 9 of 196, and 64 with a helper  | 105 + 9 of 196, and 64 with a helper  |
+| English        | 9-12   | 55 + 5 of 131, and 71 with a helper   | 55 + 5 of 131, and 71 with a helper   |
+| Science        | K-2    | 14 + 21 of 49, and 4 with a helper    | 14 + 21 of 49, and 4 with a helper    |
+| Science        | 3-5    | 22 + 43 of 77, and 1 with a helper    | 22 + 43 of 77, and 1 with a helper    |
+| Science        | 6-8    | 28 + 47 of 94                         | 28 + 47 of 94                         |
+| Science        | 9-12   | 41 + 86 of 166, and 7 with a helper   | 41 + 86 of 166, and 7 with a helper   |
+| Social studies | K-2    | 25 + 29 of 75                         | 25 + 29 of 75                         |
+| Social studies | 3-5    | 6 + 33 of 76, and 1 with a helper     | 6 + 33 of 76, and 1 with a helper     |
+| Social studies | 6-8    | 1 + 33 of 80                          | 1 + 33 of 80                          |
+| Social studies | 9-12   | 5 + 68 of 170, and 1 with a helper    | 5 + 68 of 170, and 1 with a helper    |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 48 of our courses with tests or program standards of North Carolina. What they found stands in the result of each course.
+Not compared: Arts, Computing, Personal finance and Career and technical education. The reviewers compared 56 of our courses with tests or program standards of North Carolina. What they found stands in the result of each course.
 
 ## Standards
 
@@ -41,6 +41,7 @@ Not compared: Arts, Computing and Career and technical education. The reviewers 
 | Social studies                 | [Social Studies Standards](https://www.dpi.nc.gov/districts-schools/classroom-resources/academic-standards/standard-course-study/social-studies/resources). Kindergarten to grade 12. Adopted in 2021. Schools have used it since fall 2021. A code looks like this: 2.B.1.1                                                   | 2026-12-28 |
 | Arts                           | [Arts Education Standard Course of Study](https://www.dpi.nc.gov/districts-schools/classroom-resources/academic-standards/standard-course-study/arts-education/resources). Kindergarten to grade 12. Adopted in 2024. Schools have used it since fall 2025. A code looks like this: 2.CN.1.1                                   | 2026-12-28 |
 | Computing                      | [NC K-12 Computer Science Standards](https://www.dpi.nc.gov/districts-schools/classroom-resources/computer-science-it-and-technology-education/nc-computer-science-standards). Kindergarten to grade 12. Based on: csta. The state made changes. Adopted in 2020. A code looks like this: K2-CS-01                             | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                                                                                                 | 2026-12-31 |
 | Career and technical education | [North Carolina Career and Technical Education Course Inventory](https://www.dpi.nc.gov/districts-schools/classroom-resources/career-and-technical-education/curriculum).                                                                                                                                                      | 2026-12-28 |
 
 ## Tests

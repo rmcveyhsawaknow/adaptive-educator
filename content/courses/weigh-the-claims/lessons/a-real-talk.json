@@ -1,0 +1,181 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-real-talk",
+  "title": "A real discussion",
+  "summary": "You took part in a discussion with evidence, and a helper saw how you did it.",
+  "skills": ["ela.speaking.discuss-evidence"],
+  "modalities": ["read", "hands-on"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "prepare",
+      "type": "text",
+      "title": "Prepare first",
+      "body": "There will be three kinds of talk: one with a single partner, one that a grown-up leads, and one in a group in which one of you leads. For the group, find at least two others. The talks can be on different days. Choose a question on which you do not all agree, and a short text about it. Everyone reads the text first, and marks two facts and one question."
+    },
+    {
+      "id": "sample",
+      "type": "example",
+      "title": "How it can sound",
+      "problem": "The question is: “Should our street have a day without cars?” What do good moves sound like?",
+      "work": [
+        "With the text: “On page 1, it says that the street has 40 cars an hour.”",
+        "Say it back: “You mean that your grandmother could not get home?”",
+        "Ask: “How often does she come by car?”",
+        "Add to it: “You need the car, and Ben wants to play. So how about Sunday mornings only?”",
+        "Back to the question: “That is a good story. What does it mean for our street?”",
+        "New view: “I had not thought of that. So I would keep one lane open.”"
+      ],
+      "answer": "None of these sentences is long. Each one moves the talk a step further."
+    },
+    {
+      "id": "check-ready",
+      "type": "check",
+      "title": "Before you begin",
+      "item": {
+        "id": "good-topic",
+        "type": "choice",
+        "skills": ["ela.speaking.discuss-evidence"],
+        "prompt": "Which question is best for a real discussion?",
+        "options": [
+          {
+            "id": "a",
+            "text": "What time does the pool open on Saturdays and on holidays?",
+            "feedback": "You look it up, and you are done."
+          },
+          {
+            "id": "b",
+            "text": "Should students choose their own seats in class?"
+          },
+          {
+            "id": "c",
+            "text": "Is the sun hot?",
+            "feedback": "Who would say no?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "On which one could two sensible people disagree?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "People can have different views on it, and both sides can give reasons and facts.",
+        "difficulty": 1
+      },
+      "others": [
+        {
+          "id": "talk-rule",
+          "type": "choice",
+          "skills": ["ela.speaking.discuss-evidence"],
+          "prompt": "Which rule helps everybody to get a turn?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nobody speaks twice before all have spoken once."
+            },
+            {
+              "id": "b",
+              "text": "Whoever is loudest may go first, and the others wait.",
+              "feedback": "Who would then never speak?"
+            },
+            {
+              "id": "c",
+              "text": "Only the leader may speak.",
+              "feedback": "Is that a discussion?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which rule helps someone who is quiet?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is fair, and everybody can see if it is kept.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "silent-member",
+          "type": "choice",
+          "skills": ["ela.speaking.discuss-evidence"],
+          "prompt": "One person has not said a word. What can the one who leads do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“You never say anything!”",
+              "feedback": "How would you feel?"
+            },
+            {
+              "id": "b",
+              "text": "Go on, since someone who says nothing agrees with the others.",
+              "feedback": "How do you know what this person thinks?"
+            },
+            {
+              "id": "c",
+              "text": "“You marked something on page 2, I think. What was it?”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one makes it easy to begin?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It opens a door and gives the person something to start with, without blame.",
+          "difficulty": 1.5
+        }
+      ]
+    },
+    {
+      "id": "your-talk",
+      "title": "Talk, and let your helper listen",
+      "type": "helper",
+      "skills": ["ela.speaking.discuss-evidence"],
+      "difficulty": 1,
+      "body": "1. **With one partner**, about three minutes: say your idea in one clear sentence, with a reason. Then your partner says theirs. Say it back, and add to it.\n2. **With a grown-up who leads**, about three minutes: the grown-up asks the question and gives each person a turn. Answer, and ask something, too.\n3. **In a group**, about five minutes: agree on a goal, on two rules, and on who leads and who watches the time. Then talk. Your helper listens, or takes part.\n4. At the end, say in two sentences what you all found out, and if your view has changed.",
+      "minutes": 12,
+      "things": ["a short text on your question", "a clock"],
+      "lookFor": [
+        {
+          "id": "own-idea",
+          "text": "Said their own idea clearly, and backed it up with at least two facts from the text",
+          "must": true,
+          "back": "prepare"
+        },
+        {
+          "id": "all-talks",
+          "text": "Took part in all three talks: with one partner, with a grown-up who led, and in a group",
+          "must": true,
+          "back": "prepare"
+        },
+        {
+          "id": "goal-rules",
+          "text": "Kept to the goal and the two rules of the group, and came back to the question when the talk drifted",
+          "must": true,
+          "back": "prepare"
+        },
+        {
+          "id": "said-back",
+          "text": "Said in own words what someone else meant, and added something to this idea",
+          "must": true,
+          "back": "sample"
+        },
+        {
+          "id": "asked",
+          "text": "Asked a question that made someone explain more",
+          "must": true,
+          "back": "sample"
+        },
+        {
+          "id": "new-view",
+          "text": "Said at the end what was new, and if it changed their view or not",
+          "must": true,
+          "back": "sample"
+        }
+      ],
+      "enough": 6
+    }
+  ]
+}

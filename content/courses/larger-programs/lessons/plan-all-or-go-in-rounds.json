@@ -1,0 +1,285 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "plan-all-or-go-in-rounds",
+  "title": "Plan all, or go in rounds?",
+  "summary": "Compare five ways to develop software, and choose one for a project.",
+  "skills": ["computing.programming.choose-a-process"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-merge",
+        "type": "choice",
+        "skills": ["computing.programming.team-tools"],
+        "prompt": "Both sides of a conflict have changed one line. What do you do first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Delete the newer one.",
+            "feedback": "Then the wish behind it is lost."
+          },
+          {
+            "id": "b",
+            "text": "Delete both, and forget it.",
+            "feedback": "Then two wishes are lost."
+          },
+          {
+            "id": "c",
+            "text": "Ask what each side wanted."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What can Git not know?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Often one line can do both.",
+        "difficulty": 2,
+        "sources": ["git-branches"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A plan for everything?",
+      "body": "The city wants to buy River Watch. Its lawyer asks for a plan with all functions and an end date, today. Tasha says, “We do not even know yet what the fire department needs.” Who is right?"
+    },
+    {
+      "id": "processes",
+      "type": "image",
+      "title": "Five ways",
+      "image": {
+        "src": "media/processes.svg",
+        "alt": "Table. Code and fix: one person, one week. Waterfall: fixed wishes. Prototype: no one knows yet. Spiral: large, high risk. Agile rounds: changing wishes."
+      },
+      "body": "There is no single right way. Each one is strong in one situation and weak in another.",
+      "sources": ["uw-lifecycles", "edinburgh-spiral"]
+    },
+    {
+      "id": "waterfall",
+      "type": "text",
+      "title": "One after the other",
+      "body": "In the **waterfall**, one phase follows the other: wishes, design, code, tests, delivery. All is planned and written down first. That suits a project with fixed rules, such as a program that a law describes to the last detail. The weak side: testing comes late. If a wish was misunderstood, you notice it when it costs the most.",
+      "sources": ["uw-lifecycles", "edinburgh-spiral"]
+    },
+    {
+      "id": "others",
+      "type": "text",
+      "title": "In rounds",
+      "body": "To start at once and mend what breaks is called **code and fix**. It will do for one person and one week. In **agile** rounds, a team delivers something that runs every few weeks and lets the users decide what comes next. A **prototype** is a quick try that shows what people need. The **spiral** starts each round with the question “What could go wrong?” and deals with the greatest risk first. It takes much planning, so it is too heavy for small projects.",
+      "sources": ["uw-lifecycles", "edinburgh-spiral"]
+    },
+    {
+      "id": "choose",
+      "type": "text",
+      "title": "Four questions",
+      "body": "To choose, ask: How sure are the wishes? What does a mistake cost? How large is the team? Will users have time to try things? You can also mix. For example, a prototype first, and then fixed phases."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "River Watch for the city: the siren has to follow a state rule of 40 pages. For the page with the map, no one knows yet what people want. How should the team work?",
+      "work": [
+        "Siren: fixed rules, and a mistake costs a lot. So plan all of it, write it down, and test each point.",
+        "Map: open wishes, cheap mistakes. So go in short rounds with users.",
+        "The siren first, since that is where the greatest risk lies."
+      ],
+      "answer": "A mix: phases for the siren, rounds for the map. The lawyer gets a fixed plan for the first, and dates for each round of the second."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "try-process",
+        "type": "choice",
+        "skills": ["computing.programming.choose-a-process"],
+        "prompt": "A school wants an app for its garden. Ideas change each week, and ten students can try it each Friday. Which way fits best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "waterfall, since a school needs order",
+            "feedback": "Fixed plans break if ideas change each week."
+          },
+          {
+            "id": "b",
+            "text": "agile rounds of one or two weeks"
+          },
+          {
+            "id": "c",
+            "text": "spiral, with a study of the risks for each month",
+            "feedback": "That is much planning for a small project with low risk."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How sure are the wishes? Who can try it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Wishes change, and users are there every Friday. That is made for short rounds.",
+        "difficulty": 2,
+        "sources": ["uw-lifecycles"]
+      },
+      "others": [
+        {
+          "id": "try-process-easy",
+          "type": "match",
+          "skills": ["computing.programming.choose-a-process"],
+          "prompt": "Which way is it?",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "waterfall",
+              "right": "First all wishes, then all code, then all tests."
+            },
+            {
+              "id": "p2",
+              "left": "prototype",
+              "right": "A quick model on paper shows what people mean."
+            },
+            {
+              "id": "p3",
+              "left": "code and fix",
+              "right": "I start at once and mend what breaks."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Is there a plan? Is it one pass?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Phases, a quick try, and no plan.",
+          "difficulty": 1.5,
+          "sources": ["uw-lifecycles"]
+        },
+        {
+          "id": "try-process-hard",
+          "type": "choice",
+          "skills": ["computing.programming.choose-a-process"],
+          "prompt": "A firm builds the control of a new kind of train, with 200 people. No one has built it before, and a mistake can cost lives. Why could a **spiral** be the best way?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Each round looks for the greatest risk first and tests it, before more is built."
+            },
+            {
+              "id": "b",
+              "text": "It needs the least planning of all.",
+              "feedback": "It needs a lot of it."
+            },
+            {
+              "id": "c",
+              "text": "It lets the team skip the documents, so that all 200 people can start to build at once.",
+              "feedback": "In such a project, you need them."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is special about this project?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is large and full of risk. That is worth the effort.",
+          "difficulty": 2.5,
+          "sources": ["edinburgh-spiral"]
+        }
+      ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "What is the difference?",
+      "item": {
+        "id": "compare-two",
+        "type": "choice",
+        "skills": ["computing.programming.choose-a-process"],
+        "prompt": "What is the main difference between waterfall and agile rounds?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Waterfall teams write no tests, and agile teams write no code.",
+            "feedback": "Both do both."
+          },
+          {
+            "id": "b",
+            "text": "Waterfall is for large firms, and agile is only for students.",
+            "feedback": "Both are used by all kinds of teams."
+          },
+          {
+            "id": "c",
+            "text": "When users see something that runs: at the end, or every few weeks."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "When do you find out that a wish was misunderstood?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "So wrong ideas show up late or early. If nothing changes on the way, late is no problem.",
+        "difficulty": 2,
+        "sources": ["uw-lifecycles"]
+      }
+    },
+    {
+      "id": "also-two",
+      "type": "check",
+      "title": "One project, two ways",
+      "item": {
+        "id": "two-parts",
+        "type": "match",
+        "skills": ["computing.programming.choose-a-process"],
+        "prompt": "One project, two parts. Which way fits each part?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "phases with a fixed plan",
+            "right": "the tax form, which a law describes line by line"
+          },
+          {
+            "id": "p2",
+            "left": "rounds with users",
+            "right": "the start page, which should please people who hate forms"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Where are the wishes fixed?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The law does not change on the way. What people like, you have to find out.",
+        "difficulty": 2,
+        "sources": ["uw-lifecycles", "edinburgh-spiral"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Look back",
+      "problem": "How did your last group project go: phases, rounds, or “code and fix”? Would another way have been better?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["When did you first show it to someone?"],
+      "answer": "“We wrote for three weeks, and showed it on the last day. The teacher had meant something else. One round after a week would have saved us.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you bring four people’s work together."
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "draw-your-plan",
+  "title": "Draw your own plan",
+  "summary": "Draw a plan, test it with a grown-up, and tell about it.",
+  "skills": [
+    "computing.algorithms.day-steps",
+    "computing.programming.first-programs",
+    "computing.programming.first-bugs"
+  ],
+  "modalities": ["read", "listen", "hands-on"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-credit",
+        "type": "choice",
+        "skills": ["computing.programming.first-credit"],
+        "prompt": "You find a photo of a whale on the web with your dad. You want it in your story. What do you write under it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the name of the one who took it"
+          },
+          {
+            "id": "b",
+            "text": "your own name",
+            "feedback": "You did not take the photo."
+          },
+          {
+            "id": "c",
+            "text": "the name of the whale",
+            "feedback": "That does not tell who took it."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Who made the photo?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The one who took the photo gets the credit.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Box by box",
+      "transcript": "People who make films draw the story first, box by box. So can you!"
+    },
+    {
+      "id": "board",
+      "type": "image",
+      "title": "A storyboard",
+      "image": {
+        "src": "media/storyboard.svg",
+        "alt": "Four boxes: an egg, an egg in a nest, a bird, and a bird by a tree."
+      },
+      "body": "This is a **storyboard**. Each box shows one step. The boxes are in order. You can use it for a story or for a plan."
+    },
+    {
+      "id": "show",
+      "type": "example",
+      "problem": "Ida plans how to make juice. What does she draw and say?",
+      "work": [
+        "At the top: “Goal: a cup of juice.”",
+        "Four boxes: 1 get a cup, 2 open the juice, 3 pour, 4 close the juice.",
+        "“At the end, the cup is full.”",
+        "Her dad does just what the boxes say. He pours, and the cup runs over! Ida changes box 3 to “pour, and stop at the top”.",
+        "“My plan had a bug. I fixed box 3, because no one said when to stop.”"
+      ],
+      "answer": "Ida has a plan, a test and a fix."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "board-order",
+        "type": "order",
+        "skills": ["computing.algorithms.day-steps"],
+        "prompt": "You want to draw a story: a boy finds a lost dog. Put the boxes in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "A dog is all alone."
+          },
+          {
+            "id": "b",
+            "text": "A boy sees the dog."
+          },
+          {
+            "id": "c",
+            "text": "The boy reads the name on the dog’s tag."
+          },
+          {
+            "id": "d",
+            "text": "The dog is home."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What must happen before the dog can go home?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First the dog is lost. At the end it is home.",
+        "difficulty": -4.3
+      },
+      "others": [
+        {
+          "id": "board-box",
+          "type": "choice",
+          "skills": ["computing.algorithms.day-steps"],
+          "prompt": "Ida draws how to make juice. What goes in the first box?",
+          "options": [
+            {
+              "id": "a",
+              "text": "She drinks the juice.",
+              "feedback": "That comes at the end."
+            },
+            {
+              "id": "b",
+              "text": "She gets a cup."
+            },
+            {
+              "id": "c",
+              "text": "She washes the cup.",
+              "feedback": "That comes after she drinks."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does she need to start?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "She needs a cup before she can pour.",
+          "difficulty": -4.8
+        },
+        {
+          "id": "board-fix",
+          "type": "choice",
+          "skills": ["computing.algorithms.day-steps"],
+          "prompt": "Dad does what the boxes say. He puts the lid on, and then he tries to pour. What must Ida do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Tell Dad to try harder.",
+              "feedback": "He does just what the boxes say."
+            },
+            {
+              "id": "b",
+              "text": "Throw all of the boxes away.",
+              "feedback": "Just one thing is wrong."
+            },
+            {
+              "id": "c",
+              "text": "Move the lid to the end."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which step comes too soon?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "He must pour first and put the lid on last.",
+          "difficulty": -3.8
+        }
+      ]
+    },
+    {
+      "id": "own-plan",
+      "title": "Make your plan with your grown-up",
+      "type": "helper",
+      "skills": [
+        "computing.algorithms.day-steps",
+        "computing.programming.first-programs",
+        "computing.programming.first-bugs"
+      ],
+      "difficulty": -3.1,
+      "body": "1. Pick a small job, such as making a sandwich or setting the table.\n2. Fold a sheet of paper so that you get four boxes. At the top, write or draw the goal.\n3. Draw one step in each box. Number the boxes.\n4. Tell your grown-up what you will both see at the end.\n5. Your grown-up is the robot and does just what the boxes say. What goes wrong? Fix it. Test again.\n6. Tell how you made your plan. Use the words plan, test and bug. Tell one thing that you picked or changed, and why.",
+      "minutes": 10,
+      "things": ["a sheet of paper", "a pencil", "a grown-up"],
+      "lookFor": [
+        {
+          "id": "goal-top",
+          "text": "Put the goal at the top",
+          "must": true,
+          "back": "show"
+        },
+        {
+          "id": "four-steps",
+          "text": "Drew four steps or more, with numbers, in an order that works",
+          "must": true,
+          "back": "board"
+        },
+        {
+          "id": "end-first",
+          "text": "Said before the test what we would see at the end",
+          "must": true,
+          "back": "show"
+        },
+        {
+          "id": "fixed-step",
+          "text": "Changed or added a step after the test and tested again, or showed that each step worked",
+          "must": true,
+          "back": "show"
+        },
+        {
+          "id": "told-words",
+          "text": "Told what came first, next and last, with the words plan, test and bug",
+          "must": true,
+          "back": "show"
+        },
+        {
+          "id": "told-why",
+          "text": "Told one thing that they picked or changed, and why",
+          "must": true,
+          "back": "show"
+        }
+      ],
+      "enough": 6,
+      "grownUp": true
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "show-what-you-know",
-  "minutes": 26,
+  "minutes": 32,
   "title": "Show what you know about fractions",
-  "summary": "Seventeen questions on naming, comparing, adding and subtracting fractions.",
+  "summary": "Twenty-three questions on naming, comparing, adding and subtracting fractions.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -25,13 +25,13 @@
       "id": "add-like",
       "title": "Same bottom numbers",
       "domains": ["math.fractions.add-like"],
-      "floor": 0.15
+      "floor": 0.12
     },
     {
       "id": "add-unlike",
       "title": "Different bottom numbers",
       "domains": ["math.fractions.add-unlike"],
-      "floor": 0.15
+      "floor": 0.12
     }
   ],
   "items": [
@@ -117,6 +117,37 @@
       ],
       "explanation": "There are 3 twelfths in each fourth. 9 twelfths make $9 \\div 3 = 3$ groups, so $\\frac{9}{12}$ = $\\frac{3}{4}$.",
       "difficulty": -0.1
+    },
+    {
+      "id": "why-three-fifths",
+      "type": "choice",
+      "skills": ["math.fractions.make-equivalent"],
+      "prompt": "**Why** do $\\frac{3}{5}$ and $\\frac{6}{10}$ name the same amount?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each fifth is cut into 2 parts, so there are 2 times as many."
+        },
+        {
+          "id": "b",
+          "text": "6 is 3 more than 3, and 10 is 5 more than 5.",
+          "feedback": "Adding does not tell why. From $\\frac{1}{2}$ to $\\frac{3}{4}$, both numbers grew by 2, and these are different amounts."
+        },
+        {
+          "id": "c",
+          "text": "10 is greater than 5, so the parts are larger.",
+          "feedback": "Tenths are smaller parts than fifths."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Cut a strip into fifths. How do you get tenths from it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each fifth is cut into 2 tenths. So there are 2 times as many parts in the whole, and 2 times as many are taken.",
+      "difficulty": -0.4
     },
     {
       "id": "five-eighths-or-half",
@@ -244,6 +275,37 @@
       "difficulty": -0.3
     },
     {
+      "id": "why-more-than-half",
+      "type": "choice",
+      "skills": ["math.fractions.compare"],
+      "prompt": "**Why** is $\\frac{5}{8}$ greater than $\\frac{4}{9}$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5 is greater than 4.",
+          "feedback": "The top number alone does not tell. $\\frac{5}{100}$ has a 5 on top, and it is much less."
+        },
+        {
+          "id": "b",
+          "text": "9 is greater than 8.",
+          "feedback": "Ninths are smaller than eighths. But that alone does not tell how many there are."
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{5}{8}$ is more than one half, and $\\frac{4}{9}$ is less."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Compare each one with one half.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4 eighths are one half, so 5 eighths are more. 4 and a half ninths are one half, so 4 ninths are less.",
+      "difficulty": -0.3
+    },
+    {
       "id": "three-and-four-eighths",
       "type": "numeric",
       "skills": ["math.fractions.add-like"],
@@ -351,6 +413,81 @@
       ],
       "explanation": "5 and 2 make 7 eighths. 3, 3 and 1 make 7 eighths, too.",
       "difficulty": -0.4
+    },
+    {
+      "id": "trail-two-days",
+      "type": "numeric",
+      "skills": ["math.fractions.add-like"],
+      "prompt": "A class cleans $\\frac{3}{12}$ of a trail on Monday and $\\frac{5}{12}$ of it on Tuesday. What fraction of the trail is clean now?",
+      "answer": "8/12",
+      "hints": [
+        {
+          "text": "The parts are the same size. How many are there?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3 twelfths and 5 twelfths are 8 twelfths. That is the same as 2 thirds.",
+      "difficulty": -0.6,
+      "mistakes": [
+        {
+          "answer": "8/24",
+          "feedback": "You added the bottom numbers, too. The parts are still twelfths."
+        },
+        {
+          "answer": "2/12",
+          "feedback": "You took 3 twelfths away from 5 twelfths. The class cleaned both parts."
+        }
+      ]
+    },
+    {
+      "id": "unit-sum-fourths",
+      "type": "numeric",
+      "skills": ["math.fractions.add-like"],
+      "prompt": "You write $\\frac{9}{4}$ as a sum with only $\\frac{1}{4}$ in it. How many times do you write $\\frac{1}{4}$?",
+      "answer": 9,
+      "hints": [
+        {
+          "text": "What does the top number count?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The top number counts the fourths. There are 9 of them.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "why-ten-eighths",
+      "type": "choice",
+      "skills": ["math.fractions.add-like"],
+      "prompt": "Each strip is one whole. **Why** do $\\frac{5}{8}$ (orange) and $\\frac{5}{8}$ (blue) make $1\\frac{2}{8}$?",
+      "image": {
+        "src": "media/why-ten-eighths.svg",
+        "alt": "Two strips with 8 equal parts each. In the first one, 5 parts are orange and 3 are blue. In the second one, 2 parts are blue and 6 are empty."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "8 of the 10 eighths fill one whole strip, and 2 are left over."
+        },
+        {
+          "id": "b",
+          "text": "5 + 5 is 10, so it is 10 wholes.",
+          "feedback": "The parts are eighths, not wholes."
+        },
+        {
+          "id": "c",
+          "text": "There are 16 parts, and 10 of them are filled, so it is $\\frac{10}{16}$.",
+          "feedback": "Each strip is one whole, so the parts are eighths."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How many eighths fill one whole strip?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5 eighths and 5 eighths are 10 eighths. 8 of them fill a whole strip, and 2 are left.",
+      "difficulty": -0.3
     },
     {
       "id": "half-and-third",
@@ -493,6 +630,37 @@
       ],
       "explanation": "Adding more must give more than $\\frac{3}{4}$. $\\frac{5}{9}$ is only a little over one half. The real sum is $\\frac{15}{20}$ + $\\frac{8}{20}$ = $\\frac{23}{20}$, or $1\\frac{3}{20}$.",
       "difficulty": 0.5
+    },
+    {
+      "id": "which-names-fit",
+      "type": "choice",
+      "skills": ["math.fractions.add-unlike"],
+      "prompt": "You want to add $\\frac{2}{3}$ and $\\frac{1}{5}$. Which new names help you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{2}{8}$ and $\\frac{1}{8}$",
+          "feedback": "Adding the bottom numbers changes the amounts. $\\frac{2}{8}$ is much less than $\\frac{2}{3}$."
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{10}{15}$ and $\\frac{3}{15}$"
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{2}{15}$ and $\\frac{1}{15}$",
+          "feedback": "The top numbers have to change, too. $\\frac{2}{15}$ is much less than $\\frac{2}{3}$."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which bottom number works for thirds and for fifths?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "15 works for both. $\\frac{2}{3}$ is $\\frac{10}{15}$, and $\\frac{1}{5}$ is $\\frac{3}{15}$. Together they make $\\frac{13}{15}$.",
+      "difficulty": 0
     }
   ]
 }

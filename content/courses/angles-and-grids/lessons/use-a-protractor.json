@@ -5,7 +5,7 @@
   "summary": "Read a protractor, and use it to draw an angle.",
   "skills": ["math.measurement.angles"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 14,
   "steps": [
     {
       "id": "recall",
@@ -253,6 +253,44 @@
       }
     },
     {
+      "id": "try-other-row",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "read-118-close",
+        "type": "numeric",
+        "skills": ["math.measurement.angles"],
+        "prompt": "Here is a small piece of a protractor, much larger than it is. There is a mark for each degree. The first ray goes through the 0 of the **outer** row, which is the upper one here. The other ray is the orange line. How many degrees is the angle?",
+        "image": {
+          "src": "media/measure-118-close.svg",
+          "alt": "A piece of a protractor. Upper row: 110 on the left, 120 on the right. Lower row: 70 and 60. An orange ray crosses 2 marks to the left of 120."
+        },
+        "answer": 118,
+        "hints": [
+          {
+            "text": "Read the upper row. Do the numbers get larger to the right or to the left?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In the upper row, the numbers grow to the right: 110, then 120. The ray is 2 marks before 120, so it is 118 degrees.",
+        "difficulty": -0.2,
+        "mistakes": [
+          {
+            "answer": 62,
+            "feedback": "That is the inner row. Your first ray goes through the 0 of the outer row."
+          },
+          {
+            "answer": 122,
+            "feedback": "The ray is on the side of 110. So it is less than 120."
+          },
+          {
+            "answer": 112,
+            "feedback": "Count from the nearest number. The ray is 2 marks before 120."
+          }
+        ]
+      }
+    },
+    {
       "id": "draw",
       "type": "text",
       "title": "Draw an angle",
@@ -296,6 +334,46 @@
       }
     },
     {
+      "id": "try-dot",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "dot-for-73",
+        "type": "choice",
+        "skills": ["math.measurement.angles"],
+        "prompt": "You draw an angle of 73 degrees. Your first ray goes through the 0 of the **inner** row, which is the lower one here. Through which dot do you draw the second ray?",
+        "image": {
+          "src": "media/draw-73.svg",
+          "alt": "A piece of a protractor. In the lower row, dot A is 3 marks before 80, dot B is 3 marks after 70, and dot C is 3 marks before 70."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "dot A",
+            "feedback": "That is 77 degrees. It is 3 marks before 80."
+          },
+          {
+            "id": "b",
+            "text": "dot B"
+          },
+          {
+            "id": "c",
+            "text": "dot C",
+            "feedback": "That is 67 degrees. It is 3 marks before 70."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Find 70 in the lower row. To which side do the numbers grow?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In the lower row, the numbers grow to the left. 3 marks after 70 is 73. That is dot B.",
+        "difficulty": -0.3
+      }
+    },
+    {
       "id": "why",
       "type": "text",
       "title": "Think about it",
@@ -305,7 +383,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "Next, you put angles together and take them apart."
+      "body": "Next, in the lab, you draw two angles with a protractor. After that, you put angles together and take them apart."
     }
   ]
 }

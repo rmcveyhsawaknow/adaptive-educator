@@ -1,0 +1,259 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "cash-card-or-phone",
+  "title": "Cash, card or phone?",
+  "summary": "Compare ways to pay, and choose one for each kind of purchase.",
+  "skills": ["social-studies.economics.spend-with-care"],
+  "modalities": ["read", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Three lost wallets",
+      "body": "Kai lost \\$40 in cash. Lea lost her debit card. Max lost his mom’s credit card. All three walk to the bus stop. Who should run home and call *right now*?"
+    },
+    {
+      "id": "compare",
+      "type": "image",
+      "title": "What is behind each one?",
+      "image": {
+        "src": "media/pay.svg",
+        "alt": "Table. Cash: yours, gone if stolen. Debit card: your money at once, call fast. Credit card: a loan, 50 dollars at most. Gift card: often gone."
+      },
+      "body": "A **debit card** takes money out of *your* account at once. A **credit card** is a loan. The bank pays now, and you pay the bank later. A phone just passes on one of your cards.",
+      "sources": ["lost-card", "stolen-credit"]
+    },
+    {
+      "id": "good-bad",
+      "type": "text",
+      "title": "Good and bad sides",
+      "body": "- *Cash*: no fees, and you see what you spend. But you can’t use it online.\n- *Debit*: you can’t spend more than you have, unless the bank lets you and takes a fee.\n- *Credit*: good protection. But if you don’t pay all of it on time, interest comes.\n- *Gift card*: works in one shop. Thieves love it.\n- *Money apps*: fast between friends. Sent to the wrong person, it is hard to get back.\n\nIf a debit card is stolen, tell the bank within two days. Then you lose \\$50 at most. If you wait, you can lose much more.",
+      "sources": ["lost-card", "stolen-credit"]
+    },
+    {
+      "id": "try-reason",
+      "type": "check",
+      "title": "Say why",
+      "item": {
+        "id": "pay-why",
+        "type": "match",
+        "skills": ["social-studies.economics.spend-with-care"],
+        "prompt": "Each person chose well. Match the choice with the reason.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Mom pays a new web shop with a credit card.",
+            "right": "better protected if nothing comes"
+          },
+          {
+            "id": "b",
+            "left": "Ed takes \\$20 in cash to the fair, and no card.",
+            "right": "he can’t spend more than he has with him"
+          },
+          {
+            "id": "c",
+            "left": "Pia pays her bus pass with a debit card.",
+            "right": "it comes from her own account, with no loan"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What could go wrong with another way to pay?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First name the purchase. Then ask: what is the largest risk here?",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Who runs?",
+      "problem": "Go through the three.",
+      "work": [
+        "Kai: the cash is gone. Running does not help.",
+        "Lea: the thief can empty her account. Each day counts.",
+        "Max: his mom can lose \\$50 at most. She should still call soon."
+      ],
+      "answer": "Lea runs first."
+    },
+    {
+      "id": "try-card",
+      "type": "check",
+      "title": "Debit or credit?",
+      "item": {
+        "id": "debit-credit",
+        "type": "choice",
+        "skills": ["social-studies.economics.spend-with-care"],
+        "prompt": "What is the main difference between a debit card and a credit card?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A credit card is a loan."
+          },
+          {
+            "id": "b",
+            "text": "A debit card works only at night.",
+            "feedback": "It works at any time."
+          },
+          {
+            "id": "c",
+            "text": "A credit card is always free.",
+            "feedback": "It can cost interest and fees."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Whose money pays the shop?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With debit, it is your own money. With credit, you owe the bank.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "pay-names",
+          "type": "match",
+          "skills": ["social-studies.economics.spend-with-care"],
+          "prompt": "Match each way to pay with what happens.",
+          "pairs": [
+            {
+              "id": "a",
+              "left": "cash",
+              "right": "you hand over coins and bills"
+            },
+            {
+              "id": "b",
+              "left": "debit card",
+              "right": "money leaves your account"
+            },
+            {
+              "id": "c",
+              "left": "credit card",
+              "right": "you get a bill later"
+            }
+          ],
+          "hints": [
+            {
+              "text": "When does the money leave you?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Now, now, and later.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "late-call",
+          "type": "numeric",
+          "skills": ["social-studies.economics.spend-with-care"],
+          "prompt": "Lea’s debit card is used for \\$300 by a thief. She calls the bank the next day, and loses \\$50 at most. How many dollars is the call worth to her, if she could have lost all of it?",
+          "answer": 250,
+          "mistakes": [
+            {
+              "answer": 300,
+              "feedback": "She can still lose \\$50."
+            },
+            {
+              "answer": 50,
+              "feedback": "This is what she can lose."
+            }
+          ],
+          "hints": [
+            {
+              "text": "300 minus the most that she can lose.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "300 − 50 = 250. One phone call saved \\$250.",
+          "difficulty": 1.45,
+          "unit": "dollars",
+          "sources": ["lost-card"]
+        }
+      ]
+    },
+    {
+      "id": "try-choose",
+      "type": "check",
+      "title": "Pick one for each",
+      "item": {
+        "id": "pay-fit",
+        "type": "match",
+        "skills": ["social-studies.economics.spend-with-care"],
+        "prompt": "Match each purchase with a way to pay that fits well.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "a snack at the school fair",
+            "right": "cash"
+          },
+          {
+            "id": "b",
+            "left": "a \\$200 thing from a new web shop",
+            "right": "credit card of a parent"
+          },
+          {
+            "id": "c",
+            "left": "your weekly bus card, from your own account",
+            "right": "debit card"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is it online? What if the shop is false?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "For a shop that you don’t know, good protection is worth most.",
+        "difficulty": 1.45,
+        "sources": ["nine-tips"]
+      }
+    },
+    {
+      "id": "try-gift",
+      "type": "check",
+      "title": "The odd seller",
+      "item": {
+        "id": "gift-pay",
+        "type": "choice",
+        "skills": ["social-studies.economics.spend-with-care"],
+        "prompt": "A seller says: “Pay me with a gift card. Send me the number.” What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Send half of it first.",
+            "feedback": "Half would be lost."
+          },
+          {
+            "id": "b",
+            "text": "Say no and stop."
+          },
+          {
+            "id": "c",
+            "text": "Ask for a lower price.",
+            "feedback": "It is a trap at any price."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Can you get the money back?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A gift card number is like cash. Real shops do not ask for it.",
+        "difficulty": 0.95,
+        "sources": ["nine-tips"]
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, the lab: “The real price”. You compare three drinks and make a plan add up."
+    }
+  ]
+}

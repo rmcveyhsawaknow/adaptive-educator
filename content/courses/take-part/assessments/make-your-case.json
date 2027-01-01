@@ -1,0 +1,941 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "make-your-case",
+  "minutes": 29,
+  "title": "Make your case",
+  "summary": "Nineteen questions about problems, plans, explanations and arguments.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "problems",
+      "title": "Problems and plans",
+      "domains": ["social-studies.inquiry.problems-and-levers"],
+      "floor": 0.35
+    },
+    {
+      "id": "speak",
+      "title": "Say it and test it",
+      "domains": ["social-studies.inquiry.speak-to-the-public"],
+      "floor": 0.35
+    }
+  ],
+  "items": [
+    {
+      "id": "check-regional",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.problems-and-levers"],
+      "prompt": "Smoke from forest fires makes people cough in three states. What size does this problem have?",
+      "options": [
+        {
+          "id": "a",
+          "text": "local",
+          "feedback": "Is it only in one place?"
+        },
+        {
+          "id": "b",
+          "text": "regional"
+        },
+        {
+          "id": "c",
+          "text": "global",
+          "feedback": "Is it all over the world?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How many states? How many continents?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is larger than one place, but it does not touch the whole world.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-food-sizes",
+      "type": "order",
+      "skills": ["social-studies.inquiry.problems-and-levers"],
+      "prompt": "(The places are made up.) Food goes to waste. Put what people notice in order, from *local* to *global*.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "One lunch room throws out 30 kg a day."
+        },
+        {
+          "id": "b",
+          "text": "In three counties, stores throw out bread each night."
+        },
+        {
+          "id": "c",
+          "text": "In rich and poor countries on all continents, food rots before anyone eats it."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which one is one room? Which one is an area? Which one is the world?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One lunch room is local, three counties are regional, and all continents are global.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-why-hard",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.problems-and-levers"],
+      "prompt": "(The case is made up.) Four towns take water from one lake, and the lake gets smaller. Each town says: “We will save water when the others do.” What makes this problem hard, and what could help?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nobody knows why the lake gets smaller. A new map would solve it.",
+          "feedback": "They do know. What does each town wait for?"
+        },
+        {
+          "id": "b",
+          "text": "Each town waits for the others. A rule that all four agree on could help."
+        },
+        {
+          "id": "c",
+          "text": "The lake belongs to the whole world. Only a treaty of all countries can help.",
+          "feedback": "How many towns use this lake?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does each town say? What would they need to begin together?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "No town wants to be the only one that saves. If all four promise it to each other, each one can begin.",
+      "difficulty": 1.1
+    },
+    {
+      "id": "check-cause-choice",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.problems-and-levers"],
+      "prompt": "(The place and the people are made up.) At one school, many students are late on Mondays. The bus company has fewer buses on Mondays. Which cause can be changed best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "that Monday comes after Sunday",
+          "feedback": "No one can change this."
+        },
+        {
+          "id": "b",
+          "text": "that students live far away",
+          "feedback": "They would have to move."
+        },
+        {
+          "id": "c",
+          "text": "how many buses run on Mondays"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one did someone decide?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is a decision of the company, so someone can talk with the company about it.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-subjects",
+      "type": "match",
+      "skills": ["social-studies.inquiry.problems-and-levers"],
+      "prompt": "(The town is made up.) A lake near a town smells bad each summer. Match each school subject with what it can add.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "science",
+          "right": "a test finds too much fertilizer in the water"
+        },
+        {
+          "id": "p2",
+          "left": "geography",
+          "right": "a map shows which fields drain into the lake"
+        },
+        {
+          "id": "p3",
+          "left": "economics",
+          "right": "farmers save money if they use more fertilizer at once"
+        },
+        {
+          "id": "p4",
+          "left": "history",
+          "right": "a report from 1970 says that people could swim in the lake"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What does each subject work with?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each subject shows another side: what is in the water, where it comes from, why people do it, and how it was before.",
+      "difficulty": 1.05
+    },
+    {
+      "id": "check-over-time",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.problems-and-levers"],
+      "prompt": "(The numbers are made up.) A park had 60 trees in 1990, 45 in 2010 and 20 today. What do these numbers add that a count from today could *not* show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "how large the park is",
+          "feedback": "No number tells about its size."
+        },
+        {
+          "id": "b",
+          "text": "that the loss of trees gets faster"
+        },
+        {
+          "id": "c",
+          "text": "that the town should plant more trees",
+          "feedback": "Numbers can’t tell what we should do."
+        },
+        {
+          "id": "d",
+          "text": "why the trees are gone",
+          "feedback": "For this, you need other facts."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How many were lost in each time?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "15 trees were lost in the first 20 years, and 25 after that, in less time. Only counts from several years show this.",
+      "difficulty": 1.3
+    },
+    {
+      "id": "check-levers",
+      "type": "multi",
+      "skills": ["social-studies.inquiry.problems-and-levers"],
+      "prompt": "A class of 11-year-olds wants a safer bus stop. Which steps fit what they are able to do, and are safe? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "write to the town and add photos taken from the sidewalk"
+        },
+        {
+          "id": "b",
+          "text": "stop the cars on the road themselves",
+          "feedback": "That is dangerous. Who may stop traffic?"
+        },
+        {
+          "id": "c",
+          "text": "ask parents and neighbors to sign a petition"
+        },
+        {
+          "id": "d",
+          "text": "build a new road by summer",
+          "feedback": "What would this take?"
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Which ones could you begin tomorrow without danger?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both are safe and allowed, and they reach the people who decide.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-who-can",
+      "type": "match",
+      "skills": ["social-studies.inquiry.problems-and-levers"],
+      "prompt": "(The case is made up.) A class wants less noise in its lunch room. Match each step with who is able to do it.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Write down how loud it is on five days.",
+          "right": "one student"
+        },
+        {
+          "id": "p2",
+          "left": "Ask all 300 students what bothers them the most.",
+          "right": "a team of twelve students"
+        },
+        {
+          "id": "p3",
+          "left": "Pay for a ceiling that swallows sound.",
+          "right": "the school district"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which step needs only time? Which one needs many people? Which one needs a lot of money?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One student can take notes. To ask 300 students, a team can share the work. A new ceiling needs money that only the district has.",
+      "difficulty": 1
+    },
+    {
+      "id": "check-far-action",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.problems-and-levers"],
+      "prompt": "(The case is made up.) A class is worried because the smoke of old ships harms the air on all oceans. Which step fits what students can do **and** reaches people who act on a *global* problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ask the senators of their state to support a treaty on ships"
+        },
+        {
+          "id": "b",
+          "text": "stop using the small boats on the lake in the city park for one summer",
+          "feedback": "Do these boats make the smoke? Who hears about it?"
+        },
+        {
+          "id": "c",
+          "text": "stop the ships in the next harbor, and check their engines themselves",
+          "feedback": "Is this allowed and safe for students?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who can help to agree on something with other countries?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A letter is safe and free. The Senate has to agree to a treaty, and a treaty can reach ships on all oceans.",
+      "difficulty": 1.1
+    },
+    {
+      "id": "check-plan-goal",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.problems-and-levers"],
+      "prompt": "(The place and the people are made up.) A group plans: “We want less waste at lunch. On May 1, we will hang up posters.” In June, no one knows if it helped. What should have been part of the plan?",
+      "options": [
+        {
+          "id": "a",
+          "text": "weighing the waste before and after"
+        },
+        {
+          "id": "b",
+          "text": "more colorful posters",
+          "feedback": "Would this tell them if it helped?"
+        },
+        {
+          "id": "c",
+          "text": "a later date",
+          "feedback": "Would they know more then?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What would you have to know to say “It helped”?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without a number from before, you can’t see a change.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-explain",
+      "type": "order",
+      "skills": ["social-studies.inquiry.speak-to-the-public"],
+      "prompt": "Put this explanation in order: why does a road get holes in winter?",
+      "entries": [
+        {
+          "id": "crack",
+          "text": "Water runs into a thin crack in the road."
+        },
+        {
+          "id": "freeze",
+          "text": "The water freezes. Ice needs more room than water."
+        },
+        {
+          "id": "push",
+          "text": "The ice pushes the crack wider."
+        },
+        {
+          "id": "hole",
+          "text": "Cars break off the loose edges, and there is a hole."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What has to be in the crack before anything can freeze?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each step leads to the next. If one is missing or out of place, the listener can’t follow.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-build-explanation",
+      "type": "task",
+      "skills": ["social-studies.inquiry.speak-to-the-public"],
+      "prompt": "Build an explanation with an example, a number and its weak spot.",
+      "goal": "(The town is made up.) Why do so few people come to the evening bus? Lay the four steps on “First”, “Second”, “Third” and “Last”. Then lay the example on “Example”, the number on “Number”, and the weak spot on “Weak spot”. One card is left over.",
+      "materials": [
+        {
+          "id": "s1",
+          "name": "First",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "s2",
+          "name": "Second",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "s3",
+          "name": "Third",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "s4",
+          "name": "Last",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "ex",
+          "name": "Example",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "nu",
+          "name": "Number",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "we",
+          "name": "Weak spot",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "cut",
+          "name": "the town cuts the evening bus to one an hour",
+          "equipment": "card"
+        },
+        {
+          "id": "miss",
+          "name": "people who miss it have to wait an hour in the dark",
+          "equipment": "card"
+        },
+        {
+          "id": "car",
+          "name": "so they come by car the next time",
+          "equipment": "card"
+        },
+        {
+          "id": "empty",
+          "name": "the bus drives around almost empty",
+          "equipment": "card"
+        },
+        {
+          "id": "nadia",
+          "name": "Nadia waited from 8:05 to 9:00, and now takes a taxi",
+          "equipment": "card"
+        },
+        {
+          "id": "riders",
+          "name": "riders went from 220 to 60 an evening",
+          "equipment": "card"
+        },
+        {
+          "id": "store",
+          "name": "a large store also closed in that month",
+          "equipment": "card"
+        },
+        {
+          "id": "should",
+          "name": "the town should buy red buses",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "explain",
+          "title": "Build it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "p-one",
+              "instruction": "Lay the first step on “First”.",
+              "action": "place",
+              "target": "cut",
+              "to": "s1",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "What did the town change?",
+              "feedback": "It begins with fewer buses."
+            },
+            {
+              "id": "p-two",
+              "instruction": "Lay the second step on “Second”.",
+              "action": "place",
+              "target": "miss",
+              "to": "s2",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "What happens when there are few buses?",
+              "feedback": "With one bus an hour, whoever misses it waits for a long time."
+            },
+            {
+              "id": "p-three",
+              "instruction": "Lay the third step on “Third”.",
+              "action": "place",
+              "target": "car",
+              "to": "s3",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "What do people do after such a wait?",
+              "feedback": "After a long wait, people look for another way."
+            },
+            {
+              "id": "p-four",
+              "instruction": "Lay the last step on “Last”.",
+              "action": "place",
+              "target": "empty",
+              "to": "s4",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "What do you see at the end?",
+              "feedback": "If people come by car, the bus is empty."
+            },
+            {
+              "id": "p-ex",
+              "instruction": "Lay the example on “Example”.",
+              "action": "place",
+              "target": "nadia",
+              "to": "ex",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "Which card tells of one person?",
+              "feedback": "Nadia’s evening shows the steps for one person."
+            },
+            {
+              "id": "p-nu",
+              "instruction": "Lay the number on “Number”.",
+              "action": "place",
+              "target": "riders",
+              "to": "nu",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "Which card has data about all riders?",
+              "feedback": "From 220 to 60 riders: this shows how large the change is."
+            },
+            {
+              "id": "p-we",
+              "instruction": "Lay the weak spot on “Weak spot”.",
+              "action": "place",
+              "target": "store",
+              "to": "we",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "Which card names another cause?",
+              "feedback": "If a large store closed, fewer people may have needed the bus anyway."
+            }
+          ]
+        }
+      ],
+      "hazards": [],
+      "explanation": "Fewer buses, long waits, more cars, empty buses: each step leads to the next. The example and the number support it. But the closed store could be a cause, too, and an honest explanation says so.",
+      "difficulty": 1.1
+    },
+    {
+      "id": "check-other-side",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.speak-to-the-public"],
+      "prompt": "(The place and the people are made up.) You ask for a dog park. Someone says: “It will smell.” Which answer makes your argument stronger?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“No, it won’t. Dogs do not smell, and I don’t know who told you that.”",
+          "feedback": "Why not? Give a reason."
+        },
+        {
+          "id": "b",
+          "text": "“You just hate dogs.”",
+          "feedback": "This is about the person."
+        },
+        {
+          "id": "c",
+          "text": "“That can happen. So we need bins, and a team that empties them.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one solves the problem that was named?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It takes the worry seriously and offers a way to deal with it.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-build-argument",
+      "type": "task",
+      "skills": ["social-studies.inquiry.speak-to-the-public"],
+      "prompt": "Build an argument with two sources and an honest limit.",
+      "goal": "(The school is made up.) You want the school library to stay open until 5 p.m. Lay the claim on “Claim”. Lay facts from *two different sources* on “Evidence”. Lay the limit of your facts on “Limit”, and the answer to “Who will pay?” on “Answer”. Two cards are of no use.",
+      "materials": [
+        {
+          "id": "a-claim",
+          "name": "Claim",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "a-evidence",
+          "name": "Evidence",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "a-limit",
+          "name": "Limit",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "a-answer",
+          "name": "Answer",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "open",
+          "name": "the library should stay open until 5 p.m.",
+          "equipment": "card"
+        },
+        {
+          "id": "list",
+          "name": "the list of the librarian: 30 students are sent out each day at 3",
+          "equipment": "card"
+        },
+        {
+          "id": "survey",
+          "name": "our survey: 80 of 120 students would stay",
+          "equipment": "card"
+        },
+        {
+          "id": "all-know",
+          "name": "everybody knows that the library is great",
+          "equipment": "card"
+        },
+        {
+          "id": "one-grade",
+          "name": "we asked only students in grade 7",
+          "equipment": "card"
+        },
+        {
+          "id": "volunteers",
+          "name": "two parents will watch the room for free",
+          "equipment": "card"
+        },
+        {
+          "id": "mean",
+          "name": "whoever is against it does not like books",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "argue",
+          "title": "Build it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "q-claim",
+              "instruction": "Lay the claim on “Claim”.",
+              "action": "place",
+              "target": "open",
+              "to": "a-claim",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "What do you want?",
+              "feedback": "The claim says what should happen."
+            },
+            {
+              "id": "q-list",
+              "instruction": "Lay a fact from the librarian on “Evidence”.",
+              "action": "place",
+              "target": "list",
+              "to": "a-evidence",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "Who keeps a list?",
+              "feedback": "The list of the librarian is one source."
+            },
+            {
+              "id": "q-survey",
+              "instruction": "Lay a fact from a second source on “Evidence”.",
+              "action": "place",
+              "target": "survey",
+              "to": "a-evidence",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "Who else was asked?",
+              "feedback": "Your own survey is a second source. It does not depend on the list."
+            },
+            {
+              "id": "q-limit",
+              "instruction": "Lay the limit of your facts on “Limit”.",
+              "action": "place",
+              "target": "one-grade",
+              "to": "a-limit",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "Whom did you *not* ask?",
+              "feedback": "If you asked only one grade, others may want something else. Say so yourself."
+            },
+            {
+              "id": "q-answer",
+              "instruction": "Lay the answer to “Who will pay?” on “Answer”.",
+              "action": "place",
+              "target": "volunteers",
+              "to": "a-answer",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "Which card is about cost?",
+              "feedback": "If two parents help for free, it costs the school little."
+            }
+          ]
+        }
+      ],
+      "hazards": [],
+      "explanation": "The claim is clear, the evidence comes from two sources, the limit is honest, and the answer takes the question about money seriously. “Everybody knows” is no evidence, and to attack the other side does not help.",
+      "difficulty": 1.15
+    },
+    {
+      "id": "check-audience",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.speak-to-the-public"],
+      "prompt": "You want a bike rack at the library. The facts stay the same. Which first sentence fits the **director** of the library best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“It costs \\$300, and two parents will put it up.”"
+        },
+        {
+          "id": "b",
+          "text": "“Bikes are the best thing in the world, and I love mine very much!”",
+          "feedback": "Is this what a director needs to know?"
+        },
+        {
+          "id": "c",
+          "text": "“Everybody knows that you need one.”",
+          "feedback": "Who is “everybody”? What will the director ask first?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does the director have to take care of?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A director has to think about money and work. This sentence answers both at once.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-digital",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.speak-to-the-public"],
+      "prompt": "You have a chart and a two-minute explanation of a new bus plan. You want to reach 400 families who live far apart and are at home at different hours. Which form fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a talk in the gym on Tuesday at 3 p.m.",
+          "feedback": "Who can come at this hour? Who lives too far away?"
+        },
+        {
+          "id": "b",
+          "text": "one large printed poster with the chart, on the door of the school office",
+          "feedback": "How many of the 400 families pass this door?"
+        },
+        {
+          "id": "c",
+          "text": "a short video with the chart, on the website of the school"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which form can people see at any hour, wherever they are?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A digital form reaches people far apart, at any hour. And the video can show the chart and explain it.",
+      "difficulty": 1
+    },
+    {
+      "id": "check-two-ways",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.speak-to-the-public"],
+      "prompt": "“Either we cut down the old oak, or children will get hurt.” What is the best way to test this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ask how old the speaker is.",
+          "feedback": "This is about the person."
+        },
+        {
+          "id": "b",
+          "text": "Ask if there is a third way, such as cutting only the dead branches."
+        },
+        {
+          "id": "c",
+          "text": "Agree and cut it down, because the safety of children always comes first.",
+          "feedback": "Safety matters. But are these the only two ways?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What else could be done with the tree?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The sentence allows only two ways. Often, there are more.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-believe-number",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.speak-to-the-public"],
+      "prompt": "(The numbers are made up.) “Our toothpaste is loved by 95 of 100 people!” says an ad. Below, in small letters: “20 workers of our company were asked.” What is the best judgment?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I believe it, because 95 of 100 is a clear number",
+          "feedback": "Whom did they ask?"
+        },
+        {
+          "id": "b",
+          "text": "I don’t believe it, because those who were asked gain from it"
+        },
+        {
+          "id": "c",
+          "text": "I don’t believe it, because a number with a 5 at the end is made up",
+          "feedback": "The last digit tells nothing. Who was asked?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who was asked, and what do they gain?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The workers live on this toothpaste, and there were only 20 of them. For a number that you can believe, someone else would have to ask many other people.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-judge-explanation",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.speak-to-the-public"],
+      "prompt": "(The case is made up.) “The school got a new gym. A year later, the students had better grades in math. So exercise helps the brain.” What is weakest in this explanation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It has too many steps, and a listener gets lost",
+          "feedback": "Count them. Are there many?"
+        },
+        {
+          "id": "b",
+          "text": "A step is missing, and it does not look at any other cause"
+        },
+        {
+          "id": "c",
+          "text": "It speaks about math, and a gym has nothing to do with a school subject",
+          "feedback": "It could have. What is *missing*?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Is each step there? Could something else have changed?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One step is missing: did they really exercise more? And a new math teacher in the same year could be the cause as well.",
+      "difficulty": 1.4
+    }
+  ]
+}

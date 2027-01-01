@@ -1,0 +1,331 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "your-own-worst-enemy",
+  "title": "Your own worst enemy",
+  "summary": "Recognize the habits of mind that cost investors money, and use simple rules and technology against them.",
+  "skills": ["social-studies.economics.investment-choices"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The fund made 8%, the owners 5%",
+      "body": "How can the owners of a fund earn less than the fund? They bought when all were happy and prices were high. They sold in fear, when prices were low. The fund did fine. The people did not. (The numbers are made up.)"
+    },
+    {
+      "id": "biases",
+      "type": "text",
+      "title": "Five traps in the head",
+      "body": "- **Loss aversion**: a loss of \\$100 hurts more than a gain of \\$100 feels good. So people keep bad stocks (“It will come back”) and sell good ones too soon.\n- **Home bias**: people buy what is near. Japanese investors hold mostly Japanese stocks, and Americans mostly American ones.\n- *Love for the own firm*: “I know it, so it is safe.” Then pay and savings hang on one nail.\n- **Mental accounting**: “This is only bonus money, so I can bet it.” A dollar is a dollar.\n- *Following the crowd*: buying because everybody buys."
+    },
+    {
+      "id": "try-bias",
+      "type": "check",
+      "title": "Name the trap",
+      "item": {
+        "id": "bias-match",
+        "type": "match",
+        "skills": ["social-studies.economics.investment-choices"],
+        "prompt": "Match each sentence with the trap.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "“I won’t sell until I have back what I paid.”",
+            "right": "loss aversion"
+          },
+          {
+            "id": "b",
+            "left": "“I only buy firms from my own country.”",
+            "right": "home bias"
+          },
+          {
+            "id": "c",
+            "left": "“The tax refund is extra money, I can risk it.”",
+            "right": "mental accounting"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Fear of a loss, love of what is near, or money in different jars?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each trap feels like common sense. That is why it helps to know their names.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "crowd",
+          "type": "choice",
+          "skills": ["social-studies.economics.investment-choices"],
+          "prompt": "All your friends buy the same stock. Its price has tripled in a month. What is the trap?",
+          "options": [
+            {
+              "id": "a",
+              "text": "following the crowd"
+            },
+            {
+              "id": "b",
+              "text": "paying too much tax on the gain",
+              "feedback": "There is no gain yet."
+            },
+            {
+              "id": "c",
+              "text": "knowing too much about the firm",
+              "feedback": "Often nobody has looked."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Why do they buy it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "They buy because others buy. When the last buyer is in, nobody is left to push the price up.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "sunk",
+          "type": "choice",
+          "skills": ["social-studies.economics.investment-choices"],
+          "prompt": "A stock fell from \\$50 to \\$20. Ana wants to keep it “until it is back at 50”. Which question should she ask instead?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“How can I forget how much I paid?”",
+              "feedback": "She need not forget. It just does not matter."
+            },
+            {
+              "id": "b",
+              "text": "“Would I buy it today for \\$20?”"
+            },
+            {
+              "id": "c",
+              "text": "“When will it be back at \\$50?”",
+              "feedback": "Nobody knows, and it may be never."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Does the stock know what she paid?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "What she paid is gone. Only the future counts. If she would not buy it now, she should not hold it.",
+          "difficulty": 2.75
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "type": "text",
+      "title": "Rules that help",
+      "body": "- *Write it down in calm times*: “I keep my mix. I look twice a year.”\n- *Buy the same sum each month*, whatever the price is. When prices are low, it buys more shares.\n- **Rebalance**: if stocks have grown from 60% to 70%, sell some and buy bonds.\n- *Wait 48 hours* before any sudden trade.\n- *Put a limit* on the firm where you work: not more than a tenth of your money.",
+      "sources": ["smart"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "The same sum each month",
+      "problem": "Leo buys for \\$120 each month. Prices: \\$10, \\$6, \\$12.",
+      "work": [
+        "Shares: 120 ÷ 10 = 12, 120 ÷ 6 = 20, 120 ÷ 12 = 10. Together 42.",
+        "He paid 3 × 120 = \\$360. That is 360 ÷ 42 ≈ \\$8.57 for a share.",
+        "The average of the three prices is \\$9.33."
+      ],
+      "answer": "The cheap month gave him the most shares, although it felt worst. It is no guarantee of a gain, but he did not have to be brave."
+    },
+    {
+      "id": "try-dca",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "dca",
+        "type": "numeric",
+        "skills": ["social-studies.economics.investment-choices"],
+        "prompt": "You invest \\$200 each month. The price is \\$20, then \\$10, then \\$25. How many shares do you have after three months?",
+        "answer": 38,
+        "mistakes": [
+          {
+            "answer": 10.9,
+            "feedback": "Work out each month on its own."
+          },
+          {
+            "answer": 30,
+            "feedback": "Look at the second month: 200 ÷ 10."
+          }
+        ],
+        "hints": [
+          {
+            "text": "200 divided by each price.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "10 + 20 + 8 = 38.",
+        "difficulty": 2.75,
+        "unit": "shares"
+      }
+    },
+    {
+      "id": "tech",
+      "type": "text",
+      "title": "Tools: help or danger?",
+      "body": "- A **discount broker** is a firm that lets you buy and sell online at low cost. Many ask for no minimum, and sell parts of a share.\n- A **robo-adviser** asks you some questions, and then a program chooses a mix, invests each month and rebalances. It costs less than a person, and it never panics. But it does not know your life, and it can’t calm you down.\n- *Trading apps* made it easy for everyone to start with \\$5. Some also use games, colors and alerts, so that you trade more than is good for you.\n\nBefore you choose a broker, compare: the smallest sum to start, the smallest sum each month, the price of a trade, yearly fees, and if the firm is registered.",
+      "sources": ["smart"]
+    },
+    {
+      "id": "try-broker",
+      "type": "check",
+      "title": "Compare two brokers",
+      "item": {
+        "id": "broker-cost",
+        "type": "numeric",
+        "skills": ["social-studies.economics.investment-choices"],
+        "prompt": "Broker A: no yearly fee, \\$4 for each purchase. Broker B: \\$30 a year, and purchases are free. You buy once a month. How many dollars a year is B cheaper?",
+        "answer": 18,
+        "mistakes": [
+          {
+            "answer": 26,
+            "feedback": "You buy twelve times."
+          },
+          {
+            "answer": 30,
+            "feedback": "This is the price of B."
+          },
+          {
+            "answer": 48,
+            "feedback": "This is the price of A."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What do twelve purchases cost at A?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "12 × 4 = 48, and 48 − 30 = 18. Someone who buys twice a year should take A.",
+        "difficulty": 2.3,
+        "unit": "dollars"
+      }
+    },
+    {
+      "id": "try-robo",
+      "type": "check",
+      "title": "Person or program?",
+      "item": {
+        "id": "robo",
+        "type": "choice",
+        "skills": ["social-studies.economics.investment-choices"],
+        "prompt": "For which case is a robo-adviser the *weakest* choice?",
+        "options": [
+          {
+            "id": "a",
+            "text": "investing \\$75 each month without thinking of it",
+            "feedback": "This is what it does best."
+          },
+          {
+            "id": "b",
+            "text": "keeping the same mix for thirty years",
+            "feedback": "A program never forgets to rebalance."
+          },
+          {
+            "id": "c",
+            "text": "a divorce, a sick child and a house to sell"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does a program not know?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A program sees numbers. When life gets complicated, a person can ask questions that no form has.",
+        "difficulty": 2.75
+      }
+    },
+    {
+      "id": "try-choose",
+      "type": "check",
+      "title": "Compare three brokers",
+      "item": {
+        "id": "three-brokers",
+        "type": "choice",
+        "skills": ["social-studies.economics.investment-choices"],
+        "prompt": "Kai has \\$60 and can add \\$25 a month. Broker X: at least \\$500 to start, trades free. Broker Y: no minimum, trades free, \\$0 a year. Broker Z: no minimum, \\$5 for each trade. Which one fits, and why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "X, because its trades are free",
+            "feedback": "Kai can’t open the account with \\$60."
+          },
+          {
+            "id": "b",
+            "text": "Y: Kai can start now, and nothing is lost to fees"
+          },
+          {
+            "id": "c",
+            "text": "Z, because it has no minimum",
+            "feedback": "\\$5 of each \\$25 would be gone."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Can Kai start there? What does each \\$25 lose?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Look at the smallest sum, the monthly sum and the price of a trade together. Until some years ago, few brokers took such small sums. Technology opened the door for people with little money.",
+        "difficulty": 2.3,
+        "sources": ["smart"]
+      }
+    },
+    {
+      "id": "try-open-door",
+      "type": "check",
+      "title": "What changed?",
+      "item": {
+        "id": "open-door",
+        "type": "choice",
+        "skills": ["social-studies.economics.investment-choices"],
+        "prompt": "In 1980, buying stock meant a phone call to a broker, and often a fee of \\$50 or more. Today, somebody with \\$20 can begin. What made this possible?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a law that stocks may cost at most \\$20",
+            "feedback": "There is no such law."
+          },
+          {
+            "id": "b",
+            "text": "computers and apps that make each order very cheap"
+          },
+          {
+            "id": "c",
+            "text": "firms that give their shares away to beginners",
+            "feedback": "You still have to pay for a share."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does an order cost the broker today?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "When an order costs almost nothing, small sums are welcome, and brokers can sell a part of a share. But easy buying also makes it easy to trade too often.",
+        "difficulty": 1.8,
+        "sources": ["smart"]
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Five doors to the market”. Your boss offers you stock. Do you take it?"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "draw-an-angle",
+  "minutes": 8,
+  "title": "Draw an angle",
+  "summary": "Turn a ray on a protractor until the angle has just the size that you need.",
+  "skills": ["math.measurement.angles"],
+  "difficulty": -0.4,
+  "guidance": ["guided", "hinted", "independent"],
+  "goal": "There are two sheets. On each one, a protractor lies on the corner of an angle. The green ray lies on a 0 and stays there. You turn the red ray, one degree at a time.\n\n- **Sheet 1**: draw an angle of 65 degrees. The green ray points to the right.\n- **Sheet 2**: draw an angle of 142 degrees. The green ray points to the left.\n\nWork on them in any order. Look closely at each sheet when it is done.",
+  "materials": [
+    {
+      "id": "sheet-one",
+      "name": "Sheet 1",
+      "equipment": "protractor-board",
+      "values": {
+        "start-angle": 90
+      }
+    },
+    {
+      "id": "sheet-two",
+      "name": "Sheet 2",
+      "equipment": "protractor-board",
+      "values": {
+        "opens-left": 1,
+        "start-angle": 90
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "draw-stage",
+      "title": "Draw two angles",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "set-one",
+          "instruction": "On Sheet 1, turn the red ray so that the angle is 65 degrees.",
+          "action": "set",
+          "target": "sheet-one",
+          "check": {
+            "type": "range",
+            "property": "angle",
+            "min": 64,
+            "max": 66
+          },
+          "hint": "Is 65 degrees smaller or larger than a square corner?",
+          "feedback": "Find the 0 on the green ray, and stay in that row of numbers. Go up to 60. Then count 5 small marks more."
+        },
+        {
+          "id": "look-one",
+          "instruction": "Look closely at Sheet 1. Is the angle acute?",
+          "action": "inspect",
+          "target": "sheet-one",
+          "check": {
+            "type": "done"
+          },
+          "hint": "An acute angle is smaller than a right angle.",
+          "feedback": "The angle is not 65 degrees now. Turn the red ray again. Then look closely.",
+          "given": [
+            {
+              "target": "sheet-one",
+              "check": {
+                "type": "range",
+                "property": "angle",
+                "min": 64,
+                "max": 66
+              },
+              "feedback": "The angle is not 65 degrees now. Turn the red ray again. Then look closely."
+            }
+          ],
+          "until": ["sheet-one"],
+          "stays": true
+        },
+        {
+          "id": "set-two",
+          "instruction": "On Sheet 2, turn the red ray so that the angle is 142 degrees.",
+          "action": "set",
+          "target": "sheet-two",
+          "check": {
+            "type": "range",
+            "property": "angle",
+            "min": 141,
+            "max": 143
+          },
+          "hint": "142 degrees are more than 90. So the angle has to look wider than a square corner.",
+          "feedback": "The green ray points to the left here. So its 0 is in the other row. Count in that row, up to 140, and then 2 small marks more."
+        },
+        {
+          "id": "look-two",
+          "instruction": "Look closely at Sheet 2. Is the angle obtuse?",
+          "action": "inspect",
+          "target": "sheet-two",
+          "check": {
+            "type": "done"
+          },
+          "hint": "An obtuse angle is larger than a right angle, but smaller than a straight line.",
+          "feedback": "The angle is not 142 degrees now. Turn the red ray again. Then look closely.",
+          "given": [
+            {
+              "target": "sheet-two",
+              "check": {
+                "type": "range",
+                "property": "angle",
+                "min": 141,
+                "max": 143
+              },
+              "feedback": "The angle is not 142 degrees now. Turn the red ray again. Then look closely."
+            }
+          ],
+          "until": ["sheet-two"],
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.7
+  }
+}

@@ -1,0 +1,403 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "divide-it-yourself",
+  "minutes": 12,
+  "title": "Divide it yourself",
+  "summary": "Cut a rectangle and a line into equal parts, and name one part.",
+  "skills": ["math.fractions.unit-fractions", "math.fractions.number-line"],
+  "difficulty": -1,
+  "guidance": ["guided", "hinted", "independent"],
+  "goal": "Paper with squares helps you to make equal parts.\n\n1. *The rectangle.* It is **12 squares wide**. Cut it into **3 equal parts** with two straight cuts from top to bottom. The **left** cut goes from A to B, and the **right** cut goes from C to D. Move the four points. Look closely when both cuts are right.\n2. *One part.* On the number line “One part”, set the marker to the fraction that one part is.\n3. *The line.* On the sheet “Line from 0 to 1”, the whole is **12 squares long**. So square 12 is the number 1. Divide it into **fourths**: put point A on the first mark after 0, B on the next one, and C on the last one before 1. Look closely when all three are right.\n4. *Find it.* On the number line “Fourths”, set the marker to 1/4.",
+  "materials": [
+    {
+      "id": "sheet",
+      "name": "Rectangle",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 12,
+        "y-from": 0,
+        "y-to": 6,
+        "points": 4,
+        "join": 4,
+        "start-x1": 0,
+        "start-y1": 0,
+        "start-x2": 0,
+        "start-y2": 6,
+        "join-2": 4,
+        "start-x3": 12,
+        "start-y3": 0,
+        "start-x4": 12,
+        "start-y4": 6
+      }
+    },
+    {
+      "id": "part-line",
+      "name": "Number line “One part”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 1,
+        "parts": 6,
+        "start": 0
+      }
+    },
+    {
+      "id": "whole-line",
+      "name": "Line from 0 to 1",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 12,
+        "y-from": 0,
+        "y-to": 4,
+        "points": 3,
+        "start-x1": 0,
+        "start-y1": 0,
+        "start-x2": 0,
+        "start-y2": 0,
+        "start-x3": 0,
+        "start-y3": 0
+      }
+    },
+    {
+      "id": "fourth-line",
+      "name": "Number line “Fourths”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 2,
+        "parts": 4,
+        "start": 0
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "cut-stage",
+      "title": "Cut the rectangle",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "cut-a",
+          "instruction": "The rectangle is 12 squares wide. Two cuts make 3 equal parts. Set point A to the place of the left cut: how many squares from the left edge?",
+          "action": "set",
+          "target": "sheet",
+          "check": {
+            "type": "range",
+            "property": "x1",
+            "min": 4,
+            "max": 4
+          },
+          "feedback": "Share 12 squares into 3 equal parts. How wide is one part?",
+          "hint": "12 ÷ 3 tells you how wide one part is."
+        },
+        {
+          "id": "cut-b",
+          "instruction": "Set point B right above A, so that the cut is straight.",
+          "action": "set",
+          "target": "sheet",
+          "check": {
+            "type": "range",
+            "property": "x2",
+            "min": 4,
+            "max": 4
+          },
+          "feedback": "A and B need the same number across. Then the cut goes straight up."
+        },
+        {
+          "id": "cut-c",
+          "instruction": "Set point C to the place of the right cut, so that all 3 parts are equal.",
+          "action": "set",
+          "target": "sheet",
+          "check": {
+            "type": "range",
+            "property": "x3",
+            "min": 8,
+            "max": 8
+          },
+          "feedback": "The second part is as wide as the first one. Where does it end?"
+        },
+        {
+          "id": "cut-d",
+          "instruction": "Set point D right above C.",
+          "action": "set",
+          "target": "sheet",
+          "check": {
+            "type": "range",
+            "property": "x4",
+            "min": 8,
+            "max": 8
+          },
+          "feedback": "C and D need the same number across."
+        },
+        {
+          "id": "look-cuts",
+          "instruction": "Look closely at the rectangle. Are the three parts equal?",
+          "action": "inspect",
+          "target": "sheet",
+          "check": {
+            "type": "done"
+          },
+          "feedback": "Look at both cuts again. A and B belong to the left cut, and C and D to the right one. All three parts have to be equal. Then look closely again.",
+          "given": [
+            {
+              "target": "sheet",
+              "check": {
+                "type": "range",
+                "property": "x1",
+                "min": 4,
+                "max": 4
+              },
+              "feedback": "Look at both cuts again. A and B belong to the left cut, and C and D to the right one. All three parts have to be equal. Then look closely again."
+            },
+            {
+              "target": "sheet",
+              "check": {
+                "type": "range",
+                "property": "x2",
+                "min": 4,
+                "max": 4
+              },
+              "feedback": "Look at both cuts again. A and B belong to the left cut, and C and D to the right one. All three parts have to be equal. Then look closely again."
+            },
+            {
+              "target": "sheet",
+              "check": {
+                "type": "range",
+                "property": "x3",
+                "min": 8,
+                "max": 8
+              },
+              "feedback": "Look at both cuts again. A and B belong to the left cut, and C and D to the right one. All three parts have to be equal. Then look closely again."
+            },
+            {
+              "target": "sheet",
+              "check": {
+                "type": "range",
+                "property": "x4",
+                "min": 8,
+                "max": 8
+              },
+              "feedback": "Look at both cuts again. A and B belong to the left cut, and C and D to the right one. All three parts have to be equal. Then look closely again."
+            },
+            {
+              "target": "sheet",
+              "check": {
+                "type": "range",
+                "property": "y1",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "Point A belongs on the bottom edge."
+            },
+            {
+              "target": "sheet",
+              "check": {
+                "type": "range",
+                "property": "y2",
+                "min": 6,
+                "max": 6
+              },
+              "feedback": "Point B belongs on the top edge."
+            },
+            {
+              "target": "sheet",
+              "check": {
+                "type": "range",
+                "property": "y3",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "Point C belongs on the bottom edge."
+            },
+            {
+              "target": "sheet",
+              "check": {
+                "type": "range",
+                "property": "y4",
+                "min": 6,
+                "max": 6
+              },
+              "feedback": "Point D belongs on the top edge."
+            }
+          ],
+          "until": ["sheet"],
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "part-stage",
+      "title": "Name one part",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "one-part",
+          "instruction": "What fraction of the rectangle is one part? Set the marker.",
+          "action": "set",
+          "target": "part-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 0.33,
+            "max": 0.34
+          },
+          "hint": "Two sixths are as much as one third.",
+          "feedback": "The rectangle has 3 equal parts, and you name one of them. The line goes by sixths: which mark is the same as one third?"
+        }
+      ]
+    },
+    {
+      "id": "line-stage",
+      "title": "Divide the line",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "mark-a",
+          "instruction": "On the sheet, 12 squares are the space from 0 to 1. Put point A on the mark for one fourth.",
+          "action": "set",
+          "target": "whole-line",
+          "check": {
+            "type": "range",
+            "property": "x1",
+            "min": 3,
+            "max": 3
+          },
+          "feedback": "Share 12 squares into 4 equal parts. How long is one part?"
+        },
+        {
+          "id": "mark-b",
+          "instruction": "Put point B on the mark for two fourths.",
+          "action": "set",
+          "target": "whole-line",
+          "check": {
+            "type": "range",
+            "property": "x2",
+            "min": 6,
+            "max": 6
+          },
+          "feedback": "Two parts from 0. How many squares is that?"
+        },
+        {
+          "id": "mark-c",
+          "instruction": "Put point C on the mark for three fourths.",
+          "action": "set",
+          "target": "whole-line",
+          "check": {
+            "type": "range",
+            "property": "x3",
+            "min": 9,
+            "max": 9
+          },
+          "feedback": "Three parts from 0. How many squares is that?"
+        },
+        {
+          "id": "look-line",
+          "instruction": "Look closely at the line. Are all four parts equal?",
+          "action": "inspect",
+          "target": "whole-line",
+          "check": {
+            "type": "done"
+          },
+          "feedback": "Look at the three points again. From left to right, A comes first, then B, then C. All four parts have to be equal. Then look closely again.",
+          "given": [
+            {
+              "target": "whole-line",
+              "check": {
+                "type": "range",
+                "property": "x1",
+                "min": 3,
+                "max": 3
+              },
+              "feedback": "Look at the three points again. From left to right, A comes first, then B, then C. All four parts have to be equal. Then look closely again."
+            },
+            {
+              "target": "whole-line",
+              "check": {
+                "type": "range",
+                "property": "x2",
+                "min": 6,
+                "max": 6
+              },
+              "feedback": "Look at the three points again. From left to right, A comes first, then B, then C. All four parts have to be equal. Then look closely again."
+            },
+            {
+              "target": "whole-line",
+              "check": {
+                "type": "range",
+                "property": "x3",
+                "min": 9,
+                "max": 9
+              },
+              "feedback": "Look at the three points again. From left to right, A comes first, then B, then C. All four parts have to be equal. Then look closely again."
+            },
+            {
+              "target": "whole-line",
+              "check": {
+                "type": "range",
+                "property": "y1",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "Point A belongs on the line at the bottom."
+            },
+            {
+              "target": "whole-line",
+              "check": {
+                "type": "range",
+                "property": "y2",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "Point B belongs on the line at the bottom."
+            },
+            {
+              "target": "whole-line",
+              "check": {
+                "type": "range",
+                "property": "y3",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "Point C belongs on the line at the bottom."
+            }
+          ],
+          "until": ["whole-line"],
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "find-stage",
+      "title": "Find one fourth",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "find-fourth",
+          "instruction": "Set the marker to 1/4.",
+          "action": "set",
+          "target": "fourth-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 0.24,
+            "max": 0.26
+          },
+          "feedback": "Start at 0 and take one step. The space from 0 to 1 has 4 steps."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 12,
+    "passScore": 0.7
+  }
+}

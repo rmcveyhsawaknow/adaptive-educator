@@ -89,6 +89,19 @@ Why this order: the US Department of Education's practice guide [Organizing Inst
 - Teach each new skill in at least two forms, such as `read` and `interact`, and list in `modalities` only the forms the lesson really offers. The engine switches form when a learner is stuck, so there must be another one.
 - A stretch lesson goes deeper into the same idea. It is not more of the same exercises.
 
+### A task for a helper
+
+Some things need a person to judge: giving a talk, taking part in a discussion, reading aloud, a long text, a thing built by hand. Put them in a `helper` step at the end of a lesson of their own, at the end of the course ([fields](schema.md#lesson)). [The rule](../quality/state-alignment.md#standards-that-need-another-person) says which standards may use one.
+
+- Teach and practice it first in the app. The helper only checks.
+- Write points that anyone can see or hear, with yes or no: "Gave at least three facts", not "Spoke well". The helper is no teacher.
+- Begin each point with what the learner did, in the past: "Said that the parts are equal".
+- Lead each point back to the step that teaches it.
+- Never ask for a stranger, a message or a name.
+- Never ask for a recording, with one exception: where the standard itself asks for one (`SL.3.5`), a grown-up at home may record the learner **on the family's own device, outside the app**. Ryan allowed this on 2027-01-01 ([#1553](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1553)). The lesson must say that the app does not record and never gets the recording, that the family may say no, that no name, school or address is spoken, that nothing is put online or sent, and that it can be deleted afterward. The task itself repeats the rules in one line, because the grown-up may see only that page. Give it a lesson of its own, with `"grownUp": "home"`, so that nobody else is asked, and `"optional": true`, so that the family can say no. `record-it-at-home` in the course `listen-ask-answer` is the example.
+- The course is not finished before the helper has checked it, so give it a lesson of its own. The plan of the day prefers other lessons on the same skill. A learner without a helper can do everything else first.
+- When a family may well say no, set `"optional": true`. The app then says that the task may be left out, and the course can be finished without it. Every skill of the course still needs a question or a task that is not optional.
+
 ## Labs
 
 A lab is done, not read about. It must give the learner something to decide, measure or make.
@@ -132,6 +145,7 @@ Every course with a physical focus point shows it as a [study model](../environm
 
 - What the task asks for is taught in a lesson or lab, but it is not the same part, step or number.
 - Only one part may fit the question. When "stem" and "tubes in the stem" are both parts, say which kind of thing you mean, also in the goal. At the level `independent`, the goal is all that a learner reads.
+- With steps, the goal is closed under "Your goal". Put a number that a step needs into the step too, so that nobody has to look for it.
 - The task tests the skill it is counted for. Finding a part and moving a slider is not enough by itself.
 - Do not ask for a value that is set at the start.
 
@@ -182,7 +196,7 @@ Learners come from everywhere, and many are children.
 Rules 1 to 7 follow the [review of item-writing guidelines by Haladyna, Downing and Rodriguez (2002)](https://cpl.health.unm.edu/AssetListing/Writing-Questions-for-Learning-and-Assessment-2573/Rules-for-Multiple-Choice-Items-Haladyna-et-al-2002-5943).
 
 1. One item tests one important thing. List one skill unless the item truly needs two.
-2. Put the whole question in the prompt, so that it could be answered without seeing the options.
+2. Put the whole question in the prompt, so that it could be answered without seeing the options. A prompt may hold a text of several paragraphs. End it with the question in a paragraph of its own: the app sets that one in bold.
 3. Three options are usually enough. Add a fourth only if it is a mistake people really make.
 4. Wrong options come from real mistakes, and each has `feedback` that names the mistake. For a typed number, list the usual wrong answers in `mistakes`, each with its feedback.
 5. Keep options alike in length, grammar and detail. Vary which one is right.

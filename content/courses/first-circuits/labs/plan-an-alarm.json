@@ -1,0 +1,191 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "plan-an-alarm",
+  "minutes": 9,
+  "title": "Plan an alarm",
+  "summary": "Choose the parts of a rain alarm, say how it works, and use a test to make it better.",
+  "skills": ["science.electricity.simple-circuit"],
+  "difficulty": -0.3,
+  "guidance": ["guided", "hinted", "independent"],
+  "goal": "Plan an alarm for a window. It must do three things. It makes a **noise** when rain comes in. It is quiet while the window sill is dry. It runs on one small battery.\n\n1. Put the cards with the parts that you need in the toolbox “My plan”. Three cards belong there.\n2. Put the card that tells what closes the loop on the rain cloud “How it works”.\n3. Your first model has a fault. In a test, it buzzed only after a lot of rain, because the two bare wires were far apart. Put the card with the best change on the checklist “Next model”.",
+  "materials": [
+    {
+      "id": "plan-chart",
+      "name": "Toolbox “My plan”",
+      "equipment": "scene-toolbox",
+      "only": true
+    },
+    {
+      "id": "works-chart",
+      "name": "Rain cloud “How it works”",
+      "equipment": "scene-rain-cloud",
+      "only": true
+    },
+    {
+      "id": "next-chart",
+      "name": "Checklist “Next model”",
+      "equipment": "scene-checklist",
+      "only": true
+    },
+    {
+      "id": "battery-card",
+      "name": "One small battery",
+      "equipment": "card"
+    },
+    {
+      "id": "buzzer-card",
+      "name": "A buzzer",
+      "equipment": "card"
+    },
+    {
+      "id": "wires-card",
+      "name": "Two bare wires with a gap between them",
+      "equipment": "card"
+    },
+    {
+      "id": "bulb-card",
+      "name": "A bulb",
+      "equipment": "card"
+    },
+    {
+      "id": "outlet-card",
+      "name": "A plug for the wall",
+      "equipment": "card"
+    },
+    {
+      "id": "rain-card",
+      "name": "Rain fills the gap",
+      "equipment": "card"
+    },
+    {
+      "id": "dry-card",
+      "name": "Dry air fills the gap",
+      "equipment": "card"
+    },
+    {
+      "id": "closer-card",
+      "name": "Move the two wires closer together",
+      "equipment": "card"
+    },
+    {
+      "id": "apart-card",
+      "name": "Move the two wires farther apart",
+      "equipment": "card"
+    },
+    {
+      "id": "loud-card",
+      "name": "Paint the buzzer red",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "plan-stage",
+      "title": "Choose the parts",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-battery",
+          "instruction": "What pushes the current? Put its card in the toolbox “My plan”.",
+          "action": "place",
+          "target": "battery-card",
+          "to": "plan-chart",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Your alarm runs on one small battery. Electricity from the wall can kill, and it has no place near rain.",
+          "find": true,
+          "stays": true
+        },
+        {
+          "id": "put-buzzer",
+          "instruction": "What changes the energy into a noise? Put its card in the toolbox “My plan”.",
+          "action": "place",
+          "target": "buzzer-card",
+          "to": "plan-chart",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "The alarm must make a noise. Which part turns the energy into sound?",
+          "find": true,
+          "stays": true
+        },
+        {
+          "id": "put-wires",
+          "instruction": "What can the rain close? Put its card in the toolbox “My plan”.",
+          "action": "place",
+          "target": "wires-card",
+          "to": "plan-chart",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "While it is dry, there must be a gap in the loop. Which card has a gap that rain can fill?",
+          "find": true,
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "works-stage",
+      "title": "Say how it works",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-rain",
+          "instruction": "What closes the loop? Put its card on the rain cloud “How it works”.",
+          "action": "place",
+          "target": "rain-card",
+          "to": "works-chart",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "The buzzer sounds when the loop is full. What lets a little current across the gap?",
+          "find": true,
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "next-stage",
+      "title": "Make it better",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-closer",
+          "instruction": "The alarm buzzed too late. Put the card with the best change on the checklist “Next model”.",
+          "action": "place",
+          "target": "closer-card",
+          "to": "next-chart",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "A small drop can fill only a small gap.",
+          "feedback": "Think of the gap. How big may it be, so that a little rain can fill it?",
+          "find": true,
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 9,
+    "passScore": 0.7
+  }
+}

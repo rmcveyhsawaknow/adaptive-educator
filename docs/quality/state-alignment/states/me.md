@@ -1,30 +1,33 @@
 # Maine
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Maine. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Maine. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Maine Department of Education](https://www.maine.gov/doe/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today           | With all courses |
-| -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 24 + 52 of 78   | 24 + 52 of 78    |
-| Math           | 3-5    | 63 + 51 of 114  | 63 + 51 of 114   |
-| Math           | 6-8    | 76 + 50 of 126  | 76 + 50 of 126   |
-| Math           | 9-12   | 50 + 111 of 197 | 50 + 111 of 197  |
-| English        | K-2    | 39 + 69 of 186  | 39 + 69 of 186   |
-| English        | 3-5    | 48 + 124 of 191 | 48 + 124 of 191  |
-| English        | 6-8    | 13 + 38 of 68   | 13 + 38 of 68    |
-| English        | 9-12   | 12 + 26 of 55   | 12 + 26 of 55    |
-| Science        | K-2    | 8 + 24 of 33    | 8 + 24 of 33     |
-| Science        | 3-5    | 25 + 20 of 45   | 25 + 20 of 45    |
-| Science        | 6-8    | 30 + 29 of 59   | 30 + 29 of 59    |
-| Science        | 9-12   | 33 + 35 of 71   | 33 + 35 of 71    |
-| Social studies | 6-8    | 0 + 4 of 4      | 0 + 4 of 4       |
+| Subject        | Grades | Today                                 | With all courses                      |
+| -------------- | ------ | ------------------------------------- | ------------------------------------- |
+| Math           | K-2    | 59 + 10 of 78, and 9 with a helper    | 59 + 10 of 78, and 9 with a helper    |
+| Math           | 3-5    | 114 + 0 of 114                        | 114 + 0 of 114                        |
+| Math           | 6-8    | 125 + 1 of 126                        | 125 + 1 of 126                        |
+| Math           | 9-12   | 193 + 1 of 197, and 3 with a helper   | 193 + 1 of 197, and 3 with a helper   |
+| English        | K-2    | 93 + 9 of 186, and 24 with a helper   | 93 + 9 of 186, and 24 with a helper   |
+| English        | 3-5    | 126 + 12 of 191, and 53 with a helper | 126 + 12 of 191, and 53 with a helper |
+| English        | 6-8    | 41 + 8 of 68, and 19 with a helper    | 41 + 8 of 68, and 19 with a helper    |
+| English        | 9-12   | 26 + 4 of 55, and 20 with a helper    | 26 + 4 of 55, and 20 with a helper    |
+| Science        | K-2    | 23 + 2 of 33, and 7 with a helper     | 23 + 2 of 33, and 7 with a helper     |
+| Science        | 3-5    | 44 + 0 of 45, and 1 with a helper     | 44 + 0 of 45, and 1 with a helper     |
+| Science        | 6-8    | 59 + 0 of 59                          | 59 + 0 of 59                          |
+| Science        | 9-12   | 62 + 0 of 71, and 9 with a helper     | 62 + 0 of 71, and 9 with a helper     |
+| Social studies | K-2    | 3 + 12 of 36, and 1 with a helper     | 3 + 12 of 36, and 1 with a helper     |
+| Social studies | 3-5    | 1 + 13 of 39                          | 1 + 13 of 39                          |
+| Social studies | 6-8    | 0 + 16 of 43                          | 0 + 16 of 43                          |
+| Social studies | 9-12   | 1 + 8 of 46                           | 1 + 8 of 46                           |
 
-Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Maine itself.
+Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Maine itself.
 
 ## Standards
 
@@ -36,6 +39,7 @@ Not compared: Arts, Computing and Career and technical education. No course was 
 | Social studies                 | [Maine Learning Results: Social Studies](https://www.maine.gov/doe/learning/standardsreview/socialstudies). Kindergarten to grade 12. Adopted in 2019.                                                                           | 2026-12-28 |
 | Arts                           | [Maine Learning Results: Visual and Performing Arts](https://www.maine.gov/doe/learning/content/arts). Kindergarten to grade 12. Based on: ncas. The state made changes. Adopted in 2022.                                        | 2026-12-28 |
 | Computing                      | We looked and found no answer.                                                                                                                                                                                                   | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                   | 2026-12-31 |
 | Career and technical education | [Career and technical education: industry standards](https://www.maine.gov/doe/learning/cte/standards).                                                                                                                          | 2026-12-28 |
 | Career and technical education | [Life and Career Ready Standards](https://www.maine.gov/doe/learning/content/career/review). Kindergarten to grade 12. Written by the state itself. Adopted in 2020.                                                             | 2026-12-28 |
 

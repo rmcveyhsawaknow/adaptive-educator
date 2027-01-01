@@ -1,38 +1,14 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "writer-check",
-  "minutes": 26,
+  "minutes": 17,
   "title": "Show what you can do",
-  "summary": "Nineteen questions on what makes writing good. They cannot show how you write. For that, let someone read your texts.",
+  "summary": "Thirteen questions on how to make a text better and how to explain a topic. They cannot show how you write. For that, let someone read your texts.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
   "parts": [
-    {
-      "id": "sentence-building",
-      "title": "Whole sentences",
-      "domains": ["ela.language.sentence-building"],
-      "floor": 0.25
-    },
-    {
-      "id": "paragraph",
-      "title": "Paragraphs",
-      "domains": ["ela.writing.paragraph"],
-      "floor": 0.15
-    },
-    {
-      "id": "opinion",
-      "title": "Opinions",
-      "domains": ["ela.writing.opinion"],
-      "floor": 0.25
-    },
-    {
-      "id": "narrative",
-      "title": "Stories",
-      "domains": ["ela.writing.narrative"],
-      "floor": 0.25
-    },
     {
       "id": "revise",
       "title": "Make it better",
@@ -47,444 +23,6 @@
     }
   ],
   "items": [
-    {
-      "id": "check-whole",
-      "type": "choice",
-      "skills": ["ela.language.sentence-building"],
-      "prompt": "Which one is a **whole** sentence?",
-      "options": [
-        {
-          "id": "a",
-          "text": "The boy on the top step.",
-          "feedback": "What does the boy do?"
-        },
-        {
-          "id": "b",
-          "text": "If the wind turns.",
-          "feedback": "This makes you wait. What happens then?"
-        },
-        {
-          "id": "c",
-          "text": "Running down to the shore.",
-          "feedback": "Who is running?"
-        },
-        {
-          "id": "d",
-          "text": "The gulls flew away."
-        }
-      ],
-      "answer": "d",
-      "hints": [
-        {
-          "text": "Look for who or what, and for what they do.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "It tells who or what, the gulls, and what they did: they flew away.",
-      "difficulty": -1.1
-    },
-    {
-      "id": "check-run-on",
-      "type": "choice",
-      "skills": ["ela.language.sentence-building"],
-      "prompt": "“Dara opened the window a bee flew in.” Which one is fixed the right way?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Dara opened the window, a bee flew in.",
-          "feedback": "A comma alone cannot join two whole sentences."
-        },
-        {
-          "id": "b",
-          "text": "Dara opened the window, and a bee flew in."
-        },
-        {
-          "id": "c",
-          "text": "Dara opened. The window a bee flew in.",
-          "feedback": "The break is in the wrong place. What did Dara open?"
-        }
-      ],
-      "answer": "b",
-      "hints": [
-        {
-          "text": "Where does the first sentence end?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "A comma and the joining word “and” connect two whole sentences.",
-      "difficulty": -0.6
-    },
-    {
-      "id": "check-although",
-      "type": "choice",
-      "skills": ["ela.language.sentence-building"],
-      "prompt": "“The path was steep. Grandma never stopped to rest.” Which one joins the sentences best?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Although the path was steep, Grandma never stopped to rest."
-        },
-        {
-          "id": "b",
-          "text": "The path was steep because Grandma never stopped to rest.",
-          "feedback": "Did Grandma make the path steep?"
-        },
-        {
-          "id": "c",
-          "text": "Although the path was steep. Grandma never stopped to rest.",
-          "feedback": "The first part makes you wait, so it cannot stand alone."
-        },
-        {
-          "id": "d",
-          "text": "The path was steep, Grandma never stopped to rest.",
-          "feedback": "A comma alone cannot join two whole sentences."
-        }
-      ],
-      "answer": "a",
-      "hints": [
-        {
-          "text": "Does a steep path make you want to rest?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "A steep path makes most people want to rest, but Grandma went on. “Although” shows that.",
-      "difficulty": -0.1
-    },
-    {
-      "id": "check-link",
-      "type": "choice",
-      "skills": ["ela.writing.paragraph"],
-      "prompt": "“The lid did not fit, ___ Ada looked for another one.” Which word fits best?",
-      "options": [
-        {
-          "id": "a",
-          "text": "or",
-          "feedback": "Is there a choice?"
-        },
-        {
-          "id": "b",
-          "text": "but",
-          "feedback": "*But* shows a surprise. Is it a surprise that she looks for another lid?"
-        },
-        {
-          "id": "c",
-          "text": "so"
-        }
-      ],
-      "answer": "c",
-      "hints": [
-        {
-          "text": "What does Ada do about it?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Ada looks for another lid because this one does not fit. “So” shows what follows.",
-      "difficulty": -1.8
-    },
-    {
-      "id": "check-not-belong",
-      "type": "choice",
-      "skills": ["ela.writing.paragraph"],
-      "prompt": "A paragraph is about how to keep a bike from being stolen. Which sentence does **not** belong?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Lock it to something that nobody can move.",
-          "feedback": "That is a way to keep a bike safe."
-        },
-        {
-          "id": "b",
-          "text": "My brother rides his bike to the market."
-        },
-        {
-          "id": "c",
-          "text": "Take the lights off when you leave it.",
-          "feedback": "That keeps parts of the bike safe."
-        }
-      ],
-      "answer": "b",
-      "hints": [
-        {
-          "text": "What is the paragraph about?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Where someone rides a bike does not keep it safe.",
-      "difficulty": -1.3
-    },
-    {
-      "id": "check-topic",
-      "type": "choice",
-      "skills": ["ela.writing.paragraph"],
-      "prompt": "“A whistle calls the team from across the field. A drum keeps the rowers together. A bell tells the class that the break is over.” Which sentence should come **first**?",
-      "options": [
-        {
-          "id": "a",
-          "text": "A drum can be large or small.",
-          "feedback": "That fits only one of the three facts."
-        },
-        {
-          "id": "b",
-          "text": "Music makes many people happy, young and old.",
-          "feedback": "Do the facts tell about being happy?"
-        },
-        {
-          "id": "c",
-          "text": "Rowers have to be very strong.",
-          "feedback": "That is about something else."
-        },
-        {
-          "id": "d",
-          "text": "Sounds can tell people what to do."
-        }
-      ],
-      "answer": "d",
-      "hints": [
-        {
-          "text": "What do the whistle, the drum and the bell help people with?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "All three facts tell how a sound helps people to know what to do.",
-      "difficulty": -0.8
-    },
-    {
-      "id": "check-two-strays",
-      "type": "multi",
-      "skills": ["ela.writing.paragraph"],
-      "prompt": "The main idea is: **Bikes are good for our town.** Which two sentences do **not** belong in the paragraph? Pick every right answer.",
-      "options": [
-        {
-          "id": "a",
-          "text": "They make no smoke and little noise.",
-          "feedback": "This is a good thing that bikes do for the town."
-        },
-        {
-          "id": "b",
-          "text": "My cousin has a red kite."
-        },
-        {
-          "id": "c",
-          "text": "Ten bikes fit where one car parks.",
-          "feedback": "This tells how bikes save space in the town."
-        },
-        {
-          "id": "d",
-          "text": "Trains were built long before cars."
-        }
-      ],
-      "answers": ["b", "d"],
-      "hints": [
-        {
-          "text": "Which sentences say something good about bikes?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "The kite and the trains do not help the main idea.",
-      "difficulty": -0.3
-    },
-    {
-      "id": "check-opinion",
-      "type": "choice",
-      "skills": ["ela.writing.opinion"],
-      "prompt": "Which one is an **opinion**?",
-      "options": [
-        {
-          "id": "a",
-          "text": "The library is nicest in the evening."
-        },
-        {
-          "id": "b",
-          "text": "The library has a blue front door.",
-          "feedback": "You can go there and look."
-        },
-        {
-          "id": "c",
-          "text": "The library has a shelf for maps.",
-          "feedback": "You can go there and check."
-        }
-      ],
-      "answer": "a",
-      "hints": [
-        {
-          "text": "About which one could two people think differently?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Someone else may like the morning best. The others can be checked.",
-      "difficulty": -1.8
-    },
-    {
-      "id": "check-reason",
-      "type": "choice",
-      "skills": ["ela.writing.opinion"],
-      "prompt": "Your opinion: “Our town should build a bike path to the school.” Which reason is strongest?",
-      "options": [
-        {
-          "id": "a",
-          "text": "A bike path would be great.",
-          "feedback": "That says your opinion again."
-        },
-        {
-          "id": "b",
-          "text": "Bikes have two wheels, a chain and a small bell.",
-          "feedback": "That is true, but it does not tell why the town needs a path."
-        },
-        {
-          "id": "c",
-          "text": "More children could ride to school safely."
-        },
-        {
-          "id": "d",
-          "text": "I got a new bike in May.",
-          "feedback": "That is about you. Why should the town do it?"
-        }
-      ],
-      "answer": "c",
-      "hints": [
-        {
-          "text": "Who should be helped by the path?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "It tells what gets better for many people. The town can picture that.",
-      "difficulty": -1.3
-    },
-    {
-      "id": "check-reader",
-      "type": "choice",
-      "skills": ["ela.writing.opinion"],
-      "prompt": "You want a school trip to the forest. You write to the principal, who worries about the **cost**. Which reason helps most?",
-      "options": [
-        {
-          "id": "a",
-          "text": "We would hear many birds there.",
-          "feedback": "That is a good reason. But does it help with the worry?"
-        },
-        {
-          "id": "b",
-          "text": "We can walk there, so we need no bus."
-        },
-        {
-          "id": "c",
-          "text": "Everyone in my class wants to go there very much.",
-          "feedback": "The principal may be happy about it. But what about the money?"
-        },
-        {
-          "id": "d",
-          "text": "Other schools have gone there.",
-          "feedback": "Does that tell what it would cost?"
-        }
-      ],
-      "answer": "b",
-      "hints": [
-        {
-          "text": "Which reason is about money?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "It answers the worry of the reader: without a bus, the trip costs less.",
-      "difficulty": -0.8
-    },
-    {
-      "id": "check-story-order",
-      "type": "order",
-      "skills": ["ela.writing.narrative"],
-      "prompt": "Put the story in order.",
-      "entries": [
-        {
-          "id": "a",
-          "text": "Sol put his boat of bark into the stream."
-        },
-        {
-          "id": "b",
-          "text": "It got stuck between two stones."
-        },
-        {
-          "id": "c",
-          "text": "He pushed it off the stones with a long stick."
-        },
-        {
-          "id": "d",
-          "text": "The boat spun free, and Sol ran along beside it."
-        }
-      ],
-      "hints": [
-        {
-          "text": "What has to happen before the boat can get stuck?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "We meet Sol and his boat. Then there is a problem. He tries something, and it works.",
-      "difficulty": -1.8
-    },
-    {
-      "id": "check-shows",
-      "type": "choice",
-      "skills": ["ela.writing.narrative"],
-      "prompt": "Which sentence **shows** that Ida is nervous?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Ida was very nervous before the math test.",
-          "feedback": "This tells it. What does a nervous person do?"
-        },
-        {
-          "id": "b",
-          "text": "Ida wore a yellow sweater with a hood.",
-          "feedback": "Does that show how she feels?"
-        },
-        {
-          "id": "c",
-          "text": "Ida tapped her pencil and checked the clock."
-        }
-      ],
-      "answer": "c",
-      "hints": [
-        {
-          "text": "Look for something that Ida does.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "You see what she does, and you know how she feels.",
-      "difficulty": -1.3
-    },
-    {
-      "id": "check-speech",
-      "type": "choice",
-      "skills": ["ela.writing.narrative"],
-      "prompt": "“Omar found a wallet. He gave it back to a woman.” Which line would help the reader most to **be there**?",
-      "options": [
-        {
-          "id": "a",
-          "text": "“I looked for it all day!” she said, and laughed."
-        },
-        {
-          "id": "b",
-          "text": "Wallets can be made of leather, cloth or plastic.",
-          "feedback": "That is a fact about wallets. What about the people?"
-        },
-        {
-          "id": "c",
-          "text": "It was a very nice thing that Omar did.",
-          "feedback": "This tells the reader what to think. What could they see or hear?"
-        },
-        {
-          "id": "d",
-          "text": "Then Omar did something else.",
-          "feedback": "That does not show anything yet."
-        }
-      ],
-      "answer": "a",
-      "hints": [
-        {
-          "text": "Where do you hear or see someone?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "You hear the woman speak and laugh. So you feel how glad she is.",
-      "difficulty": -0.8
-    },
     {
       "id": "check-edit",
       "type": "choice",
@@ -696,6 +234,211 @@
       ],
       "explanation": "It brings both parts together and says what the reader should remember.",
       "difficulty": 0.5
+    },
+    {
+      "id": "check-focus",
+      "type": "choice",
+      "skills": ["ela.writing.explain-topic"],
+      "prompt": "A report has the parts “How a cactus stores water” and “How its spines keep animals away.” Which **opening** is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The desert is a very dry place, and few people live there. It can be hot by day and cold at night.",
+          "feedback": "What will the report show?"
+        },
+        {
+          "id": "b",
+          "text": "A cactus lives where it is dry. This report shows how it saves water and protects itself."
+        },
+        {
+          "id": "c",
+          "text": "This report on the cactus shows how it gets its color, and who likes to eat it.",
+          "feedback": "Is there a part about that?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What are the two parts about?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It names the topic and both sides of it that will follow.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-quote-use",
+      "type": "choice",
+      "skills": ["ela.writing.explain-topic"],
+      "prompt": "Which one uses the words of an expert well in a report on bees?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“They dance to show the others where to find food.” That is what I heard somewhere.",
+          "feedback": "Who said it?"
+        },
+        {
+          "id": "b",
+          "text": "Bees dance, said a woman, and she knew a lot about them, and she was very nice.",
+          "feedback": "What does the dance mean?"
+        },
+        {
+          "id": "c",
+          "text": "Beekeeper Jo Hill says, “A dance shows the others the way to food.” So bees can share what they know."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who? What words? What do they show?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It names who speaks, has the exact words in marks, and says what they show.",
+      "difficulty": 0.1
+    },
+    {
+      "id": "check-exact-term",
+      "type": "choice",
+      "skills": ["ela.writing.explain-topic"],
+      "prompt": "“The volcano threw out **hot stuff** that ran down the hill.” Which word is exact?",
+      "options": [
+        {
+          "id": "a",
+          "text": "material",
+          "feedback": "Is that more exact than “stuff”?"
+        },
+        {
+          "id": "b",
+          "text": "lava"
+        },
+        {
+          "id": "c",
+          "text": "water",
+          "feedback": "Is that what comes out of it here?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do people who study volcanoes call it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Lava is melted rock that flows out of a volcano. It is a word of the topic.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-report-link",
+      "type": "choice",
+      "skills": ["ela.writing.explain-topic"],
+      "prompt": "Part 1 of a report says that steel is strong but heavy. Part 2 begins: “___, wood is light and floats.” Which link fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "For example",
+          "feedback": "Is wood an example of steel?"
+        },
+        {
+          "id": "b",
+          "text": "Because of all of this",
+          "feedback": "Is wood light because steel is heavy?"
+        },
+        {
+          "id": "c",
+          "text": "On the other hand"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Is it the same, or is it different?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Part 2 shows something different. “On the other hand” leads over to it.",
+      "difficulty": 0.1
+    },
+    {
+      "id": "check-media",
+      "type": "match",
+      "skills": ["ela.writing.explain-topic"],
+      "prompt": "What helps the reader most in each part?",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "The parts of a bicycle",
+          "right": "a drawing with names"
+        },
+        {
+          "id": "b",
+          "left": "How many bikes were sold each year",
+          "right": "a chart"
+        },
+        {
+          "id": "c",
+          "left": "How a bell sounds",
+          "right": "a recording"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What would you have to see? What would you have to hear?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Names belong on a drawing, numbers in a chart, and a sound must be heard.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-clause-link",
+      "type": "choice",
+      "skills": ["ela.writing.explain-topic"],
+      "prompt": "Part 1 of a report tells how a letter is picked up. Part 2 tells how it is sorted. Which first sentence leads over to part 2 **best**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Although a letter is picked up, it is sorted in a large hall.",
+          "feedback": "*Although* tells of something that one would not expect. Here you only need the next step."
+        },
+        {
+          "id": "b",
+          "text": "Large machines can read an address in a very short time.",
+          "feedback": "Nothing in this sentence points back to part 1."
+        },
+        {
+          "id": "c",
+          "text": "After the letter is picked up, it goes to a hall to be sorted."
+        }
+      ],
+      "answer": "c",
+      "explanation": "*After the letter is picked up* sums up part 1. Then the next step begins.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-clause-opposite",
+      "type": "choice",
+      "skills": ["ela.writing.explain-topic"],
+      "prompt": "Part 1 tells how loud a city is by day. Part 2 begins: “___, at four in the morning you can hear a cat walk.” Which link fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "While the streets are full of noise at noon"
+        },
+        {
+          "id": "b",
+          "text": "Because the streets are full of noise at noon",
+          "feedback": "Is the noise at noon the reason why it is quiet at night? Look for a link that shows opposites."
+        },
+        {
+          "id": "c",
+          "text": "Once the streets are full of noise at noon",
+          "feedback": "*Once* leads to the next step. Is a quiet night what comes of the noise?"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Loud and quiet are opposites. *While* puts them side by side.",
+      "difficulty": -0.1
     }
   ]
 }

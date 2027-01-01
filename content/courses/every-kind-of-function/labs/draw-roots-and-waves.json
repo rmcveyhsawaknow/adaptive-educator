@@ -1,0 +1,607 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "draw-roots-and-waves",
+  "minutes": 14,
+  "title": "Draw roots and waves",
+  "summary": "Draw a square root, a cube root and a wave from the features that matter.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["math.functions.graph-kinds"],
+  "difficulty": 2.2,
+  "goal": "Draw three more graphs. Do the parts in order. Inside a part, any order is fine, but look closely at the graph last. Press Check each time you have set something.\n\n1. **A square root.** $y = \\sqrt{x + 4} - 1$. On the graph “Square root”, put A where it starts. Put B, C and D where the inside is 1, 4 and 9, in this order. Then bring the card that is true to the left of A to the chart “Left of the start”.\n2. **A cube root.** $y = \\sqrt[3]{x}$. On the graph “Cube root”, put A to D at the heights −2, −1, 1 and 2, in this order.\n3. **A wave.** $y = 4 + 3\\sin\\left(\\frac{\\pi}{3}x\\right)$. On the graph “Wave”, set the midline, the amplitude (the height of the wave) and the period (the length of one wave).",
+  "materials": [
+    {
+      "id": "square",
+      "name": "Graph “Square root”",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": -6,
+        "x-to": 8,
+        "y-from": -4,
+        "y-to": 5,
+        "points": 4
+      }
+    },
+    {
+      "id": "left-of",
+      "name": "Chart “Left of the start”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "no-graph",
+      "name": "Card: no graph, as the inside is below 0",
+      "equipment": "card"
+    },
+    {
+      "id": "goes-on",
+      "name": "Card: the graph goes on downward",
+      "equipment": "card"
+    },
+    {
+      "id": "cube",
+      "name": "Graph “Cube root”",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": -9,
+        "x-to": 9,
+        "y-from": -4,
+        "y-to": 4,
+        "points": 4,
+        "start-x1": -3,
+        "start-y1": 3,
+        "start-x2": -2,
+        "start-y2": 3,
+        "start-x3": 2,
+        "start-y3": 3,
+        "start-x4": 3,
+        "start-y4": 3
+      }
+    },
+    {
+      "id": "wave",
+      "name": "Graph “Wave”",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 12,
+        "y-from": 0,
+        "y-to": 8,
+        "curve": 3,
+        "start-middle": 1,
+        "start-height": 1,
+        "start-period": 3
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "square-stage",
+      "title": "A square root",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "sq-x1",
+          "instruction": "Set point A across.",
+          "action": "set",
+          "target": "square",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": -4
+          },
+          "hint": "The inside, x + 4, is 0 there.",
+          "feedback": "The inside, x + 4, is 0 there."
+        },
+        {
+          "id": "sq-y1",
+          "instruction": "Set point A up.",
+          "action": "set",
+          "target": "square",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": -1
+          },
+          "hint": "The inside, x + 4, is 0 there.",
+          "feedback": "The inside, x + 4, is 0 there."
+        },
+        {
+          "id": "sq-x2",
+          "instruction": "Set point B across.",
+          "action": "set",
+          "target": "square",
+          "check": {
+            "type": "equals",
+            "property": "x2",
+            "value": -3
+          },
+          "hint": "The inside is 1, and √1 − 1 = 0.",
+          "feedback": "The inside is 1, and √1 − 1 = 0."
+        },
+        {
+          "id": "sq-y2",
+          "instruction": "Set point B up.",
+          "action": "set",
+          "target": "square",
+          "check": {
+            "type": "equals",
+            "property": "y2",
+            "value": 0
+          },
+          "hint": "The inside is 1, and √1 − 1 = 0.",
+          "feedback": "The inside is 1, and √1 − 1 = 0."
+        },
+        {
+          "id": "sq-x3",
+          "instruction": "Set point C across.",
+          "action": "set",
+          "target": "square",
+          "check": {
+            "type": "equals",
+            "property": "x3",
+            "value": 0
+          },
+          "hint": "The inside is 4, and √4 − 1 = 1.",
+          "feedback": "The inside is 4, and √4 − 1 = 1."
+        },
+        {
+          "id": "sq-y3",
+          "instruction": "Set point C up.",
+          "action": "set",
+          "target": "square",
+          "check": {
+            "type": "equals",
+            "property": "y3",
+            "value": 1
+          },
+          "hint": "The inside is 4, and √4 − 1 = 1.",
+          "feedback": "The inside is 4, and √4 − 1 = 1."
+        },
+        {
+          "id": "sq-x4",
+          "instruction": "Set point D across.",
+          "action": "set",
+          "target": "square",
+          "check": {
+            "type": "equals",
+            "property": "x4",
+            "value": 5
+          },
+          "hint": "The inside is 9, and √9 − 1 = 2.",
+          "feedback": "The inside is 9, and √9 − 1 = 2."
+        },
+        {
+          "id": "sq-y4",
+          "instruction": "Set point D up.",
+          "action": "set",
+          "target": "square",
+          "check": {
+            "type": "equals",
+            "property": "y4",
+            "value": 2
+          },
+          "hint": "The inside is 9, and √9 − 1 = 2.",
+          "feedback": "The inside is 9, and √9 − 1 = 2."
+        },
+        {
+          "id": "left-card",
+          "instruction": "What is true to the left of A? Bring the card to the chart “Left of the start”.",
+          "action": "place",
+          "target": "no-graph",
+          "to": "left-of",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Put in x = −5. What is the inside?",
+          "feedback": "For x = −5, the inside is −1. Is there a real root?"
+        },
+        {
+          "id": "sq-look",
+          "instruction": "Look closely at the graph. The points rise by 1 each time, but the steps across get longer.",
+          "action": "inspect",
+          "target": "square",
+          "check": {
+            "type": "done"
+          },
+          "feedback": "Look when all four points are at their places.",
+          "given": [
+            {
+              "target": "square",
+              "check": {
+                "type": "range",
+                "property": "x1",
+                "min": -4,
+                "max": -4
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "square",
+              "check": {
+                "type": "range",
+                "property": "y1",
+                "min": -1,
+                "max": -1
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "square",
+              "check": {
+                "type": "range",
+                "property": "x2",
+                "min": -3,
+                "max": -3
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "square",
+              "check": {
+                "type": "range",
+                "property": "y2",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "square",
+              "check": {
+                "type": "range",
+                "property": "x3",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "square",
+              "check": {
+                "type": "range",
+                "property": "y3",
+                "min": 1,
+                "max": 1
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "square",
+              "check": {
+                "type": "range",
+                "property": "x4",
+                "min": 5,
+                "max": 5
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "square",
+              "check": {
+                "type": "range",
+                "property": "y4",
+                "min": 2,
+                "max": 2
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            }
+          ],
+          "until": ["square"],
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "cube-stage",
+      "title": "A cube root",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "cu-x1",
+          "instruction": "Set point A across.",
+          "action": "set",
+          "target": "cube",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": -8
+          },
+          "hint": "(−2)³ = −8",
+          "feedback": "(−2)³ = −8"
+        },
+        {
+          "id": "cu-y1",
+          "instruction": "Set point A up.",
+          "action": "set",
+          "target": "cube",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": -2
+          },
+          "hint": "(−2)³ = −8",
+          "feedback": "(−2)³ = −8"
+        },
+        {
+          "id": "cu-x2",
+          "instruction": "Set point B across.",
+          "action": "set",
+          "target": "cube",
+          "check": {
+            "type": "equals",
+            "property": "x2",
+            "value": -1
+          },
+          "hint": "(−1)³ = −1",
+          "feedback": "(−1)³ = −1"
+        },
+        {
+          "id": "cu-y2",
+          "instruction": "Set point B up.",
+          "action": "set",
+          "target": "cube",
+          "check": {
+            "type": "equals",
+            "property": "y2",
+            "value": -1
+          },
+          "hint": "(−1)³ = −1",
+          "feedback": "(−1)³ = −1"
+        },
+        {
+          "id": "cu-x3",
+          "instruction": "Set point C across.",
+          "action": "set",
+          "target": "cube",
+          "check": {
+            "type": "equals",
+            "property": "x3",
+            "value": 1
+          },
+          "hint": "1³ = 1",
+          "feedback": "1³ = 1"
+        },
+        {
+          "id": "cu-y3",
+          "instruction": "Set point C up.",
+          "action": "set",
+          "target": "cube",
+          "check": {
+            "type": "equals",
+            "property": "y3",
+            "value": 1
+          },
+          "hint": "1³ = 1",
+          "feedback": "1³ = 1"
+        },
+        {
+          "id": "cu-x4",
+          "instruction": "Set point D across.",
+          "action": "set",
+          "target": "cube",
+          "check": {
+            "type": "equals",
+            "property": "x4",
+            "value": 8
+          },
+          "hint": "2³ = 8",
+          "feedback": "2³ = 8"
+        },
+        {
+          "id": "cu-y4",
+          "instruction": "Set point D up.",
+          "action": "set",
+          "target": "cube",
+          "check": {
+            "type": "equals",
+            "property": "y4",
+            "value": 2
+          },
+          "hint": "2³ = 8",
+          "feedback": "2³ = 8"
+        },
+        {
+          "id": "cu-look",
+          "instruction": "Look closely at the graph. It goes on to both sides.",
+          "action": "inspect",
+          "target": "cube",
+          "check": {
+            "type": "done"
+          },
+          "feedback": "Look when all four points are at their places.",
+          "given": [
+            {
+              "target": "cube",
+              "check": {
+                "type": "range",
+                "property": "x1",
+                "min": -8,
+                "max": -8
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "cube",
+              "check": {
+                "type": "range",
+                "property": "y1",
+                "min": -2,
+                "max": -2
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "cube",
+              "check": {
+                "type": "range",
+                "property": "x2",
+                "min": -1,
+                "max": -1
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "cube",
+              "check": {
+                "type": "range",
+                "property": "y2",
+                "min": -1,
+                "max": -1
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "cube",
+              "check": {
+                "type": "range",
+                "property": "x3",
+                "min": 1,
+                "max": 1
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "cube",
+              "check": {
+                "type": "range",
+                "property": "y3",
+                "min": 1,
+                "max": 1
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "cube",
+              "check": {
+                "type": "range",
+                "property": "x4",
+                "min": 8,
+                "max": 8
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            },
+            {
+              "target": "cube",
+              "check": {
+                "type": "range",
+                "property": "y4",
+                "min": 2,
+                "max": 2
+              },
+              "feedback": "A point is not at its place yet, or it has moved."
+            }
+          ],
+          "until": ["cube"],
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "wave-stage",
+      "title": "A wave",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "wave-mid",
+          "instruction": "Set the midline.",
+          "action": "set",
+          "target": "wave",
+          "check": {
+            "type": "equals",
+            "property": "middle",
+            "value": 4
+          },
+          "hint": "Which number is added?",
+          "feedback": "The wave goes up and down around 4."
+        },
+        {
+          "id": "wave-amp",
+          "instruction": "Set the amplitude.",
+          "action": "set",
+          "target": "wave",
+          "check": {
+            "type": "equals",
+            "property": "height",
+            "value": 3
+          },
+          "hint": "By what is the sine multiplied?",
+          "feedback": "The sine is at most 1, so the top is 3 above the midline."
+        },
+        {
+          "id": "wave-period",
+          "instruction": "Set the period.",
+          "action": "set",
+          "target": "wave",
+          "check": {
+            "type": "equals",
+            "property": "period",
+            "value": 6
+          },
+          "hint": "When has (π/3)x reached 2π?",
+          "feedback": "2π ÷ (π/3) = 6."
+        },
+        {
+          "id": "wave-look",
+          "instruction": "Look closely at the graph. Its top is at 7, and its lowest point at 1.",
+          "action": "inspect",
+          "target": "wave",
+          "check": {
+            "type": "done"
+          },
+          "feedback": "Look when all three settings are right.",
+          "given": [
+            {
+              "target": "wave",
+              "check": {
+                "type": "range",
+                "property": "middle",
+                "min": 4,
+                "max": 4
+              },
+              "feedback": "The midline is not right."
+            },
+            {
+              "target": "wave",
+              "check": {
+                "type": "range",
+                "property": "height",
+                "min": 3,
+                "max": 3
+              },
+              "feedback": "The amplitude is not right."
+            },
+            {
+              "target": "wave",
+              "check": {
+                "type": "range",
+                "property": "period",
+                "min": 6,
+                "max": 6
+              },
+              "feedback": "The period is not right."
+            }
+          ],
+          "until": ["wave"],
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 14,
+    "passScore": 0.7
+  },
+  "place": {
+    "bay": "desk"
+  },
+  "sources": ["im-log"]
+}

@@ -1,0 +1,270 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "name-the-marks",
+  "title": "Name the marks",
+  "summary": "Say the name of each mark, and pick the one that fits.",
+  "skills": ["ela.language.grammar-basics"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-self-we",
+        "type": "choice",
+        "skills": ["ela.language.grammar-basics"],
+        "prompt": "“We painted the wall ___.” Which word fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "himself",
+            "feedback": "That goes with “he”."
+          },
+          {
+            "id": "b",
+            "text": "ourselves"
+          },
+          {
+            "id": "c",
+            "text": "myself",
+            "feedback": "That goes with “I”."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who painted it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "We, ourselves.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Four small marks",
+      "transcript": "They are tiny. One is just a dot! But they tell your voice what to do."
+    },
+    {
+      "id": "names",
+      "type": "image",
+      "title": "Say their names",
+      "image": {
+        "src": "media/mark-names.svg",
+        "alt": "Four marks with their names: a dot is a period, a question mark, an exclamation point, and a comma."
+      },
+      "body": "Point to each mark and say its name: period, question mark, **exclamation point**, comma. Now point to one with your eyes shut. Which one is it?",
+      "sources": ["ccss-lk"]
+    },
+    {
+      "id": "use",
+      "type": "text",
+      "title": "What they do",
+      "body": "A period ends a sentence that tells. A question mark ends a question. An exclamation point shows a strong feeling, such as joy or fear. A comma says: a small stop, then go on.",
+      "sources": ["ccss-lk", "ccss-l1"]
+    },
+    {
+      "id": "try-name",
+      "type": "check",
+      "title": "Find the name",
+      "item": {
+        "id": "name-each-mark",
+        "type": "match",
+        "skills": ["ela.language.grammar-basics"],
+        "prompt": "What is the name of the mark at the end?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "We won!",
+            "right": "exclamation point"
+          },
+          {
+            "id": "p2",
+            "left": "Who won?",
+            "right": "question mark"
+          },
+          {
+            "id": "p3",
+            "left": "Mia won.",
+            "right": "period"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Look at the end of each line.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“We won!” has an exclamation point. “Who won?” has a question mark. “Mia won.” has a period.",
+        "difficulty": -2.6
+      }
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "“Look out” Which mark goes at the end?",
+      "work": ["Is it a question? No.", "Is it a strong feeling? Yes: it is a warning."],
+      "answer": "An exclamation point: “Look out!”"
+    },
+    {
+      "id": "try-pick",
+      "type": "check",
+      "title": "Which mark?",
+      "item": {
+        "id": "pick-each-mark",
+        "type": "match",
+        "skills": ["ela.language.grammar-basics"],
+        "prompt": "Which mark goes at the end?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "How old is your cat",
+            "right": "?"
+          },
+          {
+            "id": "p2",
+            "left": "Oh no, a snake",
+            "right": "!"
+          },
+          {
+            "id": "p3",
+            "left": "My cat is six years old",
+            "right": "."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Say each line out loud.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The first one asks. The next one is a strong feeling. The last one just tells.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "mark-for-dad",
+          "type": "choice",
+          "skills": ["ela.language.grammar-basics"],
+          "prompt": "“Dad has a green hat” Which mark goes at the end?",
+          "options": [
+            {
+              "id": "a",
+              "text": "."
+            },
+            {
+              "id": "b",
+              "text": "?",
+              "feedback": "Does it ask something?"
+            },
+            {
+              "id": "c",
+              "text": ",",
+              "feedback": "A comma does not end a sentence."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Does it tell, ask or call out?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It just tells something. So a period ends it.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "mark-comma-list",
+          "type": "choice",
+          "skills": ["ela.language.grammar-basics"],
+          "prompt": "“I packed a cap a book and a snack.” Where does a comma go?",
+          "options": [
+            {
+              "id": "a",
+              "text": "after “packed”",
+              "feedback": "Say the list: a cap … a book … a snack."
+            },
+            {
+              "id": "b",
+              "text": "after “snack”",
+              "feedback": "A period goes there."
+            },
+            {
+              "id": "c",
+              "text": "after “cap”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where do you stop a bit when you read the list?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“I packed a cap, a book, and a snack.” The comma keeps the things in a list apart.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "try-why",
+      "type": "check",
+      "title": "What does it tell you?",
+      "item": {
+        "id": "why-exclaim",
+        "type": "choice",
+        "skills": ["ela.language.grammar-basics"],
+        "prompt": "“You came!” What does the exclamation point tell you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "She asks if you came.",
+            "feedback": "That would be a question mark."
+          },
+          {
+            "id": "b",
+            "text": "She is very glad."
+          },
+          {
+            "id": "c",
+            "text": "She tells it with no feeling.",
+            "feedback": "That would be a period."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How would you say it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It shows a strong feeling.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "“Let us eat, Grandma!” What if you take out the comma? Say your own answer first. Then read on.",
+      "work": ["“Let us eat Grandma!”", "Oh no! Now it sounds as if Grandma is the food."],
+      "answer": "A small comma can make a big difference."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Look at a page in a book. Point to each mark and say its name."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you find out which names get a big letter."
+    }
+  ]
+}

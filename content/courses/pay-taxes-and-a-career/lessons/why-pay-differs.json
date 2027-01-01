@@ -1,0 +1,389 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "why-pay-differs",
+  "title": "Why pay differs",
+  "summary": "Explain gaps in pay between jobs, within one job, and between groups of people.",
+  "skills": ["social-studies.economics.earning-paths"],
+  "modalities": ["read", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Same title, different pay",
+      "body": "Two people have the job title “cook”. One earns \\$17 an hour, and the other \\$31. Both work hard. What could explain this?"
+    },
+    {
+      "id": "reasons",
+      "type": "text",
+      "title": "What employers pay for",
+      "body": "An employer pays more when a worker adds more. That is why these things raise pay:\n\n- **Skill** that few people have, such as welding under water\n- *Schooling* or a license that the job needs\n- **Productivity**: how much value somebody makes in an hour\n- *Experience*, because fewer things go wrong\n- *Risk* and hard conditions\n\nThe place and the industry count, too. The same job can pay more in a costly city.",
+      "sources": ["bls-differ"]
+    },
+    {
+      "id": "try-productive",
+      "type": "check",
+      "title": "Paid by results",
+      "item": {
+        "id": "productivity-jobs",
+        "type": "multi",
+        "skills": ["social-studies.economics.earning-paths"],
+        "prompt": "In which jobs does pay depend *directly* on what one worker produces? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "a car seller who earns a commission"
+          },
+          {
+            "id": "b",
+            "text": "a teacher with a fixed yearly salary",
+            "feedback": "The salary is the same in a good and a bad week."
+          },
+          {
+            "id": "c",
+            "text": "a fruit picker who is paid by the basket"
+          },
+          {
+            "id": "d",
+            "text": "a roofer who is paid by the square meter"
+          }
+        ],
+        "answers": ["a", "c", "d"],
+        "hints": [
+          {
+            "text": "Where does a faster worker get more on the same day?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A commission and pay by the piece rise at once with the result. A fixed salary does not.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "why-more",
+          "type": "choice",
+          "skills": ["social-studies.economics.earning-paths"],
+          "prompt": "Why does a nurse with ten years of experience usually earn more than a new nurse in the same hospital?",
+          "options": [
+            {
+              "id": "a",
+              "text": "She can handle more cases without help."
+            },
+            {
+              "id": "b",
+              "text": "She works at a hospital, and the other one does not.",
+              "feedback": "Both work in the same hospital."
+            },
+            {
+              "id": "c",
+              "text": "Older people always earn more.",
+              "feedback": "Age alone is not a reason."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What can she do that the new nurse can’t do yet?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Experience makes her work more valuable to the hospital.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "degree-not",
+          "type": "choice",
+          "skills": ["social-studies.economics.earning-paths"],
+          "prompt": "A plumber with no college degree earns more than a museum guide with a master’s degree. What explains this best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The guide did not work hard at school.",
+              "feedback": "Pay does not measure effort at school."
+            },
+            {
+              "id": "b",
+              "text": "Degrees lower a person’s pay in most jobs.",
+              "feedback": "On average, people with a degree earn more."
+            },
+            {
+              "id": "c",
+              "text": "Few people can do what plumbers do."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Think of how many people want each worker, and how many can do the job.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Schooling helps on average, but demand for a skill counts as well.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-same",
+      "type": "check",
+      "title": "Same job, more pay",
+      "item": {
+        "id": "same-job-why",
+        "type": "match",
+        "skills": ["social-studies.economics.earning-paths"],
+        "prompt": "Two people in each pair do the same kind of job, but one earns more. Match each pair with the best reason.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "A roofer works at 100 feet, another one on garages.",
+            "right": "risk"
+          },
+          {
+            "id": "b",
+            "left": "A cook has 12 years behind her, another one has 6 months.",
+            "right": "experience"
+          },
+          {
+            "id": "c",
+            "left": "A welder can also weld aluminum, another one can’t.",
+            "right": "a rare skill"
+          },
+          {
+            "id": "d",
+            "left": "A clerk works in San Francisco, another one in a small town.",
+            "right": "a costly place"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does the employer pay the extra money for?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The title is the same, but the work is not worth the same to the employer, or life costs more there.",
+        "difficulty": 2.0,
+        "sources": ["bls-differ"]
+      }
+    },
+    {
+      "id": "try-two-jobs",
+      "type": "check",
+      "title": "Two different jobs",
+      "item": {
+        "id": "two-jobs",
+        "type": "match",
+        "skills": ["social-studies.economics.earning-paths"],
+        "prompt": "The first job in each pair pays more. Match each pair with the best reason.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "a dentist, and a cashier",
+            "right": "many years of training"
+          },
+          {
+            "id": "b",
+            "left": "a worker on power lines, and a gardener",
+            "right": "danger at work"
+          },
+          {
+            "id": "c",
+            "left": "a programmer for a new kind of chip, and a typist",
+            "right": "many firms look for few people"
+          },
+          {
+            "id": "d",
+            "left": "the head of a plant, and a worker in it",
+            "right": "answers for the work of others"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does the first job ask for that the second one does not?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Jobs pay more when few people can or want to do them, or when much depends on them.",
+        "difficulty": 2.0,
+        "sources": ["bls-differ"]
+      }
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "More schooling, more pay, on average",
+      "image": {
+        "src": "media/school.svg",
+        "alt": "Pay a week and part without a job in 2025. High school 966 dollars, 4.3 percent. Associate’s 1,135, 3.0. Bachelor’s 1,578, 2.8. Master’s 1,876, 2.6."
+      },
+      "body": "The table shows full-time workers in the middle of each group, in the US in 2025. The last column is the part of people who look for a job and have none. These are averages. Many people stand above or below them.",
+      "sources": ["bls-pays"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "What is the step worth?",
+      "problem": "How much more does the associate’s degree bring in a year, compared with high school?",
+      "work": ["A week: 1,135 − 966 = \\$169.", "A year: 52 × 169 = \\$8,788."],
+      "answer": "About \\$8,800 a year for the person in the middle. The training has a cost, too. That is the next lesson."
+    },
+    {
+      "id": "try-step",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "bachelor-step",
+        "type": "numeric",
+        "skills": ["social-studies.economics.earning-paths"],
+        "prompt": "How many dollars a *week* more does the middle person with a bachelor’s degree earn than the one with an associate’s degree?",
+        "answer": 443,
+        "mistakes": [
+          {
+            "answer": 612,
+            "feedback": "You compared with high school."
+          },
+          {
+            "answer": 298,
+            "feedback": "You compared with the master’s degree."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Read both lines in the first column of numbers.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1,578 − 1,135 = 443.",
+        "difficulty": 2.0,
+        "unit": "dollars",
+        "sources": ["bls-pays"]
+      }
+    },
+    {
+      "id": "try-jobless",
+      "type": "check",
+      "title": "The other column",
+      "item": {
+        "id": "jobless-part",
+        "type": "choice",
+        "skills": ["social-studies.economics.earning-paths"],
+        "prompt": "Look at the last column of the table. Of 1,000 people with a high school diploma who want to work, about 43 have no job. How many are it with a bachelor’s degree, and what does this show?",
+        "options": [
+          {
+            "id": "a",
+            "text": "about 43 as well: schooling changes only the pay",
+            "feedback": "Read the last column again: 2.8%."
+          },
+          {
+            "id": "b",
+            "text": "about 28: more schooling often means fewer people without work"
+          },
+          {
+            "id": "c",
+            "text": "none: with a degree, everybody finds work",
+            "feedback": "2.8% of them look for a job."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "2.8% of 1,000.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "28 of 1,000. More schooling opens more kinds of jobs, so fewer people stay without one. It is no promise for one person.",
+        "difficulty": 2.0,
+        "sources": ["bls-pays"]
+      }
+    },
+    {
+      "id": "gaps",
+      "type": "text",
+      "title": "Gaps between groups",
+      "body": "In the US, women who worked earned about 81 cents for each dollar of men in the years 2015 to 2019. In Connecticut, a study found that Black workers earned 70 cents and Hispanic workers 63 cents for each dollar of white workers.\n\nResearchers name several reasons, and they work together:\n\n- Groups work in different jobs, and jobs with many women often pay less.\n- Care for children or parents cuts hours and experience.\n- Families and schools with less money open fewer doors.\n- **Discrimination**: people are treated worse because of who they are.\n\nWithin the same job, a gap often remains. Paying less because of sex, race, color, religion or national origin is against federal law.",
+      "sources": ["gap-ok", "gap-ct", "title-seven", "equal-pay"]
+    },
+    {
+      "id": "try-gap",
+      "type": "check",
+      "title": "Weigh the reasons",
+      "item": {
+        "id": "gap-reasons",
+        "type": "choice",
+        "skills": ["social-studies.economics.earning-paths"],
+        "prompt": "Someone says: “Women choose jobs that pay less. That explains the whole gap.” What is the best answer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Right, there is no gap within one job.",
+            "feedback": "Researchers find gaps within jobs as well."
+          },
+          {
+            "id": "b",
+            "text": "It explains only a part of the gap."
+          },
+          {
+            "id": "c",
+            "text": "Wrong, the kind of job plays no role.",
+            "feedback": "It does play a role."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What happens when you compare people in the *same* job?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Different jobs explain one part. Differences within jobs explain a large part, too. So no single reason is enough.",
+        "difficulty": 2.45,
+        "sources": ["gap-ok"]
+      }
+    },
+    {
+      "id": "try-race",
+      "type": "check",
+      "title": "One gap, several reasons",
+      "item": {
+        "id": "race-reasons",
+        "type": "multi",
+        "skills": ["social-studies.economics.earning-paths"],
+        "prompt": "In Connecticut, Black workers earned 70 cents for each dollar of white workers. Which are reasons that researchers name? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Some employers treat people worse because of their race."
+          },
+          {
+            "id": "b",
+            "text": "Schools and families with less money open fewer doors."
+          },
+          {
+            "id": "c",
+            "text": "The law allows lower pay for some groups.",
+            "feedback": "It forbids this."
+          },
+          {
+            "id": "d",
+            "text": "Groups work in different jobs, and some of these pay less."
+          }
+        ],
+        "answers": ["a", "b", "d"],
+        "hints": [
+          {
+            "text": "Think of the school, the kind of job, and the way people are treated.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The reasons work together. An unfair start leads to other jobs, and even within one job, a gap can stay. Paying less because of race is against the law.",
+        "difficulty": 2.45,
+        "sources": ["gap-ct", "title-seven"]
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Train first?” When is it worth giving up pay today?"
+    }
+  ]
+}

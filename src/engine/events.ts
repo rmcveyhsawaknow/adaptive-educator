@@ -55,16 +55,25 @@ export type LearningEvent = { time: number } & (
       score?: number
       /** A part stayed below its floor or a critical step was missing, so it was not passed, whatever the score. */
       floorMissed?: true
+      /** Its task for a helper was left out, because the family may say no. */
+      leftOut?: true
       modality?: Modality
     } & EventPlace)
   /** Stopped before the end. */
-  | ({ verb: 'left'; seconds: number } & EventPlace)
+  | ({
+      verb: 'left'
+      seconds: number
+      /** All that is left is a task for a helper, who may not be there now. */
+      waiting?: true
+    } & EventPlace)
   | ({
       verb: 'answered'
       /** Chance of being right by guessing: 1 / options for choice, 0 when nothing can be guessed. */
       guess: number
       /** The learner said it has not been learned yet, in place of a guess. */
       notLearned?: boolean
+      /** A person beside the learner checked it, and not the app. */
+      helper?: true
     } & EventPlace &
       Scored)
   /** Did a lab or task step. */

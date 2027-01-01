@@ -5,7 +5,7 @@
   "summary": "Choose the midline, amplitude and period to model something that repeats.",
   "skills": ["math.functions.trig-functions", "math.functions.transform-functions"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 14,
+  "minutes": 16,
   "steps": [
     {
       "id": "recall",
@@ -70,7 +70,7 @@
       "id": "frequency",
       "type": "text",
       "title": "How often?",
-      "body": "Sounds repeat very fast. So we count waves instead: the **frequency** is how many waves there are in one second. It is 1 ÷ period. A tone with 440 waves in a second has a period of $\\frac{1}{440}$ of a second. A larger amplitude makes the sound louder. A higher frequency makes the tone higher."
+      "body": "Sounds repeat very fast. So we count waves instead: the **frequency** is how many waves there are in one second. It is 1 ÷ period. A tone with 440 waves in a second has a period of $\\frac{1}{440}$ of a second. A larger amplitude makes the sound louder. A higher frequency makes the tone higher.\n\nSo you can write a rule from the frequency, too. With 3 waves in a second, the period is $\\frac{1}{3}$ of a second, and 360 ÷ $\\frac{1}{3}$ = 360 × 3 = 1080. The rule is $y = A \\times \\sin(1080t°)$."
     },
     {
       "id": "worked",
@@ -260,6 +260,42 @@
           ]
         }
       ]
+    },
+    {
+      "id": "try-frequency",
+      "type": "check",
+      "title": "From the frequency",
+      "item": {
+        "id": "rule-from-frequency",
+        "type": "choice",
+        "skills": ["math.functions.trig-functions"],
+        "prompt": "A ruler sticks out over the edge of a desk. Its end swings 5 times in a second, up to 2 centimeters to each side of its middle. At t = 0, it is in the middle. Which rule fits, with t in seconds?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$y = 2 \\times \\sin(72t°)$",
+            "feedback": "That is a period of 5 seconds. Here, one swing takes $\\frac{1}{5}$ of a second."
+          },
+          {
+            "id": "b",
+            "text": "$y = 2 \\times \\sin(5t°)$",
+            "feedback": "One swing is a full turn of 360°."
+          },
+          {
+            "id": "c",
+            "text": "$y = 2 \\times \\sin(1800t°)$"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How long does one swing take? Or: how many degrees go by in one second?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "5 full turns in a second are 5 × 360° = 1800°.",
+        "difficulty": 2.3
+      }
     },
     {
       "id": "why",

@@ -1,0 +1,182 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "write-your-opinion",
+  "title": "Write your opinion",
+  "summary": "You write an opinion text, and your helper reads it.",
+  "skills": ["ela.writing.opinion"],
+  "modalities": ["read", "hands-on"],
+  "minutes": 31,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Who should read it?",
+      "body": "Think of someone who can say yes or no: a parent, a teacher, a neighbor. What do you want them to do?"
+    },
+    {
+      "id": "plan",
+      "type": "text",
+      "title": "Make a plan",
+      "body": "Write four short notes:\n\n- what I think\n\n- reason 1\n\n- reason 2\n\n- how I close\n\nJoin them with words such as *because*, *also* and *so*. Take reasons that your reader can check or picture.\n\nIn your text, turn each note into **whole sentences**. A whole sentence tells who or what it is about, and what happens."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Plan: “We should eat outside on Fridays.”",
+      "work": [
+        "Reason 1: *because* it is quiet there, and we can hear each other.",
+        "Reason 2: *also*, there are no crumbs to sweep up.",
+        "Close: *so* let us try it this Friday."
+      ],
+      "answer": "Four notes. Now each one can turn into a sentence or two."
+    },
+    {
+      "id": "try-ready",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "ready-opinion",
+        "type": "choice",
+        "skills": ["ela.writing.opinion"],
+        "prompt": "Your plan says: “We need a clock in the hall.” Which note is a **reason**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "We need a clock in the hall, and we need it soon.",
+            "feedback": "That is the opinion again."
+          },
+          {
+            "id": "b",
+            "text": "Clocks can be round, and some of them have no numbers.",
+            "feedback": "Does that tell why you need one?"
+          },
+          {
+            "id": "c",
+            "text": "Children come late, since they cannot see the time."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which note answers “Why?”",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It tells what goes wrong without a clock.",
+        "difficulty": -1.2
+      },
+      "others": [
+        {
+          "id": "ready-close",
+          "type": "choice",
+          "skills": ["ela.writing.opinion"],
+          "prompt": "Which sentence can **close** the text about the clock?",
+          "options": [
+            {
+              "id": "a",
+              "text": "So please hang up a clock."
+            },
+            {
+              "id": "b",
+              "text": "My first reason is the time.",
+              "feedback": "That goes near the start."
+            },
+            {
+              "id": "c",
+              "text": "Is there a hall?",
+              "feedback": "Would that end your text?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do you want the reader to do?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It says once more what the writer wants.",
+          "difficulty": -1.7
+        },
+        {
+          "id": "ready-link",
+          "type": "choice",
+          "skills": ["ela.writing.opinion"],
+          "prompt": "“Children come late. ___, the teacher has to wait each time.” Which words lead to a **second** reason?",
+          "options": [
+            {
+              "id": "a",
+              "text": "In the end",
+              "feedback": "That leads to the close."
+            },
+            {
+              "id": "b",
+              "text": "Another reason is that"
+            },
+            {
+              "id": "c",
+              "text": "Because",
+              "feedback": "Then the sentence is not whole."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "You have one reason already. What comes now?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Another reason is that” tells the reader: here comes one more.",
+          "difficulty": -0.7
+        }
+      ]
+    },
+    {
+      "id": "opinion-text",
+      "title": "Write it, and let your helper read it",
+      "type": "helper",
+      "skills": ["ela.writing.opinion"],
+      "difficulty": -1.2,
+      "body": "1. Write your opinion text from your plan. Five to eight sentences are enough.\n2. Read it to yourself. Is each sentence whole?\n3. Give it to your helper. Your helper tells you which reason is stronger, and where they got lost.\n4. Change at least one thing. Then your helper checks the points.",
+      "minutes": 25,
+      "things": ["paper and a pencil, or a screen to write on"],
+      "lookFor": [
+        {
+          "id": "says-opinion",
+          "text": "Said at the start what it is about and what they think",
+          "back": "plan",
+          "must": true
+        },
+        {
+          "id": "two-reasons",
+          "text": "Gave at least two reasons that a reader can check or picture",
+          "back": "plan",
+          "must": true
+        },
+        {
+          "id": "joined",
+          "text": "Joined opinion and reasons with words such as “because,” “also” or “so”",
+          "back": "worked",
+          "must": true
+        },
+        {
+          "id": "closed",
+          "text": "Closed with a sentence that says it again in new words, or asks for something",
+          "back": "worked",
+          "must": true
+        },
+        {
+          "id": "whole",
+          "text": "Wrote whole sentences, with no more than one mistake in that",
+          "back": "plan",
+          "must": true
+        },
+        {
+          "id": "changed",
+          "text": "Changed something after the helper had read it",
+          "back": "plan"
+        }
+      ],
+      "enough": 5
+    }
+  ]
+}

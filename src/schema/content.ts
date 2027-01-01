@@ -69,10 +69,22 @@ export const gradeBandSchema = z.enum(['k-2', '3-5', '6-8', '9-12', 'adult', 'co
 
 export const modalitySchema = z.enum(['read', 'watch', 'listen', 'interact', 'hands-on'])
 
+/** The own standards of one state, such as "state.tx.math". */
+const stateFramework = z
+  .string()
+  .regex(
+    /^state\.[a-z]{2}\.(math|ela|science|social-studies|computing|personal-finance)$/,
+    'Write it like "state.tx.math"',
+  )
+
 export const standardSchema = z.strictObject({
-  framework: id.describe('Standards framework, for example "ccss-math" or "ngss"'),
+  framework: z
+    .union([id, stateFramework])
+    .describe(
+      'Standards framework, for example "ccss-math" or "ngss". "target" for our own learning targets, and "state.tx.math" for a standard that only one state asks for',
+    ),
   code: label
-    .max(60)
+    .max(80)
     .regex(/^\S(.*\S)?$/, 'Remove the spaces around the code')
     .describe('The published code only. Do not copy the text of the standard (docs/licensing.md)'),
 })
@@ -174,6 +186,12 @@ const materialSchema = z.strictObject({
     .describe(
       'What each piece measures, such as its length. docs/environments/ says which values each kind has',
     ),
+  names: z
+    .record(id, label)
+    .optional()
+    .describe(
+      'What the settings of a simulation board are called, such as "deer that die on the road". Only for the equipment "simulation-board", see docs/environments/labs.md',
+    ),
   only: z
     .boolean()
     .optional()
@@ -181,6 +199,12 @@ const materialSchema = z.strictObject({
   model: id
     .optional()
     .describe('Id of a file in models/. Only for the equipment "study-model", which needs it'),
+  stepNames: z
+    .literal(false)
+    .optional()
+    .describe(
+      'The steps of the study model have only numbers in the room, because their names would give an answer away, such as the time that a clock shows. The learner still gets the text of a step',
+    ),
 })
 
 const equalsCheck = z
@@ -226,7 +250,7 @@ const procedureStepSchema = z.strictObject({
     .min(1)
     .optional()
     .describe(
-      'What must be true of other things for the step to count, such as a breaker that is on. For use, mark, measure and inspect',
+      'What must be true of other things for the step to count, such as a breaker that is on. For use, mark, measure and inspect, and for several results of one simulation',
     ),
   hint: markdown.optional(),
   feedback: markdown.optional().describe('Shown when the check fails. Explain, do not only say wrong'),
@@ -246,7 +270,7 @@ const procedureStepSchema = z.strictObject({
     .boolean()
     .optional()
     .describe(
-      'What the step put in place, put on, switched or set has to be so at the end, too, such as the number of counters in a box or a breaker that is off. With until, what it showed has to count at the end. What is set on a bar chart, a graph board, a tile grid, a grid board, a row, a timeline or a gallery wall stays by itself, unless a later step changes it or this is false',
+      'What the step put in place, put on, switched or set has to be so at the end, too, such as the number of counters in a box or a breaker that is off. With until, what it showed has to count at the end. What is set on a bar chart, a graph board, a protractor board, a tile grid, a grid board, a row, a timeline or a gallery wall stays by itself, unless a later step changes it or this is false',
     ),
   until: z
     .array(id)
@@ -575,6 +599,56 @@ export const lessonStepSchema = z.discriminatedUnion('type', [
         ),
     })
     .describe('A quick check'),
+  z
+    .strictObject({
+      ...stepFields,
+      type: z.literal('helper'),
+      skills,
+      difficulty,
+      body: markdown.describe('What to do, for the learner. Nothing is written or recorded in the app'),
+      minutes: z.number().int().min(1).max(60).describe('How long the task takes, with the helper'),
+      things: z
+        .array(label)
+        .min(1)
+        .max(8)
+        .optional()
+        .describe('What it takes, such as "paper and a pencil"'),
+      grownUp: z
+        .union([z.literal(true), z.literal('home')])
+        .optional()
+        .describe(
+          'Only a grown-up may help, for example because of a tool. For K-2 this is always so. With "home" it is a grown-up at home only',
+        ),
+      optional: z
+        .literal(true)
+        .optional()
+        .describe('The family may leave it out. The lesson is then finished without it'),
+      lookFor: z
+        .array(
+          z.strictObject({
+            id,
+            text: label.describe('Something the helper can see or hear, answered with yes or no'),
+            must: z.literal(true).optional().describe('The task is not done without it'),
+            back: id.describe('Id of the step of this lesson to go back to when it is missing'),
+          }),
+        )
+        .min(3)
+        .max(6)
+        .refine(uniqueIds, uniqueIdsMessage),
+      enough: z
+        .number()
+        .int()
+        .min(1)
+        .max(6)
+        .optional()
+        .describe('How many of them are needed. All of them unless set'),
+    })
+    .refine(
+      ({ lookFor, enough = lookFor.length }) =>
+        enough <= lookFor.length && enough >= lookFor.filter(({ must }) => must).length,
+      { path: ['enough'], error: 'Ask for no more than there are, and for at least those with "must"' },
+    )
+    .describe('A task that a person beside the learner checks. The last step of its lesson'),
 ])
 
 // --- Files ---

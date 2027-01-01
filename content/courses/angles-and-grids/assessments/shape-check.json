@@ -1,0 +1,1289 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "shape-check",
+  "minutes": 27,
+  "title": "Show what you know about shapes",
+  "summary": "Eighteen questions and five tasks about kinds of angles, lines, sides, triangles and symmetry.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "kinds-of-angles",
+      "title": "Kinds of angles",
+      "domains": ["math.measurement.angles"],
+      "floor": 0.3
+    },
+    {
+      "id": "lines-and-shapes",
+      "title": "Lines and shapes",
+      "domains": ["math.geometry.classify-shapes"],
+      "floor": 0.07
+    }
+  ],
+  "items": [
+    {
+      "id": "check-kind",
+      "type": "choice",
+      "skills": ["math.measurement.angles"],
+      "prompt": "An angle has 165 degrees. What kind of angle is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "acute",
+          "feedback": "An acute angle has less than 90 degrees."
+        },
+        {
+          "id": "b",
+          "text": "obtuse"
+        },
+        {
+          "id": "c",
+          "text": "right",
+          "feedback": "A right angle has exactly 90 degrees."
+        },
+        {
+          "id": "d",
+          "text": "straight",
+          "feedback": "A straight angle has exactly 180 degrees."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Compare it with a right angle and with a straight line.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "165 is between 90 and 180.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-part",
+      "type": "numeric",
+      "skills": ["math.measurement.angles"],
+      "prompt": "A right angle is cut into two parts. One part is 47 degrees. How many degrees is the other part?",
+      "answer": 43,
+      "hints": [
+        {
+          "text": "How many degrees do both parts have together?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "90 − 47 = 43.",
+      "difficulty": -0.6,
+      "mistakes": [
+        {
+          "answer": 133,
+          "feedback": "You took 47 away from 180. That is a straight line. A right angle is smaller."
+        },
+        {
+          "answer": 137,
+          "feedback": "You added. 90 is already both parts together."
+        },
+        {
+          "answer": 53,
+          "feedback": "Check it: 53 + 47 = 100."
+        }
+      ]
+    },
+    {
+      "id": "check-straight",
+      "type": "numeric",
+      "skills": ["math.measurement.angles"],
+      "prompt": "The three angles make a straight line. How many degrees is the one in the middle?",
+      "image": {
+        "src": "media/straight-test.svg",
+        "alt": "A straight line. Two rays go up from one point on it. From left to right, the three angles are 48 degrees, a question mark and 55 degrees."
+      },
+      "answer": 77,
+      "hints": [
+        {
+          "text": "How many degrees does a straight line have?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "55 + 48 = 103. 180 − 103 = 77.",
+      "difficulty": -0.1,
+      "mistakes": [
+        {
+          "answer": 103,
+          "feedback": "Those are the two angles that you know. How much more makes 180?"
+        },
+        {
+          "answer": 257,
+          "feedback": "You took 103 away from 360. That is all the way around."
+        },
+        {
+          "answer": 87,
+          "feedback": "Check it: 55 + 48 + 87 = 190."
+        }
+      ]
+    },
+    {
+      "id": "check-ends",
+      "type": "choice",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "Think of a beam of light. It starts at a lamp, runs straight, and never ends. What does it look like?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a line",
+          "feedback": "A line goes on in *both* directions."
+        },
+        {
+          "id": "b",
+          "text": "a ray"
+        },
+        {
+          "id": "c",
+          "text": "a line segment",
+          "feedback": "A line segment stops at both ends."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How many ends does it have?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A ray has one end. On the other side it goes on.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-pairs",
+      "type": "choice",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "Which pair of lines is perpendicular?",
+      "image": {
+        "src": "media/three-pairs.svg",
+        "alt": "Three pairs of lines. A stays side by side. B crosses with narrow and wide angles. C crosses with four square corners, and is turned a little."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Pair A",
+          "feedback": "These two never meet. They are parallel."
+        },
+        {
+          "id": "b",
+          "text": "Pair B",
+          "feedback": "They cross, but not with a square corner."
+        },
+        {
+          "id": "c",
+          "text": "Pair C"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Look for a square corner. It can be turned.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The lines of pair C cross with a right angle.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-drawing",
+      "type": "choice",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "Which drawing shows a ray that is parallel to a line segment?",
+      "image": {
+        "src": "media/draw-parallel.svg",
+        "alt": "Above, always one dot and one arrow. Below, A: two arrows, side by side. B: two dots, coming closer. C: two dots, side by side."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "drawing A",
+          "feedback": "Look at the lower part. How many ends does it have?"
+        },
+        {
+          "id": "b",
+          "text": "drawing B",
+          "feedback": "Would these two meet if they went on?"
+        },
+        {
+          "id": "c",
+          "text": "drawing C"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "First look at the ends. Then ask: would they ever meet?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In C, the upper part has one end and an arrow: a ray. The lower part has two ends: a segment. They stay the same distance apart.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-shape",
+      "type": "choice",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "A shape has two pairs of parallel sides. All four sides are equal, and no angle is a right angle. What is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a rhombus"
+        },
+        {
+          "id": "b",
+          "text": "a square",
+          "feedback": "A square has four right angles."
+        },
+        {
+          "id": "c",
+          "text": "a rectangle",
+          "feedback": "A rectangle has four right angles."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do four equal sides tell you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Four equal sides make it a rhombus. It is no square, since it has no right angle.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-triangle",
+      "type": "choice",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "The angles of a triangle are 25, 65 and 90 degrees. What kind of triangle is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "an acute triangle",
+          "feedback": "Two of the angles are acute. But look at the largest one."
+        },
+        {
+          "id": "b",
+          "text": "a right triangle"
+        },
+        {
+          "id": "c",
+          "text": "an obtuse triangle",
+          "feedback": "No angle is larger than 90 degrees."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look at the largest angle.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One angle has exactly 90 degrees.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-always",
+      "type": "multi",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "Which shapes *always* have perpendicular sides? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "a square"
+        },
+        {
+          "id": "b",
+          "text": "a rhombus",
+          "feedback": "Only a rhombus that is also a square has them."
+        },
+        {
+          "id": "c",
+          "text": "a rectangle"
+        },
+        {
+          "id": "d",
+          "text": "a right triangle"
+        }
+      ],
+      "answers": ["a", "c", "d"],
+      "hints": [
+        {
+          "text": "Which ones always have a right angle?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Squares, rectangles and right triangles have a right angle. There, two sides are perpendicular.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-family",
+      "type": "choice",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "In every parallelogram, the two lines from corner to corner cut each other in half. What does that tell you about a rhombus?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is true for a rhombus only if it is a square.",
+          "feedback": "Is a rhombus with no right angle still a parallelogram?"
+        },
+        {
+          "id": "b",
+          "text": "It is true for every rhombus."
+        },
+        {
+          "id": "c",
+          "text": "It tells you nothing about a rhombus.",
+          "feedback": "Where is the rhombus in the family of shapes?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Is every rhombus a parallelogram?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Every rhombus is a parallelogram. So what is true for all parallelograms is true for it, too.",
+      "difficulty": 0.1
+    },
+    {
+      "id": "check-quad",
+      "type": "choice",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "What do a rhombus, a trapezoid and a square *all* have?",
+      "options": [
+        {
+          "id": "a",
+          "text": "four equal sides",
+          "feedback": "A trapezoid does not need four equal sides."
+        },
+        {
+          "id": "b",
+          "text": "four straight sides"
+        },
+        {
+          "id": "c",
+          "text": "a right angle",
+          "feedback": "A rhombus can be without any right angle."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Think of the top of the family tree.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All of them have four straight sides. So all of them are quadrilaterals.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-folds",
+      "type": "numeric",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "How many lines of symmetry does the capital letter H have?",
+      "answer": 2,
+      "hints": [
+        {
+          "text": "Write an H on paper. Which folds make the halves match?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The left half matches the right half. The top half matches the bottom half, too.",
+      "difficulty": -0.4,
+      "mistakes": [
+        {
+          "answer": 1,
+          "feedback": "You found one. Can you fold it the other way, too?"
+        },
+        {
+          "answer": 4,
+          "feedback": "From corner to corner, the halves do not match."
+        }
+      ]
+    },
+    {
+      "id": "check-sides",
+      "type": "choice",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "The sides of a triangle are 5, 12 and 13 inches long. Its largest angle has 90 degrees. What is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "right and isosceles",
+          "feedback": "In an isosceles triangle, two sides are equal."
+        },
+        {
+          "id": "b",
+          "text": "acute and scalene",
+          "feedback": "In an acute triangle, all angles are less than 90 degrees."
+        },
+        {
+          "id": "c",
+          "text": "right and scalene"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Are any sides equal? How large is the largest angle?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All sides are different, so it is scalene. One angle has 90 degrees, so it is a right triangle.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-why-isosceles",
+      "type": "choice",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "A triangle has sides of 7, 7 and 7 centimeters. Leo calls it isosceles. Is he right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, because at least two sides are equal."
+        },
+        {
+          "id": "b",
+          "text": "No, because it is equilateral.",
+          "feedback": "It is equilateral, too. But a shape can have more than one name."
+        },
+        {
+          "id": "c",
+          "text": "No, because it needs one side that is different.",
+          "feedback": "An isosceles triangle needs **at least** two equal sides. The third one may be equal, too."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What must be true for every isosceles triangle?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An isosceles triangle has at least two equal sides. This one has three. So both names fit.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-draw-fold",
+      "type": "task",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "Draw a line of symmetry.",
+      "explanation": "The corners match in pairs, one above the other: (1, 3) and (1, 7), (6, 1) and (6, 9). The middle between them is 5 up. So the line goes straight across at 5, through the tip.",
+      "difficulty": -0.1,
+      "points": 1,
+      "goal": "The dots are the corners of an arrow that points to the right: (1, 3), (1, 7), (6, 3), (6, 7), (6, 1), (6, 9) and the tip at (11, 5). Move the points A and B, so that the line through them is the line of symmetry of the arrow. A stays to the left of B. Then look closely at the grid.",
+      "materials": [
+        {
+          "id": "arrow-grid",
+          "name": "Grid with an arrow",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": 0,
+            "x-to": 12,
+            "y-from": 0,
+            "y-to": 10,
+            "points": 2,
+            "join": 1,
+            "dot-1-x": 1,
+            "dot-1-y": 3,
+            "dot-2-x": 1,
+            "dot-2-y": 7,
+            "dot-3-x": 6,
+            "dot-3-y": 3,
+            "dot-4-x": 6,
+            "dot-4-y": 7,
+            "dot-5-x": 6,
+            "dot-5-y": 1,
+            "dot-6-x": 6,
+            "dot-6-y": 9,
+            "dot-7-x": 11,
+            "dot-7-y": 5,
+            "start-x1": 2,
+            "start-y1": 1,
+            "start-x2": 9,
+            "start-y2": 8
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "check-draw-fold-stage",
+          "title": "Draw the line",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-a",
+              "instruction": "Move point A up or down, so that it lies on the line of symmetry.",
+              "action": "set",
+              "target": "arrow-grid",
+              "check": {
+                "type": "range",
+                "property": "y1",
+                "min": 5,
+                "max": 5
+              },
+              "feedback": "The fold is in the middle between the corners that match, such as (1, 3) and (1, 7)."
+            },
+            {
+              "id": "t-b",
+              "instruction": "Move point B up or down, so that it lies on the line of symmetry.",
+              "action": "set",
+              "target": "arrow-grid",
+              "check": {
+                "type": "range",
+                "property": "y2",
+                "min": 5,
+                "max": 5
+              },
+              "feedback": "The tip at (11, 5) lies on the fold. So the line goes straight across."
+            },
+            {
+              "id": "t-look",
+              "instruction": "Look closely at the grid when A and B make the line of symmetry.",
+              "action": "inspect",
+              "target": "arrow-grid",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "A and B have to lie on the line of symmetry when you look.",
+              "given": [
+                {
+                  "target": "arrow-grid",
+                  "check": {
+                    "type": "range",
+                    "property": "y1",
+                    "min": 5,
+                    "max": 5
+                  },
+                  "feedback": "A and B have to lie on the line of symmetry when you look."
+                },
+                {
+                  "target": "arrow-grid",
+                  "check": {
+                    "type": "range",
+                    "property": "y2",
+                    "min": 5,
+                    "max": 5
+                  },
+                  "feedback": "A and B have to lie on the line of symmetry when you look."
+                },
+                {
+                  "target": "arrow-grid",
+                  "check": {
+                    "type": "range",
+                    "property": "length",
+                    "min": 1,
+                    "max": 13
+                  },
+                  "feedback": "A and B lie on the same point, so they make no line. Move one of them across."
+                }
+              ],
+              "until": ["arrow-grid"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-make-lines",
+      "type": "task",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "Draw a line segment and a ray.",
+      "explanation": "The dashed line is level, at a height of 2. The segment from A to B is level, too, at a height of 7. The ray starts at C on the dashed line and goes straight up through D.",
+      "difficulty": -0.1,
+      "points": 1,
+      "goal": "The grid has a level dashed line, and four points. Draw a line segment that is parallel to the dashed line: point A stays where it is, at (1, 7). Move B up or down, so that the segment from A to B is parallel to the dashed line. Then draw a ray that is perpendicular to the dashed line. It starts at point C and goes on through D. Move C up or down onto the dashed line, and move D across. D stays above C. Look closely at the grid when both are right.",
+      "materials": [
+        {
+          "id": "line-grid",
+          "name": "Grid with a dashed line",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": 0,
+            "x-to": 12,
+            "y-from": 0,
+            "y-to": 10,
+            "points": 4,
+            "given-slope": 0,
+            "given-start": 2,
+            "start-x1": 1,
+            "start-y1": 7,
+            "start-x2": 6,
+            "start-y2": 4,
+            "start-x3": 9,
+            "start-y3": 5,
+            "start-x4": 11,
+            "start-y4": 8,
+            "join": 4,
+            "join-2": 3
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "check-make-lines-stage",
+          "title": "Draw them",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-segment",
+              "instruction": "Move B, so that the segment from A to B is parallel to the dashed line.",
+              "action": "set",
+              "target": "line-grid",
+              "check": {
+                "type": "range",
+                "property": "y2",
+                "min": 7,
+                "max": 7
+              },
+              "feedback": "Parallel lines are the same distance apart everywhere. A is 7 up, so B has to be 7 up, too."
+            },
+            {
+              "id": "t-ray-start",
+              "instruction": "Move C, the start of the ray, onto the dashed line.",
+              "action": "set",
+              "target": "line-grid",
+              "check": {
+                "type": "range",
+                "property": "y3",
+                "min": 2,
+                "max": 2
+              },
+              "feedback": "The dashed line is 2 up."
+            },
+            {
+              "id": "t-ray-through",
+              "instruction": "Move D, so that the ray from C through D is perpendicular to the dashed line.",
+              "action": "set",
+              "target": "line-grid",
+              "check": {
+                "type": "range",
+                "property": "x4",
+                "min": 9,
+                "max": 9
+              },
+              "feedback": "The ray has to go straight up from C. C is 9 across."
+            },
+            {
+              "id": "t-look-lines",
+              "instruction": "Look closely at the grid when the segment and the ray are right.",
+              "action": "inspect",
+              "target": "line-grid",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The segment and the ray have to be right when you look.",
+              "given": [
+                {
+                  "target": "line-grid",
+                  "check": {
+                    "type": "range",
+                    "property": "x1",
+                    "min": 1,
+                    "max": 1
+                  },
+                  "feedback": "Point A should be at (1, 7). Put it back."
+                },
+                {
+                  "target": "line-grid",
+                  "check": {
+                    "type": "range",
+                    "property": "y1",
+                    "min": 7,
+                    "max": 7
+                  },
+                  "feedback": "Point A should be at (1, 7). Put it back."
+                },
+                {
+                  "target": "line-grid",
+                  "check": {
+                    "type": "range",
+                    "property": "x2",
+                    "min": 2,
+                    "max": 12
+                  },
+                  "feedback": "B lies on A now, so there is no segment. Move B across."
+                },
+                {
+                  "target": "line-grid",
+                  "check": {
+                    "type": "range",
+                    "property": "y2",
+                    "min": 7,
+                    "max": 7
+                  },
+                  "feedback": "The segment and the ray have to be right when you look."
+                },
+                {
+                  "target": "line-grid",
+                  "check": {
+                    "type": "range",
+                    "property": "x3",
+                    "min": 9,
+                    "max": 9
+                  },
+                  "feedback": "C should be 9 across. Put it back."
+                },
+                {
+                  "target": "line-grid",
+                  "check": {
+                    "type": "range",
+                    "property": "y3",
+                    "min": 2,
+                    "max": 2
+                  },
+                  "feedback": "The segment and the ray have to be right when you look."
+                },
+                {
+                  "target": "line-grid",
+                  "check": {
+                    "type": "range",
+                    "property": "x4",
+                    "min": 9,
+                    "max": 9
+                  },
+                  "feedback": "The segment and the ray have to be right when you look."
+                },
+                {
+                  "target": "line-grid",
+                  "check": {
+                    "type": "range",
+                    "property": "y4",
+                    "min": 3,
+                    "max": 10
+                  },
+                  "feedback": "D has to be above C."
+                }
+              ],
+              "until": ["line-grid"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-make-triangle",
+      "type": "task",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "Make a triangle that fits its names.",
+      "explanation": "With C at (2, 8), the sides from A go straight across and straight up, so they make a right angle. Both are 6 long. So the triangle is right and isosceles.",
+      "difficulty": 0,
+      "points": 1,
+      "goal": "The grid has a triangle. Corner A is at (2, 2), and corner B is at (8, 2). Leave them there. Move corner C, so that the triangle has a right angle at A, and the sides from A to B and from A to C are equal. C is higher than A. Look closely at the triangle when it is right.",
+      "materials": [
+        {
+          "id": "triangle-grid",
+          "name": "Grid with a triangle",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": 0,
+            "x-to": 12,
+            "y-from": 0,
+            "y-to": 10,
+            "points": 3,
+            "join": 2,
+            "start-x1": 2,
+            "start-y1": 2,
+            "start-x2": 8,
+            "start-y2": 2,
+            "start-x3": 5,
+            "start-y3": 6
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "check-make-triangle-stage",
+          "title": "Move corner C",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-c-across",
+              "instruction": "Move C across, so that the angle at A is a right angle.",
+              "action": "set",
+              "target": "triangle-grid",
+              "check": {
+                "type": "range",
+                "property": "x3",
+                "min": 2,
+                "max": 2
+              },
+              "feedback": "For a right angle at A, corner C has to be right above A."
+            },
+            {
+              "id": "t-c-up",
+              "instruction": "Move C up, so that the sides from A to B and from A to C are equal.",
+              "action": "set",
+              "target": "triangle-grid",
+              "check": {
+                "type": "range",
+                "property": "y3",
+                "min": 8,
+                "max": 8
+              },
+              "feedback": "The side from A to B is 6 long. So C has to be 6 above A."
+            },
+            {
+              "id": "t-look-triangle",
+              "instruction": "Look closely at the triangle when it is right.",
+              "action": "inspect",
+              "target": "triangle-grid",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The triangle has to be right when you look.",
+              "given": [
+                {
+                  "target": "triangle-grid",
+                  "check": {
+                    "type": "range",
+                    "property": "x1",
+                    "min": 2,
+                    "max": 2
+                  },
+                  "feedback": "Point A should be at (2, 2). Put it back."
+                },
+                {
+                  "target": "triangle-grid",
+                  "check": {
+                    "type": "range",
+                    "property": "y1",
+                    "min": 2,
+                    "max": 2
+                  },
+                  "feedback": "Point A should be at (2, 2). Put it back."
+                },
+                {
+                  "target": "triangle-grid",
+                  "check": {
+                    "type": "range",
+                    "property": "x2",
+                    "min": 8,
+                    "max": 8
+                  },
+                  "feedback": "Point B should be at (8, 2). Put it back."
+                },
+                {
+                  "target": "triangle-grid",
+                  "check": {
+                    "type": "range",
+                    "property": "y2",
+                    "min": 2,
+                    "max": 2
+                  },
+                  "feedback": "Point B should be at (8, 2). Put it back."
+                },
+                {
+                  "target": "triangle-grid",
+                  "check": {
+                    "type": "range",
+                    "property": "x3",
+                    "min": 2,
+                    "max": 2
+                  },
+                  "feedback": "The triangle has to be right when you look."
+                },
+                {
+                  "target": "triangle-grid",
+                  "check": {
+                    "type": "range",
+                    "property": "y3",
+                    "min": 8,
+                    "max": 8
+                  },
+                  "feedback": "The triangle has to be right when you look."
+                }
+              ],
+              "until": ["triangle-grid"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-obtuse-scalene",
+      "type": "choice",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "A triangle has angles of 20, 45 and 115 degrees. Its sides are all different. What is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "obtuse and scalene"
+        },
+        {
+          "id": "b",
+          "text": "acute and scalene",
+          "feedback": "One angle is larger than 90 degrees."
+        },
+        {
+          "id": "c",
+          "text": "obtuse and isosceles",
+          "feedback": "No two sides are equal."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Look at the largest angle.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "115 degrees is more than 90, so it is obtuse. All sides are different, so it is scalene.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-equiangular",
+      "type": "choice",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "A triangle is **equiangular**. What do you know about it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One angle has 90 degrees.",
+          "feedback": "Then the others would be smaller, and not equal."
+        },
+        {
+          "id": "b",
+          "text": "All its sides are different.",
+          "feedback": "Equal angles go with equal sides."
+        },
+        {
+          "id": "c",
+          "text": "All its angles have 60 degrees."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does “equi” tell you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All three angles are equal. Together they have 180 degrees, so each one has 60. It is an acute triangle.",
+      "difficulty": -0.4
+    },
+    {
+      "id": "check-acute-name",
+      "type": "choice",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "A triangle has angles of 75, 65 and 40 degrees. Its sides are all different. What is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "right and scalene",
+          "feedback": "No angle has exactly 90 degrees."
+        },
+        {
+          "id": "b",
+          "text": "acute and scalene"
+        },
+        {
+          "id": "c",
+          "text": "acute and isosceles",
+          "feedback": "An isosceles triangle has at least two equal sides."
+        }
+      ],
+      "answer": "b",
+      "explanation": "The largest angle is 75 degrees, so all three are acute. The sides are all different, so it is scalene.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-equilateral-name",
+      "type": "choice",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "A triangle has sides of 9, 9 and 9 inches. What is its **best** name?",
+      "options": [
+        {
+          "id": "a",
+          "text": "equilateral"
+        },
+        {
+          "id": "b",
+          "text": "isosceles",
+          "feedback": "That is true, too. But another name tells that all three sides are equal."
+        },
+        {
+          "id": "c",
+          "text": "scalene",
+          "feedback": "In a scalene triangle, all sides are different."
+        }
+      ],
+      "answer": "a",
+      "explanation": "All three sides are equal, so it is equilateral.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-make-equal",
+      "type": "task",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "Make an equilateral triangle.",
+      "explanation": "Only the strips of 2 inches come three times, so they make three equal sides. Each of the three equal angles is 180 ÷ 3 = 60 degrees.",
+      "difficulty": -0.2,
+      "points": 1,
+      "goal": "Three strips of paper will be the sides of an equilateral triangle. Lay the right ones on the tray. Then make one corner of this triangle on the protractor: the green ray is one side. Turn the red ray, so that the angle is right. Look closely at the protractor when it is done.",
+      "materials": [
+        {
+          "id": "t-five",
+          "name": "Strip of 5 inches",
+          "equipment": "paper-strip",
+          "quantity": 2,
+          "values": {
+            "length": 5
+          }
+        },
+        {
+          "id": "t-two",
+          "name": "Strip of 2 inches",
+          "equipment": "paper-strip",
+          "quantity": 3,
+          "values": {
+            "length": 2
+          }
+        },
+        {
+          "id": "t-four",
+          "name": "Strip of 4 inches",
+          "equipment": "paper-strip",
+          "values": {
+            "length": 4
+          }
+        },
+        {
+          "id": "t-tray",
+          "name": "Tray for an equilateral triangle",
+          "equipment": "tray",
+          "only": true
+        },
+        {
+          "id": "t-corner",
+          "name": "Corner of the triangle",
+          "equipment": "protractor-board",
+          "values": {
+            "opens-left": 1,
+            "start-angle": 90
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "check-make-equal-stage",
+          "title": "Make the triangle",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-lay",
+              "instruction": "Lay three strips on the tray that can be the sides of an equilateral triangle.",
+              "action": "place",
+              "target": "t-two",
+              "to": "t-tray",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 3
+              },
+              "feedback": "All three sides have the same length."
+            },
+            {
+              "id": "t-set-corner",
+              "instruction": "Turn the red ray, so that the angle is a corner of an equilateral triangle.",
+              "action": "set",
+              "target": "t-corner",
+              "check": {
+                "type": "range",
+                "property": "angle",
+                "min": 59,
+                "max": 61
+              },
+              "feedback": "The three equal angles make 180 degrees together."
+            },
+            {
+              "id": "t-look-corner",
+              "instruction": "Look closely at the protractor when the corner is right.",
+              "action": "inspect",
+              "target": "t-corner",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The corner has to be right when you look.",
+              "given": [
+                {
+                  "target": "t-corner",
+                  "check": {
+                    "type": "range",
+                    "property": "angle",
+                    "min": 59,
+                    "max": 61
+                  },
+                  "feedback": "The corner has to be right when you look."
+                }
+              ],
+              "until": ["t-corner"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-make-quad",
+      "type": "task",
+      "skills": ["math.geometry.classify-shapes"],
+      "prompt": "Draw a shape with four sides that is no parallelogram.",
+      "explanation": "The bottom and the top stay parallel, but the left and the right side do not. So the shape has four sides, and it is no rectangle, no rhombus and no square, because those are all parallelograms.",
+      "difficulty": -0.1,
+      "points": 1,
+      "goal": "The four points on the grid make a parallelogram. Leave A, B and C where they are. Move point D across, so that the shape is a quadrilateral, but no longer a parallelogram. D stays 6 up and to the left of C. Look closely at the grid when it is right.",
+      "materials": [
+        {
+          "id": "t-quad",
+          "name": "Grid with a shape",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": 0,
+            "x-to": 12,
+            "y-from": 0,
+            "y-to": 10,
+            "points": 4,
+            "join": 2,
+            "start-x1": 2,
+            "start-y1": 1,
+            "start-x2": 11,
+            "start-y2": 1,
+            "start-x3": 9,
+            "start-y3": 6,
+            "start-x4": 0,
+            "start-y4": 6
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "check-make-quad-stage",
+          "title": "Move point D",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-d",
+              "instruction": "Move D across, so that the shape is no parallelogram.",
+              "action": "set",
+              "target": "t-quad",
+              "check": {
+                "type": "range",
+                "property": "x4",
+                "min": 1,
+                "max": 8
+              },
+              "feedback": "In a parallelogram, both pairs of sides are parallel. Move D, so that the left and the right side are not parallel."
+            },
+            {
+              "id": "t-look-quad",
+              "instruction": "Look closely at the grid when the shape is right.",
+              "action": "inspect",
+              "target": "t-quad",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The shape has to be right when you look.",
+              "given": [
+                {
+                  "target": "t-quad",
+                  "check": {
+                    "type": "range",
+                    "property": "x1",
+                    "min": 2,
+                    "max": 2
+                  },
+                  "feedback": "Point A should be at (2, 1). Put it back."
+                },
+                {
+                  "target": "t-quad",
+                  "check": {
+                    "type": "range",
+                    "property": "y1",
+                    "min": 1,
+                    "max": 1
+                  },
+                  "feedback": "Point A should be at (2, 1). Put it back."
+                },
+                {
+                  "target": "t-quad",
+                  "check": {
+                    "type": "range",
+                    "property": "x2",
+                    "min": 11,
+                    "max": 11
+                  },
+                  "feedback": "Point B should be at (11, 1). Put it back."
+                },
+                {
+                  "target": "t-quad",
+                  "check": {
+                    "type": "range",
+                    "property": "y2",
+                    "min": 1,
+                    "max": 1
+                  },
+                  "feedback": "Point B should be at (11, 1). Put it back."
+                },
+                {
+                  "target": "t-quad",
+                  "check": {
+                    "type": "range",
+                    "property": "x3",
+                    "min": 9,
+                    "max": 9
+                  },
+                  "feedback": "Point C should be at (9, 6). Put it back."
+                },
+                {
+                  "target": "t-quad",
+                  "check": {
+                    "type": "range",
+                    "property": "y3",
+                    "min": 6,
+                    "max": 6
+                  },
+                  "feedback": "Point C should be at (9, 6). Put it back."
+                },
+                {
+                  "target": "t-quad",
+                  "check": {
+                    "type": "range",
+                    "property": "x4",
+                    "min": 1,
+                    "max": 8
+                  },
+                  "feedback": "D has to be to the left of C, and the shape must not be a parallelogram."
+                },
+                {
+                  "target": "t-quad",
+                  "check": {
+                    "type": "range",
+                    "property": "y4",
+                    "min": 6,
+                    "max": 6
+                  },
+                  "feedback": "D must be 6 up. Move it back."
+                }
+              ],
+              "until": ["t-quad"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

@@ -1,33 +1,36 @@
 # Indiana
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Indiana. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Indiana. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Indiana Department of Education](https://www.in.gov/doe/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today           | With all courses |
-| -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 6 + 31 of 50    | 6 + 31 of 50     |
-| Math           | 3-5    | 9 + 53 of 72    | 9 + 53 of 72     |
-| Math           | 6-8    | 17 + 44 of 69   | 17 + 44 of 69    |
-| Math           | 9-12   | 16 + 122 of 331 | 16 + 122 of 331  |
-| English        | K-2    | 4 + 47 of 89    | 4 + 47 of 89     |
-| English        | 3-5    | 5 + 75 of 94    | 5 + 75 of 94     |
-| English        | 6-8    | 9 + 51 of 82    | 9 + 51 of 82     |
-| English        | 9-12   | 8 + 29 of 55    | 8 + 29 of 55     |
-| Science        | K-2    | 8 + 24 of 33    | 8 + 24 of 33     |
-| Science        | 3-5    | 25 + 20 of 45   | 25 + 20 of 45    |
-| Science        | 6-8    | 30 + 29 of 59   | 30 + 29 of 59    |
-| Science        | 9-12   | 31 + 33 of 200  | 31 + 33 of 200   |
-| Social studies | K-2    | 10 + 25 of 73   | 10 + 25 of 73    |
-| Social studies | 3-5    | 5 + 41 of 141   | 5 + 41 of 141    |
-| Social studies | 6-8    | 4 + 52 of 175   | 4 + 52 of 175    |
-| Social studies | 9-12   | 5 + 75 of 676   | 5 + 75 of 676    |
+| Subject        | Grades | Today                                 | With all courses                      |
+| -------------- | ------ | ------------------------------------- | ------------------------------------- |
+| Math           | K-2    | 23 + 16 of 50, and 4 with a helper    | 23 + 16 of 50, and 4 with a helper    |
+| Math           | 3-5    | 46 + 26 of 72                         | 46 + 26 of 72                         |
+| Math           | 6-8    | 53 + 13 of 69                         | 53 + 13 of 69                         |
+| Math           | 9-12   | 129 + 124 of 331                      | 129 + 124 of 331                      |
+| English        | K-2    | 21 + 25 of 89, and 23 with a helper   | 21 + 25 of 89, and 23 with a helper   |
+| English        | 3-5    | 31 + 32 of 94, and 28 with a helper   | 31 + 32 of 94, and 28 with a helper   |
+| English        | 6-8    | 35 + 14 of 82, and 30 with a helper   | 35 + 14 of 82, and 30 with a helper   |
+| English        | 9-12   | 27 + 11 of 55, and 17 with a helper   | 27 + 11 of 55, and 17 with a helper   |
+| Science        | K-2    | 23 + 2 of 33, and 7 with a helper     | 23 + 2 of 33, and 7 with a helper     |
+| Science        | 3-5    | 44 + 0 of 45, and 1 with a helper     | 44 + 0 of 45, and 1 with a helper     |
+| Science        | 6-8    | 59 + 0 of 59                          | 59 + 0 of 59                          |
+| Science        | 9-12   | 78 + 31 of 200, and 9 with a helper   | 78 + 31 of 200, and 9 with a helper   |
+| Social studies | K-2    | 13 + 27 of 73, and 1 with a helper    | 13 + 27 of 73, and 1 with a helper    |
+| Social studies | 3-5    | 13 + 54 of 141                        | 13 + 54 of 141                        |
+| Social studies | 6-8    | 17 + 61 of 175, and 5 with a helper   | 17 + 61 of 175, and 5 with a helper   |
+| Social studies | 9-12   | 44 + 139 of 676, and 13 with a helper | 44 + 139 of 676, and 13 with a helper |
+| Computing      | K-2    | 9 + 2 of 17, and 6 with a helper      | 9 + 2 of 17, and 6 with a helper      |
+| Computing      | 3-5    | 8 + 11 of 19                          | 8 + 11 of 19                          |
+| Computing      | 6-8    | 7 + 8 of 20                           | 7 + 8 of 20                           |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 15 of our courses with tests or program standards of Indiana. What they found stands in the result of each course.
+Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 21 of our courses with tests or program standards of Indiana. What they found stands in the result of each course.
 
 ## Standards
 
@@ -41,6 +44,7 @@ Not compared: Arts, Computing and Career and technical education. The reviewers 
 | Social studies                 | [2023 Indiana Academic Standards for Social Studies](https://www.in.gov/doe/students/indiana-academic-standards/social-studies). Kindergarten to grade 12. Adopted in 2023. Schools have used it since fall 2024. A code looks like this: 3.H.1                                                                                             | 2026-12-28 |
 | Arts                           | [2023 Indiana Academic Standards for Fine Arts](https://www.in.gov/doe/students/indiana-academic-standards/fine-arts-dance-music-theatre-visual-arts). Kindergarten to grade 12. Adopted in 2023. Schools have used it since fall 2023. A code looks like this: Cn.1.2.1                                                                    | 2026-12-28 |
 | Computing                      | [2023 Indiana Academic Standards for K-8 Computer Science](https://www.in.gov/doe/students/indiana-academic-standards/science-and-computer-science). Kindergarten to grade 8. Based on: csta and K-12 Computer Science Framework. The state made changes. Adopted in 2023. A code looks like this: K-2.DI.1                                 | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                                                                                                              | 2026-12-31 |
 | Career and technical education | [Next Level Programs of Study](https://www.in.gov/che/cte/career-pathways-programs-of-study). A code looks like this: 4796.D8.1                                                                                                                                                                                                             | 2026-12-28 |
 
 ## Tests

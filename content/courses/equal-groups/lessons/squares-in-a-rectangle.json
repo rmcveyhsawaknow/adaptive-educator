@@ -1,0 +1,243 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "squares-in-a-rectangle",
+  "title": "Squares in a rectangle",
+  "summary": "Cut a rectangle into squares and count them.",
+  "skills": ["math.operations.equal-groups"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-double-10",
+        "type": "choice",
+        "skills": ["math.operations.equal-groups"],
+        "prompt": "10 is even. Which one shows it with two groups that are the same?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$6 + 4 = 10$",
+            "feedback": "The groups are not the same."
+          },
+          {
+            "id": "b",
+            "text": "$10 + 10 = 20$",
+            "feedback": "Split 10 in two. Do not add more."
+          },
+          {
+            "id": "c",
+            "text": "$5 + 5 = 10$"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Split 10 into two rows the same.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Split 10 into two groups the same: 5 and 5.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Tiles for a wall",
+      "transcript": "You want to put square tiles on a wall. How many do you need? You can draw them first."
+    },
+    {
+      "id": "cut",
+      "type": "image",
+      "title": "Cut it into squares",
+      "image": {
+        "src": "media/cut-3-4.svg",
+        "alt": "A plain rectangle. After the arrow, the same rectangle has lines. Now it has 3 rows with 4 squares each."
+      },
+      "body": "Draw lines across. Then draw lines down. All the squares must be the same size. They fill the whole rectangle.",
+      "sources": ["ccss-2g"]
+    },
+    {
+      "id": "same",
+      "type": "image",
+      "title": "All the same size",
+      "image": {
+        "src": "media/not-same.svg",
+        "alt": "Three rectangles with lines. In 1 and 3, some parts are big and some are small. In 2, all parts are squares of the same size."
+      },
+      "body": "Look at number 2. All its squares are the same. In 1 and 3, they are not. Then the count does not help."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A rectangle has 3 rows of 4 squares. How many squares is that?",
+      "work": ["Count one row: 4.", "Add the rows: $4 + 4 + 4$."],
+      "answer": "12 squares fill it."
+    },
+    {
+      "id": "try-count",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "squares-2-6",
+        "type": "choice",
+        "skills": ["math.operations.equal-groups"],
+        "prompt": "How many squares fill this rectangle?",
+        "image": {
+          "src": "media/rect-2-6.svg",
+          "alt": "A rectangle cut into squares. There are 2 rows. Each row has 6 squares."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "12"
+          },
+          {
+            "id": "b",
+            "text": "8",
+            "feedback": "You added 2 and 6. There are 2 rows with 6 in each."
+          },
+          {
+            "id": "c",
+            "text": "6",
+            "feedback": "That is one row."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Count one row. Then add the rows.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "There are 2 rows with 6 squares: $6 + 6 = 12$.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "squares-4-2",
+          "type": "choice",
+          "skills": ["math.operations.equal-groups"],
+          "prompt": "How many squares are in each row?",
+          "image": {
+            "src": "media/rect-4-2.svg",
+            "alt": "A rectangle cut into squares. There are 4 rows with 2 squares each."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "4",
+              "feedback": "That is how many rows there are."
+            },
+            {
+              "id": "b",
+              "text": "2"
+            },
+            {
+              "id": "c",
+              "text": "8",
+              "feedback": "That is all the squares."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "A row goes across.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A row goes across. Each row has 2 squares.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "squares-turn-5-3",
+          "type": "choice",
+          "skills": ["math.operations.equal-groups"],
+          "prompt": "You cut a rectangle into 5 rows of 3 squares. You turn the sheet on its side. What do you see now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "5 rows of 5 squares",
+              "feedback": "That is more squares than before."
+            },
+            {
+              "id": "b",
+              "text": "8 rows of 1 square",
+              "feedback": "The squares do not move. Just the sheet turns."
+            },
+            {
+              "id": "c",
+              "text": "3 rows of 5 squares"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What were columns before?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Rows turn into columns. There are still 15 squares.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "try-lines",
+      "type": "check",
+      "title": "Finish the cut",
+      "item": {
+        "id": "cut-into-3-5",
+        "type": "choice",
+        "skills": ["math.operations.equal-groups"],
+        "prompt": "Emi wants 3 rows of 5 squares. She drew the lines for 3 rows. What does she do next?",
+        "options": [
+          {
+            "id": "a",
+            "text": "She draws 5 more rows.",
+            "feedback": "Then she gets 8 rows."
+          },
+          {
+            "id": "b",
+            "text": "She cuts each row into 5 parts the same."
+          },
+          {
+            "id": "c",
+            "text": "She cuts one row into 5 parts.",
+            "feedback": "What about the next rows?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What must each row have?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each of the 3 rows gets 5 squares. All of them are the same size.",
+        "difficulty": -1.6
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Why must all the squares be the same size when you count them?"
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Draw a rectangle on squared paper. How many squares fill it? Add the rows."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you pack boxes and lay tiles."
+    }
+  ]
+}

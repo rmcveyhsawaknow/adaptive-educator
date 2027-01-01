@@ -13,6 +13,7 @@ import { inlineMarkdown, markdown } from '../text/markdown.ts'
 import { mathElement } from '../text/math.ts'
 import { speakable, speakableLine } from '../text/speakable.ts'
 import './lesson.css'
+import { helperView, helperWords } from './helper-view.ts'
 import type { LessonSession } from './session.ts'
 import { widgets } from './widgets/index.ts'
 
@@ -33,6 +34,8 @@ export interface LessonViewOptions {
   nextUp?: { title: string; href: string } | false
   /** The words on the button that calls `onExit`. */
   exit?: string
+  /** Who the learner is, by age or grades, to say who may be a helper. */
+  band?: string
   /** Points at things in the room beside the lesson. The words of each step stand on their own without it. */
   onCue?: (cues: readonly Cue[]) => void
   /** Shows the open step on the board of the room, or nothing after the last one. The page has the same words. */
@@ -71,6 +74,7 @@ const TITLES: Record<LessonStep['type'], string> = {
   widget: 'Try it',
   scene: 'Look around',
   check: 'Quick check',
+  helper: 'Show a helper',
 }
 const titleOf = (step: LessonStep) => step.title ?? TITLES[step.type]
 
@@ -90,6 +94,7 @@ export function createLessonView(options: LessonViewOptions): LessonView {
     readingOffer,
     findReview,
     nextUp,
+    band,
     onCue,
     onBoard,
     onProgress,
@@ -107,12 +112,15 @@ export function createLessonView(options: LessonViewOptions): LessonView {
   let revealed = 0
   let narrate = options.narrate ?? false
   let offered: HTMLElement | undefined
+  /** What a task for a helper shows now, in words. */
+  let helperSays: (() => string) | undefined
 
   const clear = () => {
     narrator.stop()
     for (const undo of cleanUp) undo()
     cleanUp = []
     revealed = 0
+    helperSays = undefined
   }
 
   const heard = () => {
@@ -140,6 +148,8 @@ export function createLessonView(options: LessonViewOptions): LessonView {
         }
       case 'widget':
         return { words: speakable(step.fallback) }
+      case 'helper':
+        return { words: helperSays?.() ?? helperWords(step, band) }
       case 'check': {
         const { item } = session
         const { hints, settled } = session.check
@@ -252,7 +262,11 @@ export function createLessonView(options: LessonViewOptions): LessonView {
       el('div', { class: 'lesson-title' }, listen?.element, title),
       ...[offer()].filter((one) => one !== undefined),
       el('div', { class: 'lesson-step' }, ...drawStep(step)),
-      actions(position > 0 && button('Back', { onPress: () => openStep(position - 1) }), next),
+      actions(
+        position > 0 && button('Back', { onPress: () => openStep(position - 1) }),
+        // The check of the helper finishes the lesson.
+        !session.waiting && next,
+      ),
     )
     element.scrollIntoView({ block: 'start' }) // the last step may have been scrolled down
     title.focus()
@@ -283,7 +297,36 @@ export function createLessonView(options: LessonViewOptions): LessonView {
         return drawWidget(step)
       case 'check':
         return drawCheck()
+      case 'helper':
+        return drawHelper(step)
     }
+  }
+
+  const drawHelper = (step: Of<'helper'>): Child[] => {
+    const { element: box, words } = helperView({
+      step,
+      session,
+      band,
+      titleOf: (id) => titleOf(steps.find((one) => one.id === id)!),
+      goTo: (id) => openStep(steps.findIndex((one) => one.id === id)),
+      onChange: () => onProgress?.(),
+      onDone(line) {
+        end(line)
+        if (narrate) narrator.play({ words: `${line} ${speakable(session.lesson.summary)}` })
+      },
+      // The summary says what the learner did in the task, so it is left out too.
+      onLeaveOut(line) {
+        end(line, false)
+        if (narrate) narrator.play({ words: line })
+      },
+      say(line) {
+        narrator.stop()
+        if (narrate) narrator.play({ words: line })
+      },
+      onExit,
+    })
+    helperSays = words
+    return [box]
   }
 
   const drawNarrated = (step: Of<'narrated'>): Child[] => {
@@ -487,14 +530,15 @@ export function createLessonView(options: LessonViewOptions): LessonView {
     return [box]
   }
 
-  const end = () => {
+  const end = (line?: string, summary = true) => {
     clear()
     onCue?.([])
     onBoard?.(null)
     title = el('h2', { tabindex: -1 }, 'Lesson done')
     element.replaceChildren(
       title,
-      ...markdown(session.lesson.summary),
+      ...(line ? [note('good', line)] : []),
+      ...(summary ? markdown(session.lesson.summary) : []),
       actions(
         button(exit, { kind: nextUp ? 'plain' : 'main', onPress: onExit }),
         nextUp && el('a', { class: 'button main', href: nextUp.href }, `Next: ${nextUp.title}`),

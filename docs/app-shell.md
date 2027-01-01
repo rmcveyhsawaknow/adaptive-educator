@@ -58,6 +58,8 @@ export const plan: ShowScreen = async ({ store, learner, go }) => ({
 
 Return `scene` to show a place beside the text. Make it with `settingOf(content, course, place)`, which also loads the museum wing of a history course. `place` is that of the activity, when it has one. `cue()` points at things in the room, or hides and shows them. It waits until the learner has arrived, and the room is put back for the next activity. The shell keeps one canvas for the whole visit, and downloads three.js the first time a place is shown in 3D. [Flat view](quality/flat-view.md) takes over when the learner chooses it or 3D does not work. If the room itself cannot load, the text takes the whole page. Set `sceneIsDecoration` when there is nothing to do in the room.
 
+`enter` gets the scene. `tell()` puts the step of a lab over the 3D view, or takes it away, and `present()` shows a card on the board of the room. The page must have the same words.
+
 Return `studies`, the place that events get, to show the words about the [study model](environments/study-models.md) of the scene: its views and steps, the picked part, facts, what it simplifies and its sources with their quotes (`src/app/study/panel.ts`). The panel stands above the list of actions and acts through the world of the room, so it works in 3D and in 2D mode. Everything the learner looks at is recorded as an `explored` event, once each time the activity is opened. What a step of a lesson shows is not recorded. An assessment leaves `studies` out, because the facts could give an answer away.
 
 ## Fields and industries
@@ -76,7 +78,7 @@ The end of every lab, the Labs page and Today show steps from [the engine](adapt
 
 ## Content
 
-Four files are made by the build: `alignment.json` with the report on state standards in short, `index.json` with all courses, `fields.json` with [fields, industries and the need for people](content/fields.md), and `states.json` with [the facts about each state](content/states.md).
+Files made by the build: `alignment.json` with the report on state standards in short, `standards-left.json` with [what each state still needs](quality/closing-gaps.md), `index.json` with all courses, `fields.json` with [fields, industries and the need for people](content/fields.md), and `states.json` with [the facts about each state](content/states.md).
 
 `context.content` reads course data (`src/app/content.ts`). `scripts/content-files.ts` puts the files of `content/` into the build and writes an index of the courses. A build has published courses only. `npm run dev` also shows drafts.
 

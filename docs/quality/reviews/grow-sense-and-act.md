@@ -1,7 +1,7 @@
 # Review of Grow, sense and act
 
 - Verdict: passed
-- Fingerprint: f79a11cbabbe4bf8
+- Fingerprint: 74607f14adc24c19
 - Reviewed: 2026-12-30
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -36,3 +36,5 @@ Nothing had to be fixed. One point can wait: the picture `monkeyflower.svg` says
 
 - 2026-12-30, [#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392), rechecked by the Quality team, not the author. In the goal of the task of the check, “press Check” is gone, because a task has no such button. The goal still names everything that the task asks for. Nothing else has changed.
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The table comes before the example, and the text holds its numbers. The picture was compared with the text. Every change was read. The changed lessons and tests were played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at.
+- 2026-12-31, [#1724](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1724), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. New steps on joining three sources in a lesson, and a new question on joining two sources in the check. The made-up sources are marked. Every change was read, each number and answer was worked out again, and each reply was tested against its wrong answer. The changed lessons and the changed checks were played with the keyboard in 3D and in flat view, and the lessons also on a screen 390 pixels wide. No fault is left.
+- 2026-12-31, [#1743](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1743), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), not the author. In the lab “Three beans and an eye”, the water of beans 1 and 2 is now a step of its own. Every change was read. The lab was played in 3D and in flat view, and in code with wrong cards or values, in another order and with settings undone. No fault is left.

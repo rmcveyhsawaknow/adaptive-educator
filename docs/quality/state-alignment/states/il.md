@@ -1,33 +1,37 @@
 # Illinois
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Illinois. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Illinois. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Illinois State Board of Education](https://www.isbe.net/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today           | With all courses |
-| -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 24 + 52 of 77   | 24 + 52 of 77    |
-| Math           | 3-5    | 64 + 50 of 114  | 64 + 50 of 114   |
-| Math           | 6-8    | 77 + 49 of 126  | 77 + 49 of 126   |
-| Math           | 9-12   | 52 + 107 of 192 | 52 + 107 of 192  |
-| English        | K-2    | 46 + 88 of 224  | 46 + 88 of 224   |
-| English        | 3-5    | 70 + 156 of 262 | 70 + 156 of 262  |
-| English        | 6-8    | 81 + 94 of 273  | 81 + 94 of 273   |
-| English        | 9-12   | 53 + 65 of 228  | 53 + 65 of 228   |
-| Science        | K-2    | 8 + 24 of 118   | 8 + 24 of 118    |
-| Science        | 3-5    | 25 + 20 of 161  | 25 + 20 of 161   |
-| Science        | 6-8    | 30 + 29 of 226  | 30 + 29 of 226   |
-| Science        | 9-12   | 33 + 35 of 249  | 33 + 35 of 249   |
-| Social studies | K-2    | 9 + 21 of 37    | 9 + 21 of 37     |
-| Social studies | 3-5    | 9 + 33 of 51    | 9 + 33 of 51     |
-| Social studies | 6-8    | 13 + 46 of 71   | 13 + 46 of 71    |
-| Social studies | 9-12   | 9 + 35 of 106   | 9 + 35 of 106    |
+| Subject        | Grades | Today                                  | With all courses                       |
+| -------------- | ------ | -------------------------------------- | -------------------------------------- |
+| Math           | K-2    | 59 + 9 of 77, and 9 with a helper      | 59 + 9 of 77, and 9 with a helper      |
+| Math           | 3-5    | 114 + 0 of 114                         | 114 + 0 of 114                         |
+| Math           | 6-8    | 126 + 0 of 126                         | 126 + 0 of 126                         |
+| Math           | 9-12   | 189 + 0 of 192, and 3 with a helper    | 189 + 0 of 192, and 3 with a helper    |
+| English        | K-2    | 100 + 6 of 224, and 39 with a helper   | 100 + 6 of 224, and 39 with a helper   |
+| English        | 3-5    | 158 + 0 of 262, and 104 with a helper  | 158 + 0 of 262, and 104 with a helper  |
+| English        | 6-8    | 141 + 11 of 273, and 102 with a helper | 141 + 11 of 273, and 102 with a helper |
+| English        | 9-12   | 116 + 0 of 228, and 110 with a helper  | 116 + 0 of 228, and 110 with a helper  |
+| Science        | K-2    | 52 + 26 of 118, and 14 with a helper   | 52 + 26 of 118, and 14 with a helper   |
+| Science        | 3-5    | 91 + 40 of 161, and 1 with a helper    | 91 + 40 of 161, and 1 with a helper    |
+| Science        | 6-8    | 143 + 39 of 226                        | 143 + 39 of 226                        |
+| Science        | 9-12   | 132 + 55 of 249, and 17 with a helper  | 132 + 55 of 249, and 17 with a helper  |
+| Social studies | K-2    | 18 + 14 of 37, and 2 with a helper     | 18 + 14 of 37, and 2 with a helper     |
+| Social studies | 3-5    | 27 + 17 of 51, and 3 with a helper     | 27 + 17 of 51, and 3 with a helper     |
+| Social studies | 6-8    | 35 + 24 of 71, and 3 with a helper     | 35 + 24 of 71, and 3 with a helper     |
+| Social studies | 9-12   | 24 + 37 of 106, and 1 with a helper    | 24 + 37 of 106, and 1 with a helper    |
+| Computing      | K-2    | 12 + 2 of 23, and 6 with a helper      | 12 + 2 of 23, and 6 with a helper      |
+| Computing      | 3-5    | 8 + 16 of 26                           | 8 + 16 of 26                           |
+| Computing      | 6-8    | 10 + 12 of 29                          | 10 + 12 of 29                          |
+| Computing      | 9-12   | 9 + 37 of 71                           | 9 + 37 of 71                           |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Illinois. What they found stands in the result of each course.
+Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Illinois. What they found stands in the result of each course.
 
 ## Standards
 
@@ -39,6 +43,7 @@ Not compared: Arts, Computing and Career and technical education. The reviewers 
 | Social studies                 | [Illinois Learning Standards for Social Science](https://www.isbe.net/Pages/Social-Science-Standards.aspx). Kindergarten to grade 12. Adopted in 2021. Schools have used it since fall 2022. A code looks like this: SS.K-2.IS.1                   | 2026-12-28 |
 | Arts                           | [Illinois Arts Learning Standards](https://www.isbe.net/Pages/Standards-Courses.aspx). Kindergarten to grade 12. Adopted in 2016. Schools have used it since fall 2018. A code looks like this: MU:Cr1.1.1                                         | 2026-12-28 |
 | Computing                      | [Illinois Computer Science Standards](https://www.isbe.net/Pages/Standards-Courses.aspx). Kindergarten to grade 12. Based on: csta and K-12 Computer Science Framework. The state made changes. A code looks like this: K-2.CS.1                   | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                     | 2026-12-31 |
 | Career and technical education | We looked and found no answer.                                                                                                                                                                                                                     | 2026-12-28 |
 
 ## Tests

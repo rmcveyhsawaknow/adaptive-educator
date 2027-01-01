@@ -1,0 +1,282 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "follow-the-value",
+  "title": "Follow the value",
+  "summary": "Trace a loop line by line, and follow data through a program with many parts.",
+  "skills": ["computing.programming.scope-and-flow"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-local",
+        "type": "choice",
+        "skills": ["computing.programming.scope-and-flow"],
+        "prompt": "Before you start: a function sets `x = 5`, and outside the file says `x = 1`. The function has ended. What is `x` now?",
+        "options": [
+          {
+            "id": "a",
+            "text": "1, since the 5 was local"
+          },
+          {
+            "id": "b",
+            "text": "5, since it was set last",
+            "feedback": "The 5 was in another variable, inside the function."
+          },
+          {
+            "id": "c",
+            "text": "6, since both are added up",
+            "feedback": "No line adds them."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Whose `x` was 5?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The local `x` is gone with the call.",
+        "difficulty": 2,
+        "sources": ["python-functions"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "It says 55",
+      "body": "The program says “highest level today: 55 cm.” The gauge shows 61. All parts run without an error. Where is the mistake, in 300 lines?"
+    },
+    {
+      "id": "highest",
+      "type": "image",
+      "title": "Be the computer",
+      "image": {
+        "src": "media/highest.svg",
+        "alt": "Code. 1: high = 0. 2: for cm in [40, 55, 52, 61]: 3 in: if cm > high: 4 in in: high = cm. 5 in: print(high)."
+      },
+      "body": "First a small part: a loop. Do not guess what it does. Make a table with one row for each round, and fill in every variable. This is called **tracing**."
+    },
+    {
+      "id": "trace",
+      "type": "image",
+      "title": "The table",
+      "image": {
+        "src": "media/trace.svg",
+        "alt": "Table. Round 1: cm 40, high 40. Round 2: 55, high 55. Round 3: 52, not higher, high stays 55. Round 4: 61, high 61."
+      },
+      "body": "In round 3, 52 is not more than 55, so `high` stays. The program prints 40, 55, 55, 61. This loop is right. So the mistake is somewhere else."
+    },
+    {
+      "id": "dataflow",
+      "type": "image",
+      "title": "From part to part",
+      "image": {
+        "src": "media/dataflow.svg",
+        "alt": "Table of parts. read_gauge gives text, clean gives a number, store gives a list, highest gives 61, warn gets 61 and gives a message."
+      },
+      "body": "Now the whole program. Write down what each part gets and what it gives. This is the **data flow**: the output of one part is the input of the next. To find a mistake, look at the value *between* two parts. If it is right there, the mistake comes later. If it is wrong, it came earlier."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "`clean` gave 61. `store` was asked for its list, and it holds 40, 55, 52. `highest` gave 55. Which part is to blame?",
+      "work": [
+        "Before `store`, the value is right: 61.",
+        "After `store`, the 61 is missing.",
+        "`highest` is right: 55 is the highest of 40, 55 and 52."
+      ],
+      "answer": "`store` is to blame. Two looks were enough, and no one had to read 300 lines."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "try-trace",
+        "type": "numeric",
+        "skills": ["computing.programming.scope-and-flow"],
+        "prompt": "`n = 1`. Then the loop `for k in [2, 3, 4]:` runs `n = n * k`. What is `n` at the end?",
+        "answer": 24,
+        "hints": [
+          {
+            "text": "Make a table with k and n.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "After the rounds: 2, 6, 24.",
+        "difficulty": 2
+      },
+      "others": [
+        {
+          "id": "try-trace-easy",
+          "type": "numeric",
+          "skills": ["computing.programming.scope-and-flow"],
+          "prompt": "`n = 10`. A loop runs 3 times, and each time `n = n - 2`. What is `n` at the end?",
+          "answer": 4,
+          "hints": [
+            {
+              "text": "Write down n after each round.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "8, then 6, then 4.",
+          "difficulty": 1.5
+        },
+        {
+          "id": "try-trace-hard",
+          "type": "numeric",
+          "skills": ["computing.programming.scope-and-flow"],
+          "prompt": "`a = 1` and `b = 1`. A loop runs 3 times. Each time it runs `a = a + b` and then `b = a + b`. What is `b` at the end?",
+          "answer": 21,
+          "hints": [
+            {
+              "text": "The second line uses the *new* a.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Round 1: a 2, b 3. Round 2: a 5, b 8. Round 3: a 13, b 21.",
+          "difficulty": 2.5
+        }
+      ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "Where is it lost?",
+      "item": {
+        "id": "where-lost",
+        "type": "choice",
+        "skills": ["computing.programming.scope-and-flow"],
+        "prompt": "In a shop program, `price` gives 20, `discount` gets 20 and gives 18, `tax` gets 20 and gives 21.60. The bill is too high. Where did the data flow break?",
+        "options": [
+          {
+            "id": "a",
+            "text": "in `price`, since it is the first part",
+            "feedback": "It gave the right price."
+          },
+          {
+            "id": "b",
+            "text": "in `discount`, since 18 is less than 20",
+            "feedback": "That is what a discount does."
+          },
+          {
+            "id": "c",
+            "text": "between `discount` and `tax`, which got the old value"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Compare what one part gives with what the next one gets.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "`tax` should have got 18. Someone passed on the wrong variable.",
+        "difficulty": 2
+      }
+    },
+    {
+      "id": "also-gets",
+      "type": "check",
+      "title": "In and out",
+      "item": {
+        "id": "gets-gives",
+        "type": "match",
+        "skills": ["computing.programming.scope-and-flow"],
+        "prompt": "A parking garage has four parts. What does each one get, and what does it give?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "`read_plate`",
+            "right": "gets a photo, gives the text “KLM 482”"
+          },
+          {
+            "id": "p2",
+            "left": "`find_entry`",
+            "right": "gets the text “KLM 482,” gives the time 2:10 p.m."
+          },
+          {
+            "id": "p3",
+            "left": "`work_out_fee`",
+            "right": "gets the time 2:10 p.m., gives 6 dollars"
+          },
+          {
+            "id": "p4",
+            "left": "`show_sign`",
+            "right": "gets 6 dollars, gives a picture for the screen"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Read the name of the part. What does it need for its job?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The output of each part is the input of the next one.",
+        "difficulty": 2
+      }
+    },
+    {
+      "id": "also-order",
+      "type": "check",
+      "title": "Lay out the flow",
+      "item": {
+        "id": "order-parts",
+        "type": "order",
+        "skills": ["computing.programming.scope-and-flow"],
+        "prompt": "A speaker answers the question “Will it rain?” Lay out the data flow: each part needs what the one before it gives.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "`listen`: sound → text"
+          },
+          {
+            "id": "b",
+            "text": "`understand`: text → task “weather, today”"
+          },
+          {
+            "id": "c",
+            "text": "`ask_service`: task → “70% rain”"
+          },
+          {
+            "id": "d",
+            "text": "`make_sentence`: “70% rain” → a sentence"
+          },
+          {
+            "id": "e",
+            "text": "`speak`: sentence → sound"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What is there at the very start? Which part can work with it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Sound comes in and sound goes out. Each of the five parts changes their form once.",
+        "difficulty": 2
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "An app you know",
+      "problem": "Draw the data flow of an app that you use often, with at least four parts.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What do you type or tap? What comes back?", "Which value goes from part to part?"],
+      "answer": "“Bus app: my place → nearest stop → next buses there → the time in minutes on the screen.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Until now, one line came after the other. Next, no one knows what comes next."
+    }
+  ]
+}

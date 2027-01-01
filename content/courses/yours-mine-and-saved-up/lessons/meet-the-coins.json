@@ -1,0 +1,242 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "meet-the-coins",
+  "title": "Meet the coins",
+  "summary": "Name four coins by how they look.",
+  "skills": ["social-studies.economics.coins-and-jobs"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "What is in the cup?",
+      "transcript": "Lin tips a cup. Out roll some coins. One is brown. Three are gray. Who is who?"
+    },
+    {
+      "id": "four",
+      "type": "image",
+      "title": "Four coins",
+      "image": {
+        "src": "media/four-coins.svg",
+        "alt": "Four coins. The penny is brown. The nickel, the dime and the quarter are gray. The dime is the smallest. The quarter is the biggest."
+      },
+      "body": "Look at the color. Look at the size. The **penny** is brown. The **dime** is the smallest one.",
+      "sources": ["coins"]
+    },
+    {
+      "id": "words",
+      "type": "text",
+      "title": "Coins can talk",
+      "body": "There are words on each coin. They tell you its name, or what it is worth. Look for ONE CENT, FIVE CENTS, ONE DIME or QUARTER DOLLAR.",
+      "sources": ["coins"]
+    },
+    {
+      "id": "worth",
+      "type": "image",
+      "title": "What is it worth?",
+      "image": {
+        "src": "media/coins-worth.svg",
+        "alt": "Four coins with numbers. Penny 1, nickel 5, dime 10, quarter 25."
+      },
+      "body": "A penny is 1 cent. A nickel is 5 cents. A dime is 10. A quarter is 25. The dime is small, but it beats the nickel!",
+      "sources": ["coins"]
+    },
+    {
+      "id": "try-penny",
+      "type": "check",
+      "title": "Find the penny",
+      "item": {
+        "id": "penny-all",
+        "type": "choice",
+        "skills": ["social-studies.economics.coins-and-jobs"],
+        "prompt": "One coin is brown. It says ONE CENT. Which coin is it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a dime",
+            "feedback": "A dime is gray and small."
+          },
+          {
+            "id": "b",
+            "text": "a penny"
+          },
+          {
+            "id": "c",
+            "text": "a nickel",
+            "feedback": "A nickel is gray."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Think of its color.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A penny is brown. It is worth 1 cent.",
+        "difficulty": -3.6
+      }
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Sort the cup",
+      "problem": "Lin has a brown coin and two gray ones. One gray coin is big. One is very small. What are they?",
+      "work": ["Brown: it is a penny.", "Big and gray: it is a quarter.", "Small and gray: it is a dime."],
+      "answer": "A penny, a quarter and a dime."
+    },
+    {
+      "id": "try-coin",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "which-dime",
+        "type": "choice",
+        "skills": ["social-studies.economics.coins-and-jobs"],
+        "prompt": "A coin is gray. It is the smallest coin of all. Which coin is it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a quarter",
+            "feedback": "That is the biggest of the four."
+          },
+          {
+            "id": "b",
+            "text": "a dime"
+          },
+          {
+            "id": "c",
+            "text": "a penny",
+            "feedback": "A penny is brown."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Look at the four coins again.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The dime is small and thin.",
+        "difficulty": -3.1
+      },
+      "others": [
+        {
+          "id": "which-penny",
+          "type": "choice",
+          "skills": ["social-studies.economics.coins-and-jobs"],
+          "prompt": "Which coin is brown?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the penny"
+            },
+            {
+              "id": "b",
+              "text": "the nickel",
+              "feedback": "It is gray."
+            },
+            {
+              "id": "c",
+              "text": "the quarter",
+              "feedback": "It is gray."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Think of its color.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Just the penny is brown.",
+          "difficulty": -3.6
+        },
+        {
+          "id": "coin-cents",
+          "type": "match",
+          "skills": ["social-studies.economics.coins-and-jobs"],
+          "prompt": "What is each coin worth?",
+          "pairs": [
+            {
+              "id": "a",
+              "left": "a nickel",
+              "right": "5 cents"
+            },
+            {
+              "id": "b",
+              "left": "a dime",
+              "right": "10 cents"
+            },
+            {
+              "id": "c",
+              "left": "a quarter",
+              "right": "25 cents"
+            }
+          ],
+          "hints": [
+            {
+              "text": "The small one is not the least!",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A dime is small, but it is worth 10 cents.",
+          "difficulty": -2.6
+        }
+      ]
+    },
+    {
+      "id": "try-words",
+      "type": "check",
+      "title": "Read the coin",
+      "item": {
+        "id": "read-five",
+        "type": "choice",
+        "skills": ["social-studies.economics.coins-and-jobs"],
+        "prompt": "Look at the words on this coin. What is its name?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a dime",
+            "feedback": "A dime says ONE DIME."
+          },
+          {
+            "id": "b",
+            "text": "a quarter",
+            "feedback": "It says QUARTER DOLLAR."
+          },
+          {
+            "id": "c",
+            "text": "a nickel"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "It says FIVE CENTS.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A nickel is worth 5 cents. So it says FIVE CENTS.",
+        "difficulty": -3.1,
+        "image": {
+          "src": "media/one-nickel.svg",
+          "alt": "A gray coin with the words FIVE CENTS."
+        }
+      }
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Lay a coin under thin paper. Rub it with a pencil. What do you see?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Bills, and why we pay”. Why do we use money at all?"
+    }
+  ]
+}

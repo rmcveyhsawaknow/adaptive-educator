@@ -1,7 +1,15 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, test } from 'vitest'
-import { gradesOfItem, levelOf, linkOf, prepare, type Crosswalk } from '../scripts/build-crosswalk.ts'
+import {
+  codeOf,
+  gradesOfItem,
+  isStandard,
+  levelOf,
+  linkOf,
+  prepare,
+  type Crosswalk,
+} from '../scripts/build-crosswalk.ts'
 import { STATES } from '../src/schema/state-names.ts'
 
 const ROOT = join(import.meta.dirname, '..')
@@ -56,6 +64,39 @@ test('a wide span of grades is read from the code', () => {
   expect(gradesOfItem('X.1', [3, 4], 'Ohio')).toEqual([3, 4])
 })
 
+describe('standards that the open data does not mark well', () => {
+  const social = 'Social Studies'
+  const item = (over: object) => ({ identifier: 'x', ...over })
+
+  test('get a code made of the state’s own headings and numbers', () => {
+    const above = [item({ description: '**Geography 1** Students understand maps' })]
+    const grades = { gradeLevel: '["6","7","8"]' }
+    expect(codeOf(item({ statementCode: 'F2', ...grades }), above, 'Maine', social)).toBe(
+      '6-8 Geography 1 F2',
+    )
+    const own = { description: '**History 1** Students know their town', gradeLevel: '["K"]' }
+    expect(codeOf(item(own), [], 'Maine', social)).toBe('K History 1')
+    expect(codeOf(item({ description: '113.41.d.8.B describe it' }), [], 'Texas', social)).toBe(
+      '113.41.d.8.B',
+    )
+    const course = [item({ description: 'Culture' }), item({ statementCode: '45.02100' })]
+    const numbered = { description: '11. Tells where it began.', statementType: 'Standard' }
+    expect(codeOf(item(numbered), course, 'Georgia', social)).toBe('45.02100.11')
+  })
+
+  test('keep the code they have, and get none where nothing names them', () => {
+    expect(codeOf(item({ statementCode: 'C.3_5.1' }), [], 'North Dakota', social)).toBe('C.3_5.1')
+    expect(codeOf(item({ description: 'Use maps' }), [], 'Texas', social)).toBeUndefined()
+  })
+
+  test('count where the state has nothing below them', () => {
+    const heading = item({ statementType: 'Standard', normalizedStatementType: 'Standard Grouping' })
+    expect(isStandard(heading, 'North Dakota', social, false)).toBe(true)
+    expect(isStandard(heading, 'North Dakota', social, true)).toBe(false)
+    expect(isStandard(heading, 'Ohio', social, false)).toBe(false)
+  })
+})
+
 test('there is a file for every state', () => {
   expect(readdirSync(FOLDER).sort()).toEqual(
     Object.keys(STATES)
@@ -71,7 +112,7 @@ const known = (shared: string) =>
     ),
   )
 const CODES = Object.fromEntries(
-  ['ccss-math', 'ccss-ela', 'ngss', 'c3'].map((shared) => [shared, known(shared)]),
+  ['ccss-math', 'ccss-ela', 'ngss', 'c3', 'csta-2017', 'npfe-2021'].map((shared) => [shared, known(shared)]),
 )
 
 test.each(Object.keys(STATES))('the links of %s name known codes, each at one level', (state) => {

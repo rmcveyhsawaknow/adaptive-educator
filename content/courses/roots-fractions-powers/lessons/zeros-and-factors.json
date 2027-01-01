@@ -5,7 +5,7 @@
   "summary": "Connect the zeros of a polynomial with its factors.",
   "skills": ["math.algebra.polynomial-zeros"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 14,
   "place": {
     "bay": "desk"
   },
@@ -66,6 +66,42 @@
       "problem": "Is x − 1 a factor of $x^3 - 2x^2 - 5x + 6$? Is x − 2?",
       "work": ["p(1) = 1 − 2 − 5 + 6 = 0.", "p(2) = 8 − 8 − 10 + 6 = −4."],
       "answer": "x − 1 is a factor. x − 2 is not: the remainder is −4."
+    },
+    {
+      "id": "try-is-factor",
+      "type": "check",
+      "title": "Factor or not?",
+      "item": {
+        "id": "is-it-factor",
+        "type": "choice",
+        "skills": ["math.algebra.polynomial-zeros"],
+        "prompt": "Let $p(x) = x^3 - 7x - 6$. Is x − 3 a factor? Is x − 1?",
+        "options": [
+          {
+            "id": "a",
+            "text": "x − 3 is one, and x − 1 is not."
+          },
+          {
+            "id": "b",
+            "text": "x − 1 is one, and x − 3 is not.",
+            "feedback": "p(1) = 1 − 7 − 6. That is not 0."
+          },
+          {
+            "id": "c",
+            "text": "Both are factors.",
+            "feedback": "Work out p(3) and p(1). Is each one 0?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Put 3 in, and then 1.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "p(3) = 27 − 21 − 6 = 0, so nothing is left over. p(1) = −12, so dividing by x − 1 leaves the remainder −12.",
+        "difficulty": 2.3
+      }
     },
     {
       "id": "rest",

@@ -1,0 +1,279 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "open-or-closed",
+  "title": "Open or closed?",
+  "summary": "Compare open source and proprietary software, and read licenses.",
+  "skills": ["computing.design.rights-and-licenses"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-fair",
+        "type": "choice",
+        "skills": ["computing.design.rights-and-licenses"],
+        "prompt": "What are the four questions of fair use about?",
+        "options": [
+          {
+            "id": "a",
+            "text": "age, price, color and size",
+            "feedback": "None of these is asked."
+          },
+          {
+            "id": "b",
+            "text": "purpose, kind of work, how much, and harm to sales"
+          },
+          {
+            "id": "c",
+            "text": "who asks, how often, how loudly, and in which year",
+            "feedback": "A court asks about the use, not about you."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What for? What kind? How much? And what does it do to the maker?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "All four are weighed together.",
+        "difficulty": 1,
+        "sources": ["law-fair-use"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Free is better?",
+      "body": "For the map, the club can take *TreeDraw*, which costs $8 a month, or *OpenTree*, which costs nothing and shows its code. “Free is better,” says Eli. Is it?"
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "Two ways",
+      "image": {
+        "src": "media/software.svg",
+        "alt": "Table. Open source: all may read and change the code, often free, help from the community. Proprietary: code stays with the maker, often a fee, a team helps."
+      },
+      "body": "A program is a work, so its maker decides. With **open source**, the license lets everyone read, use, change and share the code. With **proprietary** software, the code stays with the firm. You buy the right to use it. You may not change it or pass it on.",
+      "sources": ["stanford-open", "capitol-tech"]
+    },
+    {
+      "id": "weigh",
+      "type": "text",
+      "title": "What it means",
+      "body": "What does it mean for *users*? Open source costs less, and you can fit it to your needs. But when something breaks, there may be no one who must help. For *creators*? Open code gets help from many people, but it brings in less money. A firm earns with each license, and has to do all the work alone.",
+      "sources": ["capitol-tech", "stanford-open"]
+    },
+    {
+      "id": "licenses",
+      "type": "text",
+      "title": "Read the license",
+      "body": "Read the license, for “open” has rules, too. A license such as *MIT* or *Apache* lets you do nearly all, if you keep the notice. The *GPL* says: if you share a changed version, share its code under the same license. Photos and texts often have *Creative Commons* licenses. CC BY means: use it, and name the maker.",
+      "sources": ["wvu-licenses", "cc"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Which program should the club take? It has no money, wants to add a button for tree kinds, and has a teacher who can program.",
+      "work": [
+        "No money: OpenTree.",
+        "A new button: only with open code.",
+        "Help: the teacher can do it, and the community answers questions."
+      ],
+      "answer": "They take OpenTree. A hospital with no programmer that needs help at night might well choose the other one. It depends on the need."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "try-open",
+        "type": "choice",
+        "skills": ["computing.design.rights-and-licenses"],
+        "prompt": "A dentist’s office has no one who can program. If its calendar fails, someone must help within the hour. Which software fits better?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a proprietary one with a support team"
+          },
+          {
+            "id": "b",
+            "text": "an open one, since it never fails",
+            "feedback": "All software can fail."
+          },
+          {
+            "id": "c",
+            "text": "an open one, since the dentist can then change the code",
+            "feedback": "No one there can program."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What do they need most?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "They need sure help, and that is what they pay for.",
+        "difficulty": 1,
+        "sources": ["capitol-tech"]
+      },
+      "others": [
+        {
+          "id": "try-code",
+          "type": "choice",
+          "skills": ["computing.design.rights-and-licenses"],
+          "prompt": "What may you do with open source that you may **not** do with most proprietary software?",
+          "options": [
+            {
+              "id": "a",
+              "text": "use it on a laptop",
+              "feedback": "You may do that with both."
+            },
+            {
+              "id": "b",
+              "text": "read and change the code"
+            },
+            {
+              "id": "c",
+              "text": "complain when it does not do what you want",
+              "feedback": "You may do that with both."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does “open” stand for?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The code is open, and the license allows changes.",
+          "difficulty": 0.5,
+          "sources": ["stanford-open"]
+        },
+        {
+          "id": "try-gpl",
+          "type": "choice",
+          "skills": ["computing.design.rights-and-licenses"],
+          "prompt": "The club changes a program with a GPL license and puts the new version online. What must it do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "pay the first maker",
+              "feedback": "The GPL asks for no money."
+            },
+            {
+              "id": "b",
+              "text": "keep the changes secret until the first maker agrees",
+              "feedback": "It is the other way round."
+            },
+            {
+              "id": "c",
+              "text": "share its code under the same license"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does the GPL ask in return?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Who passes on a changed GPL program must pass on the code, too.",
+          "difficulty": 1.5,
+          "sources": ["wvu-licenses"]
+        }
+      ]
+    },
+    {
+      "id": "which-kind",
+      "type": "check",
+      "title": "Read three licenses",
+      "item": {
+        "id": "tell-apart",
+        "type": "match",
+        "skills": ["computing.design.rights-and-licenses"],
+        "prompt": "What kind of license is it?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "open source, GPL",
+            "right": "You may change the program. If you share your version, you share its code under the same license."
+          },
+          {
+            "id": "p2",
+            "left": "open source, MIT",
+            "right": "You may do nearly all with the code, if you keep the notice."
+          },
+          {
+            "id": "p3",
+            "left": "proprietary",
+            "right": "You pay for each year. You may use the program, but not see or change its code."
+          }
+        ],
+        "hints": [
+          {
+            "text": "May you see the code? What do you have to do when you share it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both open licenses show the code. They differ in what they ask for when you pass it on.",
+        "difficulty": 1,
+        "sources": ["wvu-licenses", "stanford-open"]
+      }
+    },
+    {
+      "id": "for-makers",
+      "type": "check",
+      "title": "The other side",
+      "item": {
+        "id": "makers-side",
+        "type": "match",
+        "skills": ["computing.design.rights-and-licenses"],
+        "prompt": "What does the choice mean for the **makers** of a program?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "open source",
+            "right": "Strangers find mistakes and add functions, but little money comes in."
+          },
+          {
+            "id": "p2",
+            "left": "proprietary",
+            "right": "Each license brings in money, but the firm has to do all the work itself."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who helps? Who pays?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "So a firm that lives from its program often keeps the code closed. And a group that wants many helpers opens it.",
+        "difficulty": 1,
+        "sources": ["capitol-tech", "stanford-open"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Your own license",
+      "problem": "You wrote a small program that counts trees. Would you make it open source? Which license would you choose?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What do you want: money, help, or that many use it?", "May others sell it?"],
+      "answer": "“Open. I would like others to make it better. I take the GPL, so that their changes come back to all.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you name the makers of photos, sound and films."
+    }
+  ]
+}

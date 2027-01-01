@@ -1,0 +1,403 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "repair-the-ferry-program",
+  "minutes": 20,
+  "title": "Repair the ferry program",
+  "summary": "Close five weak points, tidy the code step by step, and choose a language for each part.",
+  "skills": [
+    "computing.programming.secure-code",
+    "computing.programming.refactor-and-improve",
+    "computing.programming.many-platforms"
+  ],
+  "difficulty": 2,
+  "goal": "Each finding lies with what closes it: “Placeholder,” “Check the value,” “Update,” “Fewer rights,” and the key in the safe. The rack “Tidy up” shows the order of the steps: first the tests, and at the end the tested version is saved. The chart shows how many looks `fullest` takes before and after. Each part lies with its language. What the phone page needs is on the tray “Phone page.”",
+  "materials": [
+    {
+      "id": "holder",
+      "name": "Tray “Placeholder”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "checktray",
+      "name": "Tray “Check the value”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "newer",
+      "name": "Tray “Update”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "rights",
+      "name": "Tray “Fewer rights”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "vault",
+      "name": "Safe for secrets",
+      "equipment": "place-safe",
+      "only": true
+    },
+    {
+      "id": "names",
+      "name": "Finding “search by name”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "seats",
+      "name": "Finding “number of seats”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "mapkey",
+      "name": "Finding “key for the map”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "oldlib",
+      "name": "Finding “library for dates”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "allrights",
+      "name": "Finding “all rights”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "tidy",
+      "name": "Rack “Tidy up”",
+      "equipment": "row"
+    },
+    {
+      "id": "again",
+      "name": "Step “run the tests again”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "change",
+      "name": "Step “change one small thing”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "first",
+      "name": "Step “run the tests”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "save",
+      "name": "Step “save the tested version”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "everything",
+      "name": "Step “change everything at once”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "looks",
+      "name": "Chart “Looks: before, after”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 2,
+        "most": 100,
+        "step": 5
+      }
+    },
+    {
+      "id": "ctray",
+      "name": "Tray “C”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "pytray",
+      "name": "Tray “Python”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "jstray",
+      "name": "Tray “JavaScript”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "buoy",
+      "name": "Part “sensor in the water”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "ticket",
+      "name": "Part “page with tickets”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "report",
+      "name": "Part “report at night”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "phonepage",
+      "name": "Tray “Phone page”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "onecol",
+      "name": "Idea “one column, large buttons”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "hover",
+      "name": "Idea “prices when the mouse is over them”",
+      "equipment": "word-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "holes",
+      "title": "Close the holes",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-names",
+          "instruction": "The ferry page glues the typed name into the command for the database. What closes this weak point? Put it there.",
+          "action": "place",
+          "target": "names",
+          "to": "holder",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "How do you keep a command and a text apart?",
+          "feedback": "With a placeholder, the name stays plain data.",
+          "stays": true
+        },
+        {
+          "id": "put-seats",
+          "instruction": "The form takes any number of seats, also −3 and 99999. What closes this weak point? Put it there.",
+          "action": "place",
+          "target": "seats",
+          "to": "checktray",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What should be looked at before it is used?",
+          "feedback": "Only whole numbers from 1 to the seats on the ferry are right.",
+          "stays": true
+        },
+        {
+          "id": "put-mapkey",
+          "instruction": "The secret key for the map stood in line 8 of the code. The old key is useless now, and there is a new one. What closes this weak point? Put it there.",
+          "action": "place",
+          "target": "mapkey",
+          "to": "vault",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Where do secrets belong?",
+          "feedback": "Only the running program can open the safe. The code can be shown to anyone.",
+          "stays": true
+        },
+        {
+          "id": "put-oldlib",
+          "instruction": "The library for dates has a known hole. A repaired version came out in May. What closes this weak point? Put it there.",
+          "action": "place",
+          "target": "oldlib",
+          "to": "newer",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What did the firm in the case of 2017 not do?",
+          "feedback": "Once a hole is known, others will look for it. So do not wait.",
+          "stays": true
+        },
+        {
+          "id": "put-allrights",
+          "instruction": "The page with the timetable may also delete all bookings. What closes this weak point? Put it there.",
+          "action": "place",
+          "target": "allrights",
+          "to": "rights",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What does this page need to do its job?",
+          "feedback": "It only has to read the times. So that is all it may do.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "tidy",
+      "title": "Tidy up",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "lay-tidy",
+          "instruction": "The holes are closed. Now three copies of the same lines should become one function. This team saves only what has just been tested. Lay four steps on the rack “Tidy up,” in the right order. It saves at the end. One card is a bad idea.",
+          "action": "set",
+          "target": "tidy",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "first-change-again-save"
+          },
+          "hint": "How do you know that it worked before?",
+          "feedback": "Tests, one change, tests again, then save. So you always have a way back."
+        }
+      ]
+    },
+    {
+      "id": "fast",
+      "title": "Ask once",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "l-one",
+          "instruction": "There are 10 ferries. A loop goes through them, and in each round it calls `fullest(ferries)`, which looks at all 10. How many looks does `fullest` take in all? Set bar 1.",
+          "action": "set",
+          "target": "looks",
+          "check": {
+            "type": "range",
+            "property": "bar-1",
+            "min": 100,
+            "max": 100
+          },
+          "hint": "10 rounds, and 10 looks in each one.",
+          "feedback": "10 times 10."
+        },
+        {
+          "id": "l-two",
+          "instruction": "Now `fullest(ferries)` is called once, before the loop. How many looks does it take in all? Set bar 2.",
+          "action": "set",
+          "target": "looks",
+          "check": {
+            "type": "range",
+            "property": "bar-2",
+            "min": 10,
+            "max": 10
+          },
+          "hint": "It is called one time.",
+          "feedback": "One call looks at each of the 10 ferries once."
+        }
+      ]
+    },
+    {
+      "id": "languages",
+      "title": "Which language?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-buoy",
+          "instruction": "A sensor in the water measures the waves. It has a tiny chip and one small battery for a year. Which language fits this part best? Lay it on that tray.",
+          "action": "place",
+          "target": "buoy",
+          "to": "ctray",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What is scarce here?",
+          "feedback": "C is small and fast, and it comes close to the machine.",
+          "stays": true
+        },
+        {
+          "id": "put-ticket",
+          "instruction": "On the web page, people tap on a seat, and it turns green. Which language fits this part best? Lay it on that tray.",
+          "action": "place",
+          "target": "ticket",
+          "to": "jstray",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Where does it run?",
+          "feedback": "It runs in the browser.",
+          "stays": true
+        },
+        {
+          "id": "put-report",
+          "instruction": "Once each night, someone in the office needs a list of all trips. It was written in one afternoon. Which language fits this part best? Lay it on that tray.",
+          "action": "place",
+          "target": "report",
+          "to": "pytray",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Whose time counts here?",
+          "feedback": "Python is quick to write, and no one waits for the result.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "title": "On the phone",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-onecol",
+          "instruction": "The ticket page looks fine on a laptop. Which of the two ideas helps on a phone? Lay it on the tray “Phone page.”",
+          "action": "place",
+          "target": "onecol",
+          "to": "phonepage",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What can a finger not do?",
+          "feedback": "It fits the small screen, and a finger can hit it. A finger cannot be “over” something.",
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "passScore": 0.7,
+    "targetMinutes": 20
+  },
+  "sources": [
+    "owasp-injection",
+    "owasp-heartbleed",
+    "owasp-secrets",
+    "owasp-apps",
+    "colorado-refactoring",
+    "illinois-languages",
+    "web-responsive"
+  ]
+}

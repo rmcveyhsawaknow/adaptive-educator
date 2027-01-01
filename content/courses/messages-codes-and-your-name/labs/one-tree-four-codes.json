@@ -1,0 +1,305 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "one-tree-four-codes",
+  "minutes": 22,
+  "title": "One tree, four codes",
+  "summary": "Watch a machine read holes, write a number in bits and hex, mix a color, and choose the code for each job.",
+  "skills": ["computing.data.number-bases", "computing.data.many-codes"],
+  "difficulty": 1,
+  "goal": "You found the parts of the census machine that turn a hole into a count. Tree 92 stands on the rack “Bits” with eight bits, and on the rack “Hex” with two signs. The chart shows the color #1EC832 as three numbers. On each tray lies the code that fits its job.",
+  "materials": [
+    {
+      "id": "demo",
+      "name": "Census machine",
+      "equipment": "study-model",
+      "model": "census-tabulator"
+    },
+    {
+      "id": "bit-rack",
+      "name": "Rack “Bits”",
+      "equipment": "row"
+    },
+    {
+      "id": "zero",
+      "name": "Bit “0”",
+      "equipment": "word-card",
+      "quantity": 7
+    },
+    {
+      "id": "one",
+      "name": "Bit “1”",
+      "equipment": "word-card",
+      "quantity": 6
+    },
+    {
+      "id": "hex-rack",
+      "name": "Rack “Hex”",
+      "equipment": "row"
+    },
+    {
+      "id": "hfour",
+      "name": "Sign “4”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "hfive",
+      "name": "Sign “5”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "hb",
+      "name": "Sign “B”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "hc",
+      "name": "Sign “C”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "color-chart",
+      "name": "Chart “Red, green, blue”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 250,
+        "step": 10
+      }
+    },
+    {
+      "id": "camera",
+      "name": "Tray “A camera reads the tag”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "dots",
+      "name": "Tray “A program draws the map”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "visitor",
+      "name": "Tray “A visitor walks there”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "blackdots",
+      "name": "Code “eight dots, black or white”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "twonumbers",
+      "name": "Code “41.50213 and –72.10467”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "street",
+      "name": "Code “Hill Street 9”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "mood",
+      "name": "Code “a nice tree near the shop”",
+      "equipment": "word-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "holes",
+      "title": "A hole is a code",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut",
+          "instruction": "Each hole in the card tells something about a person. Set the view of the machine so that it is cut open.",
+          "action": "set",
+          "target": "demo",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of the settings of the model.",
+          "feedback": "It is still closed. Choose the view that is cut open."
+        },
+        {
+          "id": "to-count",
+          "instruction": "Stop the machine at the step in which the dials count.",
+          "action": "set",
+          "target": "demo",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 3
+          },
+          "hint": "First the press comes down. Then the current can flow.",
+          "feedback": "Read what this step does. Do the dials count here?"
+        },
+        {
+          "id": "find-magnets",
+          "instruction": "Current comes through a hole. Which parts then pull the hands of the dials one step on? Find them, and take a close look.",
+          "action": "inspect",
+          "target": "demo-magnets",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The wires lead the current to them, right behind the dials.",
+          "feedback": "That part does not move the hands. Follow the wires to the dials.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "bits",
+      "title": "Tree 92",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "lay-bits",
+          "instruction": "Tree 92 gets a tag. The place values are 128, 64, 32, 16, 8, 4, 2, 1. Lay eight bits for 92 on the rack “Bits.”",
+          "action": "set",
+          "target": "bit-rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "zero-one-zero-one-one-one-zero-zero"
+          },
+          "hint": "128 does not fit into 92, but 64 does. How much is left?",
+          "feedback": "Add up the place values of your ones. Do they make 92? You need eight cards."
+        },
+        {
+          "id": "lay-hex",
+          "instruction": "Now write it in short. Cut the bits into two groups of four, and lay the sign for each on the rack “Hex.”",
+          "action": "set",
+          "target": "hex-rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "hfive-hc"
+          },
+          "hint": "11 is B, 12 is C.",
+          "feedback": "0101 is one sign, and 1100 is the other one. What are they worth?"
+        }
+      ]
+    },
+    {
+      "id": "color",
+      "title": "A color as numbers",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "red",
+          "instruction": "The tag is green: #1EC832. The first pair is red. Set bar 1 to its number.",
+          "action": "set",
+          "target": "color-chart",
+          "check": {
+            "type": "range",
+            "property": "bar-1",
+            "min": 30,
+            "max": 30
+          },
+          "hint": "1E is $1 \\times 16$, and E is 14.",
+          "feedback": "$1 \\times 16 + 14$ = ?"
+        },
+        {
+          "id": "green",
+          "instruction": "The second pair is green. Set bar 2.",
+          "action": "set",
+          "target": "color-chart",
+          "check": {
+            "type": "range",
+            "property": "bar-2",
+            "min": 200,
+            "max": 200
+          },
+          "hint": "C8 is $12 \\times 16$, and 8 more.",
+          "feedback": "$12 \\times 16 = 192$. How much is C8?"
+        },
+        {
+          "id": "blue",
+          "instruction": "The third pair is blue. Set bar 3.",
+          "action": "set",
+          "target": "color-chart",
+          "check": {
+            "type": "range",
+            "property": "bar-3",
+            "min": 50,
+            "max": 50
+          },
+          "hint": "32 is $3 \\times 16$, and 2 more.",
+          "feedback": "It is hex. The 3 counts sixteens, not tens."
+        }
+      ]
+    },
+    {
+      "id": "choose",
+      "title": "Which code for which job?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-blackdots",
+          "instruction": "A camera should read from a small tag which of 80 kinds a tree is, fast and without mistakes. Which code fits? Place it on the tray “A camera reads the tag.”",
+          "action": "place",
+          "target": "blackdots",
+          "to": "camera",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Two states are the easiest to tell apart.",
+          "feedback": "A camera can tell black from white at once. People cannot read such dots, and a map needs a place.",
+          "stays": true
+        },
+        {
+          "id": "put-twonumbers",
+          "instruction": "A program has to draw a dot for each of 9,000 trees, also in parks. Which code fits? Place it on the tray “A program draws the map.”",
+          "action": "place",
+          "target": "twonumbers",
+          "to": "dots",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Which one is exact and works everywhere?",
+          "feedback": "Two such numbers tell a program the exact place, also in a park. A street and a house number do not.",
+          "stays": true
+        },
+        {
+          "id": "put-street",
+          "instruction": "Grandpa wants to go and see tree 92, with no phone. Which code fits? Place it on the tray “A visitor walks there.”",
+          "action": "place",
+          "target": "street",
+          "to": "visitor",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What would you tell him?",
+          "feedback": "A street and a house number help a person on foot. Other codes need a machine, or are not exact.",
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "passScore": 0.7,
+    "targetMinutes": 22
+  },
+  "sources": ["census", "etsu", "csu-color"]
+}

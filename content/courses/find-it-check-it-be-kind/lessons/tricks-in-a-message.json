@@ -1,0 +1,335 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "tricks-in-a-message",
+  "title": "Tricks in a message",
+  "summary": "Spot bad links, downloads and pop-ups before you click.",
+  "skills": ["computing.systems.protect-information"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-two-ways",
+        "type": "choice",
+        "skills": ["computing.systems.protect-information"],
+        "prompt": "Your account asks for a password **and** a code from a phone. Why is that safer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A thief needs both of them."
+          },
+          {
+            "id": "b",
+            "text": "The password gets shorter.",
+            "feedback": "It stays as long as it was."
+          },
+          {
+            "id": "c",
+            "text": "No one has to know a password then.",
+            "feedback": "You still need it."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does a thief still need?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If someone finds out the password, they still need the phone.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "image",
+      "title": "You won!",
+      "image": {
+        "src": "media/fishy-mail.svg",
+        "alt": "A message from prizes@skool-mail.example: You won a new tablet! Only 10 minutes left! Click here and type your password. A button: Get it now."
+      },
+      "body": "This message came to Room 5. (We made it up.) Theo wants to click. Amira says: “Something is fishy.” How many signs can you find?"
+    },
+    {
+      "id": "phishing",
+      "type": "text",
+      "title": "Fishing for your password",
+      "body": "She is right. This is **phishing**. Someone acts as if they were a school, a bank or a friend, so that you give them a password or PII. Signs: it wants you to hurry. It wants something private. The address looks odd. It is too good to be true. There are mistakes.",
+      "sources": ["arizona"]
+    },
+    {
+      "id": "malware",
+      "type": "text",
+      "title": "Bad software",
+      "body": "Some links and downloads bring **malware**: bad software. A *virus* copies itself and goes on to other computers. *Spyware* watches what you do and tells someone else. It may hide in a “free” game or in a file that comes with a message.",
+      "sources": ["lamar"]
+    },
+    {
+      "id": "bad-content",
+      "type": "text",
+      "title": "Not right for kids",
+      "body": "Now and then, a page shows something that is not right for kids: something cruel, scary or only for adults. That is not your fault. Close it or turn the screen over, and tell an adult you trust. They can report it, so that it is taken down. Do not send it on, not even as a joke.",
+      "sources": ["ftc-heads", "ri-kids"]
+    },
+    {
+      "id": "others",
+      "type": "text",
+      "title": "Spam, clickbait, pop-ups",
+      "body": "*Spam* is mail that you did not ask for, sent to very many people. *Clickbait* is a headline that makes you curious, only to get your click: “You will not believe what this dog did!” A *pop-up* may say that you won, or that your computer is sick. Some games ask you to buy things with real money.",
+      "sources": ["une-glossary", "uf-clickbait", "ftc-heads"]
+    },
+    {
+      "id": "do",
+      "type": "text",
+      "title": "What you do",
+      "body": "What helps? Do not click. Do not answer. Close a pop-up with the X of the window or tab. Download only from places that an adult you trust has picked. Some games sell coins for real money. Buy nothing without asking. And if you did click: tell an adult right away. They will be glad that you told them.",
+      "sources": ["arizona", "cu-popups", "va-kids", "ftc-heads"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "“Hi, it is Grandma! I have a new number. Send me the code from your mom’s phone, quick!” What does Amira do?",
+      "work": ["It wants a code, and it wants it fast.", "She cannot know if it is Grandma."],
+      "answer": "She does not answer. She shows it to her mom, and they call Grandma on the old number."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "is-phishing",
+        "type": "choice",
+        "skills": ["computing.systems.protect-information"],
+        "prompt": "Which message is most likely phishing?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Your book is due on Friday. Your library.”",
+            "feedback": "It asks for nothing and does not hurry you."
+          },
+          {
+            "id": "b",
+            "text": "“Practice is at five today. Coach Kim.”",
+            "feedback": "It does not want anything private."
+          },
+          {
+            "id": "c",
+            "text": "“Your account closes in 1 hour! Send your password.”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one wants something private, and fast?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It wants you to hurry, and it wants your password. No one you can trust asks for that.",
+        "difficulty": -0.6,
+        "sources": ["arizona"]
+      },
+      "others": [
+        {
+          "id": "trick-words",
+          "type": "match",
+          "skills": ["computing.systems.protect-information"],
+          "prompt": "What is it?",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "virus",
+              "right": "it copies itself and spreads"
+            },
+            {
+              "id": "p2",
+              "left": "spyware",
+              "right": "it secretly watches what you do"
+            },
+            {
+              "id": "p3",
+              "left": "spam",
+              "right": "mail to very many people who did not ask"
+            },
+            {
+              "id": "p4",
+              "left": "clickbait",
+              "right": "a headline that only wants your click"
+            }
+          ],
+          "hints": [
+            {
+              "text": "What does a spy do?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each trick has its own name. The answer to all of them: do not click.",
+          "difficulty": -1.1,
+          "sources": ["lamar"]
+        },
+        {
+          "id": "free-game",
+          "type": "choice",
+          "skills": ["computing.systems.protect-information"],
+          "prompt": "A page has a game for free that costs money in the store. What is the greatest risk?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The file can bring malware with it."
+            },
+            {
+              "id": "b",
+              "text": "The game may be too easy.",
+              "feedback": "That would not hurt anyone."
+            },
+            {
+              "id": "c",
+              "text": "The page may be too slow.",
+              "feedback": "That would not hurt anyone."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What can hide in a download?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Malware often hides in free copies. And the copy is not legal.",
+          "difficulty": -0.1,
+          "sources": ["lamar"]
+        }
+      ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "Name the trick",
+      "item": {
+        "id": "name-the-trick",
+        "type": "match",
+        "skills": ["computing.systems.protect-information"],
+        "prompt": "Which trick is it?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "phishing",
+            "right": "“This is your bank. Send us your PIN today!”"
+          },
+          {
+            "id": "p2",
+            "left": "spyware",
+            "right": "A “free” game tells someone all that you type."
+          },
+          {
+            "id": "p3",
+            "left": "clickbait",
+            "right": "“You will NOT believe what this cat found!”"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does each one want from you?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One wants your PIN, one watches you in secret, and one only wants your click.",
+        "difficulty": -0.6,
+        "sources": ["arizona", "lamar", "uf-clickbait"]
+      }
+    },
+    {
+      "id": "also-download",
+      "type": "check",
+      "title": "Before you download",
+      "item": {
+        "id": "safe-download",
+        "type": "choice",
+        "skills": ["computing.systems.protect-information"],
+        "prompt": "Theo wants a drawing program. What is the safe way?",
+        "options": [
+          {
+            "id": "a",
+            "text": "He takes the first page that says “free, fast, now.”",
+            "feedback": "Malware likes to hide there."
+          },
+          {
+            "id": "b",
+            "text": "He asks in a game chat for a link.",
+            "feedback": "He does not know who sends it."
+          },
+          {
+            "id": "c",
+            "text": "He asks an adult, and they get it from the store of the tablet."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Where does it come from?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A download can bring a virus or spyware. The store and an adult help to keep them out.",
+        "difficulty": -0.6,
+        "sources": ["lamar", "cu-popups"]
+      }
+    },
+    {
+      "id": "also-what-do",
+      "type": "check",
+      "title": "What now?",
+      "item": {
+        "id": "what-to-do",
+        "type": "match",
+        "skills": ["computing.systems.protect-information"],
+        "prompt": "What do you do?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "A pop-up says that you won a phone.",
+            "right": "close it, and type nothing"
+          },
+          {
+            "id": "p2",
+            "left": "A game wants to sell you 100 coins.",
+            "right": "ask an adult before you buy"
+          },
+          {
+            "id": "p3",
+            "left": "A page shows something cruel that is not for kids.",
+            "right": "close it, and tell an adult"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Does it want your data, your money, or does it scare you?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Close it, ask, or tell. Online, you never have to solve it alone.",
+        "difficulty": -0.6,
+        "sources": ["ftc-heads", "ri-kids"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Quick, quick!",
+      "problem": "Why do these messages always want you to hurry?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What do you do if you have time?"],
+      "answer": "If I have time, I think, or I ask someone. Then the trick does not work."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you see the trail that you leave."
+    }
+  ]
+}

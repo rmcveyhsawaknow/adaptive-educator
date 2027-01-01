@@ -605,3 +605,92 @@ test('an assessment opens while the engine is still loading', async ({ page }) =
   await page.goto(`${DEV_URL}/#course=sample-fractions&assessment=unit-check`)
   await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible()
 })
+
+test('a family can say no to a task for a helper, and the lesson is finished without it', async ({
+  page,
+}) => {
+  await disableWebGL(page)
+  await withLearner(page)
+  await page.route('**/lessons/tell-a-helper.json', async (route) => {
+    const response = await route.fetch()
+    const lesson = await response.json()
+    Object.assign(lesson.steps.at(-1), { grownUp: 'home', optional: true })
+    await route.fulfill({ response, json: lesson })
+  })
+  await page.route('**/content/index.json', async (route) => {
+    const response = await route.fetch()
+    const index = await response.json()
+    for (const { activities } of index.courses)
+      for (const activity of activities) if (activity.id === 'tell-a-helper') activity.optional = true
+    await route.fulfill({ response, json: index })
+  })
+  const course = `${DEV_URL}/#course=sample-fractions`
+  await page.goto(course)
+  await expect(page.getByText('The course can be finished without it.')).toBeVisible()
+  await expect(page.getByText('The course is not finished before that.')).toHaveCount(0)
+  await page.getByRole('link', { name: /Tell someone about fourths.*leave it out/ }).click()
+  const press = (name: string) => page.getByRole('button', { name, exact: true }).press('Enter')
+  await press('Next')
+  await press('Next')
+  await expect(page.getByText('a grown-up who takes care of you at home')).toBeVisible()
+  await press('Leave it out')
+  await expect(title(page)).toHaveText('Lesson done')
+  await expect(page.getByText('You left this task out, and that is fine.')).toBeVisible()
+  await expect(page.getByText('You told someone')).toHaveCount(0)
+  await expect
+    .poll(async () => (await recorded(page)).map(({ verb }) => verb), ON_A_BUSY_MACHINE)
+    .toEqual(['started', 'completed'])
+  await page.goto(course)
+  await expect(page.getByRole('link', { name: /Tell someone about fourths/ })).toBeVisible()
+  await expect(page.getByText('The course can be finished without it.')).toHaveCount(0)
+})
+
+test('a helper checks a task from a list, and the lesson stays open until then', async ({ page }) => {
+  await disableWebGL(page)
+  await withLearner(page)
+  const course = `${DEV_URL}/#course=sample-fractions`
+  await page.goto(`${course}&lesson=tell-a-helper`)
+  const press = (name: string) => page.getByRole('button', { name, exact: true }).press('Enter')
+  const finish = page.getByRole('button', { name: 'Finish', exact: true })
+  await press('Next')
+  await press('Next')
+  await expect(title(page)).toHaveText('Tell your helper')
+  await expect(page.getByText('a teacher or someone in your class')).toBeVisible()
+  await expect(finish).toHaveCount(0)
+
+  // Nobody is there now
+  await press('Keep it for later')
+  await expect(page.getByText('The course is not finished before that.')).toBeVisible()
+  await page.getByRole('link', { name: /Tell someone about fourths.*You need a helper/ }).click()
+  await expect(title(page)).toHaveText('Tell your helper')
+
+  // Nothing ticked is no try. The helper ticks with the keyboard. One point that must be there is missing
+  await press('My helper is here')
+  await expect(page.getByRole('heading', { name: 'For the helper' })).toBeFocused()
+  await expect(page.getByRole('button', { name: 'That is all I saw' })).toBeDisabled()
+  const tick = (name: RegExp) => page.getByRole('checkbox', { name }).press('Space')
+  await tick(/what the whole is/)
+  await tick(/one fourth/)
+  await tick(/Answered/)
+  await press('That is all I saw')
+  await expect(page.locator('.lesson-helper .note')).toBeFocused()
+  await expect(page.locator('.lesson-missing li')).toHaveCount(1)
+  await press('See again: A clear talk')
+  await expect(title(page)).toHaveText('A clear talk')
+  await press('Next')
+
+  await press('My helper is here')
+  await expect(page.getByRole('checkbox', { checked: true })).toHaveCount(0)
+  await tick(/what the whole is/)
+  await tick(/parts are equal/)
+  await tick(/one fourth/)
+  await press('That is all I saw')
+  await expect(title(page)).toHaveText('Lesson done')
+  await expect(page.getByText('Done. Your helper saw 3 of 4.')).toBeVisible()
+  await expect
+    .poll(async () => (await recorded(page)).map(({ verb }) => verb), ON_A_BUSY_MACHINE)
+    .toEqual(['started', 'left', 'answered', 'answered', 'completed'])
+  await page.goto(course)
+  await expect(page.getByRole('link', { name: /Tell someone about fourths/ })).toBeVisible()
+  await expect(page.getByText('The course is not finished before that.')).toHaveCount(0)
+})

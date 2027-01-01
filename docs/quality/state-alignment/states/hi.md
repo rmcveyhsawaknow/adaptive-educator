@@ -1,33 +1,37 @@
 # Hawaii
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Hawaii. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Hawaii. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Hawaiʻi State Department of Education](https://hawaiipublicschools.org/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today           | With all courses |
-| -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 24 + 52 of 77   | 24 + 52 of 77    |
-| Math           | 3-5    | 64 + 50 of 114  | 64 + 50 of 114   |
-| Math           | 6-8    | 77 + 49 of 126  | 77 + 49 of 126   |
-| Math           | 9-12   | 52 + 107 of 192 | 52 + 107 of 192  |
-| English        | K-2    | 50 + 100 of 330 | 50 + 100 of 330  |
-| English        | 3-5    | 88 + 170 of 343 | 88 + 170 of 343  |
-| English        | 6-8    | 68 + 100 of 310 | 68 + 100 of 310  |
-| English        | 9-12   | 42 + 70 of 195  | 42 + 70 of 195   |
-| Science        | K-2    | 8 + 24 of 33    | 8 + 24 of 33     |
-| Science        | 3-5    | 25 + 20 of 45   | 25 + 20 of 45    |
-| Science        | 6-8    | 30 + 29 of 59   | 30 + 29 of 59    |
-| Science        | 9-12   | 33 + 35 of 71   | 33 + 35 of 71    |
-| Social studies | K-2    | 13 + 18 of 50   | 13 + 18 of 50    |
-| Social studies | 3-5    | 6 + 33 of 67    | 6 + 33 of 67     |
-| Social studies | 6-8    | 1 + 41 of 77    | 1 + 41 of 77     |
-| Social studies | 9-12   | 2 + 39 of 95    | 2 + 39 of 95     |
+| Subject        | Grades | Today                                 | With all courses                      |
+| -------------- | ------ | ------------------------------------- | ------------------------------------- |
+| Math           | K-2    | 59 + 9 of 77, and 9 with a helper     | 59 + 9 of 77, and 9 with a helper     |
+| Math           | 3-5    | 114 + 0 of 114                        | 114 + 0 of 114                        |
+| Math           | 6-8    | 126 + 0 of 126                        | 126 + 0 of 126                        |
+| Math           | 9-12   | 189 + 0 of 192, and 3 with a helper   | 189 + 0 of 192, and 3 with a helper   |
+| English        | K-2    | 133 + 31 of 330, and 45 with a helper | 133 + 31 of 330, and 45 with a helper |
+| English        | 3-5    | 222 + 12 of 343, and 93 with a helper | 222 + 12 of 343, and 93 with a helper |
+| English        | 6-8    | 194 + 9 of 310, and 80 with a helper  | 194 + 9 of 310, and 80 with a helper  |
+| English        | 9-12   | 115 + 6 of 195, and 74 with a helper  | 115 + 6 of 195, and 74 with a helper  |
+| Science        | K-2    | 23 + 2 of 33, and 7 with a helper     | 23 + 2 of 33, and 7 with a helper     |
+| Science        | 3-5    | 44 + 0 of 45, and 1 with a helper     | 44 + 0 of 45, and 1 with a helper     |
+| Science        | 6-8    | 59 + 0 of 59                          | 59 + 0 of 59                          |
+| Science        | 9-12   | 62 + 0 of 71, and 9 with a helper     | 62 + 0 of 71, and 9 with a helper     |
+| Social studies | K-2    | 23 + 18 of 50, and 2 with a helper    | 23 + 18 of 50, and 2 with a helper    |
+| Social studies | 3-5    | 18 + 22 of 67, and 1 with a helper    | 18 + 22 of 67, and 1 with a helper    |
+| Social studies | 6-8    | 10 + 29 of 77, and 1 with a helper    | 10 + 29 of 77, and 1 with a helper    |
+| Social studies | 9-12   | 7 + 60 of 95, and 2 with a helper     | 7 + 60 of 95, and 2 with a helper     |
+| Computing      | K-2    | 12 + 0 of 18, and 6 with a helper     | 12 + 0 of 18, and 6 with a helper     |
+| Computing      | 3-5    | 9 + 12 of 21                          | 9 + 12 of 21                          |
+| Computing      | 6-8    | 10 + 9 of 23                          | 10 + 9 of 23                          |
+| Computing      | 9-12   | 9 + 33 of 58                          | 9 + 33 of 58                          |
 
-Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Hawaii itself.
+Not compared: Arts, Personal finance and Career and technical education. No course was compared with a test of Hawaii itself.
 
 ## Standards
 
@@ -39,6 +43,7 @@ Not compared: Arts, Computing and Career and technical education. No course was 
 | Social studies                 | [Hawaiʻi Core Standards for Social Studies](https://hawaiipublicschools.org/academics/subject-matter-standards/). Kindergarten to grade 12. Written by the state itself. Adopted in 2018. Schools have used it since fall 2019. A code looks like this: SS.3-5.1.1      | 2026-12-28 |
 | Arts                           | [National Core Arts Standards](https://hawaiipublicschools.org/academics/subject-matter-standards/). The same as: ncas.                                                                                                                                                 | 2026-12-28 |
 | Computing                      | [CSTA K–12 Computer Science Standards](https://hawaiipublicschools.org/academics/subject-matter-standards/). Kindergarten to grade 12. The same as: csta. Adopted in 2018.                                                                                              | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                                          | 2026-12-31 |
 | Career and technical education | [CTE Pathways and Programs Standards](https://hawaiipublicschools.org/academics/secondary-middle-high-school/career-technical-education/cte-pathways-and-program-standards/).                                                                                           | 2026-12-28 |
 
 ## Tests

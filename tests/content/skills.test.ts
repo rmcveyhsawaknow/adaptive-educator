@@ -22,7 +22,7 @@ interface CodeList {
 }
 const lists = new Map(
   [...content]
-    .filter(([path]) => /^standards\/(?!sources|states|coverage)/.test(path))
+    .filter(([path]) => /^standards\/(?!sources|states|coverage|targets)/.test(path))
     .map(([, text]) => JSON.parse(text) as CodeList)
     .map((list) => [list.source, new Set(list.sets.flatMap(({ codes }) => codes))]),
 )
@@ -39,8 +39,14 @@ function gradesOf(code: string, framework: string): [number, number] {
   if (AFTER_GRADE_12.test(framework)) return [13, 16]
   if (code.startsWith('HS')) return [9, 12]
   if (code.startsWith('MS')) return [6, 8]
+  // The money standards name the grade by whose end a learner should know them: 4, 8 or 12.
+  const money = framework === 'npfe-2021' && /^[A-Z]{2}\.(4|8|12)-/.exec(code)?.[1]
+  if (money) return money === '4' ? [0, 4] : [Number(money) - 3, Number(money)]
   const computing = /^E(\d)-/.exec(code)?.[1]
   if (computing) return [Number(computing), Number(computing)]
+  // The computing standards of 2017 name bands: 1A is K to 2, 1B is 3 to 5, 2 is 6 to 8, 3A and 3B are high school.
+  const band = /^(1A|1B|2|3A|3B)-[A-Z]{2}-\d/.exec(code)?.[1]
+  if (band) return band === '1A' ? [0, 2] : band === '1B' ? [3, 5] : band === '2' ? [6, 8] : [9, 12]
   const arts = /^[A-Z]{2}:[A-Z][a-z]\d+\.\d\.(\d|I)/.exec(code)?.[1]
   if (arts) return arts === 'I' ? [9, 12] : [Number(arts), Number(arts)]
   const match = /(?:^|\.)(K|\d+)(?:-(\d+))?(?=[.-]|$)/.exec(

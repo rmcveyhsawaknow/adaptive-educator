@@ -22,6 +22,8 @@ test('all states are listed with a link to their page of the report', async ({ p
     'href',
     'https://github.com/rmcveyhsawaknow/adaptive-educator/blob/main/docs/quality/state-alignment/states/tx.md',
   )
+  // The bar carries no words of its own, because the numbers stand below it.
+  await expect(states.getByRole('row').nth(1).locator('.reach[aria-hidden=true]')).toHaveCount(4)
   // Only the table may scroll sideways, never the page.
   const wider = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

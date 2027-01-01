@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "investigator-check",
-  "minutes": 35,
+  "minutes": 49,
   "title": "Show what you can do",
-  "summary": "Thirty questions about new cases: a pond, some bees, a ship in the ice, and more.",
+  "summary": "Forty-three questions about new cases: a pond, some bees, a ship in the ice, and more.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -134,6 +134,37 @@
       "difficulty": 0.45
     },
     {
+      "id": "check-how-they-help",
+      "type": "match",
+      "skills": ["social-studies.inquiry.questions-to-ask"],
+      "prompt": "A class asks the big question: “What makes a park safe?” How do the big question and the small ones help each other in each case? Match.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Because of the big question, the class asks: “Which paths have no lamps?”",
+          "right": "The big one tells which small ones are worth asking."
+        },
+        {
+          "id": "p2",
+          "left": "Most accidents happen by day. So the class now asks: “What makes a park safe by day?”",
+          "right": "An answer to a small one makes the big one better."
+        },
+        {
+          "id": "p3",
+          "left": "The class puts its answers on lamps, paths and accidents together.",
+          "right": "Many small answers build an answer to the big one."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What comes first in each case, and what grows out of it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The big question gives the direction. The small ones bring facts, and these facts can change the big question or answer it.",
+      "difficulty": 1.2
+    },
+    {
       "id": "check-new-answer",
       "type": "choice",
       "skills": ["social-studies.inquiry.questions-to-ask"],
@@ -194,6 +225,41 @@
       ],
       "explanation": "All the facts lead to the last sentence.",
       "difficulty": 0.45
+    },
+    {
+      "id": "check-two-ideas",
+      "type": "multi",
+      "skills": ["ela.informational.central-ideas"],
+      "prompt": "This text is made up. “The railroad came to Fort Ames in 1872. Farmers could now sell their grain in the city, and many earned three times as much. But the wagon drivers lost their work, and so did the inns along the old road. In five years, eleven inns closed.”\n\nWhich **two** ideas are the central ones? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The railroad helped the farmers of Fort Ames."
+        },
+        {
+          "id": "b",
+          "text": "Eleven inns closed in five years.",
+          "feedback": "That is a detail. Which idea does it hold up?"
+        },
+        {
+          "id": "c",
+          "text": "The railroad took work from people on the old road."
+        },
+        {
+          "id": "d",
+          "text": "Wagons are better than trains.",
+          "feedback": "Does the text judge that?"
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Sort the details into two groups. What does each group show?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The first half shows who gained, and the second half shows who lost. “But” marks the turn.",
+      "difficulty": 1.2
     },
     {
       "id": "check-pond-summary",
@@ -448,6 +514,78 @@
       "difficulty": 1.45
     },
     {
+      "id": "check-technical",
+      "type": "choice",
+      "skills": ["ela.informational.words-in-sources"],
+      "prompt": "This text is made up. “After the storm, the *turbidity* of the lake went up. The day before, we could see our white test plate 12 feet down. Now it was gone from sight at 2 feet.” What does **turbidity** mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "how cold the water is",
+          "feedback": "Did they measure how warm it was?"
+        },
+        {
+          "id": "b",
+          "text": "how deep the lake is",
+          "feedback": "The lake did not get less deep. What happened to the plate?"
+        },
+        {
+          "id": "c",
+          "text": "how cloudy the water is"
+        },
+        {
+          "id": "d",
+          "text": "how fast the water flows",
+          "feedback": "Does the text tell how fast it moved?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Why can they no longer see the plate?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The plate is out of sight sooner, so the water has become cloudy. The word names just that.",
+      "difficulty": 1
+    },
+    {
+      "id": "check-public",
+      "type": "choice",
+      "skills": ["ela.informational.words-in-sources"],
+      "prompt": "This text is made up. “In 1871, the farmers of the valley sent a *petition* to the governor. More than 200 of them had signed it. They asked for a bridge, and in spring he sent an answer.” What is a **petition**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a law that everybody in the valley must follow",
+          "feedback": "Do the farmers give an order here?"
+        },
+        {
+          "id": "b",
+          "text": "a written request that many people sign"
+        },
+        {
+          "id": "c",
+          "text": "a drawing that shows how to build a bridge",
+          "feedback": "A bridge is what they ask for. What did they sign?"
+        },
+        {
+          "id": "d",
+          "text": "a tax that farmers pay to the governor",
+          "feedback": "Do they send money?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What did they do with it, and what did they want?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Many people signed it, and it asked someone in power for something. So it is a request.",
+      "difficulty": 1
+    },
+    {
       "id": "check-ship-kind",
       "type": "choice",
       "skills": ["ela.informational.first-and-second-hand"],
@@ -541,6 +679,42 @@
       "difficulty": 1.45
     },
     {
+      "id": "check-built",
+      "type": "choice",
+      "skills": ["ela.informational.first-and-second-hand"],
+      "prompt": "You want to know **how many trees** the city planted on Mill Street in 1931. Which source do you open first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the memories of a gardener, told in no fixed order",
+          "feedback": "He may know. But how long would you search, and would he know the number?"
+        },
+        {
+          "id": "b",
+          "text": "a stack of all the city’s newspapers of 1931",
+          "feedback": "It may be in there. How would you find it?"
+        },
+        {
+          "id": "c",
+          "text": "the city’s report for 1931, with a table by street"
+        },
+        {
+          "id": "d",
+          "text": "a photo of Mill Street with its young trees, from 1931",
+          "feedback": "You could count the trees in the picture. Are they all in it?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one is sorted by what you look for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The report comes from the city that planted them. And its table is sorted by street, so you find the number at once.",
+      "difficulty": 1.1
+    },
+    {
       "id": "check-fact",
       "type": "choice",
       "skills": ["ela.informational.fact-or-judgment"],
@@ -601,6 +775,37 @@
       ],
       "explanation": "Something else may have changed, too. To be sure, you would compare with a town that still mows.",
       "difficulty": 0.95
+    },
+    {
+      "id": "check-irrelevant",
+      "type": "choice",
+      "skills": ["ela.informational.fact-or-judgment"],
+      "prompt": "An ad says: “Our new school bus is safer. It has better brakes, it has a belt at each seat, and it was painted by a famous artist.” Which evidence is **irrelevant** to the claim?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the better brakes",
+          "feedback": "Do brakes have to do with safety?"
+        },
+        {
+          "id": "b",
+          "text": "the famous artist"
+        },
+        {
+          "id": "c",
+          "text": "the belts",
+          "feedback": "What happens in an accident without a belt?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one could you leave out, and the claim would be just as strong?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The paint may be beautiful. But a bus painted by someone else would be just as safe.",
+      "difficulty": 1.2
     },
     {
       "id": "check-unfair-step",
@@ -789,6 +994,100 @@
       "difficulty": 0.95
     },
     {
+      "id": "check-introduce",
+      "type": "choice",
+      "skills": ["ela.informational.how-ideas-connect"],
+      "prompt": "This text is made up. “Dr. Lena Voss ran the only clinic in the valley. One night, the road was flooded. She rowed across in a washtub, with her bag on her knees. In thirty years, she missed two days of work.”\n\nWhy does the text tell the story of the washtub?",
+      "options": [
+        {
+          "id": "a",
+          "text": "to introduce her with her name, her job and her valley",
+          "feedback": "Which sentence does that?"
+        },
+        {
+          "id": "b",
+          "text": "to explain to the reader how a flood begins",
+          "feedback": "Is the flood what the text is about?"
+        },
+        {
+          "id": "c",
+          "text": "to show how much she would do for her patients"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do you know about her after this story?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is an anecdote. The last sentence then adds a number that says the same: she was always there.",
+      "difficulty": 1.2
+    },
+    {
+      "id": "check-steps",
+      "type": "order",
+      "skills": ["ela.informational.how-ideas-connect"],
+      "prompt": "This text is made up. “In the old harbor town, no ship could unload until an officer had weighed its goods. The officer came on board only when the captain had shown a list of all that he carried. After the weighing, the captain paid the tax. Then a flag went up, and the men began to unload.”\n\nPut the key steps in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "The captain shows a list of the goods."
+        },
+        {
+          "id": "b",
+          "text": "An officer weighs the goods."
+        },
+        {
+          "id": "c",
+          "text": "The captain pays the tax."
+        },
+        {
+          "id": "d",
+          "text": "The men unload the ship."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What did the officer need before coming on board?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Until” and “only when” point back to what had to happen first: the list, and then the weighing.",
+      "difficulty": 1.2
+    },
+    {
+      "id": "check-analogy",
+      "type": "choice",
+      "skills": ["ela.informational.how-ideas-connect"],
+      "prompt": "“A town archive is like the memory of a family: it keeps what nobody would remember otherwise.” How does the author link the two ideas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "by an analogy: something known explains something new"
+        },
+        {
+          "id": "b",
+          "text": "by a cause: the family made the archive",
+          "feedback": "Does the sentence say that one led to the other?"
+        },
+        {
+          "id": "c",
+          "text": "by the order of time: first the family, then the archive",
+          "feedback": "Is there a “then”?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which words link the archive and the family?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Is like” shows it. You know how a family remembers, and so you understand what an archive does.",
+      "difficulty": 1.2
+    },
+    {
       "id": "check-order-only",
       "type": "choice",
       "skills": ["ela.informational.how-ideas-connect"],
@@ -849,6 +1148,76 @@
       ],
       "explanation": "One of the two is wrong, and you cannot tell which one. So you look further.",
       "difficulty": 0.95
+    },
+    {
+      "id": "check-chart-and-note",
+      "type": "choice",
+      "skills": ["ela.informational.words-and-pictures"],
+      "prompt": "The chart shows how many trips a made-up ferry line made in each month. It has one large boat and one small one. A note in the log says: “Low water from the first week of July to the end of August. The large boat could not land.” Put the **chart and the note together**. What do you find out?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fewer people wanted to travel in the summer than in spring and in fall.",
+          "feedback": "Neither the chart nor the note tells what people wanted."
+        },
+        {
+          "id": "b",
+          "text": "The ferry line made the most trips when the water was low.",
+          "feedback": "Compare the bars for July and August with the others."
+        },
+        {
+          "id": "c",
+          "text": "In the months with few trips, the large boat could not land."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "In which months are the bars short? What does the note say about these months?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The chart shows *when* there were few trips: in July and August. The note gives a *reason*: the large boat could not land. So the 12 and 14 trips must have been made by the small one.",
+      "difficulty": 0.95,
+      "image": {
+        "src": "media/test-ferry-chart.svg",
+        "alt": "Bars for five months. May 40, June 42, July 12, August 14, September 45."
+      }
+    },
+    {
+      "id": "check-map-and-news",
+      "type": "choice",
+      "skills": ["ela.informational.words-and-pictures"],
+      "prompt": "The town, the map and the text are made up. A newspaper writes: “On Monday, water stood in every cellar of Mill Street. Long Street and Hill Street stayed dry. The mayor says that old pipes broke.” Put the **map and the text together**. Which question should you ask?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Did the river rise? The wet street is the one beside it."
+        },
+        {
+          "id": "b",
+          "text": "Why is Hill Street so much longer than the other two streets?",
+          "feedback": "Look at the map: are the streets of different length? And what does the text tell about?"
+        },
+        {
+          "id": "c",
+          "text": "Who baked the bread in Long Street on that Monday?",
+          "feedback": "Where does the map show the bakery? And does it help with the water?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Find the three streets on the map. What is special about the wet one?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The text says which street was wet. Only the map shows that this street lies beside the river. Together they make you doubt that old pipes were the cause.",
+      "difficulty": 1.0,
+      "image": {
+        "src": "media/test-street-map.svg",
+        "alt": "Three streets. Hill Street at the top, Long Street in the middle, Mill Street at the bottom beside a river. A bakery stands on Mill Street."
+      }
     },
     {
       "id": "check-best-form",
@@ -975,6 +1344,41 @@
       "difficulty": 0.95
     },
     {
+      "id": "check-several-sources",
+      "type": "multi",
+      "skills": ["social-studies.inquiry.claims-and-limits"],
+      "prompt": "Claim: “The old theater burned down because of a lamp.” You want to back it up with evidence from **different** sources that do not depend on each other. Which pieces fit? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The fire report of 1908 says that the fire began at a lamp on the stage."
+        },
+        {
+          "id": "b",
+          "text": "A web page copies one sentence from the fire report.",
+          "feedback": "It has its fact from the report. Is it a second source?"
+        },
+        {
+          "id": "c",
+          "text": "A letter by an actress, written that night: “The lamp beside me fell.”"
+        },
+        {
+          "id": "d",
+          "text": "A photo from 1995 shows the empty lot.",
+          "feedback": "Does it tell how the fire began?"
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Who could know it? Did one of them simply copy another?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The report and the letter come from two people who could know, and both point to the lamp. The web page only repeats the report, so it adds nothing.",
+      "difficulty": 1.3
+    },
+    {
       "id": "check-weigh-counter",
       "type": "choice",
       "skills": ["social-studies.inquiry.claims-and-limits"],
@@ -1004,6 +1408,37 @@
       ],
       "explanation": "It takes the point seriously, and changes the plan so that it still works.",
       "difficulty": 1.45
+    },
+    {
+      "id": "check-make-counter",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.claims-and-limits"],
+      "prompt": "Claim: “Our library should stay open until ten at night, since many people work late.” Which sentence is a **counterclaim** that the other side could make?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“The library has a red door, a large roof and two new tables.”",
+          "feedback": "Does this speak against the claim?"
+        },
+        {
+          "id": "b",
+          "text": "“Two evenings a week are enough, and cost less.”"
+        },
+        {
+          "id": "c",
+          "text": "“People who work late have no other time to read.”",
+          "feedback": "This is one more reason for the claim."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who could be against it, and why?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The other side looks at the cost, and offers another way. That is a counterclaim which you would have to answer.",
+      "difficulty": 0.95
     }
   ]
 }

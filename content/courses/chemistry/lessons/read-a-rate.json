@@ -5,7 +5,7 @@
   "summary": "Measure a reaction rate, read it from a graph, and argue from the data.",
   "skills": ["science.matter.reaction-rates"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 14,
+  "minutes": 18,
   "steps": [
     {
       "id": "recall",
@@ -293,6 +293,83 @@
           "difficulty": 2.45
         }
       ]
+    },
+    {
+      "id": "try-build",
+      "type": "check",
+      "title": "Build one from its parts",
+      "item": {
+        "id": "build-rate",
+        "type": "match",
+        "skills": ["science.matter.reaction-rates"],
+        "prompt": "A solid is put into acid at two temperatures. At 20 °C it is gone after 80 seconds, and at 40 °C after 20 seconds. (The numbers are made up.) Build the explanation.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Claim",
+            "right": "This reaction is faster when it is warmer."
+          },
+          {
+            "id": "b",
+            "left": "Evidence",
+            "right": "The solid was gone after 20 seconds and not 80."
+          },
+          {
+            "id": "c",
+            "left": "Reason: number of hits",
+            "right": "Warm particles move faster, so they hit more often."
+          },
+          {
+            "id": "d",
+            "left": "Reason: hard hits",
+            "right": "Many more of the hits have the energy that is needed."
+          }
+        ],
+        "hints": [
+          {
+            "text": "One sentence says what you found out, and one gives the numbers. Two say why, with particles.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two reasons work together. The second one counts most: a much larger share of the hits is hard enough.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-fix",
+      "type": "check",
+      "title": "Mend this one",
+      "item": {
+        "id": "mend-rate",
+        "type": "choice",
+        "skills": ["science.matter.reaction-rates"],
+        "prompt": "Ali writes: “With acid that was twice as concentrated, the metal was gone in 30 seconds and not in 60. So twice the acid means twice the speed, **because the particles hit harder**.” Which change makes it right?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Change the claim, since more acid in the same water can’t make a reaction any faster than it was before.",
+            "feedback": "The numbers show that it did."
+          },
+          {
+            "id": "b",
+            "text": "Change the reason: “… because twice as many acid particles hit the metal in each second.”"
+          },
+          {
+            "id": "c",
+            "text": "Change the evidence: leave the two times out, and write “much faster”.",
+            "feedback": "Then nobody can check it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Does a particle get faster when there are more of its kind?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The temperature was the same, so each hit is as hard as before. There are only more of them.",
+        "difficulty": 2.4
+      }
     },
     {
       "id": "task",

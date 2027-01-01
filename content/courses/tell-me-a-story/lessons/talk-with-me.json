@@ -1,0 +1,193 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "talk-with-me",
+  "title": "Talk with me",
+  "summary": "Tell a story and have a real talk with a grown-up or a friend.",
+  "skills": ["ela.speaking.take-turns", "ela.literature.retell"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "No screen now",
+      "transcript": "You know how a good talk goes. Now do it with a real person! Two or three people are best."
+    },
+    {
+      "id": "plan",
+      "type": "image",
+      "title": "What makes a good talk",
+      "image": {
+        "src": "media/talk-plan.svg",
+        "alt": "Four boxes: Listen to the end. Say what fits. Ask for more. What does it mean?"
+      },
+      "body": "These four things make a good talk. Which one is hard for you? Try that one the most.",
+      "sources": ["ccss-sl1"]
+    },
+    {
+      "id": "story",
+      "type": "text",
+      "title": "A story to talk about",
+      "body": "First you tell a story: from a book, or one from this course. Say who is in it, where it is, and what happens. Then you talk about it.",
+      "sources": ["ccss-rlk", "ccss-rl1"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Your friend says: “I like the part with the bell.” What can you say?",
+      "work": [
+        "Stay with the bell: that is what your friend talks about.",
+        "Say what you think, or ask for more."
+      ],
+      "answer": "“Me, too! What do you think the mice said?”"
+    },
+    {
+      "id": "try",
+      "type": "check",
+      "title": "Get ready",
+      "item": {
+        "id": "ready-talk-topic",
+        "type": "choice",
+        "skills": ["ela.speaking.take-turns"],
+        "prompt": "You talk about a story. Which one keeps the talk going?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Which part did you like best?"
+          },
+          {
+            "id": "b",
+            "text": "I want to go home now, please.",
+            "feedback": "That ends the talk."
+          },
+          {
+            "id": "c",
+            "text": "Yes.",
+            "feedback": "That is short. Can you throw the ball back?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which one asks for more?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It asks the other one about the story.",
+        "difficulty": -3.1
+      },
+      "others": [
+        {
+          "id": "ready-talk-wait",
+          "type": "choice",
+          "skills": ["ela.speaking.take-turns"],
+          "prompt": "Your grown-up stops to think. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Talk about something new.",
+              "feedback": "Wait a bit. They may have more to say."
+            },
+            {
+              "id": "b",
+              "text": "Wait and listen."
+            },
+            {
+              "id": "c",
+              "text": "Say: “Too late!”",
+              "feedback": "That is not kind."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Are they done?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Some people need time to think.",
+          "difficulty": -3.6
+        },
+        {
+          "id": "ready-talk-unclear",
+          "type": "choice",
+          "skills": ["ela.speaking.take-turns"],
+          "prompt": "Your grown-up says: “The hero was humble.” What do you ask?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Can I have a snack?",
+              "feedback": "That does not go with it."
+            },
+            {
+              "id": "b",
+              "text": "Who is that?",
+              "feedback": "They said: the hero. Which word is new?"
+            },
+            {
+              "id": "c",
+              "text": "What does “humble” mean?"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which word is new?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You ask for the word you do not know.",
+          "difficulty": -2.6
+        }
+      ]
+    },
+    {
+      "id": "have-a-talk",
+      "type": "helper",
+      "title": "Tell a story and talk about it",
+      "skills": ["ela.speaking.take-turns", "ela.literature.retell"],
+      "difficulty": -3.1,
+      "body": "1. Tell a story. Say who, where and what happens.\n2. Talk about it, back and forth, at least four times each.\n3. Your grown-up says one thing that is not clear, such as “I like the thing.” Ask about it.\n4. At the end, say what the story teaches.",
+      "minutes": 8,
+      "things": ["a story that you know"],
+      "lookFor": [
+        {
+          "id": "tell",
+          "text": "They tell who is in the story, where it is, and what happens, in order.",
+          "back": "story",
+          "must": true
+        },
+        {
+          "id": "turns",
+          "text": "They listen to the end, and then take their turn.",
+          "back": "plan",
+          "must": true
+        },
+        {
+          "id": "fits",
+          "text": "What they say goes with what was just said.",
+          "back": "worked",
+          "must": true
+        },
+        {
+          "id": "back",
+          "text": "The talk goes back and forth at least four times.",
+          "back": "plan",
+          "must": true
+        },
+        {
+          "id": "ask",
+          "text": "They ask when something is not clear.",
+          "back": "plan",
+          "must": true
+        },
+        {
+          "id": "lesson",
+          "text": "They say what the story teaches.",
+          "back": "story"
+        }
+      ],
+      "grownUp": true
+    }
+  ]
+}

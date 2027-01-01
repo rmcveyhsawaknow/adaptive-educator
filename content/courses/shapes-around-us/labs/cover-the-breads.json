@@ -1,0 +1,152 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "cover-the-breads",
+  "minutes": 8,
+  "title": "Cover the breads",
+  "summary": "Find the shares that fit: halves, thirds and fourths.",
+  "skills": ["math.fractions.equal-shares"],
+  "goal": "There are three long breads, all the same size. Cover the first one with halves, the second one with thirds, and the third one with fourths. Then cover a half with fourths.",
+  "difficulty": -2.1,
+  "materials": [
+    {
+      "id": "bread-a",
+      "name": "Bread A",
+      "equipment": "fraction-strip"
+    },
+    {
+      "id": "bread-b",
+      "name": "Bread B",
+      "equipment": "fraction-strip"
+    },
+    {
+      "id": "bread-c",
+      "name": "Bread C",
+      "equipment": "fraction-strip"
+    },
+    {
+      "id": "half-bread",
+      "name": "Half of a bread",
+      "equipment": "fraction-strip",
+      "quantity": 1,
+      "values": {
+        "share": 0.5
+      }
+    },
+    {
+      "id": "share-two",
+      "name": "Share “one of two”",
+      "equipment": "fraction-strip",
+      "quantity": 2,
+      "values": {
+        "share": 0.5
+      }
+    },
+    {
+      "id": "share-three",
+      "name": "Share “one of three”",
+      "equipment": "fraction-strip",
+      "quantity": 3,
+      "values": {
+        "share": 0.3333333333333333
+      }
+    },
+    {
+      "id": "share-four",
+      "name": "Share “one of four”",
+      "equipment": "fraction-strip",
+      "quantity": 7,
+      "values": {
+        "share": 0.25
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "cover",
+      "title": "Share the breads",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "two-share",
+          "instruction": "Two friends share bread A. Cover it with halves. Pick from the shares: one of two, one of three, or one of four.",
+          "action": "place",
+          "target": "share-two",
+          "to": "bread-a",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 2
+          },
+          "hint": "Halves are the longest ones: one of two.",
+          "feedback": "Take the shares that say “one of two”. Cover all of bread A. No part of it can be open.",
+          "stays": true
+        },
+        {
+          "id": "three-share",
+          "instruction": "Three friends share bread B. Cover it with thirds.",
+          "action": "place",
+          "target": "share-three",
+          "to": "bread-b",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 3
+          },
+          "hint": "Thirds are one of three.",
+          "feedback": "Take the shares that say “one of three”. Cover all of bread B. No part of it can be open.",
+          "stays": true
+        },
+        {
+          "id": "four-share",
+          "instruction": "Four friends share bread C. Cover it with fourths.",
+          "action": "place",
+          "target": "share-four",
+          "to": "bread-c",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 4
+          },
+          "hint": "Fourths are one of four.",
+          "feedback": "Take the shares that say “one of four”. Cover all of bread C. No part of it can be open.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "half",
+      "title": "Half of a bread",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cover-half",
+          "instruction": "Here is just half of a bread. Cover it with fourths. Each one is a fourth of a whole bread. How many fit?",
+          "action": "place",
+          "target": "share-four",
+          "to": "half-bread",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 2
+          },
+          "hint": "Two fourths are as long as one half.",
+          "feedback": "Take the shares that say “one of four”. Put them on the half until no part of it is open.",
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  },
+  "sources": ["ccss-1g", "ccss-2g"]
+}

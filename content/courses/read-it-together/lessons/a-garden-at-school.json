@@ -1,0 +1,405 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-garden-at-school",
+  "title": "A garden at school",
+  "summary": "Ask who, where, when, why and how. Tell what the whole text is about.",
+  "skills": ["ela.informational.parts-and-reasons"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 6,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-reason-coat",
+        "type": "choice",
+        "skills": ["ela.informational.parts-and-reasons"],
+        "prompt": "“Take a coat. It is cold outside.” Which words are the reason?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Take a coat.",
+            "feedback": "That is what you should do."
+          },
+          {
+            "id": "b",
+            "text": "It is cold outside."
+          },
+          {
+            "id": "c",
+            "text": "There is no reason here.",
+            "feedback": "Why should you take a coat?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which sentence tells why?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It tells why you need the coat.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "From trash to soup",
+      "transcript": "Can a spot full of trash turn into soup? This text tells how. It has three parts, and each part has a heading."
+    },
+    {
+      "id": "one",
+      "type": "image",
+      "title": "Part one",
+      "image": {
+        "src": "media/garden-1.svg",
+        "alt": "A page to read: A Garden at School. Read it out loud. You can hear it in a later step."
+      }
+    },
+    {
+      "id": "two",
+      "type": "image",
+      "title": "Part two",
+      "image": {
+        "src": "media/garden-2.svg",
+        "alt": "A page to read. Its heading is: Hard Work. Read it out loud. You can hear it in a later step."
+      }
+    },
+    {
+      "id": "three",
+      "type": "image",
+      "title": "Part three",
+      "image": {
+        "src": "media/garden-3.svg",
+        "alt": "A page to read. Its heading is: Time to Eat. Read it out loud. You can hear it in the next step."
+      }
+    },
+    {
+      "id": "hear",
+      "type": "narrated",
+      "title": "Now listen",
+      "transcript": "A garden at school. A bad spot. Behind Hill School was a bad spot. It had just dirt and trash. Last March, class 2 had an idea. They wanted to grow food there. Hard work. First, they picked up the trash. Then they dug. In April, they put seeds in the soil. Each day, two children gave them water. The soil must not dry out, or the seeds do not grow. Time to eat. In June, the beans and carrots were ready. The class made soup for the whole school. The bad spot is now the best spot at Hill School."
+    },
+    {
+      "id": "try-ask",
+      "type": "check",
+      "title": "Ask the text",
+      "item": {
+        "id": "garden-questions",
+        "type": "match",
+        "skills": ["ela.informational.parts-and-reasons"],
+        "prompt": "Find the answer in the text.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Who had the idea?",
+            "right": "class 2"
+          },
+          {
+            "id": "p2",
+            "left": "Where was the bad spot?",
+            "right": "behind the school"
+          },
+          {
+            "id": "p3",
+            "left": "When did they put in the seeds?",
+            "right": "in April"
+          },
+          {
+            "id": "p4",
+            "left": "Why did they give water?",
+            "right": "so that the seeds grow"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Go back to the part with that heading.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Who: class 2. Where: behind the school. When: in April. Why: seeds do not grow in dry soil.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "garden-when-ready",
+          "type": "choice",
+          "skills": ["ela.informational.parts-and-reasons"],
+          "prompt": "When was the food ready?",
+          "options": [
+            {
+              "id": "a",
+              "text": "in March",
+              "feedback": "That is when they had the idea."
+            },
+            {
+              "id": "b",
+              "text": "in April",
+              "feedback": "That is when the seeds went in."
+            },
+            {
+              "id": "c",
+              "text": "in June"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Look in “Time to Eat”.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The last part says: “In June, the beans and carrots were ready.”",
+          "difficulty": -2.6
+        },
+        {
+          "id": "garden-ask-words",
+          "type": "match",
+          "skills": ["ela.informational.parts-and-reasons"],
+          "prompt": "You make the question. Which question word goes with each answer?",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "___ helped with the water? Two children.",
+              "right": "Who"
+            },
+            {
+              "id": "p2",
+              "left": "___ was the food ready? In June.",
+              "right": "When"
+            },
+            {
+              "id": "p3",
+              "left": "___ did they dig? Behind the school.",
+              "right": "Where"
+            },
+            {
+              "id": "p4",
+              "left": "___ did they make? Soup.",
+              "right": "What"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Look at the answer first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Who” asks for a person, “when” for a time, “where” for a place, “what” for a thing.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "try-own",
+      "type": "check",
+      "title": "Ask for more",
+      "item": {
+        "id": "garden-ask-more",
+        "type": "choice",
+        "skills": ["ela.informational.parts-and-reasons"],
+        "prompt": "Which question does this text **not** answer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "How tall did the beans get?"
+          },
+          {
+            "id": "b",
+            "text": "What did they do first?",
+            "feedback": "Look in “Hard Work”."
+          },
+          {
+            "id": "c",
+            "text": "What did they make with the food?",
+            "feedback": "Look in “Time to Eat”."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Look for each answer in the text.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The text says nothing about how tall they were. You can ask the class!",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "parts",
+      "type": "text",
+      "title": "Each part, then all of it",
+      "body": "What is each part about? The heading helps. Part one: the bad spot and the idea. Part two: the work. Part three: the food. Now ask: what do all three parts tell about?",
+      "sources": ["ccss-ri2"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What is part two about?",
+      "work": ["The heading says “Hard Work”.", "They clean, dig, plant and water."],
+      "answer": "It is about the work that the class did."
+    },
+    {
+      "id": "try-parts",
+      "type": "check",
+      "title": "Each part",
+      "item": {
+        "id": "garden-parts",
+        "type": "match",
+        "skills": ["ela.informational.parts-and-reasons"],
+        "prompt": "What is each part about?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "A Bad Spot",
+            "right": "how it looked, and the idea"
+          },
+          {
+            "id": "p2",
+            "left": "Hard Work",
+            "right": "what the class did"
+          },
+          {
+            "id": "p3",
+            "left": "Time to Eat",
+            "right": "what they got at the end"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Think of what happens in each part.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each part has its own small topic.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "try-whole",
+      "type": "check",
+      "title": "All of it",
+      "item": {
+        "id": "garden-main-topic",
+        "type": "choice",
+        "skills": ["ela.informational.parts-and-reasons"],
+        "prompt": "What is the **whole** text about?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the trash that lay behind an old school",
+            "feedback": "That is just in the first part."
+          },
+          {
+            "id": "b",
+            "text": "how to cook a good soup with fresh beans",
+            "feedback": "Soup comes just at the end."
+          },
+          {
+            "id": "c",
+            "text": "how a class turned a bad spot into a garden"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one fits all three parts?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "All three parts tell about it: the bad spot, the work, and the food.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "main-topic-bikes",
+          "type": "choice",
+          "skills": ["ela.informational.parts-and-reasons"],
+          "prompt": "A text has three parts: “The Wheels”, “The Seat”, “The Brakes”. What is the whole text about?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the parts of a bike"
+            },
+            {
+              "id": "b",
+              "text": "wheels",
+              "feedback": "That is just one part."
+            },
+            {
+              "id": "c",
+              "text": "a trip to the sea",
+              "feedback": "No part tells about a trip."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What has all three?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Wheels, seat and brakes are all on a bike.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "main-topic-part-not",
+          "type": "choice",
+          "skills": ["ela.informational.parts-and-reasons"],
+          "prompt": "Someone says: “This text is about water.” Why is that not right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "There is no water in it.",
+              "feedback": "Two children gave water each day."
+            },
+            {
+              "id": "b",
+              "text": "Water is just in one part."
+            },
+            {
+              "id": "c",
+              "text": "Water is not a topic.",
+              "feedback": "It can be one. But is it here?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "In how many parts is there water?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The main topic has to fit all parts of the text.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Which part would you take out? Would the text still be good? Say your own answer first. Then read on.",
+      "work": [
+        "No bad spot: you do not know why it is a big thing.",
+        "No work: you do not know how they did it."
+      ],
+      "answer": "Each part tells something that you need."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Look for a text with headings. Read just the headings. Can you guess what the whole text is about?"
+    },
+    {
+      "id": "lab",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you listen to sounds, and you put a new story together."
+    }
+  ]
+}

@@ -1,0 +1,579 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "sketch-with-few-points",
+  "minutes": 14,
+  "title": "Sketch with few points",
+  "summary": "Draw the graphs of a polynomial and of a fraction from their zeros, gaps and ends.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["math.algebra.polynomial-zeros", "math.algebra.root-fraction-equations"],
+  "difficulty": 2.3,
+  "goal": "You draw two graphs with only a few points. Do the parts in order. Inside a part, set the points and the line in any order. Then look closely, and bring the cards after the look. Press Check each time you have set something.\n\n1. **A polynomial.** Sketch $y = \\frac{1}{2}(x + 3)(x - 1)(x - 4)$ on the graph “Polynomial”. Move points A, B and C to the zeros, from left to right, and point D to where the graph crosses the upright axis. Look closely at the graph. Then say what happens far out: bring one card to the chart “Far left” and one to the chart “Far right”.\n2. **A fraction.** Sketch $y = \\frac{2x - 6}{x - 1}$ on the graph “Fraction”. Move point A along the axis to the place of the gap, point B to the zero, and point C to where the graph crosses the upright axis. Set line 1 as the level asymptote. Look closely at the graph. Then think of the curve very close to the gap: bring one card to the chart “Just left of the gap” and one to the chart “Just right of the gap”.",
+  "materials": [
+    {
+      "id": "poly",
+      "name": "Graph “Polynomial”",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": -6,
+        "x-to": 6,
+        "y-from": -8,
+        "y-to": 8,
+        "points": 4,
+        "start-x1": -5,
+        "start-y1": 2,
+        "start-x2": -1,
+        "start-y2": 3,
+        "start-x3": 2,
+        "start-y3": 3,
+        "start-x4": 5,
+        "start-y4": 5
+      }
+    },
+    {
+      "id": "far-left",
+      "name": "Chart “Far left”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "far-right",
+      "name": "Chart “Far right”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "comes-below",
+      "name": "Card: it lies far below the axis",
+      "equipment": "card"
+    },
+    {
+      "id": "goes-up",
+      "name": "Card: it lies far above the axis",
+      "equipment": "card"
+    },
+    {
+      "id": "near-axis",
+      "name": "Card: it comes close to the axis",
+      "equipment": "card"
+    },
+    {
+      "id": "frac",
+      "name": "Graph “Fraction”",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": -8,
+        "x-to": 10,
+        "y-from": -6,
+        "y-to": 8,
+        "points": 3,
+        "lines": 1,
+        "start-slope": 0,
+        "start-x1": -4,
+        "start-y1": 0,
+        "start-x2": -3,
+        "start-y2": 3,
+        "start-x3": 5,
+        "start-y3": 3,
+        "start-start": -3
+      }
+    },
+    {
+      "id": "gap-left",
+      "name": "Chart “Just left of the gap”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "gap-right",
+      "name": "Chart “Just right of the gap”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "high",
+      "name": "Card: the curve goes up without end",
+      "equipment": "card"
+    },
+    {
+      "id": "low",
+      "name": "Card: the curve goes down without end",
+      "equipment": "card"
+    },
+    {
+      "id": "crosses",
+      "name": "Card: the curve crosses the gap",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "poly-points",
+      "title": "Points of the polynomial",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "a-x",
+          "instruction": "Point A is the smallest zero of $y = \\frac{1}{2}(x + 3)(x - 1)(x - 4)$. Move it across.",
+          "action": "set",
+          "target": "poly",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": -3
+          },
+          "hint": "When is each factor 0?",
+          "feedback": "x + 3 is 0 for a negative number."
+        },
+        {
+          "id": "a-y",
+          "instruction": "Move point A to its height.",
+          "action": "set",
+          "target": "poly",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": 0
+          },
+          "hint": "What is y at a zero?",
+          "feedback": "At a zero, the graph is on the axis."
+        },
+        {
+          "id": "b-x",
+          "instruction": "Point B is the middle zero. Move it across.",
+          "action": "set",
+          "target": "poly",
+          "check": {
+            "type": "equals",
+            "property": "x2",
+            "value": 1
+          },
+          "hint": "Which factor is 0 next?",
+          "feedback": "x − 1 is 0 for 1."
+        },
+        {
+          "id": "b-y",
+          "instruction": "Move point B to its height.",
+          "action": "set",
+          "target": "poly",
+          "check": {
+            "type": "equals",
+            "property": "y2",
+            "value": 0
+          },
+          "hint": "What is y at a zero?",
+          "feedback": "At a zero, the graph is on the axis."
+        },
+        {
+          "id": "c-x",
+          "instruction": "Point C is the largest zero. Move it across.",
+          "action": "set",
+          "target": "poly",
+          "check": {
+            "type": "equals",
+            "property": "x3",
+            "value": 4
+          },
+          "hint": "Which factor is left?",
+          "feedback": "x − 4 is 0 for 4."
+        },
+        {
+          "id": "c-y",
+          "instruction": "Move point C to its height.",
+          "action": "set",
+          "target": "poly",
+          "check": {
+            "type": "equals",
+            "property": "y3",
+            "value": 0
+          },
+          "hint": "What is y at a zero?",
+          "feedback": "At a zero, the graph is on the axis."
+        },
+        {
+          "id": "d-x",
+          "instruction": "Point D lies on the upright axis. Move it across.",
+          "action": "set",
+          "target": "poly",
+          "check": {
+            "type": "equals",
+            "property": "x4",
+            "value": 0
+          },
+          "hint": "What is x there?",
+          "feedback": "On the upright axis, x is 0."
+        },
+        {
+          "id": "d-y",
+          "instruction": "Move point D to its height.",
+          "action": "set",
+          "target": "poly",
+          "check": {
+            "type": "equals",
+            "property": "y4",
+            "value": 6
+          },
+          "hint": "Put 0 in for x: $\\frac{1}{2} \\cdot 3 \\cdot (-1) \\cdot (-4)$.",
+          "feedback": "Multiply 3, −1 and −4, and take half."
+        },
+        {
+          "id": "look-poly",
+          "instruction": "Look closely at the graph “Polynomial”. Follow it in your mind: up from A, over a top that lies above the grid, down through D and B, and up again through C.",
+          "action": "inspect",
+          "target": "poly",
+          "check": {
+            "type": "done"
+          },
+          "feedback": "Look when all four points are at their places.",
+          "given": [
+            {
+              "target": "poly",
+              "check": {
+                "type": "range",
+                "property": "x1",
+                "min": -3,
+                "max": -3
+              },
+              "feedback": "Not every point is at its place yet. Check them, and look again."
+            },
+            {
+              "target": "poly",
+              "check": {
+                "type": "range",
+                "property": "y1",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "Not every point is at its place yet. Check them, and look again."
+            },
+            {
+              "target": "poly",
+              "check": {
+                "type": "range",
+                "property": "x2",
+                "min": 1,
+                "max": 1
+              },
+              "feedback": "Not every point is at its place yet. Check them, and look again."
+            },
+            {
+              "target": "poly",
+              "check": {
+                "type": "range",
+                "property": "y2",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "Not every point is at its place yet. Check them, and look again."
+            },
+            {
+              "target": "poly",
+              "check": {
+                "type": "range",
+                "property": "x3",
+                "min": 4,
+                "max": 4
+              },
+              "feedback": "Not every point is at its place yet. Check them, and look again."
+            },
+            {
+              "target": "poly",
+              "check": {
+                "type": "range",
+                "property": "y3",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "Not every point is at its place yet. Check them, and look again."
+            },
+            {
+              "target": "poly",
+              "check": {
+                "type": "range",
+                "property": "x4",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "Not every point is at its place yet. Check them, and look again."
+            },
+            {
+              "target": "poly",
+              "check": {
+                "type": "range",
+                "property": "y4",
+                "min": 6,
+                "max": 6
+              },
+              "feedback": "Not every point is at its place yet. Check them, and look again."
+            }
+          ],
+          "until": ["poly"],
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "poly-ends",
+      "title": "Far out",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "end-left",
+          "instruction": "What does the polynomial do far out on the left? Bring the card to the chart “Far left”.",
+          "action": "place",
+          "target": "comes-below",
+          "to": "far-left",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Only the highest power counts: $\\frac{1}{2}x^3$. Try x = −100.",
+          "feedback": "Far out, $\\frac{1}{2}x^3$ decides. For a large negative x, it is a large negative number."
+        },
+        {
+          "id": "end-right",
+          "instruction": "What does it do far out on the right? Bring the card to the chart “Far right”.",
+          "action": "place",
+          "target": "goes-up",
+          "to": "far-right",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Try x = 100 in $\\frac{1}{2}x^3$.",
+          "feedback": "Far out, $\\frac{1}{2}x^3$ decides. For a large positive x, it is a large positive number."
+        }
+      ]
+    },
+    {
+      "id": "frac-points",
+      "title": "Points and lines of the fraction",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "gap-x",
+          "instruction": "Point A marks the gap of $y = \\frac{2x - 6}{x - 1}$ on the axis. Move it across.",
+          "action": "set",
+          "target": "frac",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": 1
+          },
+          "hint": "When is the bottom 0?",
+          "feedback": "x − 1 is 0 for 1. The upright asymptote stands there."
+        },
+        {
+          "id": "zero-x",
+          "instruction": "Point B is the zero. Move it across.",
+          "action": "set",
+          "target": "frac",
+          "check": {
+            "type": "equals",
+            "property": "x2",
+            "value": 3
+          },
+          "hint": "When is the top 0?",
+          "feedback": "2x − 6 is 0 for 3."
+        },
+        {
+          "id": "zero-y",
+          "instruction": "Move point B to its height.",
+          "action": "set",
+          "target": "frac",
+          "check": {
+            "type": "equals",
+            "property": "y2",
+            "value": 0
+          },
+          "hint": "What is y at a zero?",
+          "feedback": "At a zero, the graph is on the axis."
+        },
+        {
+          "id": "start-x",
+          "instruction": "Point C lies on the upright axis. Move it across.",
+          "action": "set",
+          "target": "frac",
+          "check": {
+            "type": "equals",
+            "property": "x3",
+            "value": 0
+          },
+          "hint": "What is x there?",
+          "feedback": "On the upright axis, x is 0."
+        },
+        {
+          "id": "start-y",
+          "instruction": "Move point C to its height.",
+          "action": "set",
+          "target": "frac",
+          "check": {
+            "type": "equals",
+            "property": "y3",
+            "value": 6
+          },
+          "hint": "Put 0 in for x.",
+          "feedback": "−6 ÷ (−1) is positive."
+        },
+        {
+          "id": "level",
+          "instruction": "Line 1 is the level asymptote. Set its height at 0.",
+          "action": "set",
+          "target": "frac",
+          "check": {
+            "type": "equals",
+            "property": "start",
+            "value": 2
+          },
+          "hint": "What is left of 2x ÷ x for a very large x?",
+          "feedback": "Far out, only 2x and x count. Their quotient does not depend on x."
+        },
+        {
+          "id": "look-frac",
+          "instruction": "Look closely at the graph “Fraction”. The curve has two parts, one on each side of the gap.",
+          "action": "inspect",
+          "target": "frac",
+          "check": {
+            "type": "done"
+          },
+          "feedback": "Look when the three points and the line are at their places.",
+          "given": [
+            {
+              "target": "frac",
+              "check": {
+                "type": "range",
+                "property": "x1",
+                "min": 1,
+                "max": 1
+              },
+              "feedback": "Not every point is at its place yet. Check them, and look again."
+            },
+            {
+              "target": "frac",
+              "check": {
+                "type": "range",
+                "property": "y1",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "Not every point is at its place yet. Check them, and look again."
+            },
+            {
+              "target": "frac",
+              "check": {
+                "type": "range",
+                "property": "x2",
+                "min": 3,
+                "max": 3
+              },
+              "feedback": "Not every point is at its place yet. Check them, and look again."
+            },
+            {
+              "target": "frac",
+              "check": {
+                "type": "range",
+                "property": "y2",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "Not every point is at its place yet. Check them, and look again."
+            },
+            {
+              "target": "frac",
+              "check": {
+                "type": "range",
+                "property": "x3",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "Not every point is at its place yet. Check them, and look again."
+            },
+            {
+              "target": "frac",
+              "check": {
+                "type": "range",
+                "property": "y3",
+                "min": 6,
+                "max": 6
+              },
+              "feedback": "Not every point is at its place yet. Check them, and look again."
+            },
+            {
+              "target": "frac",
+              "check": {
+                "type": "range",
+                "property": "start",
+                "min": 2,
+                "max": 2
+              },
+              "feedback": "Line 1 is not at the level asymptote yet. What is left of the rule for very large x? Set the line, and look again."
+            },
+            {
+              "target": "frac",
+              "check": {
+                "type": "range",
+                "property": "slope",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "The level asymptote has to be level. Set its slope to 0, and look again."
+            }
+          ],
+          "until": ["frac"],
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "frac-gap",
+      "title": "Close to the gap",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "left-gap",
+          "instruction": "What does the curve do just left of the gap? Bring the card to the chart “Just left of the gap”.",
+          "action": "place",
+          "target": "high",
+          "to": "gap-left",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Try x = 0.9. Then try 0.99.",
+          "feedback": "For x = 0.9, the top is −4.2 and the bottom is −0.1. That gives 42."
+        },
+        {
+          "id": "right-gap",
+          "instruction": "What does the curve do just right of the gap? Bring the card to the chart “Just right of the gap”.",
+          "action": "place",
+          "target": "low",
+          "to": "gap-right",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Try x = 1.1. Then try 1.01.",
+          "feedback": "For x = 1.1, the top is −3.8 and the bottom is 0.1. That gives −38."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 14,
+    "passScore": 0.7
+  },
+  "place": {
+    "bay": "desk"
+  },
+  "sources": ["im-a2-2-10", "im-a2-2-18"]
+}

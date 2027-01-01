@@ -5,7 +5,7 @@
   "summary": "Try art materials, use them safely, and clean up.",
   "skills": ["arts.visual.materials"],
   "modalities": ["listen", "watch", "interact"],
-  "minutes": 6,
+  "minutes": 7,
   "steps": [
     {
       "id": "recall",
@@ -80,6 +80,190 @@
       },
       "body": "Wash your brush with water and a little soap. Lay it flat to dry. Then put it away with the hairs up. If it stands on its hairs, they will bend. Close the paint, too.",
       "sources": ["brush-care"]
+    },
+    {
+      "id": "room",
+      "type": "text",
+      "title": "Care for the room",
+      "body": "When you are done, look at the table, too. Wipe it. Put paper scraps in the bin. Put each thing back where it was. Then the next child can start right away.",
+      "sources": ["brush-care"]
+    },
+    {
+      "id": "try-safe",
+      "type": "check",
+      "title": "Work in a safe way",
+      "item": {
+        "id": "safe-with-clay",
+        "type": "choice",
+        "skills": ["arts.visual.materials"],
+        "prompt": "Four kids work with clay. Who works in a safe way?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ole licks his thumb and rubs the clay.",
+            "feedback": "Do not put clay in your mouth."
+          },
+          {
+            "id": "b",
+            "text": "Ada keeps the clay out of her mouth. Then she washes her hands with soap."
+          },
+          {
+            "id": "c",
+            "text": "Finn eats an apple with clay on his hands.",
+            "feedback": "Wash your hands with soap first."
+          },
+          {
+            "id": "d",
+            "text": "Lu holds the brush in her teeth.",
+            "feedback": "Do not put a brush in your mouth."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Think of your mouth and of your hands.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Do not put paint, clay or a brush in your mouth. Wash your hands with soap when you are done.",
+        "difficulty": -2.9
+      }
+    },
+    {
+      "id": "try-clean-room",
+      "type": "check",
+      "title": "Clean up",
+      "item": {
+        "id": "clean-the-table",
+        "type": "choice",
+        "skills": ["arts.visual.materials"],
+        "prompt": "Zed made clay cats. His brush is clean. Clay crumbs are all over the table, and the lids are off. What is left to do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing. The brush is clean.",
+            "feedback": "Look at the table and the lids."
+          },
+          {
+            "id": "b",
+            "text": "Make one more cat.",
+            "feedback": "Then there are even more crumbs."
+          },
+          {
+            "id": "c",
+            "text": "Wipe the table, and put on the lids."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does the next child see?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Tools, table and materials: all of them need care.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "put-back-chalk",
+          "type": "choice",
+          "skills": ["arts.visual.materials"],
+          "prompt": "You used the chalk. Where does it go when you are done?",
+          "options": [
+            {
+              "id": "a",
+              "text": "back in its box"
+            },
+            {
+              "id": "b",
+              "text": "on the floor",
+              "feedback": "Then someone steps on it."
+            },
+            {
+              "id": "c",
+              "text": "in your pocket",
+              "feedback": "Then no one can find it."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where did you get it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Then the next child can find it.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "who-cleaned-best",
+          "type": "choice",
+          "skills": ["arts.visual.materials"],
+          "prompt": "Art time is over. Which team is really done?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Team A washed the brushes. The table is still wet with paint.",
+              "feedback": "What about the table?"
+            },
+            {
+              "id": "b",
+              "text": "Team B washed the brushes, wiped the table and closed the paint."
+            },
+            {
+              "id": "c",
+              "text": "Team C wiped the table. The brushes are in the paint.",
+              "feedback": "What about the brushes?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Look at brushes, table and paint.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Team B took care of the tools, the materials and the room.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "try-out-first",
+      "type": "check",
+      "title": "Try it out first",
+      "item": {
+        "id": "try-three-for-fur",
+        "type": "choice",
+        "skills": ["arts.visual.materials"],
+        "prompt": "You want to paint a soft, fluffy cat. You are not sure how. What do you do first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ask a friend to paint it.",
+            "feedback": "It is your picture!"
+          },
+          {
+            "id": "b",
+            "text": "Try a sponge, a brush and chalk on scrap paper. See which looks fluffy."
+          },
+          {
+            "id": "c",
+            "text": "Paint the cat right away with the first thing you find.",
+            "feedback": "What if it does not look soft?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How can you find out what looks fluffy?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You try things out first. Then you pick the one that fits your idea.",
+        "difficulty": -2.1
+      }
     },
     {
       "id": "worked",

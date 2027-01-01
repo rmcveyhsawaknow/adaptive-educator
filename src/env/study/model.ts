@@ -24,6 +24,27 @@ export const viewsOf = ({
 ]
 
 /**
+ * The model as an activity shows it. With `stepNames` false its steps have no names, because a name would give an
+ * answer away, such as the time that a clock shows. Their texts stay, for learners who cannot see the model.
+ */
+export const shownAs = (model: StudyModel, { stepNames }: { stepNames?: false }): StudyModel =>
+  stepNames === false && model.steps
+    ? { ...model, steps: model.steps.map((step) => ({ ...step, name: '' })) }
+    : model
+
+/** A step by its number and, unless the activity keeps it to itself, its name. */
+export const stepLabel = ({ steps }: StudyModel, step: number): string => {
+  const { name } = steps![step - 1]!
+  return name ? `${step}, ${name}` : `${step}`
+}
+
+/** The same in a picture. A number alone beside a clock would look like a time. */
+export const stepCaption = ({ steps }: StudyModel, step: number): string => {
+  const { name } = steps![step - 1]!
+  return name ? `${step}. ${name}` : `Step ${step}`
+}
+
+/**
  * The settings of a study model as controls of its thing. They are ordinary controls, so the 3D view, the
  * action list, the 2D mode and lab checks all use them without knowing what a study model is.
  */
@@ -47,7 +68,7 @@ export function controls(model: StudyModel): Control[] {
         max: model.steps.length,
         step: 1,
         value: 0,
-        show: (value) => (value ? `${value}, ${model.steps![value - 1]!.name}` : 'none'),
+        show: (value) => (value ? stepLabel(model, value) : 'none'),
       },
       { type: 'switch', property: 'running', name: `motion of the ${nounOf(model.name)}`, on: false },
     )

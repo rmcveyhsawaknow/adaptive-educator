@@ -1,0 +1,227 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-place-for-your-money",
+  "title": "A place for your money",
+  "summary": "List what matters to you, and choose a bank or credit union and an account.",
+  "skills": ["social-studies.economics.first-account"],
+  "modalities": ["read", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The shoe box",
+      "body": "Noa keeps \\$340 in a shoe box. Her brother knows. So does her dog. She wants a better place. Three places want her money. Which one fits?"
+    },
+    {
+      "id": "kinds",
+      "type": "text",
+      "title": "Who takes care of money?",
+      "body": "- A **bank** is a firm. It pays you some interest, and lends the money to others for more.\n- A **credit union** belongs to its members. You join it. Often you must live or work in the area.\n- A *money app* may hold your money, but it is often no bank.\n\nAn account at an insured bank or credit union is protected by the government up to \\$250,000. Look for the sign, or ask.",
+      "sources": ["bank-on-it", "insured"]
+    },
+    {
+      "id": "accounts",
+      "type": "text",
+      "title": "Two kinds of account",
+      "body": "A *checking* account is for paying: a card, transfers, bills. A *savings* account is for keeping: it pays more interest, and you leave it alone.\n\nMany people have both. For a goal in two years, there are also accounts that lock the money for a time and pay more.",
+      "sources": ["bank-on-it"]
+    },
+    {
+      "id": "three",
+      "type": "image",
+      "title": "Three offers",
+      "image": {
+        "src": "media/places.svg",
+        "alt": "Table. Harbor Bank: fee 5 dollars a month, 0.1 percent, many ATMs. Union CU: no fee, 1 percent, two ATMs. Money app: no fee, 0 percent, not always insured."
+      },
+      "body": "CU is short for credit union. Now write your own list. What *must* it have? What would be *nice*? (The numbers are made up.)"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "What does Noa choose?",
+      "problem": "Noa must have: insured, no fee. Nice to have: interest, an ATM on her way.",
+      "work": [
+        "Harbor Bank: a \\$5 fee. That is \\$60 a year. Out.",
+        "Money app: not always insured. Out.",
+        "Union CU: insured, no fee, 1%."
+      ],
+      "answer": "Union CU. On \\$340, she gets about \\$3.40 a year, and not a \\$60 bill."
+    },
+    {
+      "id": "try-fee",
+      "type": "check",
+      "title": "What is the real gain?",
+      "item": {
+        "id": "fee-gain",
+        "type": "numeric",
+        "skills": ["social-studies.economics.first-account"],
+        "prompt": "You have \\$500. Bank A pays 2% a year, but takes a fee of \\$1 a month. Bank B pays 1% and has no fee. How many dollars more do you have after a year with bank B?",
+        "answer": 7,
+        "mistakes": [
+          {
+            "answer": 2,
+            "feedback": "This is what bank A takes from you. What does bank B pay?"
+          },
+          {
+            "answer": -2,
+            "feedback": "This is bank A. Compare it with bank B."
+          },
+          {
+            "answer": 4,
+            "feedback": "The fee comes twelve times a year."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Interest minus fees, for each bank.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A: 10 − 12 = −2. B: 5. The gap is 7.",
+        "difficulty": 0.95,
+        "unit": "dollars"
+      },
+      "others": [
+        {
+          "id": "insured-is",
+          "type": "choice",
+          "skills": ["social-studies.economics.first-account"],
+          "prompt": "What does “insured” mean for a bank account?",
+          "options": [
+            {
+              "id": "a",
+              "text": "You get it back if the bank fails."
+            },
+            {
+              "id": "b",
+              "text": "The bank can never make any mistake at all.",
+              "feedback": "It can."
+            },
+            {
+              "id": "c",
+              "text": "Your money grows faster.",
+              "feedback": "Insurance does not add money."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What if the bank closes?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The government protects up to \\$250,000 in one bank.",
+          "difficulty": 0.5,
+          "sources": ["insured"]
+        },
+        {
+          "id": "fee-years",
+          "type": "numeric",
+          "skills": ["social-studies.economics.first-account"],
+          "prompt": "An account costs \\$4 a month unless it holds \\$300 or more. Omar has \\$180 and adds \\$30 at the end of each month. The fee is taken before he adds the money. How many dollars of fees has he paid when he first reaches \\$300?",
+          "answer": 20,
+          "mistakes": [
+            {
+              "answer": 16,
+              "feedback": "With the fee, he gains only \\$26 a month."
+            },
+            {
+              "answer": 48,
+              "feedback": "He reaches \\$300 before a year is over."
+            }
+          ],
+          "hints": [
+            {
+              "text": "He gains 30 − 4 = 26 each month.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "300 − 180 = 120. 120 ÷ 26 is a bit more than 4, so he needs 5 months. 5 × 4 = 20.",
+          "difficulty": 1.45,
+          "unit": "dollars"
+        }
+      ]
+    },
+    {
+      "id": "try-fit",
+      "type": "check",
+      "title": "Match the account",
+      "item": {
+        "id": "account-fit",
+        "type": "match",
+        "skills": ["social-studies.economics.first-account"],
+        "prompt": "Match each need with the product that fits best.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "pay for lunch with a card",
+            "right": "checking account"
+          },
+          {
+            "id": "b",
+            "left": "keep money for a trip next year",
+            "right": "savings account"
+          },
+          {
+            "id": "c",
+            "left": "leave money alone for two years, for more interest",
+            "right": "a locked savings plan"
+          }
+        ],
+        "hints": [
+          {
+            "text": "How soon do you need the money?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The longer the bank can keep it, the more it pays.",
+        "difficulty": 0.95,
+        "sources": ["bank-on-it"]
+      }
+    },
+    {
+      "id": "try-people",
+      "type": "check",
+      "title": "Different people",
+      "item": {
+        "id": "who-fits",
+        "type": "choice",
+        "skills": ["social-studies.economics.first-account"],
+        "prompt": "Pat works nights, travels a lot and pays by card. What should be at the top of Pat’s list?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a branch with nice chairs, open from 9 to 3",
+            "feedback": "Pat sleeps then."
+          },
+          {
+            "id": "b",
+            "text": "free ATMs all over the country"
+          },
+          {
+            "id": "c",
+            "text": "a free piggy bank for new members",
+            "feedback": "A gift is soon forgotten."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does Pat need each week?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The best bank is the one that fits *your* week. So your friend’s bank may not be yours.",
+        "difficulty": 1.45
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Open the account”. What do they want to know about you?"
+    }
+  ]
+}

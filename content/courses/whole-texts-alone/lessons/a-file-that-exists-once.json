@@ -1,0 +1,231 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-file-that-exists-once",
+  "title": "The plan after the cocoa",
+  "summary": "Read a whole set of office rules alone, and use them.",
+  "skills": ["ela.informational.science-and-manuals-alone"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "before",
+      "type": "text",
+      "title": "Alone",
+      "body": "Read all three parts at your own speed. The questions come after the last line. You may go back to the text as often as you like."
+    },
+    {
+      "id": "text-1",
+      "type": "text",
+      "title": "How we keep our work: backup plan of a school newspaper",
+      "body": "*(Made up. The rules are those that many offices use.)*\n\n**Why this plan exists.** Two years ago, a single cup of cocoa destroyed the only computer of our newspaper, and with it eleven completed articles. Ever since that afternoon, our organization has followed the principle that a document of which there is only one copy does not really exist.\n\n**What we preserve.** As soon as the week is over, there are three copies of every document, namely the one that is being edited, a second one on a separate drive in the office, and a third one on a drive that is **not in the building**. Until the next Sunday, whatever has been written since the previous one exists in only two copies, both of them in the office, which is a risk that we have accepted deliberately. The third copy is the one that people are most frequently tempted to neglect, because it is inconvenient. But a defective computer is only one of the possible accidents, and neither a fire nor a broken water pipe is impressed by the number of copies that are lying beside one another in the same cabinet."
+    },
+    {
+      "id": "text-2",
+      "type": "text",
+      "title": "How we keep our work: backup plan of a school newspaper (2)",
+      "body": "**When we copy.** Every Sunday, we create a *complete copy* of all our documents on the red drive, a procedure that requires approximately three hours and is therefore impossible on an ordinary school day. On every other evening, we create a *daily copy* on the blue drive. The daily copy contains everything that has been modified **since the previous Sunday**, and not merely what has been modified since the previous evening, with the consequence that it becomes larger from Monday to Saturday. In return, only two components are necessary to recover everything, the most recent complete copy and the most recent daily copy. Older daily copies are no longer required for this purpose and may be replaced.\n\nOn Sunday evening, after the complete copy has been tested, the editor takes the red drive home, and last week’s red drive, which has been at the editor’s house in the meantime, returns to the office to be used on the following Sunday. There are therefore two red drives, and they are never in the same location for longer than it takes to exchange them."
+    },
+    {
+      "id": "text-3",
+      "type": "text",
+      "title": "How we keep our work: backup plan of a school newspaper (3)",
+      "body": "**How we recover our work.** Transfer the most recent complete copy to the new computer first, and the most recent daily copy **afterward**. Never reverse this order, since the older documents of Sunday would then replace the newer ones, and the work of an entire week would disappear in spite of having been correctly preserved.\n\n**How we know that the plan works.** On the first Monday of every month, somebody selects three documents at random and recovers them from the drives, using a computer that has never contained them. If any of them cannot be opened, the drive in question is not used again until the reason has been discovered. This examination is extraordinarily boring, and in two years it has been unsuccessful only once. That was in March, when it turned out that the blue drive had been recording empty documents for an entire week without any indication of a problem. On six evenings, we had believed that we possessed a daily copy, and not a single one of them was usable. A copy that nobody has ever attempted to read is not a copy but an expectation."
+    },
+    {
+      "id": "whole-1",
+      "type": "check",
+      "title": "Use the whole plan",
+      "item": {
+        "id": "backup-thursday",
+        "type": "choice",
+        "skills": ["ela.informational.science-and-manuals-alone"],
+        "prompt": "The computer breaks on **Friday morning**. What do you copy to the new one, and in which order?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the red drive of last Sunday, then the blue copy of Thursday"
+          },
+          {
+            "id": "b",
+            "text": "the blue copies of Monday to Thursday, one after the other",
+            "feedback": "What does each daily copy contain?"
+          },
+          {
+            "id": "c",
+            "text": "the blue copy of Thursday, then the red drive of last Sunday",
+            "feedback": "What would happen to the work of this week?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which two pieces are enough? Which one may not be written over by the other?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Thursday’s copy holds all changes since Sunday. Copied last, it puts the newer documents on top of the older ones.",
+        "difficulty": 2.5
+      },
+      "others": [
+        {
+          "id": "backup-easy",
+          "type": "choice",
+          "skills": ["ela.informational.science-and-manuals-alone"],
+          "prompt": "Where is the third copy?",
+          "options": [
+            {
+              "id": "a",
+              "text": "in the same cabinet as the second one",
+              "feedback": "What if the building burns?"
+            },
+            {
+              "id": "b",
+              "text": "on the computer itself",
+              "feedback": "This is the first one."
+            },
+            {
+              "id": "c",
+              "text": "in another building"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Two words are in bold in part 1.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A fire or a broken pipe takes everything that lies in one place.",
+          "difficulty": 1.9
+        },
+        {
+          "id": "backup-hard",
+          "type": "choice",
+          "skills": ["ela.informational.science-and-manuals-alone"],
+          "prompt": "Another office copies each evening only what has changed **since the evening before**. What is different for them when a computer breaks on Friday?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing is different, since all the changes are saved.",
+              "feedback": "In how many pieces?"
+            },
+            {
+              "id": "b",
+              "text": "They need the full copy and **each** evening copy since then."
+            },
+            {
+              "id": "c",
+              "text": "They need only the copy of Thursday evening.",
+              "feedback": "What would be in it?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is in their Thursday copy, and what is not?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Their evening copies are smaller, but if one of four is bad, something is lost for good. The plan that you read trades time for safety.",
+          "difficulty": 3.0
+        }
+      ]
+    },
+    {
+      "id": "whole-2",
+      "type": "check",
+      "title": "The sense of it",
+      "item": {
+        "id": "backup-nine",
+        "type": "choice",
+        "skills": ["ela.informational.science-and-manuals-alone"],
+        "prompt": "“On six evenings, we had believed that we possessed a daily copy, and not a single one of them was usable.” Which part of the plan is this story there to explain?",
+        "options": [
+          {
+            "id": "a",
+            "text": "why the full copy is made on a Sunday",
+            "feedback": "What had gone wrong in March?"
+          },
+          {
+            "id": "b",
+            "text": "why there are two red drives and only one blue drive",
+            "feedback": "Was the number of drives the problem?"
+          },
+          {
+            "id": "c",
+            "text": "why copies are brought back and opened once a month"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What would have shown the problem earlier?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Six copies, and all of them empty. Only somebody who reads a copy back can find that out.",
+        "difficulty": 2.6
+      }
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "How one reader answered",
+      "problem": "Is there a day on which this plan can still lose work?",
+      "work": [
+        "A copy is made each evening. So what is written during the day is on one computer only.",
+        "If it breaks at 5 p.m., the work of this day is gone.",
+        "A fire in the office is worse. It takes the computer and the blue drive, and only the red drive at the editor’s house is left.",
+        "The plan says openly that new work has two copies in one place. It does not say what this can cost."
+      ],
+      "answer": "“Yes. If only the computer breaks, up to one day of work is lost. If the office burns, up to a week is lost. The plan makes the loss small, and it does not make it zero. For a school newspaper, that is probably good enough.”"
+    },
+    {
+      "id": "whole-3",
+      "type": "check",
+      "title": "Rule and reason",
+      "item": {
+        "id": "backup-reasons",
+        "type": "match",
+        "skills": ["ela.informational.science-and-manuals-alone"],
+        "prompt": "Match each rule with the **danger** that it answers.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "a copy in another building",
+            "right": "fire or water"
+          },
+          {
+            "id": "b",
+            "left": "the daily copy comes last",
+            "right": "old over new"
+          },
+          {
+            "id": "c",
+            "left": "a test every month",
+            "right": "empty copies"
+          },
+          {
+            "id": "d",
+            "left": "a daily copy at all",
+            "right": "six lost days"
+          }
+        ],
+        "hints": [
+          {
+            "text": "For each rule, ask: what would happen without it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each rule in this plan has a story behind it. A reader who knows the danger does not skip the rule.",
+        "difficulty": 2.5
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, the cocoa strikes again. This time, you have the plan."
+    }
+  ]
+}

@@ -5,7 +5,7 @@
   "summary": "Fit a line to data, and say what its numbers mean.",
   "skills": ["math.data.fit-lines"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 17,
   "place": {
     "bay": "desk"
   },
@@ -15,6 +15,16 @@
       "type": "text",
       "title": "What would be fair?",
       "body": "You look for an apartment. For eight of them, you know the size and the rent. A ninth one has 55 square meters. What rent would be fair? No dot sits at 55."
+    },
+    {
+      "id": "pairs",
+      "type": "image",
+      "title": "From a pair to a dot",
+      "image": {
+        "src": "media/pair-to-dot.svg",
+        "alt": "A graph of size and rent. From 40 on the line below, a dashed line goes up, and from 650 on the left, one goes across. A dot stands where they meet."
+      },
+      "body": "For each apartment, you know **two** numbers: 40 square meters, and \\$650. Such a pair becomes one dot.\n\n1. Choose the sides. The number from which you want to guess goes **across**. The number that you want to guess goes **up**.\n2. Go across to 40. Go up to 650. There stands the dot.\n3. Do this for each pair, and do not join the dots.\n\nThis picture is called a **scatter plot**. Then say how the two are **related**. Does one go **up** when the other does, or **down**? Do the dots follow a **line**, a curve, or nothing? Are they **close** together, or far apart? Does one stand alone?"
     },
     {
       "id": "dots",
@@ -147,6 +157,78 @@
           "difficulty": 2.3
         }
       ]
+    },
+    {
+      "id": "try-start",
+      "type": "check",
+      "title": "What does the start mean?",
+      "item": {
+        "id": "start-of-line",
+        "type": "choice",
+        "skills": ["math.data.fit-lines"],
+        "prompt": "A line for the price of a taxi ride is $y = 2.5x + 4$. x is the way in miles, and y the price in dollars. What does the 4 mean here?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Each mile costs 4 dollars.",
+            "feedback": "That is the number in front of x."
+          },
+          {
+            "id": "b",
+            "text": "A ride costs 4 dollars before the first mile, as a fixed fee."
+          },
+          {
+            "id": "c",
+            "text": "After 4 miles, the ride is free.",
+            "feedback": "The price goes on rising."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is y for x = 0?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "For x = 0, the price is 4 dollars: a fee that does not depend on the way. The slope, 2.5, is the price per mile.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "try-plot",
+      "type": "check",
+      "title": "Read the pattern",
+      "item": {
+        "id": "ltd-pattern",
+        "type": "choice",
+        "skills": ["math.data.fit-lines"],
+        "prompt": "Six days at a beach: (18 °C, 40 visitors), (20, 90), (23, 150), (26, 220), (28, 260), (30, 310). Temperature goes across, and visitors go up. Put the six dots on a sheet of paper, or in your head. What do they show?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They rise, and lie close to a line: the warmer it is, the more visitors come."
+          },
+          {
+            "id": "b",
+            "text": "They fall, and lie close to a line: the warmer it is, the fewer visitors come.",
+            "feedback": "Compare the first pair and the last one."
+          },
+          {
+            "id": "c",
+            "text": "They rise at first, and then they fall again.",
+            "feedback": "Does any number of visitors go down?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Go from pair to pair. What happens to the second number?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each pair has more visitors than the one before, by about the same step for each degree: that is a line that rises.",
+        "difficulty": 1.9
+      }
     },
     {
       "id": "why",

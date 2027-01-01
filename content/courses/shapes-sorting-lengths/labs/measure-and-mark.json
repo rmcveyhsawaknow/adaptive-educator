@@ -1,0 +1,279 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "measure-and-mark",
+  "minutes": 10,
+  "title": "Measure and mark",
+  "summary": "Measure four strips. Then make a line plot with one mark for each.",
+  "skills": ["math.data.first-line-plots"],
+  "goal": "First, measure strips A, B, C and D with the ruler. Then make a line plot. The line at the bottom has the inches. Point A is for strip A, point B is for strip B, and so on. Start with point A, then do B, C and D. Move each point above the length of its strip, and up to 1. Is there a point already? Then the new one goes right above it, up to 2.",
+  "difficulty": -2.1,
+  "materials": [
+    {
+      "id": "ruler",
+      "name": "Ruler",
+      "equipment": "ruler"
+    },
+    {
+      "id": "strip-a",
+      "name": "Strip A",
+      "equipment": "paper-strip",
+      "values": {
+        "length": 3
+      }
+    },
+    {
+      "id": "strip-b",
+      "name": "Strip B",
+      "equipment": "paper-strip",
+      "values": {
+        "length": 5
+      }
+    },
+    {
+      "id": "strip-c",
+      "name": "Strip C",
+      "equipment": "paper-strip",
+      "values": {
+        "length": 3
+      }
+    },
+    {
+      "id": "strip-d",
+      "name": "Strip D",
+      "equipment": "paper-strip",
+      "values": {
+        "length": 6
+      }
+    },
+    {
+      "id": "plot",
+      "name": "Line plot",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 8,
+        "y-from": 0,
+        "y-to": 4,
+        "points": 4,
+        "start-x1": 0,
+        "start-x2": 0,
+        "start-x3": 0,
+        "start-x4": 0,
+        "start-y1": 0,
+        "start-y2": 0,
+        "start-y3": 0,
+        "start-y4": 0
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "measure",
+      "title": "Measure",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "measure-a",
+          "instruction": "Measure strip A with the ruler. Keep the number in mind, or write it down.",
+          "action": "measure",
+          "target": "strip-a",
+          "with": "ruler",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 2.94,
+            "max": 3.06,
+            "unit": "in"
+          },
+          "hint": "Pick up the ruler. Then use it on strip A.",
+          "feedback": "Use the ruler on strip A."
+        },
+        {
+          "id": "measure-b",
+          "instruction": "Measure strip B with the ruler. Keep the number in mind, or write it down.",
+          "action": "measure",
+          "target": "strip-b",
+          "with": "ruler",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 4.94,
+            "max": 5.06,
+            "unit": "in"
+          },
+          "hint": "Pick up the ruler. Then use it on strip B.",
+          "feedback": "Use the ruler on strip B."
+        },
+        {
+          "id": "measure-c",
+          "instruction": "Measure strip C with the ruler. Keep the number in mind, or write it down.",
+          "action": "measure",
+          "target": "strip-c",
+          "with": "ruler",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 2.94,
+            "max": 3.06,
+            "unit": "in"
+          },
+          "hint": "Pick up the ruler. Then use it on strip C.",
+          "feedback": "Use the ruler on strip C."
+        },
+        {
+          "id": "measure-d",
+          "instruction": "Measure strip D with the ruler. Keep the number in mind, or write it down.",
+          "action": "measure",
+          "target": "strip-d",
+          "with": "ruler",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 5.94,
+            "max": 6.06,
+            "unit": "in"
+          },
+          "hint": "Pick up the ruler. Then use it on strip D.",
+          "feedback": "Use the ruler on strip D."
+        }
+      ]
+    },
+    {
+      "id": "mark",
+      "title": "Make the line plot",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "mark-a-across",
+          "instruction": "Point A is for strip A. How long was strip A? Move point A across to that number.",
+          "action": "set",
+          "target": "plot",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": 3
+          },
+          "hint": "Measure strip A again if you do not know.",
+          "feedback": "Point A has to stand above the length of strip A. Measure the strip again."
+        },
+        {
+          "id": "mark-a-up",
+          "instruction": "Now move point A up to 1, just above the line.",
+          "action": "set",
+          "target": "plot",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": 1
+          },
+          "hint": "The first point above a number stands at 1.",
+          "feedback": "Point A has to stand at 1."
+        },
+        {
+          "id": "mark-b-across",
+          "instruction": "Point B is for strip B. How long was strip B? Move point B across to that number.",
+          "action": "set",
+          "target": "plot",
+          "check": {
+            "type": "equals",
+            "property": "x2",
+            "value": 5
+          },
+          "hint": "Measure strip B again if you do not know.",
+          "feedback": "Point B has to stand above the length of strip B. Measure the strip again."
+        },
+        {
+          "id": "mark-b-up",
+          "instruction": "Now move point B up to 1, just above the line.",
+          "action": "set",
+          "target": "plot",
+          "check": {
+            "type": "equals",
+            "property": "y2",
+            "value": 1
+          },
+          "hint": "The first point above a number stands at 1.",
+          "feedback": "Point B has to stand at 1."
+        },
+        {
+          "id": "mark-c-across",
+          "instruction": "Point C is for strip C. How long was strip C? Move point C across to that number.",
+          "action": "set",
+          "target": "plot",
+          "check": {
+            "type": "equals",
+            "property": "x3",
+            "value": 3
+          },
+          "hint": "Measure strip C again if you do not know.",
+          "feedback": "Point C has to stand above the length of strip C. Measure the strip again."
+        },
+        {
+          "id": "mark-c-up",
+          "instruction": "A point stands above 3 already. So move point C up to 2, right above it.",
+          "action": "set",
+          "target": "plot",
+          "check": {
+            "type": "equals",
+            "property": "y3",
+            "value": 2
+          },
+          "hint": "One point is at 1. The next one goes to 2.",
+          "feedback": "Point C has to stand at 2."
+        },
+        {
+          "id": "mark-d-across",
+          "instruction": "Point D is for strip D. How long was strip D? Move point D across to that number.",
+          "action": "set",
+          "target": "plot",
+          "check": {
+            "type": "equals",
+            "property": "x4",
+            "value": 6
+          },
+          "hint": "Measure strip D again if you do not know.",
+          "feedback": "Point D has to stand above the length of strip D. Measure the strip again."
+        },
+        {
+          "id": "mark-d-up",
+          "instruction": "Now move point D up to 1, just above the line.",
+          "action": "set",
+          "target": "plot",
+          "check": {
+            "type": "equals",
+            "property": "y4",
+            "value": 1
+          },
+          "hint": "The first point above a number stands at 1.",
+          "feedback": "Point D has to stand at 1."
+        },
+        {
+          "id": "look-at-plot",
+          "instruction": "Now look closely at your line plot. Which length comes most often?",
+          "action": "inspect",
+          "target": "plot",
+          "check": {
+            "type": "equals",
+            "property": "x3",
+            "value": 3
+          },
+          "hint": "Look for the number with the most points above it.",
+          "feedback": "Two points have to stand above 3."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  },
+  "sources": ["ccss-2md"]
+}

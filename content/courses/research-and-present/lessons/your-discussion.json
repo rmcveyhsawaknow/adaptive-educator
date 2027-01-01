@@ -1,0 +1,178 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "your-discussion",
+  "title": "Your discussion",
+  "summary": "You lead a real discussion about what you have found, from the first rule to the last word.",
+  "skills": ["ela.speaking.present-findings"],
+  "modalities": ["read", "hands-on"],
+  "minutes": 37,
+  "steps": [
+    {
+      "id": "ready-two",
+      "type": "text",
+      "title": "Before they come",
+      "body": "Choose one question from your talk or your research that people can really disagree about. Write on a card:\n\n- two facts with their sources\n- one question of your own\n- one *larger* question behind your case"
+    },
+    {
+      "id": "sample-two",
+      "type": "example",
+      "title": "Two minutes of a good discussion",
+      "problem": "What does each person do? Leo: “Our goal is one plan by four. I think that the yard has space for a second rack. Ana, will you keep the time?” Ana: “Yes. My first point: the count in June shows 30 bikes at the gate.” Leo: “Who counted them?” Ana: “The office. It’s in the list.” Mei: “That fits what Leo said about space. But what is a schoolyard *for*, bikes or games?” Leo: “So we agree on the space, and the place is open.”",
+      "work": [
+        "Leo sets a goal, says what he thinks, and gives Ana a role.",
+        "Ana brings a fact. Leo asks for its source.",
+        "Mei links to Leo, and opens a larger question.",
+        "Leo sums up: what is agreed, and what is open."
+      ],
+      "answer": "Nobody gives a speech. Each sentence uses the one before. (The people and the number are made up.)"
+    },
+    {
+      "id": "check-start",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "start-well",
+        "type": "choice",
+        "skills": ["ela.speaking.present-findings"],
+        "prompt": "Your two guests sit down. What do you say first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“I think that we need the trees, and I can prove it to you in five minutes.”",
+            "feedback": "Then it is a talk, and not a discussion."
+          },
+          {
+            "id": "b",
+            "text": "“Let’s take ten minutes. We want one next step. Dad, will you watch the clock? Nobody interrupts.”"
+          },
+          {
+            "id": "c",
+            "text": "“So, what do you think?”",
+            "feedback": "About what? For how long? And what is it for?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does a group need before the first argument?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A time, a goal, a role and a rule, in four short sentences.",
+        "difficulty": 1.8
+      },
+      "others": [
+        {
+          "id": "start-silent",
+          "type": "choice",
+          "skills": ["ela.speaking.present-findings"],
+          "prompt": "After five minutes, your grandmother has not said a word. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "You leave her alone, since she surely has nothing to say about this.",
+              "feedback": "How do you know?"
+            },
+            {
+              "id": "b",
+              "text": "You ask: “Grandma, you know the park longest. What was it like?”"
+            },
+            {
+              "id": "c",
+              "text": "You say: “Everybody must speak now.”",
+              "feedback": "This is an order, not an invitation."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How can you bring somebody in?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A real question that only she can answer is the best invitation.",
+          "difficulty": 1.5
+        },
+        {
+          "id": "start-split",
+          "type": "choice",
+          "skills": ["ela.speaking.present-findings"],
+          "prompt": "The ten minutes are nearly over, and the group is split. What is the best last step?",
+          "options": [
+            {
+              "id": "a",
+              "text": "You take your own idea, since you did the research.",
+              "feedback": "Then why did you discuss?"
+            },
+            {
+              "id": "b",
+              "text": "You go on until all of you agree on everything, however long this may take today. It is worth it.",
+              "feedback": "You had agreed on ten minutes."
+            },
+            {
+              "id": "c",
+              "text": "You say where you agree, name what is open, and decide in the way that you agreed on."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What did you settle at the beginning?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A discussion can end well without full agreement. What is open is clear now, and that is a result.",
+          "difficulty": 2.5
+        }
+      ]
+    },
+    {
+      "id": "lead-discussion",
+      "title": "Lead the discussion",
+      "type": "helper",
+      "skills": ["ela.speaking.present-findings"],
+      "difficulty": 2.0,
+      "body": "Sit down with your helper and, if you can, one or two more people whom you know.\n\n1. Agree on a goal, a time of ten minutes, one rule, who does what, and how you decide in the end.\n2. Discuss. Bring in your two facts, and say where they are from.\n3. Link to what others say, and ask for a reason or a source.\n4. Ask your larger question. Then come back to your case.\n5. Sum up: where do you agree, what is open, and what do you think now?",
+      "minutes": 25,
+      "things": ["your card with two facts and two questions", "a clock"],
+      "lookFor": [
+        {
+          "id": "set-up",
+          "text": "Agreed with the others on a goal, a time, a rule, and who does what",
+          "must": true,
+          "back": "check-start"
+        },
+        {
+          "id": "how-decide",
+          "text": "Said before the end how the group would decide",
+          "back": "check-start"
+        },
+        {
+          "id": "facts-brought",
+          "text": "Brought two facts into the discussion, and said where they are from",
+          "must": true,
+          "back": "ready-two"
+        },
+        {
+          "id": "linked",
+          "text": "Linked to what someone else had said, and asked for a reason or a source",
+          "must": true,
+          "back": "sample-two"
+        },
+        {
+          "id": "larger-asked",
+          "text": "Asked a question that is larger than the case",
+          "must": true,
+          "back": "sample-two"
+        },
+        {
+          "id": "summed",
+          "text": "Said at the end where they agree, what is open, and what they think now",
+          "must": true,
+          "back": "sample-two"
+        }
+      ],
+      "enough": 5
+    }
+  ]
+}

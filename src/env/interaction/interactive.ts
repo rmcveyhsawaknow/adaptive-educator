@@ -5,6 +5,7 @@ import { Clipboard } from '../clipboard'
 import type { Board } from '../question-card'
 import type { Surface } from '../surface'
 import type { Vec3 } from '../look'
+import type { PagePart } from './page'
 import { InteractionView, type InteractionSetup } from './view'
 
 /** An environment the learner can use. It only builds a scene and names what is in it. */
@@ -15,7 +16,7 @@ export interface InteractiveEnvironment extends EnvironmentScene {
   /** What the stand looks like. A workbench unless set. */
   stand?: 'table' | 'plinth'
   /** Adds what belongs over the picture, such as the labels of a study model. Returns a function that removes it. */
-  cover?(overlay: HTMLElement): () => void
+  cover?(overlay: HTMLElement, page?: PagePart): () => void
   /** Places in the scene that can show a picture from the lesson, by name, such as "wall" and "desk". */
   surfaces?: Record<string, Surface>
 }
@@ -24,7 +25,7 @@ export type InteractiveLoader = (
   context: EnvironmentContext,
 ) => Promise<InteractiveEnvironment> | InteractiveEnvironment
 
-export interface InteractionHost {
+export interface InteractionHost extends PagePart {
   canvas: HTMLCanvasElement
   /** An empty element exactly over the canvas, for the label beside the highlighted thing. */
   overlay: HTMLElement
@@ -32,6 +33,8 @@ export interface InteractionHost {
   panel: HTMLElement
   /** What a board in the room shows. A room without one gets a clipboard. */
   board?: Board
+  /** Follows whether the room is shown around the things, and hears it at once. Returns a function that stops it. */
+  room?: (follow: (isShown: boolean) => void) => () => void
 }
 
 const DESCRIPTION_ID = 'env-scene-description'
@@ -48,6 +51,7 @@ export function interactive(load: InteractiveLoader, host: InteractionHost): Env
     let clipboard: Clipboard | undefined
     let leaveBoard = () => {}
     let uncover = () => {}
+    let leaveRoom = () => {}
 
     return {
       scene: environment.scene,
@@ -70,7 +74,9 @@ export function interactive(load: InteractiveLoader, host: InteractionHost): Env
           environment.camera,
           canvas,
           overlay,
+          host.taken,
         )
+        leaveRoom = host.room?.((isShown) => view?.showRoom(isShown)) ?? leaveRoom
         const description = mountDescription(panel, environment.interaction.world)
         // The picture already shows it, so only screen readers get the words.
         description.element.classList.add('is-unseen')
@@ -88,7 +94,7 @@ export function interactive(load: InteractiveLoader, host: InteractionHost): Env
             clipboard ??= new Clipboard(environment.scene)
             clipboard.show(boardOnly ? null : card)
           }) ?? leaveBoard
-        uncover = environment.cover?.(overlay) ?? uncover
+        uncover = environment.cover?.(overlay, host) ?? uncover
         environment.enter?.()
       },
       update(frame) {
@@ -110,6 +116,7 @@ export function interactive(load: InteractiveLoader, host: InteractionHost): Env
     }
 
     function leave() {
+      leaveRoom()
       view?.dispose()
       uncover()
       leaveBoard()

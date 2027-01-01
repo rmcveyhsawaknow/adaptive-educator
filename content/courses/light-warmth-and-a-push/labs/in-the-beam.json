@@ -1,0 +1,209 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "in-the-beam",
+  "minutes": 8,
+  "title": "In the beam",
+  "summary": "Shine a light at six things, and sort them by what the light does.",
+  "skills": ["science.waves.light-meets-things"],
+  "goal": "First, go through the steps of the flashlight, until the light goes straight to the front. Leave it like that. Then put each of the six things on the tray that tells what the light does.",
+  "difficulty": -2.6,
+  "materials": [
+    {
+      "id": "lamp",
+      "name": "Flashlight",
+      "equipment": "study-model",
+      "model": "flashlight"
+    },
+    {
+      "id": "all-tray",
+      "name": "Tray “All light goes through”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "some-tray",
+      "name": "Tray “Some light goes through”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "stop-tray",
+      "name": "Tray “The light stops”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "back-tray",
+      "name": "Tray “The light bounces off”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "window-glass",
+      "name": "Window glass",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "wax-paper",
+      "name": "Wax paper",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "wood-spoon",
+      "name": "Spoon of wood",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "new-foil",
+      "name": "Smooth new foil",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "thin-scarf",
+      "name": "Thin scarf",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "clear-lid",
+      "name": "Clear lid",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "light",
+      "title": "Make the light",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "to-beam",
+          "instruction": "Go through the steps of the flashlight. Stop when the light goes straight to the front.",
+          "action": "set",
+          "target": "lamp",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 5
+          },
+          "feedback": "Look in front of the flashlight. Is there light?",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "test",
+      "title": "Test and sort",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-window-glass",
+          "instruction": "You hold window glass in the light. The wall is still very bright. Does all the light go through, or just some of it, does it stop, or does it bounce off?",
+          "action": "place",
+          "target": "window-glass",
+          "to": "all-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "First comes the window glass. With the glass, the wall is as bright as before."
+        },
+        {
+          "id": "put-wax-paper",
+          "instruction": "You hold wax paper in the light. The wall is a bit bright, but not much. Does all the light go through, or just some of it, does it stop, or does it bounce off?",
+          "action": "place",
+          "target": "wax-paper",
+          "to": "some-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Now comes the wax paper. With it, the wall is not dark, and it is not very bright."
+        },
+        {
+          "id": "put-wood-spoon",
+          "instruction": "You hold the spoon of wood in the light. There is a dark shape on the wall. You see no new spot. Does all the light go through, or just some of it, does it stop, or does it bounce off?",
+          "action": "place",
+          "target": "wood-spoon",
+          "to": "stop-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Now comes the spoon. Its shape on the wall is a shadow. Did any light get there?"
+        },
+        {
+          "id": "put-new-foil",
+          "instruction": "You hold smooth new foil in the light. The wall is dark. But there is a bright spot on the ceiling! Does all the light go through, or just some of it, does it stop, or does it bounce off?",
+          "action": "place",
+          "target": "new-foil",
+          "to": "back-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Now comes the foil. With the foil, there is a bright spot on the ceiling."
+        },
+        {
+          "id": "put-thin-scarf",
+          "instruction": "You hold a thin scarf in the light. The wall gets darker, but it is not dark. Does all the light go through, or just some of it, does it stop, or does it bounce off?",
+          "action": "place",
+          "target": "thin-scarf",
+          "to": "some-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Now comes the scarf. With it, a little light still gets to the wall."
+        },
+        {
+          "id": "put-clear-lid",
+          "instruction": "You hold a clear lid in the light. The wall is bright, just as with the glass. Does all the light go through, or just some of it, does it stop, or does it bounce off?",
+          "action": "place",
+          "target": "clear-lid",
+          "to": "all-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Now comes the clear lid. With it, the wall is as bright as with the glass."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  }
+}

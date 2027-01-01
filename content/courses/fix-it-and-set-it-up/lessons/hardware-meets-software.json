@@ -1,0 +1,263 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "hardware-meets-software",
+  "title": "Hardware meets software",
+  "summary": "Plan a station that measures, decides, acts and passes its data on.",
+  "skills": ["computing.systems.hardware-with-software"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "place": {
+    "bay": "control"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-trust",
+        "type": "choice",
+        "skills": ["computing.data.data-cycle"],
+        "prompt": "A level sensor hangs above the water and does not touch it. What do you think of its numbers?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They are fine, a sensor is always right.",
+            "feedback": "It can only measure what it reaches."
+          },
+          {
+            "id": "b",
+            "text": "They are a bit low, so we add 5.",
+            "feedback": "You do not know how far off they are."
+          },
+          {
+            "id": "c",
+            "text": "They say nothing about the water."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does the sensor feel up there?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "This sensor has to touch what it measures.",
+        "difficulty": 0.5
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Nothing happens",
+      "body": "The club puts a sensor, a small computer and a pump on a table. Nothing happens. What is missing?"
+    },
+    {
+      "id": "station",
+      "type": "image",
+      "title": "Plan both",
+      "image": {
+        "src": "media/station.svg",
+        "alt": "A level sensor in a tank, then a small computer with a program. One arrow goes to a pump, and one goes by radio to a tablet."
+      },
+      "body": "It takes hardware *and* software. The hardware can feel, compute, move and send. The software says when, and what to do. Plan both together: a program is of no use without the sensor it asks for, and a sensor is of no use if no program reads it.",
+      "sources": ["csta"]
+    },
+    {
+      "id": "questions",
+      "type": "text",
+      "title": "Four questions",
+      "body": "Start with four questions. What should it do for people? Which data does it need, and which part collects them? What does the program do with them? Who gets the data, and how?"
+    },
+    {
+      "id": "numbers",
+      "type": "image",
+      "title": "Water as a number",
+      "image": {
+        "src": "media/numbers.svg",
+        "alt": "Table. 0 cm: 205. 30 cm: 450. 50 cm: 614. 60 cm: 696. 80 cm: 859. 100 cm: 1,023."
+      },
+      "body": "The program does not see water. It sees the number at a *pin*, a small contact of the board. So someone has to measure: pour in 30 cm of water, and read the pin. This table links the world with the program."
+    },
+    {
+      "id": "rules",
+      "type": "image",
+      "title": "Two rules",
+      "image": {
+        "src": "media/rules.svg",
+        "alt": "Flowchart: read the level. Below 450? Yes: pump on. No: above 859? Pump off."
+      },
+      "body": "Now the rules. If the pin reads below 450, switch the pump on. If it reads above 859, switch it off. In between, leave it as it is. The board does this again and again, many times each second."
+    },
+    {
+      "id": "exchange",
+      "type": "text",
+      "title": "Pass it on",
+      "body": "Last, the data have to travel. Each minute, the board sends the level by radio to the tablet. Both sides must agree on the form: *time, level in cm*. If one side sends centimeters and the other expects inches, the numbers arrive and are still wrong."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Plan a lamp that saves power in the club room.",
+      "work": [
+        "*For people:* the light is on only when someone is there and it is dark.",
+        "*Data:* a movement sensor and a light sensor.",
+        "*Program:* if there is movement **and** it is dark, switch the lamp on. If nothing moves for 10 minutes, switch it off.",
+        "*Pass on:* each evening it sends the hours of light to the tablet, in the form *day, hours*."
+      ],
+      "answer": "Two sensors, a board, a lamp, two rules and one message a day."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "try-plan",
+        "type": "choice",
+        "skills": ["computing.systems.hardware-with-software"],
+        "prompt": "A box for the bird feeder should tell the club how many birds come each hour. Which plan can do it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a camera with a very sharp picture, a board, and a large screen that shows the time",
+            "feedback": "No program counts the birds, and nothing reaches the club."
+          },
+          {
+            "id": "b",
+            "text": "a sensor at the perch, a program that counts, and a radio to the tablet"
+          },
+          {
+            "id": "c",
+            "text": "a program that counts, and a tablet",
+            "feedback": "No part notices a bird."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Check three things: who collects, who counts, who sends?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One part collects, the program counts, and the radio passes the result on.",
+        "difficulty": 1,
+        "sources": ["csta"]
+      },
+      "others": [
+        {
+          "id": "try-part",
+          "type": "choice",
+          "skills": ["computing.systems.hardware-with-software"],
+          "prompt": "The station should also warn when the tank is empty at night. Which part is hardware?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a small horn"
+            },
+            {
+              "id": "b",
+              "text": "the rule “below 220, warn”",
+              "feedback": "That is part of the program."
+            },
+            {
+              "id": "c",
+              "text": "the order to send a message",
+              "feedback": "That is part of the program."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one can you touch?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You can touch the horn. The rule that starts it is software.",
+          "difficulty": 0.5,
+          "sources": ["csta"]
+        },
+        {
+          "id": "try-form",
+          "type": "choice",
+          "skills": ["computing.systems.hardware-with-software"],
+          "prompt": "The board sends “0.8” in meters. The tablet expects centimeters. What does the club read?",
+          "options": [
+            {
+              "id": "a",
+              "text": "nothing at all",
+              "feedback": "The number does arrive."
+            },
+            {
+              "id": "b",
+              "text": "80 cm, since the tablet changes the unit",
+              "feedback": "It does so only if the program tells it to."
+            },
+            {
+              "id": "c",
+              "text": "0.8 cm, as if the tank were empty"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What will the tablet think the number means?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The number travels well, but the two programs do not agree on the unit.",
+          "difficulty": 1.5
+        }
+      ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "Why two limits?",
+      "item": {
+        "id": "two-limits",
+        "type": "choice",
+        "skills": ["computing.systems.hardware-with-software"],
+        "prompt": "Mateo wants only one rule: “Below 614 on, above 614 off.” What would the pump do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It would switch on and off all the time around 50 cm."
+          },
+          {
+            "id": "b",
+            "text": "It would never start.",
+            "feedback": "Below 614 it starts."
+          },
+          {
+            "id": "c",
+            "text": "It would fill the tank to the top until the water runs over.",
+            "feedback": "Above 614 it stops."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What happens just below 614, and just above?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With one limit, a tiny change of the water switches the pump. Two limits leave room in between.",
+        "difficulty": 1
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "A person instead?",
+      "problem": "Could you build the station with a person instead of the program? What would change?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["A person can read the level and switch the pump.", "How often, and for how long?"],
+      "answer": "Yes, but the person would have to stay day and night. The program checks all the time, and follows the same rule each time."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you put the program on the board and run the tank."
+    }
+  ]
+}

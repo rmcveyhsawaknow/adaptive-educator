@@ -1,33 +1,39 @@
 # South Carolina
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of South Carolina. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of South Carolina. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [South Carolina Department of Education](https://ed.sc.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today           | With all courses |
-| -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 5 + 42 of 90    | 5 + 42 of 90     |
-| Math           | 3-5    | 13 + 55 of 104  | 13 + 55 of 104   |
-| Math           | 6-8    | 7 + 72 of 131   | 7 + 72 of 131    |
-| Math           | 9-12   | 8 + 81 of 279   | 8 + 81 of 279    |
-| English        | K-2    | 5 + 67 of 358   | 5 + 67 of 358    |
-| English        | 3-5    | 13 + 128 of 366 | 13 + 128 of 366  |
-| English        | 6-8    | 17 + 103 of 287 | 17 + 103 of 287  |
-| English        | 9-12   | 24 + 112 of 371 | 24 + 112 of 371  |
-| Science        | K-2    | 5 + 28 of 115   | 5 + 28 of 115    |
-| Science        | 3-5    | 18 + 32 of 157  | 18 + 32 of 157   |
-| Science        | 6-8    | 24 + 36 of 201  | 24 + 36 of 201   |
-| Science        | 9-12   | 26 + 44 of 335  | 26 + 44 of 335   |
-| Social studies | K-2    | 2 + 25 of 44    | 2 + 25 of 44     |
-| Social studies | 3-5    | 0 + 29 of 76    | 0 + 29 of 76     |
-| Social studies | 6-8    | 0 + 38 of 96    | 0 + 38 of 96     |
-| Social studies | 9-12   | 1 + 61 of 151   | 1 + 61 of 151    |
+| Subject          | Grades             | Today                                  | With all courses                       |
+| ---------------- | ------------------ | -------------------------------------- | -------------------------------------- |
+| Math             | K-2                | 31 + 31 of 90, and 6 with a helper     | 31 + 31 of 90, and 6 with a helper     |
+| Math             | 3-5                | 56 + 30 of 104, and 4 with a helper    | 56 + 30 of 104, and 4 with a helper    |
+| Math             | 6-8                | 84 + 26 of 131                         | 84 + 26 of 131                         |
+| Math             | 9-12               | 82 + 66 of 279                         | 82 + 66 of 279                         |
+| Math             | More than one band | 19 + 17 of 41                          | 19 + 17 of 41                          |
+| English          | K-2                | 59 + 81 of 358, and 58 with a helper   | 59 + 81 of 358, and 58 with a helper   |
+| English          | 3-5                | 85 + 100 of 366, and 93 with a helper  | 85 + 100 of 366, and 93 with a helper  |
+| English          | 6-8                | 77 + 104 of 287, and 85 with a helper  | 77 + 104 of 287, and 85 with a helper  |
+| English          | 9-12               | 78 + 131 of 371, and 154 with a helper | 78 + 131 of 371, and 154 with a helper |
+| Science          | K-2                | 48 + 23 of 115, and 21 with a helper   | 48 + 23 of 115, and 21 with a helper   |
+| Science          | 3-5                | 84 + 34 of 157, and 1 with a helper    | 84 + 34 of 157, and 1 with a helper    |
+| Science          | 6-8                | 114 + 66 of 201                        | 114 + 66 of 201                        |
+| Science          | 9-12               | 126 + 110 of 335, and 15 with a helper | 126 + 110 of 335, and 15 with a helper |
+| Social studies   | K-2                | 2 + 25 of 44, and 1 with a helper      | 2 + 25 of 44, and 1 with a helper      |
+| Social studies   | 3-5                | 0 + 30 of 76                           | 0 + 30 of 76                           |
+| Social studies   | 6-8                | 0 + 59 of 96                           | 0 + 59 of 96                           |
+| Social studies   | 9-12               | 5 + 72 of 151                          | 5 + 72 of 151                          |
+| Computing        | K-2                | 25 + 19 of 75, and 18 with a helper    | 25 + 19 of 75, and 18 with a helper    |
+| Computing        | 3-5                | 23 + 39 of 108, and 4 with a helper    | 23 + 39 of 108, and 4 with a helper    |
+| Computing        | 6-8                | 22 + 49 of 119                         | 22 + 49 of 119                         |
+| Computing        | 9-12               | 6 + 73 of 121                          | 6 + 73 of 121                          |
+| Personal finance | 9-12               | 27 + 9 of 50                           | 27 + 9 of 50                           |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 30 of our courses with tests or program standards of South Carolina. What they found stands in the result of each course.
+Not compared: Arts and Career and technical education. The reviewers compared 35 of our courses with tests or program standards of South Carolina. What they found stands in the result of each course.
 
 ## Standards
 
@@ -40,6 +46,7 @@ Not compared: Arts, Computing and Career and technical education. The reviewers 
 | Arts                           | [2026 South Carolina College- and Career-Ready Visual and Performing Arts Proficiency Standards](https://ed.sc.gov/instruction/standards/visual-and-performing-arts/standards/south-carolina-college-and-career-ready-visual-and-performing-arts-proficiency-standards-print-version/). Based on: ncas. The state made changes. Adopted in 2025. Schools have used it since fall 2026. A code looks like this: D.CR.NL.1.1 | 2026-12-28 |
 | Computing                      | [South Carolina Computer Science and Digital Literacy Standards](https://ed.sc.gov/instruction/standards/computer-science/standards/). Kindergarten to grade 8. Adopted in 2017. A code looks like this: K.CS.1.1                                                                                                                                                                                                          | 2026-12-28 |
 | Computing                      | [South Carolina Computer Science Standards for High School](https://ed.sc.gov/instruction/standards/computer-science/standards/south-carolina-computer-science-standards-for-high-school/). Grades 9 to 12. A code looks like this: HS1.CS.1.1                                                                                                                                                                             | 2026-12-28 |
+| Personal finance               | [Personal Finance (course standards)](https://ed.sc.gov/sites/scdoe/assets/SCPersonalFinance.pdf). Grades 9 to 12. Written by the state itself. Adopted in 2022.                                                                                                                                                                                                                                                           | 2026-12-31 |
 | Career and technical education | [CTE Course Standards](https://ed.sc.gov/instruction/career-and-technical-education/programs-and-courses/cte-course-standards/). A code looks like this: CAR.L1.A                                                                                                                                                                                                                                                          | 2026-12-28 |
 
 ## Tests

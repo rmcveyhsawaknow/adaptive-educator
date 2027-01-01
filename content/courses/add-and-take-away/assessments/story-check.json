@@ -1,0 +1,978 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "story-check",
+  "minutes": 20,
+  "title": "Show stories and quick facts",
+  "summary": "Twenty-six questions. In three of them, you use counters or cards. You can draw to help you.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "add-sub-10",
+      "title": "Up to 10",
+      "domains": ["math.operations.add-sub-10"],
+      "floor": 0.25
+    },
+    {
+      "id": "add-sub-20",
+      "title": "Up to 20",
+      "domains": ["math.operations.add-sub-20"],
+      "floor": 0.15
+    },
+    {
+      "id": "add-sub-stories",
+      "title": "Number stories",
+      "domains": ["math.operations.add-sub-stories"],
+      "floor": 0.15
+    }
+  ],
+  "items": [
+    {
+      "id": "b-show-frogs",
+      "type": "task",
+      "skills": ["math.operations.add-sub-10"],
+      "prompt": "Show the story. Then write it.",
+      "explanation": "Six frogs, and two more come: $6 + 2 = 8$.",
+      "difficulty": -4.3,
+      "points": 1,
+      "goal": "Six frogs sit on a stone. Two more frogs come. Put one counter on the stone for each frog that is there in the end. Then write the story in the row, in this order: the frogs at first, plus, the frogs that come, the equal sign, all the frogs. At the end, look closely at the row.",
+      "materials": [
+        {
+          "id": "stone",
+          "name": "Stone",
+          "equipment": "tray"
+        },
+        {
+          "id": "counter",
+          "name": "Counter",
+          "equipment": "counter",
+          "quantity": 12
+        },
+        {
+          "id": "row",
+          "name": "Row for writing",
+          "equipment": "row"
+        },
+        {
+          "id": "six",
+          "name": "Card “6”",
+          "equipment": "word-card"
+        },
+        {
+          "id": "minus",
+          "name": "Card “−”",
+          "equipment": "word-card"
+        },
+        {
+          "id": "two",
+          "name": "Card “2”",
+          "equipment": "word-card"
+        },
+        {
+          "id": "plus",
+          "name": "Card “+”",
+          "equipment": "word-card"
+        },
+        {
+          "id": "equals",
+          "name": "Card “=”",
+          "equipment": "word-card"
+        },
+        {
+          "id": "eight",
+          "name": "Card “8”",
+          "equipment": "word-card"
+        },
+        {
+          "id": "four",
+          "name": "Card “4”",
+          "equipment": "word-card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show",
+          "title": "Show it and write it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-show",
+              "instruction": "Show with counters how many frogs there are in the end. One counter is one frog.",
+              "action": "place",
+              "target": "counter",
+              "to": "stone",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 8
+              },
+              "feedback": "Six frogs and two more frogs: put one counter for each of them.",
+              "stays": true
+            },
+            {
+              "id": "t-write",
+              "instruction": "Write the story in the row, from the start to the end. Then look closely at the row for writing.",
+              "action": "inspect",
+              "target": "row",
+              "check": {
+                "type": "equals",
+                "property": "order",
+                "value": "six-plus-two-equals-eight"
+              },
+              "feedback": "First there are 6. Then 2 more come, so use plus. After the equal sign comes how many there are in all.",
+              "until": ["six", "minus", "two", "plus", "equals", "eight", "four"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "b-write-story",
+      "type": "choice",
+      "skills": ["math.operations.add-sub-10"],
+      "prompt": "Ten eggs lie in a nest. Three hatch and walk off. Which one tells this story?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$10 + 3$",
+          "feedback": "Do more eggs come?"
+        },
+        {
+          "id": "b",
+          "text": "$10 - 3$"
+        },
+        {
+          "id": "c",
+          "text": "$3 - 10$",
+          "feedback": "Start with how many there were first."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Do they come, or go?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Three go away from ten: $10 - 3 = 7$.",
+      "difficulty": -4.3
+    },
+    {
+      "id": "b-ways-8",
+      "type": "choice",
+      "skills": ["math.operations.add-sub-10"],
+      "prompt": "You split 8 in two parts. Which two ways are both right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$4 + 4$ and $5 + 2$",
+          "feedback": "$5 + 2$ is just 7."
+        },
+        {
+          "id": "b",
+          "text": "$6 + 3$ and $7 + 1$",
+          "feedback": "$6 + 3$ is 9."
+        },
+        {
+          "id": "c",
+          "text": "$5 + 3$ and $6 + 2$"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Work out each one.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$5 + 3 = 8$, and $6 + 2 = 8$.",
+      "difficulty": -3.8
+    },
+    {
+      "id": "b-make-ten",
+      "type": "match",
+      "skills": ["math.operations.add-sub-10"],
+      "prompt": "Which number goes with each one to make ten?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "8 and",
+          "right": "2"
+        },
+        {
+          "id": "p2",
+          "left": "1 and",
+          "right": "9"
+        },
+        {
+          "id": "p3",
+          "left": "4 and",
+          "right": "6"
+        },
+        {
+          "id": "p4",
+          "left": "7 and",
+          "right": "3"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Count up to ten.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "8 and 2, 1 and 9, 4 and 6, 7 and 3: each pair makes ten.",
+      "difficulty": -4.3
+    },
+    {
+      "id": "b-split-9",
+      "type": "task",
+      "skills": ["math.operations.add-sub-10"],
+      "prompt": "Split a number, and write it.",
+      "explanation": "5 and 4 make 9: $9 = 5 + 4$.",
+      "difficulty": -3.8,
+      "points": 1,
+      "goal": "Nine nuts are in two pockets. 5 are in the left pocket. Write it in the row, in this order: first 9 and the equal sign, then 5, a plus, and how many are in the right pocket. At the end, look closely at the row.",
+      "materials": [
+        {
+          "id": "row",
+          "name": "Row for writing",
+          "equipment": "row"
+        },
+        {
+          "id": "nine",
+          "name": "Card “9”",
+          "equipment": "word-card"
+        },
+        {
+          "id": "equals",
+          "name": "Card “=”",
+          "equipment": "word-card"
+        },
+        {
+          "id": "five",
+          "name": "Card “5”",
+          "equipment": "word-card"
+        },
+        {
+          "id": "plus",
+          "name": "Card “+”",
+          "equipment": "word-card"
+        },
+        {
+          "id": "minus",
+          "name": "Card “−”",
+          "equipment": "word-card"
+        },
+        {
+          "id": "four",
+          "name": "Card “4”",
+          "equipment": "word-card"
+        },
+        {
+          "id": "three",
+          "name": "Card “3”",
+          "equipment": "word-card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "w",
+          "title": "Write it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-split-9",
+              "instruction": "Write how the 9 nuts are split: first 9 and the equal sign, then 5, a plus, and the other part. Then look closely at the row for writing.",
+              "action": "inspect",
+              "target": "row",
+              "check": {
+                "type": "equals",
+                "property": "order",
+                "value": "nine-equals-five-plus-four"
+              },
+              "feedback": "5 and 4 make 9. So the row says 9, equals, 5, plus, 4.",
+              "until": ["nine", "equals", "five", "plus", "minus", "four", "three"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "b-write-ten",
+      "type": "task",
+      "skills": ["math.operations.add-sub-10"],
+      "prompt": "Make ten, and write it.",
+      "explanation": "From 7 to 10 is 3: $7 + 3 = 10$.",
+      "difficulty": -3.8,
+      "points": 1,
+      "goal": "You have 7. Which number do you need to make ten? Write it in the row, in this order: first 7, then a plus and the number that you need, then the equal sign and 10. At the end, look closely at the row.",
+      "materials": [
+        {
+          "id": "row",
+          "name": "Row for writing",
+          "equipment": "row"
+        },
+        {
+          "id": "seven",
+          "name": "Card “7”",
+          "equipment": "word-card"
+        },
+        {
+          "id": "plus",
+          "name": "Card “+”",
+          "equipment": "word-card"
+        },
+        {
+          "id": "minus",
+          "name": "Card “−”",
+          "equipment": "word-card"
+        },
+        {
+          "id": "three",
+          "name": "Card “3”",
+          "equipment": "word-card"
+        },
+        {
+          "id": "four",
+          "name": "Card “4”",
+          "equipment": "word-card"
+        },
+        {
+          "id": "equals",
+          "name": "Card “=”",
+          "equipment": "word-card"
+        },
+        {
+          "id": "ten",
+          "name": "Card “10”",
+          "equipment": "word-card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "w",
+          "title": "Write it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-write-ten",
+              "instruction": "Write how 7 and one more number make ten: first 7, a plus and that number, then the equal sign and 10. Then look closely at the row for writing.",
+              "action": "inspect",
+              "target": "row",
+              "check": {
+                "type": "equals",
+                "property": "order",
+                "value": "seven-plus-three-equals-ten"
+              },
+              "feedback": "7 and 3 make ten. So the row says 7, plus, 3, equals, 10.",
+              "until": ["seven", "plus", "minus", "three", "four", "equals", "ten"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "b-quick-plus",
+      "type": "match",
+      "skills": ["math.operations.add-sub-10"],
+      "prompt": "Say each answer. Then find it.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$3 + 5$",
+          "right": "8"
+        },
+        {
+          "id": "p2",
+          "left": "$4 + 2$",
+          "right": "6"
+        },
+        {
+          "id": "p3",
+          "left": "$8 + 1$",
+          "right": "9"
+        },
+        {
+          "id": "p4",
+          "left": "$3 + 4$",
+          "right": "7"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Start with the big number.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$3 + 5 = 8$, $4 + 2 = 6$, $8 + 1 = 9$ and $3 + 4 = 7$.",
+      "difficulty": -4.3
+    },
+    {
+      "id": "b-quick-minus",
+      "type": "match",
+      "skills": ["math.operations.add-sub-10"],
+      "prompt": "Say each answer. Then find it.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$9 - 7$",
+          "right": "2"
+        },
+        {
+          "id": "p2",
+          "left": "$7 - 4$",
+          "right": "3"
+        },
+        {
+          "id": "p3",
+          "left": "$10 - 6$",
+          "right": "4"
+        },
+        {
+          "id": "p4",
+          "left": "$8 - 8$",
+          "right": "0"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Are the numbers close? Count up.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$9 - 7 = 2$, $7 - 4 = 3$, $10 - 6 = 4$ and $8 - 8 = 0$.",
+      "difficulty": -3.8
+    },
+    {
+      "id": "b-quick-way-2-3",
+      "type": "choice",
+      "skills": ["math.operations.add-sub-10"],
+      "prompt": "You know that $2 + 2 = 4$. What is a quick way to find $2 + 3$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Count on your fingers from one.",
+          "feedback": "That works, but it is slow."
+        },
+        {
+          "id": "b",
+          "text": "It is just one more than 4."
+        },
+        {
+          "id": "c",
+          "text": "Take one from 4.",
+          "feedback": "3 is one more than 2, not one less."
+        }
+      ],
+      "answer": "b",
+      "explanation": "3 is one more than 2. So $2 + 3$ is one more than 4: that is 5.",
+      "difficulty": -3.8
+    },
+    {
+      "id": "b-quick-way-7-6",
+      "type": "choice",
+      "skills": ["math.operations.add-sub-10"],
+      "prompt": "What is a quick way to find $7 - 6$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "6 and 7 are neighbors. So 1 is left."
+        },
+        {
+          "id": "b",
+          "text": "Count back six steps from 7.",
+          "feedback": "That works, but it is slow."
+        },
+        {
+          "id": "c",
+          "text": "Add 7 and 6.",
+          "feedback": "You take away here."
+        }
+      ],
+      "answer": "a",
+      "explanation": "6 comes just before 7. So just one is left.",
+      "difficulty": -3.8
+    },
+    {
+      "id": "b-turn-12",
+      "type": "choice",
+      "skills": ["math.operations.add-sub-20"],
+      "prompt": "$9 + 3 = 12$. How do you know what $3 + 9$ is, with no counting?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The parts just turned around."
+        },
+        {
+          "id": "b",
+          "text": "3 comes first, so it is less.",
+          "feedback": "The order does not change how many there are."
+        },
+        {
+          "id": "c",
+          "text": "9 is more than 3.",
+          "feedback": "That is true. But why is the sum the same?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What changed? What did not?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The same two parts are put together. So $3 + 9 = 12$, too.",
+      "difficulty": -3.6
+    },
+    {
+      "id": "b-three-parts",
+      "type": "choice",
+      "skills": ["math.operations.add-sub-20"],
+      "prompt": "A box has 7 red pens, 6 blue pens and 3 green pens. How many pens are in the box?",
+      "options": [
+        {
+          "id": "a",
+          "text": "13",
+          "feedback": "You added two of them. One is left."
+        },
+        {
+          "id": "b",
+          "text": "16"
+        },
+        {
+          "id": "c",
+          "text": "17",
+          "feedback": "That is one too many."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which two make ten?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "7 and 3 is ten. Ten and 6 is 16.",
+      "difficulty": -3.1
+    },
+    {
+      "id": "b-near-double",
+      "type": "choice",
+      "skills": ["math.operations.add-sub-20"],
+      "prompt": "You know that $6 + 6 = 12$. What is $6 + 7$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "11",
+          "feedback": "7 is more than 6."
+        },
+        {
+          "id": "b",
+          "text": "14",
+          "feedback": "That is $7 + 7$."
+        },
+        {
+          "id": "c",
+          "text": "13"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How much more is 7 than 6?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "7 is one more than 6. So it is one more than 12.",
+      "difficulty": -3.1
+    },
+    {
+      "id": "b-why-plus",
+      "type": "choice",
+      "skills": ["math.operations.add-sub-20"],
+      "prompt": "Max finds $13 - 9$ like this: “9 and 4 make 13. So it is 4.” Why does that work?",
+      "options": [
+        {
+          "id": "a",
+          "text": "9 is a big number.",
+          "feedback": "It works for small numbers, too."
+        },
+        {
+          "id": "b",
+          "text": "4 is the part that is missing."
+        },
+        {
+          "id": "c",
+          "text": "Plus and minus are the same.",
+          "feedback": "They are not. One puts together, one takes away."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What are the two parts of 13?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All is 13. One part is 9. Minus finds the other part.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "b-first-plums",
+      "type": "choice",
+      "skills": ["math.operations.add-sub-stories"],
+      "prompt": "Some plums are on a plate. You put 9 more on it. Now there are 16. How many were there first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "7"
+        },
+        {
+          "id": "b",
+          "text": "25",
+          "feedback": "You added. At first there were fewer than 16."
+        },
+        {
+          "id": "c",
+          "text": "9",
+          "feedback": "That is how many you put on."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Take away the ones you put on.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Take the 9 away again: $16 - 9 = 7$.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "b-went-swans",
+      "type": "choice",
+      "skills": ["math.operations.add-sub-stories"],
+      "prompt": "64 swans swim on a big lake. Some fly off. Now there are 27. How many flew off?",
+      "options": [
+        {
+          "id": "a",
+          "text": "91",
+          "feedback": "You added. Did more swans come?"
+        },
+        {
+          "id": "b",
+          "text": "43",
+          "feedback": "Look at the ones. You need to go past a ten."
+        },
+        {
+          "id": "c",
+          "text": "37"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How do you get from 64 to 27?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$64 - 27 = 37$. Or count up from 27 to 64.",
+      "difficulty": -1.2
+    },
+    {
+      "id": "b-part-dance",
+      "type": "choice",
+      "skills": ["math.operations.add-sub-stories"],
+      "prompt": "81 kids are in a show. 46 of them sing. All the others dance. How many dance?",
+      "options": [
+        {
+          "id": "a",
+          "text": "127",
+          "feedback": "There are just 81 kids in all."
+        },
+        {
+          "id": "b",
+          "text": "35"
+        },
+        {
+          "id": "c",
+          "text": "45",
+          "feedback": "Look at the ones. You need to go past a ten."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Is 81 a part or the whole?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All the kids are 81. Take the part that sings away: $81 - 46 = 35$.",
+      "difficulty": -1.2
+    },
+    {
+      "id": "b-whole-tiles",
+      "type": "choice",
+      "skills": ["math.operations.add-sub-stories"],
+      "prompt": "A floor has 38 white tiles and 45 gray tiles. How many tiles are there?",
+      "options": [
+        {
+          "id": "a",
+          "text": "83"
+        },
+        {
+          "id": "b",
+          "text": "73",
+          "feedback": "8 and 5 is more than ten. Where did the new ten go?"
+        },
+        {
+          "id": "c",
+          "text": "7",
+          "feedback": "You took away. Do you look for the whole or for a part?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Do you look for the whole or for a part?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Put the two parts together: $38 + 45 = 83$.",
+      "difficulty": -1.3
+    },
+    {
+      "id": "b-fewer-kites",
+      "type": "choice",
+      "skills": ["math.operations.add-sub-stories"],
+      "prompt": "Yan has 4 fewer kites than Zoe. Yan has 8. How many does Zoe have?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4",
+          "feedback": "Zoe has more than Yan."
+        },
+        {
+          "id": "b",
+          "text": "12"
+        },
+        {
+          "id": "c",
+          "text": "8",
+          "feedback": "That is how many Yan has."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who has more?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Zoe has 4 more than Yan: $8 + 4 = 12$.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-gap-83",
+      "type": "choice",
+      "skills": ["math.operations.add-sub-stories"],
+      "prompt": "A school has 83 bikes and 56 scooters. How many more bikes are there?",
+      "options": [
+        {
+          "id": "a",
+          "text": "139",
+          "feedback": "That is how many there are in all."
+        },
+        {
+          "id": "b",
+          "text": "37",
+          "feedback": "You are close. 56 and 20 is 76. And then?"
+        },
+        {
+          "id": "c",
+          "text": "27"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Count up from 56 to 83.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$83 - 56 = 27$. Check it: $56 + 27 = 83$.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-came-63",
+      "type": "choice",
+      "skills": ["math.operations.add-sub-stories"],
+      "prompt": "A library had 28 maps. It got some more. Now it has 63. How many did it get?",
+      "options": [
+        {
+          "id": "a",
+          "text": "91",
+          "feedback": "You added. 63 is all of them."
+        },
+        {
+          "id": "b",
+          "text": "35"
+        },
+        {
+          "id": "c",
+          "text": "45",
+          "feedback": "Check: 28 and 45 is 73."
+        }
+      ],
+      "answer": "b",
+      "explanation": "From 28 to 30 is 2. From 30 to 63 is 33. So it got 35.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-first-came-90",
+      "type": "choice",
+      "skills": ["math.operations.add-sub-stories"],
+      "prompt": "Some people wait. 36 more come. Now 90 people wait. How many were there first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "54"
+        },
+        {
+          "id": "b",
+          "text": "126",
+          "feedback": "You added. The 36 are in the 90 already."
+        },
+        {
+          "id": "c",
+          "text": "64",
+          "feedback": "Check: 64 and 36 is 100."
+        }
+      ],
+      "answer": "a",
+      "explanation": "Take the 36 away again: 90 take away 36 is 54.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-less-cards-81",
+      "type": "choice",
+      "skills": ["math.operations.add-sub-stories"],
+      "prompt": "Oscar has 81 cards. Pia has 37 fewer. How many does Pia have?",
+      "options": [
+        {
+          "id": "a",
+          "text": "118",
+          "feedback": "Fewer means that Pia has less than 81."
+        },
+        {
+          "id": "b",
+          "text": "54",
+          "feedback": "Check: 54 and 37 is 91."
+        },
+        {
+          "id": "c",
+          "text": "44"
+        }
+      ],
+      "answer": "c",
+      "explanation": "81 take away 37 is 44.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-larger-29",
+      "type": "choice",
+      "skills": ["math.operations.add-sub-stories"],
+      "prompt": "Rosa has 29 stickers. That is 43 fewer than Sam has. How many does Sam have?",
+      "options": [
+        {
+          "id": "a",
+          "text": "14",
+          "feedback": "Rosa has fewer. So Sam has more than 29."
+        },
+        {
+          "id": "b",
+          "text": "72"
+        },
+        {
+          "id": "c",
+          "text": "62",
+          "feedback": "Add the ones, too: 9 and 3 is 12."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Sam has more: 29 and 43 is 72.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-start-19",
+      "type": "choice",
+      "skills": ["math.operations.add-sub-stories"],
+      "prompt": "A baker sells 36 rolls. Now 48 rolls are left. How many were there first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "84"
+        },
+        {
+          "id": "b",
+          "text": "12",
+          "feedback": "That is $48 - 36$. There were more at first."
+        },
+        {
+          "id": "c",
+          "text": "74",
+          "feedback": "You are close. 6 and 8 make a new ten."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Were there more at first, or fewer?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Put them back: $48 + 36 = 84$.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "b-two-steps-52",
+      "type": "choice",
+      "skills": ["math.operations.add-sub-stories"],
+      "prompt": "A train has 52 people. 18 get off. Then 9 get on. How many are on the train now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "34",
+          "feedback": "You did the first part. Then 9 get on."
+        },
+        {
+          "id": "b",
+          "text": "25",
+          "feedback": "Do the 9 people get on or off?"
+        },
+        {
+          "id": "c",
+          "text": "43"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Do one part first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$52 - 18 = 34$. Then $34 + 9 = 43$.",
+      "difficulty": -1.6
+    }
+  ]
+}

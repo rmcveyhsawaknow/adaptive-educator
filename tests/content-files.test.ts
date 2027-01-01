@@ -18,12 +18,27 @@ it('gives each activity its title, length and skills, in order', () => {
     'lesson/one-part',
     'lab/fraction-strips',
     'assessment/unit-check',
+    'lesson/tell-a-helper',
   ])
+  // The page of the course says so before anyone opens it.
+  expect(card.activities.map(({ helper }) => helper)).toEqual([undefined, undefined, undefined, true])
   for (const { title, minutes, skills } of card.activities) {
     expect(skills).not.toHaveLength(0)
     expect(title).not.toBe('')
     expect(minutes).toBeGreaterThan(0)
   }
+})
+
+it('says which task for a helper a family may leave out', () => {
+  const course = library.courses.get('sample-fractions')!
+  const lesson = course.lessons.get('tell-a-helper')!
+  const steps = lesson.steps.map((step) =>
+    step.type === 'helper' ? { ...step, optional: true as const } : step,
+  )
+  const lessons = new Map(course.lessons).set('tell-a-helper', { ...lesson, steps })
+  const courses = new Map([['sample-fractions', { ...course, lessons }]])
+  const { activities } = buildIndex({ ...library, courses }, true).courses[0]
+  expect(activities.map(({ optional }) => optional)).toEqual([undefined, undefined, undefined, true])
 })
 
 it('puts the skill that most questions are about first', () => {

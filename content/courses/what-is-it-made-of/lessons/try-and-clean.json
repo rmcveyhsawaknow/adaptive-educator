@@ -1,0 +1,198 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "try-and-clean",
+  "title": "Try it out and clean up",
+  "summary": "Try out three art materials for one idea. Then care for your tools and the room.",
+  "skills": ["arts.visual.materials"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Three ways to make rain",
+      "transcript": "What do you like a lot? A cat? The rain? A race car? Today, you make a picture of it. Which marks fit? Try it out!"
+    },
+    {
+      "id": "lines",
+      "type": "image",
+      "title": "Try three ways",
+      "image": {
+        "src": "media/three-lines.svg",
+        "alt": "Three wavy lines. Paint: wide and smooth. Crayon: many thin streaks. Pencil: one thin line."
+      },
+      "body": "Each material makes its own marks. Take scrap paper. Try your idea with three materials. Look at them next to each other.",
+      "sources": ["brush-care"]
+    },
+    {
+      "id": "brush",
+      "type": "image",
+      "title": "Care for all of it",
+      "image": {
+        "src": "media/brush-care.svg",
+        "alt": "1: a brush stands in a cup on its hairs. 2: a brush stands in a cup on its handle, with the hairs up."
+      },
+      "body": "When you are done, wash the brush, close the paint and wipe the table. Put each thing back.",
+      "sources": ["brush-care"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Isa loves kites. So she wants to show the wind. She tried a pencil, a crayon and a dry brush. How does she pick?",
+      "work": [
+        "The pencil made one thin line. The crayon made thick lines.",
+        "The dry brush made many thin lines that look fast."
+      ],
+      "answer": "She picks the dry brush, because its lines look like wind."
+    },
+    {
+      "id": "try",
+      "type": "check",
+      "title": "Get ready",
+      "item": {
+        "id": "ready-say-why",
+        "type": "choice",
+        "skills": ["arts.visual.materials"],
+        "prompt": "You tried three materials. You pick one. Which reason is good?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“It was next to my hand.”",
+            "feedback": "Does that tell how it looks?"
+          },
+          {
+            "id": "b",
+            "text": "“It is the last one.”",
+            "feedback": "Does that tell how it looks?"
+          },
+          {
+            "id": "c",
+            "text": "“Its marks look like rain.”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one is about the marks?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The reason tells how the marks fit your idea.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "ready-scrap",
+          "type": "choice",
+          "skills": ["arts.visual.materials"],
+          "prompt": "Where do you try out your marks?",
+          "options": [
+            {
+              "id": "a",
+              "text": "on scrap paper"
+            },
+            {
+              "id": "b",
+              "text": "on the wall",
+              "feedback": "Marks do not belong there."
+            },
+            {
+              "id": "c",
+              "text": "on your picture, all over it",
+              "feedback": "Then you can not start again."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where can you try with no harm?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "On scrap paper you can try as much as you like.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "ready-mix-two",
+          "type": "choice",
+          "skills": ["arts.visual.materials"],
+          "prompt": "You like the chalk for the sky and the paint for the sea. What can you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Use just one. Two are not allowed.",
+              "feedback": "There is no such rule in art."
+            },
+            {
+              "id": "b",
+              "text": "Use both in one picture."
+            },
+            {
+              "id": "c",
+              "text": "Leave out the sky.",
+              "feedback": "Is there a way to have both?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Can you use both?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Many artists use more than one material in one picture.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "try-clean",
+      "type": "helper",
+      "title": "Try three materials, then clean up",
+      "skills": ["arts.visual.materials"],
+      "difficulty": -2.1,
+      "body": "1. Think of a thing that you like a lot. What do you want to show: its fur, its speed, its light?\n2. Try it with three materials or tools on scrap paper. Do not put paint, clay or a brush in your mouth.\n3. Pick one. Say why it fits your idea. Make your picture with it.\n4. Clean your tools, close the materials, wipe the table and put it all back.\n5. Wash your hands with soap when you are done.",
+      "minutes": 12,
+      "things": ["scrap paper", "three art materials or tools, such as crayon, paint and chalk", "a cloth"],
+      "lookFor": [
+        {
+          "id": "own",
+          "text": "The idea comes from something that they like, and they say what it is.",
+          "back": "hook",
+          "must": true
+        },
+        {
+          "id": "three",
+          "text": "They tried three materials or tools for the same idea.",
+          "back": "lines",
+          "must": true
+        },
+        {
+          "id": "pick",
+          "text": "They picked one, and they say why it fits.",
+          "back": "worked",
+          "must": true
+        },
+        {
+          "id": "safe",
+          "text": "Paint, clay and brushes stay out of the mouth, and the hands are washed with soap.",
+          "back": "brush",
+          "must": true
+        },
+        {
+          "id": "tools",
+          "text": "The tools are clean, and the materials are closed.",
+          "back": "brush",
+          "must": true
+        },
+        {
+          "id": "room",
+          "text": "The table is clean, and each thing is back where it was.",
+          "back": "brush",
+          "must": true
+        }
+      ],
+      "grownUp": true
+    }
+  ]
+}

@@ -1,0 +1,510 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "hold-your-ground",
+  "minutes": 23,
+  "title": "Build and judge an argument",
+  "summary": "Sixteen questions on building an argument, on both sides, and on American texts.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "counterclaims",
+      "title": "Building an argument",
+      "domains": ["ela.writing.counterclaims"],
+      "floor": 0.15
+    },
+    {
+      "id": "foundational-documents",
+      "title": "American texts",
+      "domains": ["ela.informational.foundational-documents"],
+      "floor": 0.24
+    }
+  ],
+  "items": [
+    {
+      "id": "hold-claim",
+      "type": "choice",
+      "skills": ["ela.writing.counterclaims"],
+      "prompt": "Which claim could a school board vote on?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lunch at our school needs to change, and it needs to change soon.",
+          "feedback": "Change in what way?"
+        },
+        {
+          "id": "b",
+          "text": "Lunch should last 40 minutes, starting in January."
+        },
+        {
+          "id": "c",
+          "text": "Lunch is the best part of the day.",
+          "feedback": "Nobody can vote on this."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look for what, how much and when.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It says how long, and from when on.",
+      "difficulty": 1.25
+    },
+    {
+      "id": "hold-limit",
+      "type": "choice",
+      "skills": ["ela.writing.counterclaims"],
+      "prompt": "You counted cars on one Monday: 900 passed your school. Which claim is as large as your evidence, and no larger?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each day of the school year, about 900 cars drive past our school.",
+          "feedback": "You counted on one day."
+        },
+        {
+          "id": "b",
+          "text": "On a school day, several hundred cars may pass our school."
+        },
+        {
+          "id": "c",
+          "text": "Our city has too much traffic.",
+          "feedback": "You counted on one street."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do you know about the other days?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“May” and “several hundred” are careful. One Monday can’t tell you more.",
+      "difficulty": 2.15
+    },
+    {
+      "id": "hold-worry",
+      "type": "choice",
+      "skills": ["ela.writing.counterclaims"],
+      "prompt": "You ask parents to support a class trip by bike. Their main worry is safety. Which sentence do they need most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The trip costs our families nothing at all, because we all have bikes already.",
+          "feedback": "Is money their worry?"
+        },
+        {
+          "id": "b",
+          "text": "The lake is beautiful at this time of the year.",
+          "feedback": "Does this take away their worry?"
+        },
+        {
+          "id": "c",
+          "text": "We ride on a path without cars, and two teachers come along."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do *these* readers want to hear first?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It answers what they fear. The other facts may be true, but they are not about safety.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "hold-link",
+      "type": "choice",
+      "skills": ["ela.writing.counterclaims"],
+      "prompt": "“The old gym floor should be replaced. ▢ it is no longer safe. ▢, five students slipped there in March.” Which pair of links fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "However, … Therefore,",
+          "feedback": "The first gap gives a reason, not a turn."
+        },
+        {
+          "id": "b",
+          "text": "The main reason is that … For example,"
+        },
+        {
+          "id": "c",
+          "text": "For example, … Even so,",
+          "feedback": "The second gap gives a case."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "First comes a reason, then a case.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“The main reason is that” leads to the reason. “For example” leads to the evidence.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "hold-so-what",
+      "type": "choice",
+      "skills": ["ela.writing.counterclaims"],
+      "prompt": "“In our survey, 70 of 100 people had never seen the museum.” The claim is that the museum should be free on Sundays. Which sentence links this evidence to the claim best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "This is a high number, and 100 people are a lot of people to ask on one single day.",
+          "feedback": "It talks about the survey, not about Sunday."
+        },
+        {
+          "id": "b",
+          "text": "The museum was built in 1931 and has two floors.",
+          "feedback": "What does this have to do with the claim?"
+        },
+        {
+          "id": "c",
+          "text": "This means that a free day could bring in many people for the first time."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the number *show* for the claim?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A number does not speak. This sentence says what it means for a free Sunday.",
+      "difficulty": 2.15
+    },
+    {
+      "id": "hold-tone",
+      "type": "choice",
+      "skills": ["ela.writing.counterclaims"],
+      "prompt": "“The proposal is ▢.” Which words keep a formal tone?",
+      "options": [
+        {
+          "id": "a",
+          "text": "too expensive for a town of this size"
+        },
+        {
+          "id": "b",
+          "text": "just plain dumb",
+          "feedback": "This is slang, and it attacks."
+        },
+        {
+          "id": "c",
+          "text": "like, way too much money",
+          "feedback": "This is how friends talk."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one could stand in a letter to a mayor?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is calm, and it gives a reason.",
+      "difficulty": 1.25
+    },
+    {
+      "id": "hold-order",
+      "type": "order",
+      "skills": ["ela.writing.counterclaims"],
+      "prompt": "Put the parts of this short argument in order: claim, reason, evidence, other side, answer.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "The town should mark a lane for bikes on Mill Road."
+        },
+        {
+          "id": "b",
+          "text": "The main reason is that cars pass too close to riders."
+        },
+        {
+          "id": "c",
+          "text": "A count in June shows this: 30 of 50 cars left less than 3 feet (1 meter)."
+        },
+        {
+          "id": "d",
+          "text": "Some argue that a lane would take away parking."
+        },
+        {
+          "id": "e",
+          "text": "However, there is a parking lot at each end of the road."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Find the sentence that says what should happen. Then look at the links.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Claim, reason, evidence, the other side and the answer. The links show the order. (The numbers are made up.)",
+      "difficulty": 1.7
+    },
+    {
+      "id": "hold-ending",
+      "type": "choice",
+      "skills": ["ela.writing.counterclaims"],
+      "prompt": "The argument on Mill Road needs an ending. Which one fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Besides, bikes are cheaper than cars, and they need far less room when they are parked.",
+          "feedback": "This is a new reason."
+        },
+        {
+          "id": "b",
+          "text": "With one white line, the council can make Mill Road safer before school starts."
+        },
+        {
+          "id": "c",
+          "text": "Now you know what we think about roads.",
+          "feedback": "What should happen?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one says what follows, and who can do it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It comes back to the claim and shows the next step.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "hold-false",
+      "type": "choice",
+      "skills": ["ela.informational.delineate-argument"],
+      "prompt": "“(1) Our river is low. (2) Rivers get all of their water from factories. (3) So we should close one factory less each year.” Which part is false, so that the rest falls?",
+      "options": [
+        {
+          "id": "a",
+          "text": "sentence 1",
+          "feedback": "You can measure this."
+        },
+        {
+          "id": "b",
+          "text": "sentence 2"
+        },
+        {
+          "id": "c",
+          "text": "sentence 3",
+          "feedback": "This is the claim. It rests on another sentence."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where does the water in a river come from?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Rivers are fed by rain, snow and ground water. Without sentence 2, nothing supports sentence 3.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "hold-speaker",
+      "type": "choice",
+      "skills": ["ela.speaking.evaluate-speaker"],
+      "prompt": "The maker of a sports drink says in a talk: “Nine of ten runners in our test felt stronger! And they ran in the most beautiful weather.” What do you note about view *and* evidence?",
+      "options": [
+        {
+          "id": "a",
+          "text": "View: a friend of runners. Evidence: strong, because it is a number.",
+          "feedback": "What does this person sell?"
+        },
+        {
+          "id": "b",
+          "text": "View: sells the drink. Evidence: the weather may have helped."
+        },
+        {
+          "id": "c",
+          "text": "View: none. Evidence: none.",
+          "feedback": "There is a number, and there is a reason to say it."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who gains? What else could make runners feel strong?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The speaker earns money with the drink. And the test does not show whether the drink or the fine day helped.",
+      "difficulty": 2.15
+    },
+    {
+      "id": "hold-judge",
+      "type": "choice",
+      "skills": ["ela.informational.foundational-documents"],
+      "prompt": "A made-up judge writes: “The rule lets both groups swim, one in the morning and one at night. So both are treated alike. Whoever feels hurt is only too sensitive.” What is the weak spot of this reasoning?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It does not say at what time of the day each group may swim.",
+          "feedback": "It does: in the morning, and at night."
+        },
+        {
+          "id": "b",
+          "text": "It does not ask why the groups must swim apart."
+        },
+        {
+          "id": "c",
+          "text": "It does not say how warm the water is.",
+          "feedback": "Would that change the reasoning?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Think of the train car in 1892.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "As in *Plessy*, the judge looks at equal treatment on paper and not at the purpose of the rule. That is the question that decides.",
+      "difficulty": 2.8
+    },
+    {
+      "id": "hold-preamble",
+      "type": "choice",
+      "skills": ["ela.informational.foundational-documents"],
+      "prompt": "“… promote the general Welfare, and secure the Blessings of Liberty to ourselves and our Posterity …” For whom is the Constitution made, in these words?",
+      "options": [
+        {
+          "id": "a",
+          "text": "only for the people who signed it in that summer, and for their towns",
+          "feedback": "Who are “our Posterity”?"
+        },
+        {
+          "id": "b",
+          "text": "for the people of that time and for all who come after them"
+        },
+        {
+          "id": "c",
+          "text": "for the governments of other countries",
+          "feedback": "They are not named."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "*Posterity* means those who come after us.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Ourselves and our Posterity” reaches into the future. This is one of six aims that the Preamble names.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "hold-compact",
+      "type": "choice",
+      "skills": ["ela.informational.foundational-documents"],
+      "prompt": "1620: “a civil Body Politick … for the general Good of the Colony”. 1787: “We the People … do ordain and establish this Constitution”. What do both texts *do*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both break with a king.",
+          "feedback": "The signers of 1620 call themselves loyal subjects."
+        },
+        {
+          "id": "b",
+          "text": "Both list crimes and their punishments.",
+          "feedback": "Do you see any crime here?"
+        },
+        {
+          "id": "c",
+          "text": "In both, a group joins together under rules of its own."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Look at the verbs and at who acts.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The theme is the same. The source of power is not: in 1620, the king is still named first.",
+      "difficulty": 2.8
+    },
+    {
+      "id": "hold-their-evidence",
+      "type": "choice",
+      "skills": ["ela.writing.counterclaims"],
+      "prompt": "You argue that the school should sell no more soda. Which sentence tells the other side with its *evidence*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Of course, some students would be sad without it, and one can understand them.”",
+          "feedback": "A feeling, but no evidence."
+        },
+        {
+          "id": "b",
+          "text": "“The sports club earned \\$900 from soda last year, and this paid for the bus.”"
+        },
+        {
+          "id": "c",
+          "text": "“The other side has not thought about teeth at all.”",
+          "feedback": "This attacks them."
+        }
+      ],
+      "answer": "b",
+      "explanation": "A sum, a year and a use. A fair writer now has to say where the \\$900 could come from.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "hold-knows",
+      "type": "choice",
+      "skills": ["ela.writing.counterclaims"],
+      "prompt": "The letter about soda goes to the *coach* of the sports club. What does the coach already know, and what should the letter add?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The coach knows nothing about the sale, so explain what soda is and what the school sells.",
+          "feedback": "The club sells it."
+        },
+        {
+          "id": "b",
+          "text": "The coach knows what the sale brings in. Add how a club in another school earned the same with water and fruit."
+        },
+        {
+          "id": "c",
+          "text": "The coach knows it all, so say only that soda must go.",
+          "feedback": "Then the main worry stays open."
+        }
+      ],
+      "answer": "b",
+      "explanation": "It does not repeat what the reader knows best, and it answers the question that this reader has.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "hold-norms",
+      "type": "match",
+      "skills": ["ela.writing.counterclaims"],
+      "prompt": "Match each sentence with the subject whose manners it follows.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Each value is the mean of five runs",
+          "right": "science"
+        },
+        {
+          "id": "b",
+          "left": "The mayor’s letter of May 1890 says",
+          "right": "history"
+        },
+        {
+          "id": "c",
+          "left": "The poem ends with a question",
+          "right": "literature"
+        }
+      ],
+      "explanation": "Repeated runs, a dated voice, and the text itself, told in the present tense.",
+      "difficulty": 2.5
+    }
+  ]
+}

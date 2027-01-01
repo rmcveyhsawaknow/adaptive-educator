@@ -5,7 +5,7 @@
   "summary": "Divide big numbers step by step, and decide what to do with what is left over.",
   "skills": ["math.place-value.long-division"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 11,
+  "minutes": 14,
   "steps": [
     {
       "id": "recall",
@@ -160,6 +160,72 @@
       ]
     },
     {
+      "id": "try-four-digit",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "eight-into-4536",
+        "type": "numeric",
+        "skills": ["math.place-value.long-division"],
+        "prompt": "8 trucks bring 4,536 bricks. Each truck brings the same number. How many bricks does one truck bring?",
+        "answer": 567,
+        "hints": [
+          {
+            "text": "8 × 500 = 4,000. How many bricks are left then?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "8 × 500 = 4,000, and 536 are left. 8 × 60 = 480, and 56 are left. 8 × 7 = 56. So it is 500 + 60 + 7 = 567.",
+        "difficulty": -0.1,
+        "mistakes": [
+          {
+            "answer": 507,
+            "feedback": "8 × 500 and 8 × 7 make 4,056. Which part gives the other 480?"
+          },
+          {
+            "answer": 560,
+            "feedback": "8 × 560 = 4,480. 56 bricks are still left."
+          }
+        ]
+      }
+    },
+    {
+      "id": "why-share",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "why-1284-by-4",
+        "type": "choice",
+        "skills": ["math.place-value.long-division"],
+        "prompt": "Which line shows **why** 1,284 ÷ 4 is 321?",
+        "options": [
+          {
+            "id": "a",
+            "text": "1,200 ÷ 4 + 80 ÷ 4 + 4 ÷ 4"
+          },
+          {
+            "id": "b",
+            "text": "1,200 ÷ 4 + 84",
+            "feedback": "Here the 84 is not shared. Each part has to be shared by 4."
+          },
+          {
+            "id": "c",
+            "text": "12 ÷ 4 + 84 ÷ 4",
+            "feedback": "That is only 24. The 12 in 1,284 stands for 1,200."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Cut 1,284 into easy parts. What happens to each part?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1,284 is 1,200 + 80 + 4. Share each part by 4: 300 + 20 + 1 = 321.",
+        "difficulty": -0.1
+      }
+    },
+    {
       "id": "try-left",
       "type": "check",
       "item": {
@@ -198,7 +264,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "Next, in the lab, you run the school store for a day."
+      "body": "Next, you learn a shorter way to write this."
     }
   ]
 }

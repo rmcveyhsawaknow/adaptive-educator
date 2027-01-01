@@ -5,7 +5,7 @@
   "summary": "Answer a question about a story, and show the words that prove it.",
   "skills": ["ela.literature.quote-evidence"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 15,
   "place": {
     "bay": "desk"
   },
@@ -27,6 +27,12 @@
       "type": "text",
       "title": "The Lamp Boat, part 2",
       "body": "“The river is the same at night,” said Joss. “I will hold the lamp. You hold the oars.”\n\nTala climbed in. She did not look at the black water. She looked at the lamp. She counted each pull, one to ten, and then again. After two hundred and ten, the boat bumped the far dock.\n\n“At last!” said the doctor, and jumped in.\n\nOn the way back, Tala looked over the side. The stars lay in the water. She had never seen them from there before.\n\n“Were you afraid?” asked Joss.\n\n“Yes,” said Tala. “The whole way over.”"
+    },
+    {
+      "id": "ask-first",
+      "type": "text",
+      "title": "Ask the story",
+      "body": "Good readers ask questions while they read: *who, what, where, when, why, how*.\n\n- “Why does Tala look at the lamp, and not at the water?” The story can help you here. She rowed only by day before, and the water is black.\n\n- “How old is Joss?” That is a question, too. But the story does not tell.\n\nSo ask about what the story **tells** or **hints at**. Then go and find the answer in its words."
     },
     {
       "id": "proof",
@@ -55,6 +61,54 @@
         "Does it fit? On the way over, she did not want to look at the water at all."
       ],
       "answer": "Yes. On the way back she looks at the river, and she sees something new: “The stars lay in the water.”"
+    },
+    {
+      "id": "try-ask",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "ask-lamp-boat",
+        "type": "choice",
+        "skills": ["ela.literature.quote-evidence"],
+        "prompt": "You have read “The Lamp Boat.” Which question can you answer with the story?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“What is the name of the doctor’s baby?”",
+            "feedback": "The story talks about a baby. Does it give a name?"
+          },
+          {
+            "id": "b",
+            "text": "“How deep is the river between the two docks?”",
+            "feedback": "The story talks about dark water. Does it tell how deep it is?"
+          },
+          {
+            "id": "c",
+            "text": "“Why does the doctor want to get home?”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Look for each answer in the story. For which question do you find words?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Tala says it in part 1: “She has to get home to her baby.” The story does not answer the other two.",
+        "difficulty": -1.2
+      }
+    },
+    {
+      "id": "own-questions",
+      "type": "example",
+      "title": "Your own questions",
+      "problem": "Ask two questions of your own about “The Lamp Boat”: one with *how* and one with *why*. Answer them with words from the story.\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Read one part again, and stop after each sentence. What do you want to know?",
+        "Does the story tell it, or hint at it?",
+        "Copy the words that answer it."
+      ],
+      "answer": "“How many pulls did it take to the far dock?” “After two hundred and ten, the boat bumped the far dock.” “Why had Tala never seen the stars in the water?” She had rowed only “by day.”"
     },
     {
       "id": "try-proof",
@@ -155,6 +209,42 @@
           "difficulty": -0.1
         }
       ]
+    },
+    {
+      "id": "try-exact",
+      "type": "check",
+      "title": "Copy it exactly",
+      "item": {
+        "id": "exact-boat",
+        "type": "choice",
+        "skills": ["ela.literature.quote-evidence"],
+        "prompt": "You want to prove that the island needs its ferry. The story says: “There was no bridge.” Which one quotes it **exactly**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Reed Island “had no bridge.”",
+            "feedback": "Is “had” in that line?"
+          },
+          {
+            "id": "b",
+            "text": "“There was no bridge” on Reed Island."
+          },
+          {
+            "id": "c",
+            "text": "“There was not a bridge” on Reed Island.",
+            "feedback": "Compare word by word. “No” is gone, and two other words stand in its place."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Read the line one more time. Point at each word.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Between the quotation marks stand four words, just as in the story.",
+        "difficulty": -0.6
+      }
     },
     {
       "id": "why",

@@ -1,0 +1,423 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "files-that-last",
+  "title": "Files that last",
+  "summary": "Make a plan for names, folders, sharing and backups.",
+  "skills": ["computing.data.file-plan"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 17,
+  "place": {
+    "bay": "control"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-update",
+        "type": "choice",
+        "skills": ["computing.systems.updates"],
+        "prompt": "Which update should not wait?",
+        "options": [
+          {
+            "id": "a",
+            "text": "one with new wallpapers",
+            "feedback": "That has no hurry."
+          },
+          {
+            "id": "b",
+            "text": "one that brings a new game for the break",
+            "feedback": "That has no hurry."
+          },
+          {
+            "id": "c",
+            "text": "one that closes a security hole"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one keeps others out?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Attackers may already use the hole.",
+        "difficulty": 0.5
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "data-new",
+      "body": "The station has sent readings for six weeks. They are on Jada’s tablet, in files named *data, data2* and *data-new*. On Thursday she drops the tablet. What is left?"
+    },
+    {
+      "id": "tree",
+      "type": "image",
+      "title": "A rule for names",
+      "image": {
+        "src": "media/tree.svg",
+        "alt": "Folder tank-station with the folders data and pictures. File names such as 2027-05-03_levels_v1.csv and 2027-05-03_tank_v2.jpg."
+      },
+      "body": "Agree on a rule for names, and all keep to it. Here: *date_what_version*. The date starts with the year, so the list sorts itself by time. No spaces, no “final.” One folder for the project, with a folder for each kind inside.",
+      "sources": ["cornell-files"]
+    },
+    {
+      "id": "versions",
+      "type": "text",
+      "title": "Versions and tags",
+      "body": "If you change a file, save it as *v2*, and keep v1. So you can go back. If it is right, note in one line what changed. Many programs also let you add **tags**, words such as *May* or *tank*. Then a search finds files from different folders.",
+      "sources": ["cornell-files", "vanderbilt-tags"]
+    },
+    {
+      "id": "places",
+      "type": "image",
+      "title": "Local or cloud?",
+      "image": {
+        "src": "media/places.svg",
+        "alt": "Table of places. Laptop: fast, but gone with it. External drive: large, can break. Flash drive: small, easily lost. Cloud: share anywhere, needs a network."
+      },
+      "body": "Where do they live? **Local** storage is on your own device or drive. **Cloud** storage is on the computers of a company or a school that you reach over the network. Each has a weak side. So no single place is enough.",
+      "sources": ["penn"]
+    },
+    {
+      "id": "rule",
+      "type": "text",
+      "title": "3-2-1",
+      "body": "Many people use the **3-2-1 rule**: 3 copies, on 2 kinds of storage, with 1 of them in another building. A fire or a thief can take all that is in one room, but not the copy across town.",
+      "sources": ["penn", "illinois"]
+    },
+    {
+      "id": "sync",
+      "type": "text",
+      "title": "Sync is not backup",
+      "body": "Be careful: *sync* is not a backup. It keeps the same files on all your devices. If you spoil a file on one, the change goes to the others, too. A backup is a separate copy that stays as it was.",
+      "sources": ["chaffey", "penn"]
+    },
+    {
+      "id": "share",
+      "type": "text",
+      "title": "Who may do what?",
+      "body": "If you share a folder, choose for each person: may they *see* it, *comment*, or *change* it? Give as little as the work needs. Take it back when the project is over."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Make a plan for the readings.",
+      "work": [
+        "Copy 1 is on the laptop, where the club works.",
+        "Copy 2 is on an external drive in the club room: another kind of storage.",
+        "Copy 3 is in the cloud of the school, far from the room.",
+        "The club may change the folder. The gardener may only see it."
+      ],
+      "answer": "3 copies, 2 kinds, 1 elsewhere. If the laptop breaks, two are left."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "try-321",
+        "type": "choice",
+        "skills": ["computing.data.file-plan"],
+        "prompt": "A family has its photos on a laptop and on a drive in the same desk. What is missing in the 3-2-1 rule?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a second kind of storage",
+            "feedback": "The laptop and the drive are two kinds."
+          },
+          {
+            "id": "b",
+            "text": "a third copy in another building"
+          },
+          {
+            "id": "c",
+            "text": "nothing, since two copies are enough",
+            "feedback": "Think of a fire in the house."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Count the copies. Where are they?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both copies are in one desk. A fire could take them both.",
+        "difficulty": 0.5,
+        "sources": ["penn", "illinois"]
+      },
+      "others": [
+        {
+          "id": "try-name",
+          "type": "choice",
+          "skills": ["computing.data.file-plan"],
+          "prompt": "Which name fits the rule *date_what_version*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "2027-06-01_plants_v1.jpg"
+            },
+            {
+              "id": "b",
+              "text": "plants of our garden final NEW.jpg",
+              "feedback": "No date, and “final” tells nothing."
+            },
+            {
+              "id": "c",
+              "text": "v1.jpg",
+              "feedback": "Version 1 of what?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Look for a date, a thing and a version.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It has the date, the thing and the version.",
+          "difficulty": 0,
+          "sources": ["cornell-files"]
+        },
+        {
+          "id": "try-cloud",
+          "type": "choice",
+          "skills": ["computing.data.file-plan"],
+          "prompt": "A group works on a boat with no network for a week. Then they want to share 200 photos with a class far away. Which plan fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "only the cloud, from the first day",
+              "feedback": "They cannot reach it on the boat."
+            },
+            {
+              "id": "b",
+              "text": "only a flash drive, passed around later",
+              "feedback": "The class is far away, and a flash drive is easily lost."
+            },
+            {
+              "id": "c",
+              "text": "a laptop and a drive on the boat, and the cloud when they are back"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What works on the boat? What works for the class?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Local storage works without a network. The cloud is good for sharing.",
+          "difficulty": 1,
+          "sources": ["penn"]
+        }
+      ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "A mistake that travels",
+      "item": {
+        "id": "sync-delete",
+        "type": "choice",
+        "skills": ["computing.data.file-plan"],
+        "prompt": "Priya’s folder syncs between laptop and cloud. By mistake, she saves an empty table over the good one. What is in the cloud a minute later?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the good table",
+            "feedback": "Sync brings the last change to all places."
+          },
+          {
+            "id": "b",
+            "text": "the empty table"
+          },
+          {
+            "id": "c",
+            "text": "both, side by side",
+            "feedback": "Sync keeps one and the same file."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does sync do with a change?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Sync copies mistakes, too. A separate backup still has the good one. Some clouds keep older versions for a few weeks, but do not count on it.",
+        "difficulty": 0.5,
+        "sources": ["penn"]
+      }
+    },
+    {
+      "id": "names-check",
+      "type": "check",
+      "title": "A good name",
+      "item": {
+        "id": "best-rule",
+        "type": "choice",
+        "skills": ["computing.data.file-plan"],
+        "prompt": "The club takes a photo of each of its 6 tanks every Monday. Which name finds a photo the fastest a year later?",
+        "options": [
+          {
+            "id": "a",
+            "text": "tank photo new (3).jpg",
+            "feedback": "New when? Which tank?"
+          },
+          {
+            "id": "b",
+            "text": "2027-05-03_tank4_v1.jpg"
+          },
+          {
+            "id": "c",
+            "text": "the_really_good_photo_of_the_tank.jpg",
+            "feedback": "Long, but it tells neither the date nor the tank."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What will you look for?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The date comes first, so the files sort by day. Then come the tank and the version.",
+        "difficulty": 0.5,
+        "sources": ["cornell-files"]
+      }
+    },
+    {
+      "id": "storage-check",
+      "type": "check",
+      "title": "Choose the place",
+      "item": {
+        "id": "strong-weak",
+        "type": "match",
+        "skills": ["computing.data.file-plan"],
+        "prompt": "Where would you keep it?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "flash drive",
+            "right": "You show a film in a hall with no network."
+          },
+          {
+            "id": "p2",
+            "left": "external drive",
+            "right": "You back up 800 gigabytes at home, with a slow network."
+          },
+          {
+            "id": "p3",
+            "left": "cloud",
+            "right": "Four people in four homes work on one table."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who needs it, how large is it, and is there a network?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A flash drive goes in a pocket. A large drive is fast without a network. The cloud can be reached from all four homes.",
+        "difficulty": 0.5,
+        "sources": ["penn"]
+      }
+    },
+    {
+      "id": "tags-check",
+      "type": "check",
+      "title": "Find them again",
+      "item": {
+        "id": "use-tags",
+        "type": "choice",
+        "skills": ["computing.data.file-plan"],
+        "prompt": "The photos of the club are in folders by month. Priya needs all photos of tank 4, from May to October. What would have made this easy?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a copy of each photo in every folder",
+            "feedback": "Then there are six copies of each, and no one knows which is the right one."
+          },
+          {
+            "id": "b",
+            "text": "the tag *tank4* on each photo of this tank"
+          },
+          {
+            "id": "c",
+            "text": "a folder with the name *important*",
+            "feedback": "It does not say what is in it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which way finds files that are in different folders?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A file can only be in one folder, but it can have several tags. A search for *tank4* finds the photos in all six folders.",
+        "difficulty": 0.5,
+        "sources": ["vanderbilt-tags"]
+      }
+    },
+    {
+      "id": "rights-check",
+      "type": "check",
+      "title": "Who may do what?",
+      "item": {
+        "id": "who-may",
+        "type": "match",
+        "skills": ["computing.data.file-plan"],
+        "prompt": "The club shares its folder. What may each person do?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "change",
+            "right": "Omar adds the new readings each Monday."
+          },
+          {
+            "id": "p2",
+            "left": "comment",
+            "right": "The science teacher wants to write notes beside the chart, but not touch the numbers."
+          },
+          {
+            "id": "p3",
+            "left": "see",
+            "right": "The gardener looks up how full the tank is."
+          },
+          {
+            "id": "p4",
+            "left": "nothing",
+            "right": "Lena left the club in spring."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does each one need to do with the files?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each person gets what the work needs, and no more. And rights are taken back when someone leaves.",
+        "difficulty": 0.5
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "The address list",
+      "problem": "Would you put a list with the addresses of all members in a shared folder?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Who can open the folder?", "Who needs the list?"],
+      "answer": "Only if each person who can open it needs the addresses. Better keep it apart, and share it with one or two people."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you choose the format for each file."
+    }
+  ]
+}

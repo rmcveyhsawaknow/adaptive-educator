@@ -1,0 +1,237 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-is-wrong",
+  "title": "What is wrong?",
+  "summary": "Say in the right words what does not work.",
+  "skills": ["computing.systems.first-problems"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-space",
+        "type": "hotspot",
+        "skills": ["computing.systems.first-keys"],
+        "prompt": "You type two words. Find the key that makes the space between them.",
+        "image": {
+          "src": "media/keys-blank-space.svg",
+          "alt": "A keyboard with numbers at the top, three rows of letters, and special keys at the sides."
+        },
+        "regions": [
+          {
+            "id": "key-space",
+            "label": "Space bar",
+            "x": 0.258,
+            "y": 0.791,
+            "width": 0.455,
+            "height": 0.169
+          },
+          {
+            "id": "key-enter",
+            "label": "Enter key",
+            "x": 0.788,
+            "y": 0.412,
+            "width": 0.194,
+            "height": 0.169
+          },
+          {
+            "id": "key-shift",
+            "label": "Shift key",
+            "x": 0.018,
+            "y": 0.601,
+            "width": 0.139,
+            "height": 0.169
+          },
+          {
+            "id": "key-back",
+            "label": "Backspace key",
+            "x": 0.806,
+            "y": 0.034,
+            "width": 0.176,
+            "height": 0.169
+          }
+        ],
+        "answers": ["key-space"],
+        "hints": [
+          {
+            "text": "Look for the longest key.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The long key at the bottom makes a space.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "It is broken!",
+      "transcript": "“It is broken!” says Finn. “What is broken?” asks his teacher. Finn does not know what to say."
+    },
+    {
+      "id": "three",
+      "type": "image",
+      "title": "Three problems",
+      "image": {
+        "src": "media/problems.svg",
+        "alt": "Three problems: the battery is empty, there is no sound, and a program hangs."
+      },
+      "body": "Say what you see or hear. Say which part. “The battery is empty.” “There is no sound.” “The program hangs. It does not move.”",
+      "sources": ["csta"]
+    },
+    {
+      "id": "which",
+      "type": "text",
+      "title": "Hardware or software?",
+      "body": "Is it the hardware? Then a part has a problem, such as the mouse or a cable. Is it the software? Then a program has a problem.",
+      "sources": ["csta"]
+    },
+    {
+      "id": "look",
+      "type": "text",
+      "title": "Look and tell",
+      "body": "You can look first. Is it on? Is the sound off? Is the plug in? Then tell a grown-up. A grown-up fixes plugs and cables."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The arrow on the screen does not move. How can Ana say what is wrong?",
+      "work": [
+        "Which part moves the arrow? The mouse.",
+        "What does she see? The arrow stays in one place."
+      ],
+      "answer": "“I move the mouse, but the arrow stays.” It may be the mouse. That is hardware. But if all on the screen stands still, it may be a program that hangs."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "say-sound",
+        "type": "choice",
+        "skills": ["computing.systems.first-problems"],
+        "prompt": "Look at the picture. The bird sings in the film, but you hear nothing. What do you tell your teacher?",
+        "image": {
+          "src": "media/quiet.svg",
+          "alt": "A laptop shows a bird. Beside it stands a speaker with a cross."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "“This thing is bad.”",
+            "feedback": "What thing? Say the part."
+          },
+          {
+            "id": "b",
+            "text": "“The screen is dark and has no bird.”",
+            "feedback": "The screen shows the bird."
+          },
+          {
+            "id": "c",
+            "text": "“The speaker has no sound.”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which part plays sound?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You say the part and what is wrong with it.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "dark-word",
+          "type": "choice",
+          "skills": ["computing.systems.first-problems"],
+          "prompt": "Look at the picture. The laptop has no power. What do you see?",
+          "image": {
+            "src": "media/dark.svg",
+            "alt": "A laptop with a dark screen. A plug lies beside it."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "The screen is dark."
+            },
+            {
+              "id": "b",
+              "text": "The program hangs.",
+              "feedback": "No program is on. The laptop is off."
+            },
+            {
+              "id": "c",
+              "text": "The sound is too loud.",
+              "feedback": "There is no sound."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Look at the screen.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With no power, the screen is dark.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "soft-or-hard",
+          "type": "choice",
+          "skills": ["computing.systems.first-problems"],
+          "prompt": "The mouse works. The keys work. One game does not open. All other games do. What kind of problem is it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a hardware problem",
+              "feedback": "All the parts you touch work well."
+            },
+            {
+              "id": "b",
+              "text": "a software problem"
+            },
+            {
+              "id": "c",
+              "text": "no problem at all",
+              "feedback": "The game should open."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Is a game hardware or software?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only one program has a problem. A program is software.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Why is “The mouse does not move the arrow” a better thing to say than “It is broken”? Say your own answer first. Then read on.",
+      "work": ["It says which part.", "It says what you see."],
+      "answer": "Now the helper knows where to look."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Play a game: say a problem in one line. Your friend says if it is hardware or software."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you save what you made."
+    }
+  ]
+}

@@ -3,30 +3,12 @@
   "id": "say-more-check",
   "minutes": 22,
   "title": "Show what you can do",
-  "summary": "Twenty questions about longer sentences, helping verbs, order, time, pairs, and style.",
+  "summary": "Twenty-four questions about time, pairs of words, and style.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
   "parts": [
-    {
-      "id": "more",
-      "title": "Tell more",
-      "domains": ["ela.language.tell-more"],
-      "floor": 0.25
-    },
-    {
-      "id": "helpers",
-      "title": "Verbs with helpers",
-      "domains": ["ela.language.verb-helpers"],
-      "floor": 0.25
-    },
-    {
-      "id": "order",
-      "title": "Order and place",
-      "domains": ["ela.language.order-and-place"],
-      "floor": 0.25
-    },
     {
       "id": "time",
       "title": "Time in order",
@@ -47,310 +29,6 @@
     }
   ],
   "items": [
-    {
-      "id": "check-who",
-      "type": "choice",
-      "skills": ["ela.language.tell-more"],
-      "prompt": "“The nurse ___ helped me was kind.” Which word fits?",
-      "options": [
-        {
-          "id": "a",
-          "text": "which",
-          "feedback": "“Which” is for things."
-        },
-        {
-          "id": "b",
-          "text": "who"
-        },
-        {
-          "id": "c",
-          "text": "whose",
-          "feedback": "Does something belong to the nurse here?"
-        }
-      ],
-      "answer": "b",
-      "hints": [
-        {
-          "text": "Is a nurse a person or a thing?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "A nurse is a person, so “who” fits.",
-      "difficulty": -1.1
-    },
-    {
-      "id": "check-join",
-      "type": "choice",
-      "skills": ["ela.language.tell-more"],
-      "prompt": "Join: “Omar has a cousin. Her songs are on the radio.” Which sentence is right?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Omar has a cousin who songs are on the radio.",
-          "feedback": "The songs belong to her. Which word shows that?"
-        },
-        {
-          "id": "b",
-          "text": "Omar has a cousin which songs are on the radio.",
-          "feedback": "“Which” is for things."
-        },
-        {
-          "id": "c",
-          "text": "Omar has a cousin whose songs are on the radio."
-        },
-        {
-          "id": "d",
-          "text": "Omar has a cousin where songs are on the radio.",
-          "feedback": "“Where” is for a place."
-        }
-      ],
-      "answer": "c",
-      "hints": [
-        {
-          "text": "Who do the songs belong to?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "The songs belong to the cousin. “Whose” shows that.",
-      "difficulty": -0.6
-    },
-    {
-      "id": "check-when",
-      "type": "choice",
-      "skills": ["ela.language.tell-more"],
-      "prompt": "“I still remember the day ___ we moved.” Which word fits?",
-      "options": [
-        {
-          "id": "a",
-          "text": "when"
-        },
-        {
-          "id": "b",
-          "text": "where",
-          "feedback": "“Where” is for a place."
-        },
-        {
-          "id": "c",
-          "text": "which",
-          "feedback": "Try it. Something is missing: “which we moved.”"
-        },
-        {
-          "id": "d",
-          "text": "who",
-          "feedback": "“Who” is for people."
-        }
-      ],
-      "answer": "a",
-      "hints": [
-        {
-          "text": "Is a day a place, a time, or a person?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "A day is a time, so “when” fits.",
-      "difficulty": -0.1
-    },
-    {
-      "id": "check-ongoing",
-      "type": "choice",
-      "skills": ["ela.language.verb-helpers"],
-      "prompt": "Which sentence tells what goes on **right now**?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Lea danced in the kitchen.",
-          "feedback": "“-ed” shows the past."
-        },
-        {
-          "id": "b",
-          "text": "Lea will dance in the kitchen.",
-          "feedback": "That is still to come."
-        },
-        {
-          "id": "c",
-          "text": "Lea is dancing in the kitchen."
-        }
-      ],
-      "answer": "c",
-      "hints": [
-        {
-          "text": "Look for a form of “be” and “-ing.”",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "“Is” and “-ing” show what goes on now.",
-      "difficulty": -1.1
-    },
-    {
-      "id": "check-allowed",
-      "type": "choice",
-      "skills": ["ela.language.verb-helpers"],
-      "prompt": "A sign says that dogs are **allowed**, but no one has to bring one. Which sentence fits?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Dogs must come in.",
-          "feedback": "That is a duty."
-        },
-        {
-          "id": "b",
-          "text": "Dogs may come in."
-        },
-        {
-          "id": "c",
-          "text": "Dogs should come in.",
-          "feedback": "That says it is a good idea."
-        },
-        {
-          "id": "d",
-          "text": "Dogs might come in.",
-          "feedback": "That is a guess."
-        }
-      ],
-      "answer": "b",
-      "hints": [
-        {
-          "text": "Duty, permission, tip, or guess?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "“May” can mean “is allowed to.”",
-      "difficulty": -0.6
-    },
-    {
-      "id": "check-will-be",
-      "type": "choice",
-      "skills": ["ela.language.verb-helpers"],
-      "prompt": "“Do not call at eight. We ___ dinner then.” Which words fit best?",
-      "options": [
-        {
-          "id": "a",
-          "text": "will be eating"
-        },
-        {
-          "id": "b",
-          "text": "were eating",
-          "feedback": "That is the past."
-        },
-        {
-          "id": "c",
-          "text": "ate",
-          "feedback": "That is the past."
-        },
-        {
-          "id": "d",
-          "text": "must eating",
-          "feedback": "After “must,” the verb has no “-ing.”"
-        }
-      ],
-      "answer": "a",
-      "hints": [
-        {
-          "text": "Is eight still to come? Will dinner take a while?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "It is still to come, and it will go on for a while.",
-      "difficulty": -0.1
-    },
-    {
-      "id": "check-adjectives",
-      "type": "choice",
-      "skills": ["ela.language.order-and-place"],
-      "prompt": "Which one sounds right in English?",
-      "options": [
-        {
-          "id": "a",
-          "text": "a woolen long blue scarf",
-          "feedback": "What it is made of comes last."
-        },
-        {
-          "id": "b",
-          "text": "a blue long woolen scarf",
-          "feedback": "Which comes first, size or color?"
-        },
-        {
-          "id": "c",
-          "text": "a blue woolen long scarf",
-          "feedback": "Size comes first."
-        },
-        {
-          "id": "d",
-          "text": "a long blue woolen scarf"
-        }
-      ],
-      "answer": "d",
-      "hints": [
-        {
-          "text": "Size first. What it is made of comes last.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Size, color, and then what it is made of.",
-      "difficulty": -0.6
-    },
-    {
-      "id": "check-phrase",
-      "type": "choice",
-      "skills": ["ela.language.order-and-place"],
-      "prompt": "Which sentence has a phrase that tells **where**?",
-      "options": [
-        {
-          "id": "a",
-          "text": "The cat sleeps under the stove."
-        },
-        {
-          "id": "b",
-          "text": "The cat sleeps after lunch.",
-          "feedback": "That tells when."
-        },
-        {
-          "id": "c",
-          "text": "The cat sleeps very deeply.",
-          "feedback": "That tells how."
-        }
-      ],
-      "answer": "a",
-      "hints": [
-        {
-          "text": "Ask: “Where does the cat sleep?”",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "“Under the stove” tells where.",
-      "difficulty": -1.1
-    },
-    {
-      "id": "check-misplaced",
-      "type": "choice",
-      "skills": ["ela.language.order-and-place"],
-      "prompt": "Which sentence says clearly that the **man** wears the hat?",
-      "options": [
-        {
-          "id": "a",
-          "text": "The man fed a horse in a straw hat.",
-          "feedback": "Who is in the hat here?"
-        },
-        {
-          "id": "b",
-          "text": "The man fed, in a straw hat, a horse.",
-          "feedback": "That sounds as if the food were in the hat."
-        },
-        {
-          "id": "c",
-          "text": "The man in the straw hat fed a horse."
-        }
-      ],
-      "answer": "c",
-      "hints": [
-        {
-          "text": "What stands next to “in the straw hat”?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "“In the straw hat” stands right behind “the man.”",
-      "difficulty": -0.1
-    },
     {
       "id": "check-before",
       "type": "choice",
@@ -455,6 +133,161 @@
       "difficulty": 0.5
     },
     {
+      "id": "check-form",
+      "type": "choice",
+      "skills": ["ela.language.time-line-verbs"],
+      "prompt": "“I have never ___ a whale.” Which word fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "saw",
+          "feedback": "“Saw” stands alone: “I saw a whale.”"
+        },
+        {
+          "id": "b",
+          "text": "seen"
+        },
+        {
+          "id": "c",
+          "text": "see",
+          "feedback": "After “have,” you need the special form."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "See, saw, …",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "*See, saw, seen*. After “have,” take the last one.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-by-then",
+      "type": "choice",
+      "skills": ["ela.language.time-line-verbs"],
+      "prompt": "It is noon. The painter has two walls left. She works until five. Which sentence is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At five, she has painted all the walls.",
+          "feedback": "Five o’clock is still to come."
+        },
+        {
+          "id": "b",
+          "text": "At noon, she had painted all the walls.",
+          "feedback": "Two walls are left at noon."
+        },
+        {
+          "id": "c",
+          "text": "By five, she will have painted all the walls."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Is five o’clock past, now, or still to come?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is still to come, and it will be over by five.",
+      "difficulty": 0.2
+    },
+    {
+      "id": "check-if",
+      "type": "choice",
+      "skills": ["ela.language.time-line-verbs"],
+      "prompt": "“If the bus ___ late, we ___ the show.” Which words fit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "is, will miss"
+        },
+        {
+          "id": "b",
+          "text": "will be, miss",
+          "feedback": "“Will” does not go into the part with “if.”"
+        },
+        {
+          "id": "c",
+          "text": "was, will miss",
+          "feedback": "“Was” is past. The show is still to come."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Where does “will” belong?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With “if,” take the verb for now. “Will” stands in the other part.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-state",
+      "type": "choice",
+      "skills": ["ela.language.time-line-verbs"],
+      "prompt": "Noor and Lea met when they were four. They are still best friends. Which sentence fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They were best friends when they were four.",
+          "feedback": "That does not say how it is now."
+        },
+        {
+          "id": "b",
+          "text": "They have been best friends since they were four."
+        },
+        {
+          "id": "c",
+          "text": "They will have been best friends when they were four.",
+          "feedback": "That is not still to come."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Is it still so?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It began in the past, and it is still so.",
+      "difficulty": 0.2
+    },
+    {
+      "id": "check-mend-shift",
+      "type": "choice",
+      "skills": ["ela.language.time-line-verbs"],
+      "prompt": "“Dad washes the pot, dried it, and puts it away.” How do you **mend** the jump in time?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Change “washes” to “washed.”",
+          "feedback": "Then “puts” still does not fit."
+        },
+        {
+          "id": "b",
+          "text": "Change “puts” to “put.”",
+          "feedback": "Then “washes” still does not fit."
+        },
+        {
+          "id": "c",
+          "text": "Change “dried” to “dries.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which verb is alone?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Washes” and “puts” are now. Only “dried” does not fit.",
+      "difficulty": 0
+    },
+    {
       "id": "check-neither",
       "type": "choice",
       "skills": ["ela.language.pairs-that-link"],
@@ -550,6 +383,37 @@
       ],
       "explanation": "“But” is a conjunction, and “wow” is an interjection. “Under” is a preposition, and “crab” is a noun.",
       "difficulty": 0.5
+    },
+    {
+      "id": "check-small-jobs",
+      "type": "match",
+      "skills": ["ela.language.pairs-that-link"],
+      "prompt": "“Hooray! The parcel came *before* lunch, *but* it was empty.” What does each word do **in this sentence**?",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "hooray",
+          "right": "lets out a feeling"
+        },
+        {
+          "id": "b",
+          "left": "before",
+          "right": "shows when"
+        },
+        {
+          "id": "c",
+          "left": "but",
+          "right": "joins two ideas that do not go together"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which one could stand alone as a shout?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Hooray” is an interjection, “before” a preposition here, and “but” a conjunction.",
+      "difficulty": 0.2
     },
     {
       "id": "check-trim",
@@ -715,6 +579,222 @@
       ],
       "explanation": "Writers use kinds of English to show who a person is.",
       "difficulty": 0.5
+    },
+    {
+      "id": "check-expand",
+      "type": "choice",
+      "skills": ["ela.language.stretch-and-trim"],
+      "prompt": "“The baker sang.” Which sentence expands this and tells **where** and **why**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The happy old baker sang a long and very loud song.",
+          "feedback": "That tells what kind. Where was he, and why did he sing?"
+        },
+        {
+          "id": "b",
+          "text": "The baker sang in his kitchen because the bread was perfect."
+        },
+        {
+          "id": "c",
+          "text": "The baker sang early in the morning, every day.",
+          "feedback": "That tells when."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look for a place and a reason.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“In his kitchen” tells where, and “because” gives the reason.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-compare-english",
+      "type": "multi",
+      "skills": ["ela.language.stretch-and-trim"],
+      "prompt": "In a story, Grandpa says: “It’s a dreich day, so tak yer coat.” The storyteller writes: “It was gloomy, so he told her to take her coat.” **How** do the two ways of speaking differ? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Grandpa uses a Scots word where the storyteller uses “gloomy.”"
+        },
+        {
+          "id": "b",
+          "text": "Grandpa’s words are spelled the way he says them."
+        },
+        {
+          "id": "c",
+          "text": "Grandpa’s way is wrong, and the storyteller’s is right.",
+          "feedback": "Both are ways of speaking. Neither is wrong."
+        },
+        {
+          "id": "d",
+          "text": "Only the storyteller gives a reason for the coat.",
+          "feedback": "Look for “so” in what Grandpa says."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "Look at the words, and at how they are spelled.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "He says “dreich” for “gloomy,” and “tak yer” for “take your.” Both say the same thing.",
+      "sources": ["scots-words"],
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-loose",
+      "type": "choice",
+      "skills": ["ela.language.stretch-and-trim"],
+      "prompt": "You play a board game with two good friends. Your turn is over. What do you say to Omar?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“It is now the turn of the player Omar, who is kindly asked to begin.”",
+          "feedback": "That is a whole and careful sentence, but do you talk to a friend like that?"
+        },
+        {
+          "id": "b",
+          "text": "“OK, Omar, you’re up! Let’s go!”"
+        },
+        {
+          "id": "c",
+          "text": "“Dear Omar, I would like to inform you that my turn has ended.”",
+          "feedback": "This sounds like a letter to an office. You sit at one table with a friend."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Among friends in a small group, loose English fits best.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-fragment",
+      "type": "choice",
+      "skills": ["ela.language.stretch-and-trim"],
+      "prompt": "Which one is a **whole** sentence?",
+      "options": [
+        {
+          "id": "a",
+          "text": "When the last guests had gone.",
+          "feedback": "What happened then? You have to wait for more."
+        },
+        {
+          "id": "b",
+          "text": "Two owls called."
+        },
+        {
+          "id": "c",
+          "text": "The tall man at the end of the line.",
+          "feedback": "What does the man do?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Ask: who or what? And what about them?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Two owls called” tells who and what. The other two leave something out.",
+      "difficulty": -0.3
+    },
+    {
+      "id": "check-run-on",
+      "type": "choice",
+      "skills": ["ela.language.stretch-and-trim"],
+      "prompt": "“My aunt sells flowers she opens at six.” Which one is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "My aunt sells flowers, she opens at six.",
+          "feedback": "A comma alone cannot join two whole sentences."
+        },
+        {
+          "id": "b",
+          "text": "My aunt sells flowers. Opens at six.",
+          "feedback": "Who opens at six? The second part is only a piece."
+        },
+        {
+          "id": "c",
+          "text": "My aunt sells flowers, and she opens at six."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How many whole sentences are in it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There are two whole sentences. A comma and *and* join them.",
+      "difficulty": 0.2
+    },
+    {
+      "id": "check-there",
+      "type": "match",
+      "skills": ["ela.language.stretch-and-trim"],
+      "prompt": "Which word fits in each gap?",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "The twins lost ___ keys.",
+          "right": "their"
+        },
+        {
+          "id": "b",
+          "left": "___ is a hole in the fence.",
+          "right": "There"
+        },
+        {
+          "id": "c",
+          "left": "Hurry, ___ waiting for us!",
+          "right": "they’re"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Where could you say “they are”?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The keys belong to them: *their*. *There* begins “there is.” *They’re* is short for *they are*.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-to-too",
+      "type": "choice",
+      "skills": ["ela.language.stretch-and-trim"],
+      "prompt": "Which sentence has all the small words right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is to late to call, so we will call at two.",
+          "feedback": "It is later than is good. Which word says that?"
+        },
+        {
+          "id": "b",
+          "text": "It is too late too call, so we will call at two.",
+          "feedback": "Look at the word before *call*. Is it a number, is it “also,” or does it go with a verb?"
+        },
+        {
+          "id": "c",
+          "text": "It is too late to call, so we will call at two."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Look at each of the three words alone.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "*Too* late is later than is good. *To* goes with the verb *call*. *Two* is the number.",
+      "difficulty": 0.1
     }
   ]
 }

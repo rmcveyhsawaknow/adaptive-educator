@@ -1,0 +1,391 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "sources-then-and-now",
+  "minutes": 18,
+  "title": "Sources then and now",
+  "summary": "Twelve questions on old sources, new sources and science reports.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "read-a-study",
+      "title": "Science reports",
+      "domains": ["ela.informational.read-a-study"],
+      "floor": 0.3
+    },
+    {
+      "id": "old-and-new",
+      "title": "Old sources beside new ones",
+      "domains": [
+        "ela.informational.question-old-source",
+        "ela.informational.accounts-that-clash",
+        "ela.informational.join-many-sources"
+      ],
+      "floor": 0.3
+    }
+  ],
+  "items": [
+    {
+      "id": "then-summary",
+      "type": "choice",
+      "skills": ["ela.informational.read-a-study"],
+      "prompt": "A made-up report: “Does a short walk help people to remember? 80 students learned 20 words. Then 40 of them walked for ten minutes, and 40 sat. The walkers knew 15 words, and the others 13. We tested only once.” Which summary is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Walking makes students much smarter.",
+          "feedback": "By how much, and at what?"
+        },
+        {
+          "id": "b",
+          "text": "Of 80 students, those who walked for ten minutes knew two more of 20 words. It was tested once."
+        },
+        {
+          "id": "c",
+          "text": "Students learned 20 words, and some of them walked for a while after this, and some of them sat down.",
+          "feedback": "What came out?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look for method, result and limit.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is short, and nothing important is missing or too large.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "then-leave-out",
+      "type": "choice",
+      "skills": ["ela.informational.read-a-study"],
+      "prompt": "You sum up this report on walking and memory. What must *not* go in?",
+      "options": [
+        {
+          "id": "a",
+          "text": "that 80 students took part",
+          "feedback": "A reader wants to know this."
+        },
+        {
+          "id": "b",
+          "text": "that it was tested only once",
+          "feedback": "This is the limit."
+        },
+        {
+          "id": "c",
+          "text": "that you like to walk, too"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What did *you* add?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A summary tells what the report says. Your own view comes later, and it is marked as yours.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "then-process",
+      "type": "choice",
+      "skills": ["ela.informational.read-a-study"],
+      "prompt": "A text explains: “Bread dough is warm. So the yeast grows. It gives off gas. The gas is caught in the dough. That is why the dough rises.” Which summary keeps the process right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The dough rises, and then it catches gas, and so the yeast grows.",
+          "feedback": "What comes first?"
+        },
+        {
+          "id": "b",
+          "text": "In warm dough, yeast makes gas, and the dough catches it and rises."
+        },
+        {
+          "id": "c",
+          "text": "Yeast, gas, dough and warmth are all important for bread.",
+          "feedback": "How do they work together?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Do the steps keep their order and their links?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Warmth, yeast, gas, rising: each step leads to the next.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "then-quote",
+      "type": "choice",
+      "skills": ["ela.informational.read-a-study"],
+      "prompt": "You write: “In the test, walking helped only a little.” Which line of the report on memory do you quote?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“80 students learned 20 words. Then 40 of them walked”",
+          "feedback": "Does it say how much walking helped?"
+        },
+        {
+          "id": "b",
+          "text": "“We tested only once”",
+          "feedback": "This is about how sure we can be."
+        },
+        {
+          "id": "c",
+          "text": "“The walkers knew 15 words, and the others 13”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which line shows how large the difference is?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "15 and 13: a difference, and a small one. That is exactly your point.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "then-quote-method",
+      "type": "choice",
+      "skills": ["ela.informational.read-a-study"],
+      "prompt": "James Lind wrote in 1753 about his test on a ship: “I took twelve patients in the scurvy, on board the Salisbury at sea.” For which statement is this line good evidence?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Oranges and lemons cure scurvy.",
+          "feedback": "Does this line speak of oranges?"
+        },
+        {
+          "id": "b",
+          "text": "His test was very small."
+        },
+        {
+          "id": "c",
+          "text": "His test was fair.",
+          "feedback": "Does it say that the men were alike?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the line tell, and nothing more?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Twelve patients: that is all. For “fair”, you need the line that says that their cases were “as similar as I could have them”.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "then-word",
+      "type": "choice",
+      "skills": ["ela.informational.question-old-source"],
+      "prompt": "Captain Preston writes in 1770 that “all our lives were in *imminent* danger”. What does “imminent” do for his case?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It says that harm could come at any second, so there was no time."
+        },
+        {
+          "id": "b",
+          "text": "It says that the danger was over by the time when the soldiers fired.",
+          "feedback": "Would he then need to shoot?"
+        },
+        {
+          "id": "c",
+          "text": "It says that the danger was small.",
+          "feedback": "Which side would that help?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does the word mean? And what does he have to explain?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Danger “at any moment” is a reason to act at once. The word is part of his defense.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "then-develop",
+      "type": "choice",
+      "skills": ["ela.informational.question-old-source"],
+      "prompt": "A made-up letter of 1890 to a factory owner tells first of a clean new school, then of the children who sleep at their desks, and then of the night shift. How does its main idea develop?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It praises the school, and then changes the subject.",
+          "feedback": "What do the sleeping children have to do with the night shift?"
+        },
+        {
+          "id": "b",
+          "text": "It lists three things in no order.",
+          "feedback": "Why does the night shift come last?"
+        },
+        {
+          "id": "c",
+          "text": "It goes from what is good, to what is odd, to the cause."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does each part make you ask?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The reader first nods, then wonders, and then sees the reason. The letter leads the owner to the cause step by step.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "then-old-new",
+      "type": "choice",
+      "skills": ["ela.informational.accounts-that-clash"],
+      "prompt": "A made-up diary of 1849: “The sickness came from the bad air of the river.” A made-up history book of today: “The sickness came from the water, as tests of the old wells show.” How do you use both?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use only the book, and throw the diary away, since we know better today.",
+          "feedback": "What can only the diary tell?"
+        },
+        {
+          "id": "b",
+          "text": "Use only the diary, since the writer was there.",
+          "feedback": "Could the writer see what was in the water?"
+        },
+        {
+          "id": "c",
+          "text": "The diary shows what people then believed, and the book what caused it."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which question can each one answer?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The primary source is good for how people saw it. The secondary source could use tests that nobody had in 1849.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "then-join",
+      "type": "choice",
+      "skills": ["ela.informational.join-many-sources"],
+      "prompt": "Question: “Why did people leave the made-up town of Harl in 1910?” Diary, 1910: “We go because the mine has closed.” Newspaper, 1910: “Harl has a great future!” History book, 2005: “The mine closed in 1909. In two years, the town lost half of its people.” Which answer joins all three?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They left because the mine had closed. The newspaper does not say so, and it may have wanted to hold people back."
+        },
+        {
+          "id": "b",
+          "text": "They left because they did not read the newspaper.",
+          "feedback": "What does the diary say?"
+        },
+        {
+          "id": "c",
+          "text": "We can’t know, since the sources do not agree.",
+          "feedback": "Do two of them agree? Does the third one have a purpose?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which two support each other? Why might the third one clash?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Diary and book fit together. Why the newspaper sounds so cheerful is only a guess, so the answer says “may”.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "then-secondary-limit",
+      "type": "choice",
+      "skills": ["ela.informational.accounts-that-clash"],
+      "prompt": "A history book of today and a letter of 1770 disagree on how many people stood in a street. What do you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Believe the book, because newer is better.",
+          "feedback": "Always?"
+        },
+        {
+          "id": "b",
+          "text": "Take the number in the middle, so that both of them are right.",
+          "feedback": "Is that what anybody saw?"
+        },
+        {
+          "id": "c",
+          "text": "See which sources the book gives for its number."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How does the book know?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A secondary source is as good as what it rests on. Its notes tell you if it has more than this one letter.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "then-verify",
+      "type": "choice",
+      "skills": ["ela.informational.read-a-study"],
+      "prompt": "A made-up report on a new bus says: “In May, 900 people rode it each day.” The bus company’s ticket list for May shows about 300 tickets a day, and nobody rides free. What should a reader do with the claim that the bus is a success?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Accept it, because the people who wrote the report were on the bus and could see how full it was.",
+          "feedback": "And the tickets?"
+        },
+        {
+          "id": "b",
+          "text": "Reject the ticket list, because a list can’t know how many people like a bus.",
+          "feedback": "The question is how many rode."
+        },
+        {
+          "id": "c",
+          "text": "Not rely on it until someone explains why the two counts differ so much."
+        }
+      ],
+      "answer": "c",
+      "explanation": "The ticket list is a second record, made for another reason. The two do not fit, so the data must be checked before it can carry a claim.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "then-repeal",
+      "type": "choice",
+      "skills": ["ela.informational.question-old-source"],
+      "prompt": "A made-up letter of 1766: “The bells rang all day, for Parliament has voted to *repeal* the tax. From Monday on, nobody pays it, and the stamps are thrown into the fire.” What does *repeal* mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "to raise it, so that it brings in more money",
+          "feedback": "Would the bells ring? Would nobody pay?"
+        },
+        {
+          "id": "b",
+          "text": "to end a law by a new vote"
+        },
+        {
+          "id": "c",
+          "text": "to explain a law to the people in the streets",
+          "feedback": "What changes on Monday?"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Parliament *votes*, and from then on *nobody pays*. So the law is ended.",
+      "difficulty": 2.4
+    }
+  ]
+}

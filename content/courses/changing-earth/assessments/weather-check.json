@@ -1,0 +1,487 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "weather-check",
+  "minutes": 15,
+  "title": "Show what you know about weather",
+  "summary": "Ten questions and a task about weather, climate and storms.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "climates",
+      "title": "Weather and climate",
+      "domains": ["science.earth.climates"],
+      "floor": 0.15
+    },
+    {
+      "id": "severe-weather",
+      "title": "Storms",
+      "domains": ["science.earth.severe-weather"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "check-kind",
+      "type": "choice",
+      "skills": ["science.earth.climates"],
+      "prompt": "Which one tells you about *weather*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Summers here are usually dry.",
+          "feedback": "“Usually” is about many years. That is climate."
+        },
+        {
+          "id": "b",
+          "text": "It snowed here this morning."
+        },
+        {
+          "id": "c",
+          "text": "In most years, the first frost comes in October.",
+          "feedback": "“In most years” is about climate."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one is about a short time?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One morning is a short time. That is weather.",
+      "difficulty": -1.8
+    },
+    {
+      "id": "check-climate-lines",
+      "type": "multi",
+      "skills": ["science.earth.climates"],
+      "prompt": "Which ones tell you about *climate*? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "July is usually the hottest month here."
+        },
+        {
+          "id": "b",
+          "text": "It will rain this afternoon.",
+          "feedback": "That is about one day. So it is weather."
+        },
+        {
+          "id": "c",
+          "text": "Most winters here are dry."
+        },
+        {
+          "id": "d",
+          "text": "Yesterday was colder than today.",
+          "feedback": "That compares two days. So it is weather."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Which ones tell about many years?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "*Usually* and *most winters* tell about many years. That is climate.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-hill-town",
+      "type": "choice",
+      "skills": ["science.earth.climates"],
+      "prompt": "Hill Town is a made-up place. The table shows its climate. When should a farmer there plant seeds that need a lot of rain?",
+      "image": {
+        "src": "media/hill-town.svg",
+        "alt": "A table for Hill Town. Temperature: 18 degrees in January, 17 in July. Rain: 0 millimeters in January, 300 in July."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "just before July"
+        },
+        {
+          "id": "b",
+          "text": "in January",
+          "feedback": "Look at the rain in January."
+        },
+        {
+          "id": "c",
+          "text": "It does not matter.",
+          "feedback": "Compare the rain in the two months."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which row tells you about rain?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is mild in both months. But rain falls in July, and not in January.",
+      "difficulty": -1.3
+    },
+    {
+      "id": "check-two-climate",
+      "type": "multi",
+      "skills": ["science.earth.climates"],
+      "prompt": "Sand Bay is a made-up town. **Source 1** is the table. **Source 2** is a letter from a farmer there: “In all the years that I have lived here, the rain comes from June to August. In January the ground is dry, and we water the fields.”\n\nWhat do you find out when you put **both** sources together? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "July is cool and wet."
+        },
+        {
+          "id": "b",
+          "text": "July is warm and dry.",
+          "feedback": "What does the table say about July? And the letter?"
+        },
+        {
+          "id": "c",
+          "text": "January is warm and dry."
+        },
+        {
+          "id": "d",
+          "text": "January is cool and wet.",
+          "feedback": "Look at January in both sources."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Take one month. What does each source say about it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The table gives the temperature: 25 °C in January and 12 °C in July. The letter tells about the rain: it falls from June to August. Together: a warm, dry January and a cool, wet July.",
+      "difficulty": 0,
+      "image": {
+        "src": "media/sand-bay.svg",
+        "alt": "Source 1. A table for Sand Bay. Temperature: 25 degrees in January, 12 degrees in July."
+      }
+    },
+    {
+      "id": "check-fill-table",
+      "type": "match",
+      "skills": ["science.earth.climates"],
+      "prompt": "Cedar Cove is a made-up town. People there counted the foggy days for many years. A usual summer month has 2 of them. A fall month has 5 more than that. A winter month has 9, and a spring month has 4. Fill in the table: match each season with its number of foggy days.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Winter",
+          "right": "9"
+        },
+        {
+          "id": "b",
+          "left": "Spring",
+          "right": "4"
+        },
+        {
+          "id": "c",
+          "left": "Summer",
+          "right": "2"
+        },
+        {
+          "id": "d",
+          "left": "Fall",
+          "right": "7"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Begin with summer. Then work out fall.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each season gets one row and one number. Fall has 5 more than summer, and 2 + 5 = 7.",
+      "difficulty": -0.4
+    },
+    {
+      "id": "check-season-graph",
+      "type": "choice",
+      "skills": ["science.earth.climates"],
+      "prompt": "Usual temperatures in Pine Falls, a made-up town: winter 2 °C, spring 8 °C, summer 22 °C, fall 9 °C. Someone made this graph. What is wrong with it?",
+      "image": {
+        "src": "media/pine-falls.svg",
+        "alt": "A bar graph of temperature. Winter: a bar up to 12. Spring: up to 8. Summer: up to 22. Fall: up to 9."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Summer should not have the tallest bar.",
+          "feedback": "Summer has the largest number."
+        },
+        {
+          "id": "b",
+          "text": "Spring and fall should have the same bar.",
+          "feedback": "8 and 9 are close, but they are not the same."
+        },
+        {
+          "id": "c",
+          "text": "The bar for winter does not fit its number."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Compare each bar with its number.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Winter is 2 °C, but its bar goes up to 12. It should be the shortest bar.",
+      "difficulty": -0.3
+    },
+    {
+      "id": "check-which-place",
+      "type": "choice",
+      "skills": ["science.earth.climates"],
+      "prompt": "In a town, it is about 27 °C in every month. More than 2,000 mm of rain falls in a year. Which place is it most like?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Aswan, in a desert in Egypt",
+          "feedback": "It is hot there, but almost no rain falls."
+        },
+        {
+          "id": "b",
+          "text": "Ulaanbaatar, in Mongolia",
+          "feedback": "Its winters are far below freezing."
+        },
+        {
+          "id": "c",
+          "text": "Colombo, close to the equator"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Compare both: the temperature and the rain.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is warm all year in Colombo, and there is a lot of rain.",
+      "difficulty": -0.8
+    },
+    {
+      "id": "check-make-graph",
+      "type": "task",
+      "skills": ["science.earth.climates"],
+      "prompt": "Show the snow of a usual year in a graph.",
+      "explanation": "Winter has the tallest bar, 13. Spring has 6 and fall has 4. A summer month has no snow, so its bar stays at 0.",
+      "difficulty": -0.6,
+      "points": 1,
+      "goal": "Owl Lake is a made-up town. People there counted the days with snow for many years. A usual winter month has 13 days with snow, a spring month 6, a summer month 0, and a fall month 4. Show this on the bar graph: Bar 1 is winter, Bar 2 is spring, Bar 3 is summer, and Bar 4 is fall. Look closely at the graph when it is right.",
+      "materials": [
+        {
+          "id": "t-snow",
+          "name": "Bar graph of snow days",
+          "equipment": "bar-chart",
+          "values": {
+            "bars": 4,
+            "most": 16,
+            "step": 1
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "check-make-graph-stage",
+          "title": "Make the graph",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-snow-1",
+              "instruction": "Set Bar 1 to the snow days of winter.",
+              "action": "set",
+              "target": "t-snow",
+              "check": {
+                "type": "range",
+                "property": "bar-1",
+                "min": 13,
+                "max": 13
+              },
+              "feedback": "A usual winter month has 13 days with snow. Bar 1 has to show that."
+            },
+            {
+              "id": "t-snow-2",
+              "instruction": "Set Bar 2 to the snow days of spring.",
+              "action": "set",
+              "target": "t-snow",
+              "check": {
+                "type": "range",
+                "property": "bar-2",
+                "min": 6,
+                "max": 6
+              },
+              "feedback": "A usual spring month has 6 days with snow. Bar 2 has to show that."
+            },
+            {
+              "id": "t-snow-4",
+              "instruction": "Set Bar 4 to the snow days of fall.",
+              "action": "set",
+              "target": "t-snow",
+              "check": {
+                "type": "range",
+                "property": "bar-4",
+                "min": 4,
+                "max": 4
+              },
+              "feedback": "A usual fall month has 4 days with snow. Bar 4 has to show that."
+            },
+            {
+              "id": "t-look-snow",
+              "instruction": "Look closely at the graph when it is right.",
+              "action": "inspect",
+              "target": "t-snow",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "All four bars have to fit the numbers when you look.",
+              "given": [
+                {
+                  "target": "t-snow",
+                  "check": {
+                    "type": "range",
+                    "property": "bar-1",
+                    "min": 13,
+                    "max": 13
+                  },
+                  "feedback": "All four bars have to fit the numbers when you look."
+                },
+                {
+                  "target": "t-snow",
+                  "check": {
+                    "type": "range",
+                    "property": "bar-2",
+                    "min": 6,
+                    "max": 6
+                  },
+                  "feedback": "All four bars have to fit the numbers when you look."
+                },
+                {
+                  "target": "t-snow",
+                  "check": {
+                    "type": "range",
+                    "property": "bar-3",
+                    "min": 0,
+                    "max": 0
+                  },
+                  "feedback": "All four bars have to fit the numbers when you look."
+                },
+                {
+                  "target": "t-snow",
+                  "check": {
+                    "type": "range",
+                    "property": "bar-4",
+                    "min": 4,
+                    "max": 4
+                  },
+                  "feedback": "All four bars have to fit the numbers when you look."
+                }
+              ],
+              "until": ["t-snow"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-solution",
+      "type": "choice",
+      "skills": ["science.earth.severe-weather"],
+      "prompt": "In a storm, the wind breaks the windows of a school. Which idea reduces *this* damage?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a higher wall by the river",
+          "feedback": "That helps against floods. What broke the windows?"
+        },
+        {
+          "id": "b",
+          "text": "strong covers that close over the windows"
+        },
+        {
+          "id": "c",
+          "text": "a warning on the radio",
+          "feedback": "That helps people. Does it protect the windows?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What did the damage? What was damaged?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The covers take the hits from the wind and from things that it blows around.",
+      "difficulty": -1.3
+    },
+    {
+      "id": "check-two-designs",
+      "type": "choice",
+      "skills": ["science.earth.severe-weather"],
+      "prompt": "People tested two flood walls in a tank. Wall A held in 9 of 10 tests, and Wall B in 4 of 10. Wall B is prettier and just as expensive. Which one should the town build?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wall A, because it held more often."
+        },
+        {
+          "id": "b",
+          "text": "Wall B, because it looks nicer.",
+          "feedback": "What is a flood wall for?"
+        },
+        {
+          "id": "c",
+          "text": "Either one, because they cost the same.",
+          "feedback": "The cost is the same. What about the tests?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is the wall for? Which one does that better?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both cost the same, and Wall A works much better.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-warning",
+      "type": "choice",
+      "skills": ["science.earth.severe-weather"],
+      "prompt": "Why do towns practice what to do in a tornado *before* one comes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Practice keeps tornadoes away.",
+          "feedback": "Nobody can stop a tornado."
+        },
+        {
+          "id": "b",
+          "text": "It makes the wind weaker.",
+          "feedback": "Nothing that people do makes the wind weaker."
+        },
+        {
+          "id": "c",
+          "text": "Then people know where to go, and they go fast."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How much time is there when a tornado comes?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A tornado leaves little time. People who have practiced lose no time.",
+      "difficulty": -1.9
+    }
+  ]
+}

@@ -1,0 +1,344 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-group-with-a-plan",
+  "title": "A group with a plan",
+  "summary": "Rules, jobs, a goal and a date: so that a talk leads somewhere.",
+  "skills": ["ela.speaking.run-the-group"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From last time",
+      "item": {
+        "id": "recall-note",
+        "type": "choice",
+        "skills": ["ela.speaking.discuss-evidence"],
+        "prompt": "Which note can others check?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“The tunnel: 380 meters long, town map.”"
+          },
+          {
+            "id": "b",
+            "text": "“The tunnel is long, dark and really very old.”",
+            "feedback": "How long, and who says so?"
+          },
+          {
+            "id": "c",
+            "text": "“I know the tunnel well.”",
+            "feedback": "That tells about you, and not about the tunnel."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Where would you look it up?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It has the fact and the place where it stands.",
+        "difficulty": 0.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Three weeks left",
+      "body": "Kenji counts: fourteen school days until the town evening. The group wants to give a talk of five minutes. So far, it has a folder and a lot of noise. “We need a plan,” says Imani. “And by when? And who?”"
+    },
+    {
+      "id": "four",
+      "type": "text",
+      "title": "Four things to agree on",
+      "body": "Before you talk about the tunnel, talk about **how** you work.\n\n- **Rules:** How do we talk? “One speaks, and the others let them finish.”\n\n- **Goal:** What should be there in the end? “One proposal with three reasons.” A goal like “talk about the tunnel” is never reached, since nobody can say when.\n\n- **Jobs:** Who leads, who writes, who watches the clock, who looks facts up?\n\n- **Dates:** What is ready by when? Count **back** from the last day."
+    },
+    {
+      "id": "plan",
+      "type": "image",
+      "title": "The plan of the group",
+      "image": {
+        "src": "media/plan.svg",
+        "alt": "A table. By day 4, proposal, all. By day 8, facts checked, Kenji. By day 11, slides, Lucía. By day 13, practice, all. Day 14: town evening."
+      },
+      "body": "The town evening is on day 14. So the practice has to be on day 13, and the slides before that. Each step has a **date** and a **name**."
+    },
+    {
+      "id": "decide",
+      "type": "text",
+      "title": "How do we decide?",
+      "body": "Not all will want the same. Agree **before** you start how you will decide.\n\n- **Majority:** You vote, and more than half is enough. It is quick. But some may feel left out.\n\n- **Consensus:** You talk until everyone can live with the result. It takes longer. But then all stand behind it.\n\n- **One person decides:** Quick, and right for small things, such as the color of the slides.\n\nFor something big, you can mix them: look for consensus until Thursday, and then vote."
+    },
+    {
+      "id": "track",
+      "type": "text",
+      "title": "Are we on the way?",
+      "body": "Every few days, look at the plan for two minutes: What is **done**? What is **late**? What do we **change**? So a small delay stays small."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "It is day 8. The facts should be checked today. Two of six are still open. What does the group do?",
+      "work": [
+        "Done: four facts. Late: two facts.",
+        "What comes next? The slides, on day 11. They need the facts.",
+        "Who has time? Theo. He helps Kenji until tomorrow.",
+        "When do we look again? Tomorrow, at the start of class."
+      ],
+      "answer": "The plan now has one new date and one new name. The slides can still start on time."
+    },
+    {
+      "id": "try-goal",
+      "type": "check",
+      "title": "Which goal works?",
+      "item": {
+        "id": "clear-goal",
+        "type": "choice",
+        "skills": ["ela.speaking.run-the-group"],
+        "prompt": "The group writes its goal for day 4. Which one can be **checked** at the end of the day?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“We want to do a good job.”",
+            "feedback": "How would you see on day 4 if you did?"
+          },
+          {
+            "id": "b",
+            "text": "“We talk a lot about bats, paths, lamps and gates.”",
+            "feedback": "Talking is the way. What is there in the end?"
+          },
+          {
+            "id": "c",
+            "text": "“We have one proposal and three reasons.”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Can everyone say yes or no at the end of the day?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Either the proposal and the three reasons are there, or not. That is a goal that you can check.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "goal-easy",
+          "type": "choice",
+          "skills": ["ela.speaking.run-the-group"],
+          "prompt": "The group needs someone who tells it when ten minutes are over. Which **job** is that?",
+          "options": [
+            {
+              "id": "a",
+              "text": "writing things down",
+              "feedback": "This person keeps the ideas."
+            },
+            {
+              "id": "b",
+              "text": "watching the clock"
+            },
+            {
+              "id": "c",
+              "text": "looking up facts",
+              "feedback": "This person checks the folder."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which job has to do with time?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The one who watches the clock tells the group how much time is left.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "goal-hard",
+          "type": "choice",
+          "skills": ["ela.speaking.run-the-group"],
+          "prompt": "The group wants all to stand behind its proposal. But it must be done by day 4. Which rule for deciding fits **both**?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Look for a result that all can live with until day 3. If there is none, vote on day 4."
+            },
+            {
+              "id": "b",
+              "text": "Talk until all of them agree, however long it takes, even if it is day 10 or later by then.",
+              "feedback": "What happens with the date?"
+            },
+            {
+              "id": "c",
+              "text": "Ms. Novak decides on the first day.",
+              "feedback": "Will all stand behind it?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one gives everyone a chance and still ends in time?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "First consensus, then a vote with a date. So all are heard, and the proposal is ready in time.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try-back",
+      "type": "check",
+      "title": "Count back",
+      "item": {
+        "id": "plan-back",
+        "type": "order",
+        "skills": ["ela.speaking.run-the-group"],
+        "prompt": "The talk is on Friday. Put the steps in order, from the **first** to the last.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Agree on rules, jobs and how to decide."
+          },
+          {
+            "id": "b",
+            "text": "Choose the proposal."
+          },
+          {
+            "id": "c",
+            "text": "Draw the slides for the proposal."
+          },
+          {
+            "id": "d",
+            "text": "Practice the talk with the slides."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What do you need before you can do the next step?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Without rules there is no good talk, without a proposal no slides, and without slides no full practice.",
+        "difficulty": 0.9
+      }
+    },
+    {
+      "id": "try-late",
+      "type": "check",
+      "title": "Something is late",
+      "item": {
+        "id": "late-facts",
+        "type": "choice",
+        "skills": ["ela.speaking.run-the-group"],
+        "prompt": "A group bakes for a school fair on Saturday. By Wednesday, all should have brought their flour. Two of five have forgotten it. What should the group do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Say nothing, and hope that it is there on Saturday.",
+            "feedback": "When would they notice that it is missing?"
+          },
+          {
+            "id": "b",
+            "text": "Ask who can bring it on Thursday, and check then."
+          },
+          {
+            "id": "c",
+            "text": "Drop the fair.",
+            "feedback": "Two bags are late, and three days are left."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who can help, and when do you look again?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The group sees the delay early, sets a new date and checks again. So they can still bake on Friday.",
+        "difficulty": 1.0
+      }
+    },
+    {
+      "id": "try-rule",
+      "type": "check",
+      "title": "Which way of deciding?",
+      "item": {
+        "id": "decide-match",
+        "type": "match",
+        "skills": ["ela.speaking.run-the-group"],
+        "prompt": "How does each group decide? Match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "“Nine for it, five against it. So we do it.”",
+            "right": "majority"
+          },
+          {
+            "id": "p2",
+            "left": "“We changed it until all of us could live with it.”",
+            "right": "consensus"
+          },
+          {
+            "id": "p3",
+            "left": "“Lucía draws the slides. She picks the color.”",
+            "right": "one person decides"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who has the last word: more than half, all, or one?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Counting votes is a majority. A result that all can live with is consensus. Small things can be left to one person.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "try-rules",
+      "type": "check",
+      "title": "Keep the rules",
+      "item": {
+        "id": "rule-kept",
+        "type": "choice",
+        "skills": ["ela.speaking.run-the-group"],
+        "prompt": "The group has two rules: “One speaks, and the others let them finish,” and “We talk about the idea, and not about the person.” Who **keeps both**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Theo, while Lucía is speaking: “No, no, that’s wrong!”",
+            "feedback": "Does he let her finish?"
+          },
+          {
+            "id": "b",
+            "text": "Kenji, when Theo has finished: “You always have such silly ideas about everything.”",
+            "feedback": "Is that about the idea, or about Theo?"
+          },
+          {
+            "id": "c",
+            "text": "Imani, when Kenji has finished: “I don’t think that lamps are safe for the bats.”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Check each one twice: once for each rule.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "She waits, and she speaks about the lamps, and not about Kenji. You may disagree and still keep the rules.",
+        "difficulty": 1.0
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The plan hangs on the wall. Now the real talk begins, and four people say four things that do not seem to fit together."
+    }
+  ]
+}

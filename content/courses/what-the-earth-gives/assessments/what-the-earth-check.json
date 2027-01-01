@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "what-the-earth-check",
-  "minutes": 30,
+  "minutes": 41,
   "title": "Show what you can do",
-  "summary": "Twenty-five questions about the land, the climate, resources, hazards and use.",
+  "summary": "Twenty-nine questions about the land, the climate, resources, hazards and use.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -124,6 +124,42 @@
       "difficulty": 1.45
     },
     {
+      "id": "check-current-causes",
+      "type": "match",
+      "skills": ["science.earth.climate-patterns"],
+      "prompt": "What drives or shapes these currents? Match each case with its cause.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "The water at the top moves along with a steady wind.",
+          "right": "the air drags the water"
+        },
+        {
+          "id": "p2",
+          "left": "In the open sea, a long current bends, though nothing is in its way.",
+          "right": "Earth turns"
+        },
+        {
+          "id": "p3",
+          "left": "A current gets to a continent and flows on along the coast.",
+          "right": "land blocks the way"
+        },
+        {
+          "id": "p4",
+          "left": "Near the ice, water from the top goes down into the deep.",
+          "right": "the water got cold and heavy"
+        }
+      ],
+      "hints": [
+        {
+          "text": "In which case is something in the way? In which one does the water get heavier?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Wind drives the water at the top. The turning of Earth bends its path. Continents turn it aside. And cold water is heavy, so it sinks and flows on in the deep.",
+      "difficulty": 1.1
+    },
+    {
       "id": "check-small-work",
       "type": "choice",
       "skills": ["science.earth.landscape-change"],
@@ -184,6 +220,133 @@
       ],
       "explanation": "One makes the mountain higher, and the other one makes it lower.",
       "difficulty": 0.45
+    },
+    {
+      "id": "check-explain-island",
+      "type": "task",
+      "skills": ["science.earth.landscape-change"],
+      "prompt": "Explain how an island got its shape, from evidence.",
+      "goal": "An island is made up for this test. Its cliffs move back by 20 cm a year, as the sea takes rock away. At its foot lies a beach of sand from the same rock. In 2015, a volcano on it erupted for one day, and left black rock on a village. Lay the *two* facts that show a slow change on “Slow change”. Lay the fact that shows a fast one on “Fast change”. Then show on the line “Meters in 100 years” how far the cliffs move back in 100 years.",
+      "materials": [
+        {
+          "id": "slow-chart",
+          "name": "Slow change",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "quick-chart",
+          "name": "Fast change",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "cliffs",
+          "name": "the cliffs move back by 20 cm a year",
+          "equipment": "card"
+        },
+        {
+          "id": "beach",
+          "name": "a beach of sand from the cliffs",
+          "equipment": "card"
+        },
+        {
+          "id": "village",
+          "name": "black rock covers a village after one day",
+          "equipment": "card"
+        },
+        {
+          "id": "name",
+          "name": "the island is on many old maps",
+          "equipment": "card"
+        },
+        {
+          "id": "back",
+          "name": "Meters in 100 years",
+          "equipment": "number-line",
+          "values": {
+            "from": 0,
+            "to": 40,
+            "step": 1,
+            "start": 0,
+            "label-every": 10
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "explain",
+          "title": "Explain it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-cliffs",
+              "instruction": "Lay the first fact on “Slow change”.",
+              "action": "place",
+              "target": "cliffs",
+              "to": "slow-chart",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "What goes on year after year?",
+              "feedback": "The sea takes a little each year."
+            },
+            {
+              "id": "t-beach",
+              "instruction": "Lay the second fact on “Slow change”.",
+              "action": "place",
+              "target": "beach",
+              "to": "slow-chart",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "What does the sand come from?",
+              "feedback": "Grain by grain, the sea turned rock into sand."
+            },
+            {
+              "id": "t-village",
+              "instruction": "Lay the fact on “Fast change”.",
+              "action": "place",
+              "target": "village",
+              "to": "quick-chart",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "What took a day?",
+              "feedback": "The eruption took only one day."
+            },
+            {
+              "id": "t-back",
+              "instruction": "Set how far the cliffs move back in 100 years.",
+              "action": "set",
+              "target": "back",
+              "check": {
+                "type": "equals",
+                "property": "at",
+                "value": 20
+              },
+              "hint": "100 times 20 cm.",
+              "feedback": "100 × 20 cm = 2,000 cm = 20 m.",
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": [],
+      "explanation": "The sea wears the cliffs down slowly, and the beach shows where the rock went: 20 m in 100 years. The volcano changed the village in a day. Both shaped the same island.",
+      "difficulty": 1.1
     },
     {
       "id": "check-three-places",
@@ -355,6 +518,150 @@
         }
       ],
       "hazards": []
+    },
+    {
+      "id": "check-build-heat",
+      "type": "task",
+      "skills": ["science.earth.climate-patterns"],
+      "prompt": "Build a model of how air and sea carry heat.",
+      "goal": "Lay one card on each chart, so that your model tells what happens there and why. Three cards are left over.",
+      "materials": [
+        {
+          "id": "at-equator",
+          "name": "Air at the equator",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "at-thirty",
+          "name": "Air at 30 degrees",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "bend-cause",
+          "name": "Why winds bend",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "cold-coast",
+          "name": "Coast with a cold current",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "up",
+          "name": "it gets the most heat, so it rises and rains",
+          "equipment": "card"
+        },
+        {
+          "id": "down",
+          "name": "it sinks, and it is dry",
+          "equipment": "card"
+        },
+        {
+          "id": "turns",
+          "name": "the Earth turns below them",
+          "equipment": "card"
+        },
+        {
+          "id": "moon",
+          "name": "the Moon pulls them aside",
+          "equipment": "card"
+        },
+        {
+          "id": "dry-cool",
+          "name": "the air is cooler, and little rain falls",
+          "equipment": "card"
+        },
+        {
+          "id": "hot-wet",
+          "name": "the air is hotter, and more rain falls",
+          "equipment": "card"
+        },
+        {
+          "id": "stops",
+          "name": "it stands still, as no wind blows there",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "model",
+          "title": "Build the model",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "m-equator",
+              "instruction": "Lay a card on “Air at the equator”.",
+              "action": "place",
+              "target": "up",
+              "to": "at-equator",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "Where is the most sunlight?",
+              "feedback": "The equator gets the most heat, and warm air rises."
+            },
+            {
+              "id": "m-thirty",
+              "instruction": "Lay a card on “Air at 30 degrees”.",
+              "action": "place",
+              "target": "down",
+              "to": "at-thirty",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "Where do many deserts lie?",
+              "feedback": "The air from the equator comes down there, and it is dry."
+            },
+            {
+              "id": "m-bend",
+              "instruction": "Lay a card on “Why winds bend”.",
+              "action": "place",
+              "target": "turns",
+              "to": "bend-cause",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "What is the Coriolis effect?",
+              "feedback": "Winds bend because the Earth turns."
+            },
+            {
+              "id": "m-coast",
+              "instruction": "Lay a card on “Coast with a cold current”.",
+              "action": "place",
+              "target": "dry-cool",
+              "to": "cold-coast",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "Think of the Atacama.",
+              "feedback": "Cold water cools the air. Cool air does not rise, so there is little rain."
+            }
+          ]
+        }
+      ],
+      "hazards": [],
+      "explanation": "The Sun heats the equator most, so air rises there and sinks near 30 degrees. The turning Earth bends the winds. Currents carry warm or cold water along the coasts, and change their climate.",
+      "difficulty": 1.2
     },
     {
       "id": "check-bent-wind",
@@ -796,6 +1103,149 @@
       ],
       "explanation": "It can be measured and worked out. What to do about it is a choice for the people.",
       "difficulty": 0.95
+    },
+    {
+      "id": "check-argue-forest",
+      "type": "task",
+      "skills": ["science.earth.people-and-use"],
+      "prompt": "Build an argument from numbers.",
+      "goal": "A valley is made up for this test. In 2000, it had 3 thousand people, and each used 2 trees a year. In 2020, it still had 3 thousand people, and each used 5 trees. Its forest is half as large as before. Set the trees used in 2020 on the line “Thousands of trees”. Lay the claim that fits on “Claim”, the *one* fact that supports it best on “Evidence”, and what happened to living things on “What follows”.",
+      "materials": [
+        {
+          "id": "trees",
+          "name": "Thousands of trees",
+          "equipment": "number-line",
+          "values": {
+            "from": 0,
+            "to": 20,
+            "step": 1,
+            "start": 0,
+            "label-every": 5
+          }
+        },
+        {
+          "id": "t-claim",
+          "name": "Claim",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-evidence",
+          "name": "Evidence",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-follows",
+          "name": "What follows",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "per-person",
+          "name": "the forest shrinks as each person uses more",
+          "equipment": "card"
+        },
+        {
+          "id": "too-many",
+          "name": "the forest shrinks as there are more people",
+          "equipment": "card"
+        },
+        {
+          "id": "two-five",
+          "name": "each person went from 2 trees to 5",
+          "equipment": "card"
+        },
+        {
+          "id": "three",
+          "name": "the valley has 3 thousand people",
+          "equipment": "card"
+        },
+        {
+          "id": "owls",
+          "name": "owls that nest in old trees are gone",
+          "equipment": "card"
+        },
+        {
+          "id": "bus",
+          "name": "a bus line now runs through the valley",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "argue",
+          "title": "Argue",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-trees",
+              "instruction": "Set how many thousands of trees were used in 2020.",
+              "action": "set",
+              "target": "trees",
+              "check": {
+                "type": "equals",
+                "property": "at",
+                "value": 15
+              },
+              "hint": "People times use per person.",
+              "feedback": "3 thousand people times 5 trees make 15 thousand trees.",
+              "stays": true
+            },
+            {
+              "id": "l-claim",
+              "instruction": "Lay the claim that fits the numbers on “Claim”.",
+              "action": "place",
+              "target": "per-person",
+              "to": "t-claim",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "Which of the two numbers changed?",
+              "feedback": "The number of people stayed the same. Only the use per person went up."
+            },
+            {
+              "id": "l-evidence",
+              "instruction": "Lay the fact that supports it best on “Evidence”.",
+              "action": "place",
+              "target": "two-five",
+              "to": "t-evidence",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "Which fact shows a change?",
+              "feedback": "Only the use per person changed, from 2 trees to 5."
+            },
+            {
+              "id": "l-follows",
+              "instruction": "Lay what happened to living things on “What follows”.",
+              "action": "place",
+              "target": "owls",
+              "to": "t-follows",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "Which card tells of a living thing?",
+              "feedback": "Owls that need old trees lose their nests when the forest shrinks."
+            }
+          ]
+        }
+      ],
+      "hazards": [],
+      "explanation": "The use went from 6 to 15 thousand trees. The number of people did not change, so the higher use per person is behind it. Living things that need the forest pay for it.",
+      "difficulty": 1.2
     },
     {
       "id": "check-lower-use",

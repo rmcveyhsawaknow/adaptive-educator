@@ -1,0 +1,261 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "where-does-it-belong",
+  "minutes": 14,
+  "title": "Where does it belong?",
+  "summary": "Find the right account for five sums of money, and compare what two banks really pay.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["social-studies.economics.bank-accounts"],
+  "difficulty": 1.75,
+  "goal": "Nadia has a new job and money in many places. All numbers are made up. Do the parts in order.\n\n1. *Two banks.* She has \\$4,000 to save for a year. Town Bank pays 1% and takes no fee. Hill Bank pays 3%, but takes \\$4 a month. On the chart “After a year”, set bar 1 to what Town Bank brings and bar 2 to what Hill Bank brings after its fees, in dollars.\n2. *Your choice.* Bring the sign of the bank that brings more to the target “Open here”.\n3. *Five sums.* Bring each thing to the place that fits. Money for this week goes to “Checking”. Money that may be needed any day goes to “Savings”. Money with a date that is a year away goes to “One-year CD”.\n4. *The app.* \\$350 sit in her payment app. She wants to leave \\$40 there. Set the line “Move to savings” to the rest.",
+  "materials": [
+    {
+      "id": "year",
+      "name": "Chart “After a year”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 2,
+        "most": 100,
+        "step": 2
+      }
+    },
+    {
+      "id": "town",
+      "name": "Building “Town Bank”",
+      "equipment": "thing-building"
+    },
+    {
+      "id": "hill",
+      "name": "Tower “Hill Bank”",
+      "equipment": "thing-tower"
+    },
+    {
+      "id": "open",
+      "name": "Target “Open here”",
+      "equipment": "scene-target",
+      "only": true
+    },
+    {
+      "id": "checking",
+      "name": "Table “Checking”",
+      "equipment": "place-round-table",
+      "only": true
+    },
+    {
+      "id": "savings",
+      "name": "Safe “Savings”",
+      "equipment": "place-safe",
+      "only": true
+    },
+    {
+      "id": "cd",
+      "name": "Bank “One-year CD”",
+      "equipment": "place-bank",
+      "only": true
+    },
+    {
+      "id": "m-food",
+      "name": "Trays “$90 for food this week”",
+      "equipment": "thing-food-trays"
+    },
+    {
+      "id": "m-car",
+      "name": "Car “$700 in case the car breaks down”",
+      "equipment": "thing-car"
+    },
+    {
+      "id": "m-school",
+      "name": "Book “$1,500 for a course in twelve months”",
+      "equipment": "thing-law-book"
+    },
+    {
+      "id": "m-phone",
+      "name": "Phone “$45 for the phone bill tomorrow”",
+      "equipment": "thing-phone"
+    },
+    {
+      "id": "m-ill",
+      "name": "Nurse “$500 in case she gets ill”",
+      "equipment": "thing-nurse"
+    },
+    {
+      "id": "move",
+      "name": "Line “Move to savings”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 400,
+        "step": 10,
+        "start": 0,
+        "label-every": 5
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "year-stage",
+      "title": "Two banks",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-town",
+          "instruction": "Town Bank pays 1% on \\$4,000 and takes no fee. Set bar 1 to what it brings in a year.",
+          "action": "set",
+          "target": "year",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 40
+          },
+          "hint": "1% is one of each hundred.",
+          "feedback": "4,000 ÷ 100."
+        },
+        {
+          "id": "set-hill",
+          "instruction": "Hill Bank pays 3% on \\$4,000 and takes \\$4 a month. Set bar 2 to what is left after the fees.",
+          "action": "set",
+          "target": "year",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 72
+          },
+          "hint": "Work out the interest. Then take off twelve fees.",
+          "feedback": "The interest is 120. The fees are 12 × 4."
+        }
+      ]
+    },
+    {
+      "id": "open-stage",
+      "title": "Your choice",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "choose",
+          "instruction": "Bring the sign of the bank that brings more to the target “Open here”.",
+          "action": "place",
+          "target": "hill",
+          "to": "open",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "Compare what is left after the fees.",
+          "hint": "Which bar is higher?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "sum-stage",
+      "title": "Five sums",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-food",
+          "instruction": "“\\$90 for food this week”. Bring it to “Checking”, “Savings” or “One-year CD”.",
+          "action": "place",
+          "target": "m-food",
+          "to": "checking",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "When will she need it?",
+          "feedback": "She will spend it in the next days."
+        },
+        {
+          "id": "put-car",
+          "instruction": "“\\$700 in case the car breaks down”. Bring it to “Checking”, “Savings” or “One-year CD”.",
+          "action": "place",
+          "target": "m-car",
+          "to": "savings",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "When will she need it?",
+          "feedback": "Nobody knows when. So it has to be free, but not in the way."
+        },
+        {
+          "id": "put-school",
+          "instruction": "“\\$1,500 for a course in twelve months”. She will not need it before that. Bring it to “Checking”, “Savings” or “One-year CD”.",
+          "action": "place",
+          "target": "m-school",
+          "to": "cd",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The date is fixed. Which place pays more for money that can wait that long?",
+          "feedback": "The date is known, and a year away. So it can be tied up for a better rate."
+        },
+        {
+          "id": "put-phone",
+          "instruction": "“\\$45 for the phone bill tomorrow”. Bring it to “Checking”, “Savings” or “One-year CD”.",
+          "action": "place",
+          "target": "m-phone",
+          "to": "checking",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "When will she need it?",
+          "feedback": "The bill is due tomorrow."
+        },
+        {
+          "id": "put-ill",
+          "instruction": "“\\$500 in case she gets ill”. Bring it to “Checking”, “Savings” or “One-year CD”.",
+          "action": "place",
+          "target": "m-ill",
+          "to": "savings",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "When will she need it?",
+          "feedback": "It has to be free on any day. In a CD, she would pay a penalty."
+        }
+      ]
+    },
+    {
+      "id": "app-stage",
+      "title": "The app",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-move",
+          "instruction": "\\$350 sit in the app, and \\$40 stay there. Set the line “Move to savings” to the rest.",
+          "action": "set",
+          "target": "move",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 310
+          },
+          "hint": "What is left of 350?",
+          "feedback": "350 − 40.",
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 14,
+    "passScore": 0.7
+  },
+  "sources": ["apy", "insured"]
+}

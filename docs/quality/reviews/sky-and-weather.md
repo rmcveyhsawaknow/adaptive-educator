@@ -1,8 +1,8 @@
 # Review of Sky and weather
 
 - Verdict: passed
-- Fingerprint: 636fb9891feb8026
-- Reviewed: 2026-12-31
+- Fingerprint: 97b14b28e61afeae
+- Reviewed: 2027-01-01
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not a trades course. The home activities were [approved by Ryan](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/233#issuecomment-8168617996) with the [safety list for the home activities](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/232#issuecomment-8168594059). On 2026-12-30 he [approved](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/233#issuecomment-8235253672) the [new words](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/233#issuecomment-8235099225) "Never look right at the sun."
 
@@ -11,7 +11,7 @@
 - [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages
 - [x] Every answer, wrong option, number and lab range was worked out again
 - [x] Every standard named is taught and tested, and quoted only where its license allows. K-ESS2-1, 1-ESS1-1 and 2-ESS2-2
-- [x] Reading level, text length and new words fit the age band. Grade 0.0 by Flesch-Kincaid, at most two new words in a lesson
+- [x] Reading level, text length and new words fit the age band. Grade -0.1 by Flesch-Kincaid, at most two new words in a lesson
 - [x] People, places, jobs and examples are fair and varied, taken together
 - [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The labs have no hazards. [Ryan approved](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/233#issuecomment-8168617996) the [safety list for the home activities](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/232#issuecomment-8168594059). "Wear sunscreen or a hat" was added as Ryan chose, and nothing else on the list changed
 - [x] Assessment items cover every skill at three difficulties, and none gives away another
@@ -42,3 +42,6 @@ The [first review](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/2
 - 2026-12-30: the sentence "Never look right at the sun." was added in lesson `what-is-the-weather` ([#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465)), word for word as Ryan approved it. All changes since the first review were read, and the whole course was played again, by keyboard in flat view and in 3D. On the same day, the nine sorting steps of the lab `make-a-weather-chart` got the names of the trays, because the app does not read them aloud. That lab was played again.
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Two replies changed. Every change was read. The changed lessons and tests were played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at.
 - 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Every change was read. The reply on the red line fits a child who stopped too early and one who went too far. The test was played in 3D and in flat view with the keyboard on a desktop. The home activities have not changed.
+- 2026-12-31: deepened in [#1670](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1670) for [#1544](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1544), so that each state standard is taught, practiced and tested. New are lessons on watching the weather, on the moon and the stars, and on making a map, the lab `make-a-map`, a test task, and two lessons for a helper. Every new and changed part was read, every answer was worked out again, and every new picture was looked at at phone size. The new and changed activities were played in 3D and in flat view with the keyboard on a desktop. One point was mended first: a card in a wrong place was not noticed at the end of a new lab. The two helper tasks were read on a phone screen. No helper has tried them with a child yet. No safety sentence is new or changed.
+- 2026-12-31: changed in [#1731](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1731) after the evaluation of the deepened courses. The pairs of `when-in-the-sky` could be made in two ways, which stopped a release. Now they fit in one way only. The goals of two labs name the order of the steps. Every change was read, every answer was worked out again, and every new picture was looked at. The changed activities were played in 3D and in flat view with the keyboard on a desktop. No safety sentence is new or changed.
+- 2027-01-01: changed in [#1777](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1777) after the last evaluation. Two replies in the lab `make-a-map` name the symbol and its place. Wrong symbols were tried at both steps. Every change was read, and the changed activities were played in 3D and in flat view with the keyboard on a desktop. No safety sentence is new or changed.

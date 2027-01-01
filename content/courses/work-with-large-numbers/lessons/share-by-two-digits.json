@@ -5,7 +5,7 @@
   "summary": "Guess, take away large parts, and check.",
   "skills": ["math.place-value.divide-two-digits"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 13,
   "place": {
     "bay": "desk"
   },
@@ -165,6 +165,76 @@
           ]
         }
       ]
+    },
+    {
+      "id": "try-box",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "box-966",
+        "type": "numeric",
+        "skills": ["math.place-value.divide-two-digits"],
+        "prompt": "The picture shows 966 ÷ 42. The first part is 20 wide. How wide is the second part?",
+        "image": {
+          "src": "media/box-42.svg",
+          "alt": "A box that is 42 high. The first part is 20 wide and holds 840. The second part holds 126, and its width is a question mark."
+        },
+        "answer": 3,
+        "mistakes": [
+          {
+            "answer": 23,
+            "feedback": "That is the whole width. The question asks for the second part only."
+          },
+          {
+            "answer": 126,
+            "feedback": "That is how much is left for the second part. How many times does 42 fit into it?"
+          }
+        ],
+        "hints": [
+          {
+            "text": "42 times what is 126?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "42 × 20 = 840, and 126 are left. 42 × 3 = 126. So the second part is 3 wide, and 966 ÷ 42 = 23.",
+        "difficulty": -0.1
+      }
+    },
+    {
+      "id": "try-explain",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "why-882",
+        "type": "choice",
+        "skills": ["math.place-value.divide-two-digits"],
+        "prompt": "Which line shows **why** 882 ÷ 21 is 42?",
+        "options": [
+          {
+            "id": "a",
+            "text": "21 × 40 + 2 = 842",
+            "feedback": "The 2 stands for 2 more groups of 21. That is 42, not 2."
+          },
+          {
+            "id": "b",
+            "text": "21 × 40 + 21 × 2 = 882"
+          },
+          {
+            "id": "c",
+            "text": "21 + 40 + 2 = 63",
+            "feedback": "Dividing asks for groups of 21. So you need to multiply."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Cut the 42 into 40 and 2. What does each part hold?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "21 × 40 = 840 and 21 × 2 = 42. Together that is 882. So 42 groups of 21 fit.",
+        "difficulty": 0
+      }
     },
     {
       "id": "why",

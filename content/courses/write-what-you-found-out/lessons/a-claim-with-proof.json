@@ -1,0 +1,283 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-claim-with-proof",
+  "title": "A claim with proof",
+  "summary": "Begin an argument: a claim, the other side, and reasons that stand on facts.",
+  "skills": ["ela.writing.argue-in-a-subject"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From last time",
+      "item": {
+        "id": "recall-test",
+        "type": "choice",
+        "skills": ["ela.informational.text-and-test"],
+        "prompt": "What can an experiment in class **not** tell you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "what happened in the jar",
+            "feedback": "That is just what you can see."
+          },
+          {
+            "id": "b",
+            "text": "what happened in Vermont in 1816"
+          },
+          {
+            "id": "c",
+            "text": "if you get the same again when you repeat it",
+            "feedback": "You can do it again and look."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where and when does the experiment take place?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It shows what can happen. For the past, you need sources from that time.",
+        "difficulty": 0.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "“It was just a bad year”",
+      "body": "An old man in the museum says: “Volcano? Nonsense. Some summers are cold. That’s all.” Naomi wants to answer him in the booklet. Shouting does not help. She needs an **argument**."
+    },
+    {
+      "id": "claim",
+      "type": "text",
+      "title": "Claim and other side",
+      "body": "A good beginning does three things:\n\n1. It **opens up** the matter: *In June 1816, snow fell in Albany.*\n\n2. It makes a **claim**: *The main cause was a volcano on the other side of the world.*\n\n3. It names the **other side**, and sets the claim apart from it: *Some say that it was only chance. But chance does not explain why so many places had a bad year at once.*\n\nA claim is not a fact that everyone accepts. Someone must be able to say no."
+    },
+    {
+      "id": "reasons",
+      "type": "text",
+      "title": "Reasons and evidence",
+      "body": "Under the claim stand **reasons**, and under each reason stands **evidence**.\n\n- **Reason 1:** The time fits. *Evidence:* Tambora in Indonesia erupted in April 1815, a year before.\n\n- **Reason 2:** Volcanoes can cool the air. *Evidence:* After Pinatubo in 1991, the surface of the Earth was cooler for three years.\n\n- **Reason 3:** It was not only here. *Evidence:* Crops failed in Europe, too.",
+      "sources": ["ucar-tambora", "usgs-weather", "nps-1816"]
+    },
+    {
+      "id": "order",
+      "type": "image",
+      "title": "Put them in order",
+      "image": {
+        "src": "media/argument-plan.svg",
+        "alt": "Boxes from top to bottom: opening and claim; the other side; reason 1 with evidence; reason 2 with evidence; reason 3 with evidence; what follows."
+      },
+      "body": "Order your reasons so that each one prepares the next: *first it erupted, then it could cool the air, and then the cold was seen in many places.* One paragraph for each reason."
+    },
+    {
+      "id": "data",
+      "type": "text",
+      "title": "Data in science, sources in history",
+      "body": "In **science**, evidence is often data: numbers that someone has measured. Say what was measured, where and when.\n\nIn **history**, evidence is often a source: a letter, a diary, a list of prices. Say who wrote it, and when.\n\nThomas Jefferson measured the temperature at his house in Virginia. The average for July 1816 was 71 °F. Over seven years, it was 75. That is a source **and** data.",
+      "sources": ["jefferson-table"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Is this a good paragraph? “The volcano was the cause. Everybody knows that. Volcanoes are terrible, and lava is hot.”",
+      "work": [
+        "The claim is there.",
+        "“Everybody knows that” is no evidence.",
+        "Hot lava is true, but it does not explain a **cold** summer.",
+        "Which reason fits? Volcanoes can cool the air. Which evidence? Pinatubo."
+      ],
+      "answer": "“A volcano can cool the whole Earth. After Pinatubo erupted in 1991, the surface was cooler for three years (U.S. Geological Survey). Tambora could have had the same effect.”",
+      "sources": ["usgs-weather", "usgs-gases"]
+    },
+    {
+      "id": "try-open",
+      "type": "check",
+      "title": "A good beginning",
+      "item": {
+        "id": "good-opening",
+        "type": "choice",
+        "skills": ["ela.writing.argue-in-a-subject"],
+        "prompt": "The claim: “Our town should measure the noise at the school.” Which beginning has **all three**: an opening, the claim, and the other side?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Noise is loud. We should measure it. Noise is bad.”",
+            "feedback": "Who sees it in another way?"
+          },
+          {
+            "id": "b",
+            "text": "“A truck passes every minute. We should measure the noise. Some call that a waste, but a guess costs more in the end.”"
+          },
+          {
+            "id": "c",
+            "text": "“Some say it is a waste to measure the noise. They may be right, since trucks are needed, and schools have windows.”",
+            "feedback": "What does the writer want?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Look for a picture, a demand and another view.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The truck opens the matter, the second sentence is the claim, and the third names the other side and answers it.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "claim-easy",
+          "type": "choice",
+          "skills": ["ela.writing.argue-in-a-subject"],
+          "prompt": "Which sentence is a **claim**, and not just a fact?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Tambora is a volcano on an island in Indonesia, in Asia.",
+              "feedback": "You can look it up. Who would say no?"
+            },
+            {
+              "id": "b",
+              "text": "1816 came after 1815.",
+              "feedback": "Who would say no?"
+            },
+            {
+              "id": "c",
+              "text": "The volcano did more harm than any war of that time."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "About which one could two people argue?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Someone could say no to it. So it needs reasons and evidence.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "opening-hard",
+          "type": "choice",
+          "skills": ["ela.writing.argue-in-a-subject"],
+          "prompt": "Your claim: “The bad corn harvest of 1816 in Virginia had more than one cause.” Which way of naming the **other side** is fair and strong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Many people blame only the cold, and that year was cold. But Jefferson’s letter speaks of a drought as well.”"
+            },
+            {
+              "id": "b",
+              "text": "“Only people who can’t read blame the cold, and there is no need to waste time on them in a serious text.”",
+              "feedback": "Is that fair? And is there a reason in it?"
+            },
+            {
+              "id": "c",
+              "text": "“There is no other side at all.”",
+              "feedback": "Then it would not be a claim."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who takes the other view seriously, and then shows what is missing?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It says what is right about the other view, and then where it ends. Readers trust that more.",
+          "difficulty": 1.45,
+          "sources": ["jefferson-letter"]
+        }
+      ]
+    },
+    {
+      "id": "try-reason",
+      "type": "check",
+      "title": "Which evidence fits?",
+      "item": {
+        "id": "reason-evidence",
+        "type": "match",
+        "skills": ["ela.writing.argue-in-a-subject"],
+        "prompt": "Which evidence belongs under each reason? Match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "“The cold came after the eruption.”",
+            "right": "the dates: April 1815, and summer 1816"
+          },
+          {
+            "id": "p2",
+            "left": "“The year 1816 was hard for the farms.”",
+            "right": "a letter on a corn harvest of less than a third"
+          },
+          {
+            "id": "p3",
+            "left": "“A volcano can do this again.”",
+            "right": "measurements after Pinatubo in 1991"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does each reason speak about: the time, the farms, or the way it works?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each piece of evidence holds up one reason. Under another one it would prove nothing.",
+        "difficulty": 1.0,
+        "sources": ["ucar-tambora", "jefferson-letter", "usgs-weather"]
+      }
+    },
+    {
+      "id": "try-data",
+      "type": "check",
+      "title": "What does the number say?",
+      "item": {
+        "id": "use-data",
+        "type": "choice",
+        "skills": ["ela.writing.argue-in-a-subject"],
+        "prompt": "Your source is the table of Jefferson: July 1816 had 71 °F on average, and the average over seven years was 75 °F. Which sentence uses the data **correctly**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“In all of America, each day of July 1816 was 4 degrees colder than usual.”",
+            "feedback": "Where did he measure?"
+          },
+          {
+            "id": "b",
+            "text": "“July 1816 was freezing cold in Virginia.”",
+            "feedback": "Does water freeze at 71 °F?"
+          },
+          {
+            "id": "c",
+            "text": "“At his house in Virginia, July was about 4 degrees cooler than usual.”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Where was it measured, and how large is the difference?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "75 − 71 = 4. The number is from one house in Virginia, and the sentence says just that.",
+        "difficulty": 1.0,
+        "sources": ["jefferson-table"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "What would change your mind about the volcano? If nothing could, you have no argument, but only an opinion."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Naomi has a claim, three reasons and evidence. But it reads like a shopping list. Next: how to tie it together."
+    }
+  ]
+}

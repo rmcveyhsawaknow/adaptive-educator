@@ -1,33 +1,33 @@
 # Mississippi
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Mississippi. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Mississippi. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Mississippi Department of Education](https://mdek12.org/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today           | With all courses |
-| -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 20 + 56 of 86   | 20 + 56 of 86    |
-| Math           | 3-5    | 54 + 58 of 113  | 54 + 58 of 113   |
-| Math           | 6-8    | 88 + 93 of 193  | 88 + 93 of 193   |
-| Math           | 9-12   | 32 + 75 of 290  | 32 + 75 of 290   |
-| English        | K-2    | 40 + 82 of 220  | 40 + 82 of 220   |
-| English        | 3-5    | 69 + 157 of 272 | 69 + 157 of 272  |
-| English        | 6-8    | 70 + 104 of 276 | 70 + 104 of 276  |
-| English        | 9-12   | 65 + 88 of 548  | 65 + 88 of 548   |
-| Science        | K-2    | 2 + 24 of 81    | 2 + 24 of 81     |
-| Science        | 3-5    | 6 + 33 of 98    | 6 + 33 of 98     |
-| Science        | 6-8    | 9 + 37 of 109   | 9 + 37 of 109    |
-| Science        | 9-12   | 14 + 67 of 608  | 14 + 67 of 608   |
-| Social studies | K-2    | 7 + 27 of 133   | 7 + 27 of 133    |
-| Social studies | 3-5    | 2 + 32 of 122   | 2 + 32 of 122    |
-| Social studies | 6-8    | 2 + 33 of 245   | 2 + 33 of 245    |
-| Social studies | 9-12   | 3 + 53 of 669   | 3 + 53 of 669    |
+| Subject        | Grades | Today                                  | With all courses                       |
+| -------------- | ------ | -------------------------------------- | -------------------------------------- |
+| Math           | K-2    | 59 + 15 of 86, and 9 with a helper     | 59 + 15 of 86, and 9 with a helper     |
+| Math           | 3-5    | 112 + 1 of 113                         | 112 + 1 of 113                         |
+| Math           | 6-8    | 190 + 3 of 193                         | 190 + 3 of 193                         |
+| Math           | 9-12   | 184 + 50 of 290, and 4 with a helper   | 184 + 50 of 290, and 4 with a helper   |
+| English        | K-2    | 99 + 6 of 237, and 39 with a helper    | 99 + 6 of 237, and 39 with a helper    |
+| English        | 3-5    | 158 + 1 of 272, and 103 with a helper  | 158 + 1 of 272, and 103 with a helper  |
+| English        | 6-8    | 143 + 12 of 276, and 101 with a helper | 143 + 12 of 276, and 101 with a helper |
+| English        | 9-12   | 235 + 19 of 548, and 253 with a helper | 235 + 19 of 548, and 253 with a helper |
+| Science        | K-2    | 9 + 45 of 81, and 3 with a helper      | 9 + 45 of 81, and 3 with a helper      |
+| Science        | 3-5    | 25 + 52 of 98                          | 25 + 52 of 98                          |
+| Science        | 6-8    | 26 + 61 of 109, and 1 with a helper    | 26 + 61 of 109, and 1 with a helper    |
+| Science        | 9-12   | 44 + 208 of 608, and 5 with a helper   | 44 + 208 of 608, and 5 with a helper   |
+| Social studies | K-2    | 13 + 39 of 133, and 1 with a helper    | 13 + 39 of 133, and 1 with a helper    |
+| Social studies | 3-5    | 7 + 39 of 122                          | 7 + 39 of 122                          |
+| Social studies | 6-8    | 10 + 75 of 245                         | 10 + 75 of 245                         |
+| Social studies | 9-12   | 15 + 161 of 669                        | 15 + 161 of 669                        |
 
-Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Mississippi itself.
+Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Mississippi itself.
 
 ## Standards
 
@@ -39,6 +39,7 @@ Not compared: Arts, Computing and Career and technical education. No course was 
 | Social studies                 | [Mississippi College- and Career-Readiness Standards for Social Studies](https://www.sos.ms.gov/adminsearch/ACCode/00000685c.pdf). Kindergarten to grade 12. Schools have used it since fall 2023. A code looks like this: K.CI.1                                                                           | 2026-12-28 |
 | Arts                           | [Mississippi College- and Career-Readiness Arts Learning Standards (2017)](https://mdek12.org/secondaryeducation/arts/). Kindergarten to grade 12. A code looks like this: DA:Cr1.1.PK                                                                                                                      | 2026-12-28 |
 | Computing                      | [2018 Mississippi College- and Career-Readiness Standards for Computer Science](https://www.mdek12.org/sites/default/files/Offices/MDE/OAE/SEC/2018_MCCRS_CS.pdf). Kindergarten to grade 12. Based on: csta. The state made changes. Schools have used it since fall 2018. A code looks like this: CS.1A.1  | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                                                                              | 2026-12-31 |
 | Career and technical education | [Mississippi CTE Curriculum Frameworks](https://www.rcu.msstate.edu/curriculum).                                                                                                                                                                                                                            | 2026-12-28 |
 
 ## Tests

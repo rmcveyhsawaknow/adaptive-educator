@@ -1,33 +1,35 @@
 # New Hampshire
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of New Hampshire. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of New Hampshire. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [New Hampshire Department of Education](https://www.education.nh.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today           | With all courses |
-| -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 24 + 52 of 77   | 24 + 52 of 77    |
-| Math           | 3-5    | 64 + 50 of 114  | 64 + 50 of 114   |
-| Math           | 6-8    | 77 + 49 of 126  | 77 + 49 of 126   |
-| Math           | 9-12   | 52 + 107 of 192 | 52 + 107 of 192  |
-| English        | K-2    | 46 + 88 of 224  | 46 + 88 of 224   |
-| English        | 3-5    | 70 + 156 of 262 | 70 + 156 of 262  |
-| English        | 6-8    | 81 + 94 of 273  | 81 + 94 of 273   |
-| English        | 9-12   | 53 + 65 of 228  | 53 + 65 of 228   |
-| Science        | K-2    | 8 + 24 of 33    | 8 + 24 of 33     |
-| Science        | 3-5    | 25 + 20 of 45   | 25 + 20 of 45    |
-| Science        | 6-8    | 30 + 29 of 59   | 30 + 29 of 59    |
-| Science        | 9-12   | 33 + 35 of 71   | 33 + 35 of 71    |
-| Social studies | K-2    | 1 + 15 of 39    | 1 + 15 of 39     |
-| Social studies | 3-5    | 2 + 25 of 66    | 2 + 25 of 66     |
-| Social studies | 6-8    | 1 + 21 of 54    | 1 + 21 of 54     |
-| Social studies | 9-12   | 1 + 34 of 106   | 1 + 34 of 106    |
+| Subject        | Grades             | Today                                  | With all courses                       |
+| -------------- | ------------------ | -------------------------------------- | -------------------------------------- |
+| Math           | K-2                | 59 + 9 of 77, and 9 with a helper      | 59 + 9 of 77, and 9 with a helper      |
+| Math           | 3-5                | 114 + 0 of 114                         | 114 + 0 of 114                         |
+| Math           | 6-8                | 126 + 0 of 126                         | 126 + 0 of 126                         |
+| Math           | 9-12               | 189 + 0 of 192, and 3 with a helper    | 189 + 0 of 192, and 3 with a helper    |
+| English        | K-2                | 100 + 6 of 224, and 39 with a helper   | 100 + 6 of 224, and 39 with a helper   |
+| English        | 3-5                | 158 + 0 of 262, and 104 with a helper  | 158 + 0 of 262, and 104 with a helper  |
+| English        | 6-8                | 141 + 11 of 273, and 102 with a helper | 141 + 11 of 273, and 102 with a helper |
+| English        | 9-12               | 116 + 0 of 228, and 110 with a helper  | 116 + 0 of 228, and 110 with a helper  |
+| English        | More than one band | 0 + 0 of 1                             | 0 + 0 of 1                             |
+| Science        | K-2                | 23 + 2 of 33, and 7 with a helper      | 23 + 2 of 33, and 7 with a helper      |
+| Science        | 3-5                | 44 + 0 of 45, and 1 with a helper      | 44 + 0 of 45, and 1 with a helper      |
+| Science        | 6-8                | 59 + 0 of 59                           | 59 + 0 of 59                           |
+| Science        | 9-12               | 62 + 0 of 71, and 9 with a helper      | 62 + 0 of 71, and 9 with a helper      |
+| Social studies | K-2                | 3 + 17 of 39                           | 3 + 17 of 39                           |
+| Social studies | 3-5                | 6 + 25 of 66, and 1 with a helper      | 6 + 25 of 66, and 1 with a helper      |
+| Social studies | 6-8                | 3 + 12 of 54                           | 3 + 12 of 54                           |
+| Social studies | 9-12               | 5 + 54 of 106                          | 5 + 54 of 106                          |
+| Social studies | More than one band | 9 + 21 of 63                           | 9 + 21 of 63                           |
 
-Not compared: Arts, Computing and Career and technical education. No course was compared with a test of New Hampshire itself.
+Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of New Hampshire itself.
 
 ## Standards
 
@@ -39,6 +41,7 @@ Not compared: Arts, Computing and Career and technical education. No course was 
 | Social studies                 | [K-12 Social Studies New Hampshire Curriculum Framework](https://www.education.nh.gov/sites/g/files/ehbemt326/files/inline-documents/standards-socialstudies-framework.pdf). Kindergarten to grade 12. Adopted in 2006.       | 2026-12-28 |
 | Arts                           | [NH College and Career Ready Standards: The Arts](https://www.education.nh.gov/who-we-are/division-of-learner-support/bureau-of-instructional-support/career-and-college-ready-standards).                                    | 2026-12-28 |
 | Computing                      | [New Hampshire Computer Science Standards](https://www.education.nh.gov/sites/g/files/ehbemt326/files/inline-documents/standards-cs1.pdf). Kindergarten to grade 12. Based on: csta. The state made changes. Adopted in 2018. | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                | 2026-12-31 |
 | Career and technical education | [Career and technical education program competencies](https://www.education.nh.gov/sites/g/files/ehbemt326/files/inline-documents/2020-04/perkins-v-state-plan.pdf).                                                          | 2026-12-28 |
 
 ## Tests

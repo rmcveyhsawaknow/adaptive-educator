@@ -1,0 +1,491 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "decisions-check",
+  "minutes": 29,
+  "title": "Show what you know: decide and compare",
+  "summary": "Sixteen questions about decisions, full costs, taxes and prices.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "t-points",
+      "type": "numeric",
+      "skills": ["social-studies.economics.big-purchases"],
+      "prompt": "Weights: price 3, comfort 1. Sofa A gets 4 and 2 points. Sofa B gets 3 and 5. How many points does A have?",
+      "answer": 14,
+      "mistakes": [
+        {
+          "answer": 6,
+          "feedback": "Multiply by the weights first."
+        },
+        {
+          "answer": 10,
+          "feedback": "The price counts three times."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Multiply each point by its weight. Then add.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "12 + 2 = 14. B has 9 + 5 = 14, too. Then another criterion must decide.",
+      "difficulty": 1.8,
+      "unit": "points"
+    },
+    {
+      "id": "t-smart",
+      "type": "choice",
+      "skills": ["social-studies.economics.big-purchases"],
+      "prompt": "What is missing in the goal “I will save for a car”?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a sum and a date"
+        },
+        {
+          "id": "b",
+          "text": "a reason why he wants a car at all",
+          "feedback": "It would help, but it can’t be measured."
+        },
+        {
+          "id": "c",
+          "text": "the name of a bank",
+          "feedback": "He can choose it later."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "When would you know that he made it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“\\$4,000 by next May” can be measured.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "t-own",
+      "type": "numeric",
+      "skills": ["social-studies.economics.big-purchases"],
+      "prompt": "A scooter costs \\$2,400 and can be sold for \\$900 after 4 years. Gas, care and insurance are \\$550 a year. What is its full cost for 4 years, in dollars?",
+      "answer": 3700,
+      "mistakes": [
+        {
+          "answer": 4600,
+          "feedback": "You get \\$900 back at the end."
+        },
+        {
+          "answer": 2050,
+          "feedback": "Count four years."
+        },
+        {
+          "answer": 2200,
+          "feedback": "Add the lost value."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What does it lose in value? What does it cost in all four years?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1,500 + 2,200 = 3,700.",
+      "difficulty": 2.3,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-durable",
+      "type": "match",
+      "skills": ["social-studies.economics.big-purchases"],
+      "prompt": "Match each question about a stove with what it is about.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Will it still work in twelve years?",
+          "right": "durability"
+        },
+        {
+          "id": "b",
+          "left": "What does a new burner cost?",
+          "right": "upkeep"
+        },
+        {
+          "id": "c",
+          "left": "Do I need the wifi on it?",
+          "right": "features"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Time, care or extras?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "For a thing that lasts, all three count, next to the price.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-anchor",
+      "type": "choice",
+      "skills": ["social-studies.economics.big-purchases"],
+      "prompt": "A menu starts with a \\$90 steak. Few people order it. Why is it there?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The \\$35 fish looks cheap next to it."
+        },
+        {
+          "id": "b",
+          "text": "The law asks for one costly meal on each menu.",
+          "feedback": "There is no such law."
+        },
+        {
+          "id": "c",
+          "text": "Cooks like to make it.",
+          "feedback": "Then it could stand at the end."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do you compare the fish with?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The first number is an anchor. It moves how you see all others.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "t-drip",
+      "type": "numeric",
+      "skills": ["social-studies.economics.big-purchases"],
+      "prompt": "A van is “\\$80 a day”. For 3 days, there are also a cleaning fee of \\$45 and a tax of 10% on the days. How many dollars do you pay in all?",
+      "answer": 309,
+      "mistakes": [
+        {
+          "answer": 240,
+          "feedback": "Add the fee and the tax."
+        },
+        {
+          "answer": 285,
+          "feedback": "Add the tax."
+        },
+        {
+          "answer": 313.5,
+          "feedback": "The tax is on the days only."
+        }
+      ],
+      "hints": [
+        {
+          "text": "3 days, 10% of them, and the fee.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "240 + 24 + 45 = 309.",
+      "difficulty": 2.3,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-sale-tax",
+      "type": "numeric",
+      "skills": ["social-studies.economics.big-purchases"],
+      "prompt": "A \\$20,000 car: town A has 8% sales tax and no yearly tax. Town B has 5% sales tax and a yearly tax of \\$250. After how many years has a buyer in B paid as much tax as one in A?",
+      "answer": 2.4,
+      "mistakes": [
+        {
+          "answer": 12,
+          "feedback": "Take the difference: 8% − 5%."
+        },
+        {
+          "answer": 6.4,
+          "feedback": "B has a sales tax, too."
+        }
+      ],
+      "hints": [
+        {
+          "text": "First the gap at the purchase.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1,600 − 1,000 = 600, and 600 ÷ 250 = 2.4.",
+      "difficulty": 2.75,
+      "unit": "years",
+      "sources": ["sales-tax"]
+    },
+    {
+      "id": "t-benefit",
+      "type": "numeric",
+      "skills": ["social-studies.economics.big-purchases"],
+      "prompt": "Solar lamps for a shop cost \\$1,900 and save \\$520 a year. They last 5 years and then cost \\$100 to remove. What is the net benefit, in dollars?",
+      "answer": 600,
+      "mistakes": [
+        {
+          "answer": 700,
+          "feedback": "Take off the cost to remove them."
+        },
+        {
+          "answer": 2600,
+          "feedback": "Take off the costs."
+        }
+      ],
+      "hints": [
+        {
+          "text": "All savings minus all costs.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2,600 − 1,900 − 100 = 600.",
+      "difficulty": 2.75,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-steps",
+      "type": "order",
+      "skills": ["social-studies.economics.big-purchases"],
+      "prompt": "Lars needs a way to get to his new job. Put his steps in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "He writes: “At work by 7, for under 200 dollars a month, from June 1.”"
+        },
+        {
+          "id": "b",
+          "text": "He lists bus, used car and a ride with a colleague."
+        },
+        {
+          "id": "c",
+          "text": "He gives each one points for cost and time, and ranks them."
+        },
+        {
+          "id": "d",
+          "text": "He takes the ride with the colleague."
+        },
+        {
+          "id": "e",
+          "text": "In August, he checks if it works."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What tells him if an option is good?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Goal, options, ranking, choice, and a look back. Without the last step, he would keep a choice that does not work.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-effects",
+      "type": "match",
+      "skills": ["social-studies.economics.big-purchases"],
+      "prompt": "Jen has her old boots repaired and does not buy new ones. Match each effect.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Fewer boots end in the trash.",
+          "right": "good for the environment"
+        },
+        {
+          "id": "b",
+          "left": "The shoe store sells one pair less.",
+          "right": "bad for one part of the economy"
+        },
+        {
+          "id": "c",
+          "left": "The shoemaker can train a young worker.",
+          "right": "good for society and work"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Whom or what does it touch? Does it help or harm?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A choice seldom has only good or only bad effects. Naming both sides makes it honest.",
+      "difficulty": 2.75
+    },
+    {
+      "id": "t-three",
+      "type": "choice",
+      "skills": ["social-studies.economics.big-purchases"],
+      "prompt": "Three stoves for 10 years. A: \\$500, power \\$140 a year, gas cooking. B: \\$800, power \\$90 a year. C: \\$1,300, power \\$85 a year, with a grill that you would never use. Which one costs the least in all?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A: \\$1,900, because its price is the lowest",
+          "feedback": "Work out B as well: 800 + 900."
+        },
+        {
+          "id": "b",
+          "text": "B: \\$1,700"
+        },
+        {
+          "id": "c",
+          "text": "C: \\$2,150, because it uses the least power",
+          "feedback": "The power saves only \\$50 in ten years."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Price plus ten years of power.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A: 500 + 1,400 = 1,900. B: 800 + 900 = 1,700. C: 1,300 + 850 = 2,150. B is the cheapest, and it uses less power than A.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-inflate",
+      "type": "choice",
+      "skills": ["social-studies.economics.big-purchases"],
+      "prompt": "Prices rise fast, but Eve’s pay stays the same. What will she most likely do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "buy more of everything, since money is worth less",
+          "feedback": "She can buy less with the same pay."
+        },
+        {
+          "id": "b",
+          "text": "buy exactly the same things as last year",
+          "feedback": "The same things cost more now."
+        },
+        {
+          "id": "c",
+          "text": "choose cheaper brands, and put off large wants"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What can the same pay buy now?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "When pay does not keep up, people switch, wait or go without. Some buy sooner what they need anyway.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-deal",
+      "type": "choice",
+      "skills": ["social-studies.economics.big-purchases"],
+      "prompt": "Two people buy the same used truck. Ed pays the \\$8,500 on the sign. Fay shows two other offers and pays \\$7,800. What does this show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "With facts and a fair offer, a price can fall, and the choice grows."
+        },
+        {
+          "id": "b",
+          "text": "The seller has to give each buyer the same price.",
+          "feedback": "For a used truck, the price is open."
+        },
+        {
+          "id": "c",
+          "text": "Fay got a worse truck.",
+          "feedback": "It is the same truck."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What did Fay know that Ed did not use?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Where prices are open, asking saves money. If the seller says no, she still has two other offers.",
+      "difficulty": 2.3,
+      "sources": ["buying-tips"]
+    },
+    {
+      "id": "t-give-up",
+      "type": "choice",
+      "skills": ["social-studies.economics.big-purchases"],
+      "prompt": "Tom has \\$1,200. He would like a drum set most, then a course, then a trip. He buys the drums. What is his opportunity cost?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\\$1,200",
+          "feedback": "This is the price."
+        },
+        {
+          "id": "b",
+          "text": "the course"
+        },
+        {
+          "id": "c",
+          "text": "the course and the trip",
+          "feedback": "He could have had only one of them."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What would he have done without the drums?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is the best thing that he did not choose. Naming it helps you to see if a choice is worth it.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "t-gas",
+      "type": "numeric",
+      "skills": ["social-studies.economics.big-purchases"],
+      "prompt": "Gas taxes are \\$0.50 a gallon in all. A van needs 600 gallons a year, and a small car 350. How many dollars more tax does the van cost each year?",
+      "answer": 125,
+      "mistakes": [
+        {
+          "answer": 300,
+          "feedback": "This is the whole tax of the van."
+        },
+        {
+          "answer": 175,
+          "feedback": "This is the whole tax of the small car."
+        }
+      ],
+      "hints": [
+        {
+          "text": "How many more gallons does the van need?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "250 × 0.50 = 125. The tax hides in the price of gas, so few buyers count it.",
+      "difficulty": 1.8,
+      "unit": "dollars",
+      "sources": ["gas-tax"]
+    },
+    {
+      "id": "t-house-tax",
+      "type": "numeric",
+      "skills": ["social-studies.economics.big-purchases"],
+      "prompt": "House A costs \\$200,000, with a property tax of 2.4% a year. House B costs \\$210,000, with 1.2%. How many dollars more property tax does A cost in *five* years?",
+      "answer": 11400,
+      "mistakes": [
+        {
+          "answer": 2280,
+          "feedback": "This is one year."
+        },
+        {
+          "answer": 24000,
+          "feedback": "This is all the tax of A."
+        }
+      ],
+      "hints": [
+        {
+          "text": "First the tax of each house for one year.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4,800 and 2,520. The gap is 2,280 a year, and 11,400 in five years. So the cheaper house costs more.",
+      "difficulty": 2.3,
+      "unit": "dollars",
+      "sources": ["property-tax"]
+    }
+  ]
+}

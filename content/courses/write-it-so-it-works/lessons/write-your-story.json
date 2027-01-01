@@ -1,0 +1,183 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "write-your-story",
+  "title": "Your own story",
+  "summary": "You wrote a short story with a turning point, and a helper found its parts.",
+  "skills": ["ela.writing.shape-a-story", "ela.writing.fit-and-revise"],
+  "modalities": ["read", "hands-on"],
+  "minutes": 34,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "plan-first",
+      "type": "text",
+      "title": "One small thing at stake",
+      "body": "A short story needs no dragon. It needs one person who wants something, and something in the way. It can be true, or you can make it up. Choose who tells it: “I,” or a narrator outside the story."
+    },
+    {
+      "id": "sample-plan",
+      "type": "example",
+      "title": "A plan along the line of a story",
+      "problem": "What does a plan look like for a story about a lost key?",
+      "work": [
+        "Who and where: I am in front of our door, in the rain, with my little brother.",
+        "At stake: he is cold, and nobody is home until six.",
+        "Trouble grows: the neighbor next door does not open.",
+        "Turning point: I have to ring at Mrs. Oh’s door. Last week, I broke her window, and I never told her.",
+        "Ending: what I think about it now."
+      ],
+      "answer": "Slow down at the turning point. Jump over the rest with words such as “an hour later.”"
+    },
+    {
+      "id": "check-plan",
+      "type": "check",
+      "title": "Check a plan first",
+      "item": {
+        "id": "story-stake",
+        "type": "choice",
+        "skills": ["ela.writing.shape-a-story"],
+        "prompt": "Which plan has a story in it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A girl gets up, eats, goes to school and comes home.",
+            "feedback": "What does she want? What is in the way?"
+          },
+          {
+            "id": "b",
+            "text": "A girl has to give back a book that her dog has chewed."
+          },
+          {
+            "id": "c",
+            "text": "A girl lives in a town with a river, a park and a mill.",
+            "feedback": "That is a place. What happens?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "In which one is something at stake?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "She must do something that is hard for her. So we want to know how she does it.",
+        "difficulty": 1
+      },
+      "others": [
+        {
+          "id": "story-teller",
+          "type": "choice",
+          "skills": ["ela.writing.shape-a-story"],
+          "prompt": "“I had never been so high up. My knees shook.” Who tells this story?",
+          "options": [
+            {
+              "id": "a",
+              "text": "someone in the story"
+            },
+            {
+              "id": "b",
+              "text": "a narrator outside the story",
+              "feedback": "Would this one say “my knees”?"
+            },
+            {
+              "id": "c",
+              "text": "nobody",
+              "feedback": "Who is “I”?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Look at the small words “I” and “my.”",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“I” and “my” show that the person who climbs tells it.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "story-slow",
+          "type": "choice",
+          "skills": ["ela.writing.shape-a-story"],
+          "prompt": "The girl stands in front of the librarian with the chewed book. How do you make this moment slow?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“She gave the book back to the librarian, and after that everything was fine again.”",
+              "feedback": "Which small steps does this leave out?"
+            },
+            {
+              "id": "b",
+              "text": "“Three years later, she still thought of it.”",
+              "feedback": "That jumps far ahead."
+            },
+            {
+              "id": "c",
+              "text": "“She laid it on the desk. One corner was gone. The librarian turned it over.”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one shows the moment step by step?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Three small steps, one after the other. The reader waits for what the librarian will say.",
+          "difficulty": 1.5
+        }
+      ]
+    },
+    {
+      "id": "your-story",
+      "title": "Write it, and let someone read it",
+      "type": "helper",
+      "skills": ["ela.writing.shape-a-story", "ela.writing.fit-and-revise"],
+      "difficulty": 1.1,
+      "body": "1. Choose a reader: a small child, a friend, your grandmother. Write a plan: who, what is at stake, trouble, turning point, ending.\n2. Write the story, 12 to 15 sentences. Use one line of dialogue that does a job.\n3. Cross out one sentence that names a feeling. Show the feeling.\n4. Tell your helper who the reader is. Give them the story, and ask: “Where did you hold your breath?”",
+      "minutes": 30,
+      "things": ["paper and a pencil, or a screen to write on"],
+      "lookFor": [
+        {
+          "id": "setup",
+          "text": "Made clear in the first lines who tells the story and where it takes place",
+          "back": "plan-first",
+          "must": true
+        },
+        {
+          "id": "events-turn",
+          "text": "Told events that lead to each other, up to a moment when someone has to decide or act",
+          "must": true,
+          "back": "sample-plan"
+        },
+        {
+          "id": "dialogue",
+          "text": "Used a line of dialogue that shows what someone is like or moves the story",
+          "must": true,
+          "back": "plan-first"
+        },
+        {
+          "id": "details",
+          "text": "Used at least two details that can be seen, heard or felt",
+          "must": true,
+          "back": "sample-plan"
+        },
+        {
+          "id": "ending",
+          "text": "Wrote an ending that follows from the events and looks back at them",
+          "must": true,
+          "back": "sample-plan"
+        },
+        {
+          "id": "fits-reader",
+          "text": "Told it so that the chosen reader could follow it and wanted to go on",
+          "must": true,
+          "back": "plan-first"
+        }
+      ],
+      "enough": 6
+    }
+  ]
+}

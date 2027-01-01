@@ -1,0 +1,337 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "ask-your-own-question",
+  "title": "Ask your own question",
+  "summary": "Make a question about a story or a text, and answer it.",
+  "skills": ["ela.informational.ask-answer"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ask-tadpole",
+        "type": "choice",
+        "skills": ["ela.informational.ask-answer"],
+        "prompt": "“The bus comes at eight.” Which question does this answer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Where is the bus?",
+            "feedback": "“Where” asks for a place."
+          },
+          {
+            "id": "b",
+            "text": "Who is on the bus?",
+            "feedback": "“Who” asks for a person."
+          },
+          {
+            "id": "c",
+            "text": "When does the bus come?"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does “at eight” tell you?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“At eight” is a time. “When” asks for a time.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Your turn to ask",
+      "transcript": "A grown-up asks you a lot of questions. Now turn it around. You ask!"
+    },
+    {
+      "id": "words",
+      "type": "image",
+      "title": "Start with a word",
+      "image": {
+        "src": "media/question-start.svg",
+        "alt": "Six boxes: Who, a person. What, a thing. Where, a place. When, a time. Why, a reason. How, the way."
+      },
+      "body": "Pick a word. Then make a question with it. What do you want to know?",
+      "sources": ["ccss-rl1", "ccss-ri1"]
+    },
+    {
+      "id": "snail",
+      "type": "text",
+      "title": "A text about snails",
+      "body": "“A snail has a soft body and a hard shell. It moves on one big foot. The foot makes slime. The slime helps the snail to move. When it is very hot, the snail shuts its shell with slime. So it does not dry out.”",
+      "sources": ["il-snails"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Make a question about the text, and find its answer.",
+      "work": ["I pick “how”. How does a snail move?", "I listen again: “It moves on one big foot.”"],
+      "answer": "How does a snail move? On one big foot."
+    },
+    {
+      "id": "try-pick",
+      "type": "check",
+      "title": "Question and answer",
+      "item": {
+        "id": "snail-questions",
+        "type": "match",
+        "skills": ["ela.informational.ask-answer"],
+        "prompt": "“A snail has a soft body and a hard shell. It moves on one big foot. The foot makes slime. The slime helps the snail to move. When it is very hot, the snail shuts its shell with slime. So it does not dry out.” Which question goes with each answer?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "on one big foot",
+            "right": "How does it move?"
+          },
+          {
+            "id": "p2",
+            "left": "when it is very hot",
+            "right": "When does it shut its shell?"
+          },
+          {
+            "id": "p3",
+            "left": "slime",
+            "right": "What does the foot make?"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which word asks for a time?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "How asks for the way. When asks for a time. What asks for a thing.",
+        "difficulty": -3.1
+      },
+      "others": [
+        {
+          "id": "snail-what-hard",
+          "type": "choice",
+          "skills": ["ela.informational.ask-answer"],
+          "prompt": "“A snail has a soft body and a hard shell.” What is hard?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the shell"
+            },
+            {
+              "id": "b",
+              "text": "the body",
+              "feedback": "Listen again: the body is soft."
+            },
+            {
+              "id": "c",
+              "text": "the foot",
+              "feedback": "This part does not tell about the foot."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Listen to the word after “hard”.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The text says: a hard shell.",
+          "difficulty": -3.6
+        },
+        {
+          "id": "snail-why-shut",
+          "type": "choice",
+          "skills": ["ela.informational.ask-answer"],
+          "prompt": "“A snail has a soft body and a hard shell. It moves on one big foot. The foot makes slime. The slime helps the snail to move. When it is very hot, the snail shuts its shell with slime. So it does not dry out.” Why does the snail shut its shell when it is hot?",
+          "options": [
+            {
+              "id": "a",
+              "text": "because it wants to sleep",
+              "feedback": "The text does not say that. Listen to the last part."
+            },
+            {
+              "id": "b",
+              "text": "so that it does not dry out"
+            },
+            {
+              "id": "c",
+              "text": "because the slime is cold",
+              "feedback": "The text does not say that. Listen to the last part."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Listen to the last part.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The last part says: “So it does not dry out.”",
+          "difficulty": -2.6
+        }
+      ]
+    },
+    {
+      "id": "try-ask-story",
+      "type": "check",
+      "title": "Ask about a story",
+      "item": {
+        "id": "dog-best-question",
+        "type": "choice",
+        "skills": ["ela.informational.ask-answer"],
+        "prompt": "“Dad called: ‘The dog is gone!’ So Uma ran home fast.” You want to know what will happen to the dog. What do you ask?",
+        "options": [
+          {
+            "id": "a",
+            "text": "What is one more than two?",
+            "feedback": "This has nothing to do with Uma."
+          },
+          {
+            "id": "b",
+            "text": "Did Uma run?",
+            "feedback": "The story tells you that already."
+          },
+          {
+            "id": "c",
+            "text": "Where is the dog now?"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which question is about the dog?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "This is what you do not know yet. Listen on to find out.",
+        "difficulty": -3.1
+      },
+      "others": [
+        {
+          "id": "dog-why-ran",
+          "type": "choice",
+          "skills": ["ela.informational.ask-answer"],
+          "prompt": "“Dad called: ‘The dog is gone!’ So Uma ran home fast.” Why did Uma run?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Because it was fun to run",
+              "feedback": "Was it a good day for Uma?"
+            },
+            {
+              "id": "b",
+              "text": "Because her dog was gone"
+            },
+            {
+              "id": "c",
+              "text": "Because she was late",
+              "feedback": "The story does not say that."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Listen to the last sentence.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Dad called that the dog was gone. The word “so” shows that this is why she ran.",
+          "difficulty": -3.6
+        },
+        {
+          "id": "dog-not-in-text",
+          "type": "choice",
+          "skills": ["ela.informational.ask-answer"],
+          "prompt": "“Dad called: ‘The dog is gone!’ So Uma ran home fast.” Which question can you **not** answer yet?",
+          "options": [
+            {
+              "id": "a",
+              "text": "How did the dog get out?"
+            },
+            {
+              "id": "b",
+              "text": "Who ran home?",
+              "feedback": "You can: Uma."
+            },
+            {
+              "id": "c",
+              "text": "What was gone?",
+              "feedback": "You can: her dog."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Try to answer each one.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The story does not tell it yet.",
+          "difficulty": -2.6
+        }
+      ]
+    },
+    {
+      "id": "try-need",
+      "type": "check",
+      "title": "Ask for more",
+      "item": {
+        "id": "ask-to-learn-owls",
+        "type": "choice",
+        "skills": ["ela.informational.ask-answer"],
+        "prompt": "You hear: “Owls sleep in the day.” You want to know more. Which is a good question?",
+        "options": [
+          {
+            "id": "a",
+            "text": "What do they do at night?"
+          },
+          {
+            "id": "b",
+            "text": "Do owls sleep in the day?",
+            "feedback": "You just heard that."
+          },
+          {
+            "id": "c",
+            "text": "Do you like my hat?",
+            "feedback": "This has nothing to do with owls."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which one asks for something new?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It asks for something new about owls.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "You ask a question. The text does not have the answer. Was it a bad question? Say your own answer first. Then read on.",
+      "work": [
+        "No! You found out what you want to know.",
+        "Now you can look in a new book, or ask someone."
+      ],
+      "answer": "A good question can send you to the next book."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Look at a picture in a book. Ask three questions about it: one with who, one with where, one with why."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you tell stories and real texts apart."
+    }
+  ]
+}

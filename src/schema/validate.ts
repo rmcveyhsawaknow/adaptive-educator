@@ -44,6 +44,7 @@ import {
   needRecords,
 } from './fields.ts'
 import { stateSchema, type StateFacts, type StateSubject } from './states.ts'
+import { problemsOf, SIMULATION } from '../env/equipment/simulation-names.ts'
 import { partOf, pointsNeeded } from '../engine/parts.ts'
 import { checkSkills } from '../engine/skill-graph.ts'
 
@@ -328,6 +329,7 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
     bank.items.forEach((item, i) => {
       checkItem(item, file, ['items', i], report)
       checkCritical(item, file, ['items', i], report)
+      if (item.type === 'task') checkSimulations(item, file, ['items', i], report)
       if (item.type === 'task' && item.materials.some(({ equipment }) => equipment === STUDY_MODEL))
         report(file, ['items', i, 'materials'], 'A study model belongs to a course, not to an item bank')
     })
@@ -544,8 +546,8 @@ function checkCoverage({ states, coverage, courses }: ContentLibrary, report: Re
         )
       // The page adds the entries up, so a code in two of them would count twice.
       const seen = new Set<string>()
-      entries.forEach(({ courses: named = [], covered, part, missing }, i) => {
-        const all = [...covered, ...part, ...missing]
+      entries.forEach(({ courses: named = [], covered, helper = [], part, missing }, i) => {
+        const all = [...covered, ...helper, ...part, ...missing]
         const twice = all.find((id) => seen.has(id))
         if (twice) report(file, ['subjects', subject, i], `"${twice}" already counts for other grades`)
         for (const id of all) seen.add(id)
@@ -656,6 +658,8 @@ function checkCourse(
   // Skills: the course list, what is taught and what is assessed have to agree.
   const taught = new Set<string>()
   const assessed = new Set<string>()
+  /** Covered only by a task that a family may leave out. */
+  const optional = new Set<string>()
   const known = new Set([...course.skills, ...(course.prerequisites ?? [])])
   const checkSkills = (file: string, path: Path, skills: readonly string[], allowed: Set<string>) =>
     skills.forEach((skill, i) => {
@@ -677,6 +681,17 @@ function checkCourse(
     checkSkills(file, [], lesson.skills, new Set(course.skills))
     lesson.skills.forEach((skill) => taught.add(skill))
     lesson.steps.forEach((step, s) => {
+      if (step.type === 'helper') {
+        checkSkills(file, ['steps', s], step.skills, known)
+        // What a family may leave out tests nothing for some learners.
+        step.skills.forEach((skill) => (step.optional ? optional : assessed).add(skill))
+        if (s < lesson.steps.length - 1)
+          report(file, ['steps', s], 'A task for a helper is the last step of its lesson')
+        step.lookFor.forEach(({ back }, i) => {
+          if (!lesson.steps.slice(0, s).some(({ id }) => id === back))
+            report(file, ['steps', s, 'lookFor', i, 'back'], `No earlier step has the id "${back}"`)
+        })
+      }
       if (step.type !== 'check') return
       courseItem(step.item, file, ['steps', s, 'item'])
       checkCritical(step.item, file, ['steps', s, 'item'], report)
@@ -748,7 +763,12 @@ function checkCourse(
   }
   course.skills.forEach((skill, i) => {
     if (!taught.has(skill)) report(courseFile, ['skills', i], `No lesson or lab teaches "${skill}"`)
-    if (!assessed.has(skill)) report(courseFile, ['skills', i], `No assessment item covers "${skill}"`)
+    if (!assessed.has(skill))
+      report(
+        courseFile,
+        ['skills', i],
+        `No assessment item or task for a helper covers "${skill}"${optional.has(skill) ? '. A task that may be left out does not count' : ''}`,
+      )
   })
 }
 
@@ -896,6 +916,33 @@ const findModel =
     return models.get(id)
   }
 
+/** What a course says about a simulation board, in a lab or a task. */
+function checkSimulations(
+  { materials, stages }: Pick<Lab, 'materials' | 'stages'>,
+  file: string,
+  path: Path,
+  report: Report,
+) {
+  materials.forEach((material, i) => {
+    const at = [...path, 'materials', i]
+    if (material.equipment !== SIMULATION) {
+      if (material.names !== undefined)
+        report(file, [...at, 'names'], `Only the equipment "${SIMULATION}" has settings with names`)
+      return
+    }
+    for (const problem of problemsOf(material.values, material.names))
+      report(file, [...at, ...problem.at], problem.message)
+    const failure = stages
+      .flatMap(({ steps }) => steps.flatMap((step) => [step, ...(step.given ?? [])]))
+      .some(
+        ({ target, check }) =>
+          target === material.id && check.type !== 'done' && check.property === 'failed',
+      )
+    if (failure && material.values?.limit === undefined)
+      report(file, [...at, 'values'], 'A step asks for "failed", and without a "limit" no run can fail')
+  })
+}
+
 /** The study model among the materials of a lab or a task, and the steps that use it or its parts. */
 function checkStudyMaterials(
   { materials, stages, hazards }: Pick<Lab, 'materials' | 'stages' | 'hazards'>,
@@ -909,17 +956,37 @@ function checkStudyMaterials(
     if (material.equipment !== STUDY_MODEL) {
       if (material.model !== undefined)
         report(file, [...at, 'model'], `Only the equipment "${STUDY_MODEL}" has a model`)
+      if (material.stepNames !== undefined)
+        report(file, [...at, 'stepNames'], `Only the equipment "${STUDY_MODEL}" has steps with names`)
       return []
     }
     if (material.model === undefined) report(file, [...at, 'model'], 'Name a file in models/')
     if ((material.quantity ?? 1) > 1) report(file, [...at, 'quantity'], 'A room has one study model')
     if (material.values) report(file, [...at, 'values'], 'A study model takes its settings from its file')
-    return [{ at, id: material.id, name: material.model }]
+    return [{ at, id: material.id, name: material.model, stepNames: material.stepNames }]
   })
   if (shown.length > 1) report(file, shown[1].at, 'A room has one study model')
   const [first] = shown
   const model = first?.name === undefined ? undefined : find(first.name, file, [...first.at, 'model'])
   if (!model) return
+  if (first.stepNames === false) {
+    if (!model.steps) report(file, [...first.at, 'stepNames'], 'This model has no steps')
+    // Whole words only, with one kind of apostrophe, so "Click" is not found in "clicks".
+    const words = (text: string) =>
+      ` ${text
+        .toLowerCase()
+        .replaceAll('’', "'")
+        .match(/[\p{L}\p{N}']+/gu)
+        ?.join(' ')} `
+    for (const { name } of model.steps ?? [])
+      for (const { name: other, body } of model.steps ?? [])
+        if (words(body).includes(words(name)))
+          report(
+            file,
+            [...first.at, 'stepNames'],
+            `The text of the step "${other}" says the name "${name}"`,
+          )
+  }
   const parts = new Set(model.parts.map((part) => `${first.id}-${part.id}`))
   materials.forEach(({ id }, i) => {
     if (parts.has(id))
@@ -1061,6 +1128,7 @@ function checkModels(
     file: string,
     path: Path,
   ) => {
+    checkSimulations(procedure, file, path, report)
     checkStudyMaterials(procedure, file, path, find, report)
     for (const { model } of procedure.materials) if (model !== undefined) used.add(model)
   }
@@ -1259,6 +1327,11 @@ function checkProcedure(
 ) {
   const materials = new Set(procedure.materials.map((material) => material.id))
   const studied = procedure.materials.find(({ equipment }) => equipment === STUDY_MODEL)?.id
+  const simulations = new Set(
+    procedure.materials
+      .filter(({ equipment, quantity = 1 }) => equipment === SIMULATION && quantity === 1)
+      .map(({ id }) => id),
+  )
   const steps = new Set(procedure.stages.flatMap((stage) => stage.steps.map((step) => step.id)))
   const material = (id: string | undefined, at: Path) => {
     if (id === undefined || materials.has(id)) return
@@ -1319,11 +1392,17 @@ function checkProcedure(
             '"placed" needs a step of its own, because it is about two things',
           )
       })
-      if (entry.given && !['use', 'mark', 'measure', 'inspect'].includes(entry.action))
+      // One plan for a simulation can have several rules, such as what it costs and how often it fails.
+      const isPlan =
+        // The review of a task tells what was missing only for a run.
+        (entry.action === 'switch-on' || (entry.action === 'set' && !path.length)) &&
+        simulations.has(entry.target) &&
+        entry.given?.every(({ target }) => target === entry.target)
+      if (entry.given && !isPlan && !['use', 'mark', 'measure', 'inspect'].includes(entry.action))
         report(
           file,
           [...path, 'stages', s, 'steps', i, 'given'],
-          'Only use, mark, measure and inspect steps can have it. Ask for the state in a step of its own',
+          'Only use, mark, measure and inspect steps can have it, and switch-on steps for other results of the same single simulation board, in a lab also set steps. Ask for the state in a step of its own',
         )
       if (entry.until) {
         const here = [...path, 'stages', s, 'steps', i, 'until']

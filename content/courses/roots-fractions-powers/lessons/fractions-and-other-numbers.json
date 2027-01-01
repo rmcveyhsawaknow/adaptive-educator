@@ -5,7 +5,7 @@
   "summary": "Say when a sum or product is rational.",
   "skills": ["math.algebra.root-fraction-equations"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 16,
   "place": {
     "bay": "desk"
   },
@@ -61,6 +61,42 @@
       "sources": ["im-a1-7-21"]
     },
     {
+      "id": "try-fractions",
+      "type": "check",
+      "title": "Why is it a fraction?",
+      "item": {
+        "id": "why-rational-sum",
+        "type": "choice",
+        "skills": ["math.algebra.root-fraction-equations"],
+        "prompt": "$\\frac{a}{b} + \\frac{c}{d} = \\frac{ad + bc}{bd}$ with integers a, b, c and d. Why does this show that the sum is rational?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Top and bottom are integers, and the bottom is not 0."
+          },
+          {
+            "id": "b",
+            "text": "The sum is larger than each part.",
+            "feedback": "With a negative number it is not. And size says nothing here."
+          },
+          {
+            "id": "c",
+            "text": "The bottom is the same on both sides.",
+            "feedback": "What makes a number rational?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What is a rational number?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Products and sums of integers are integers. b and d are not 0, so bd is not 0.",
+        "difficulty": 1.8
+      }
+    },
+    {
       "id": "mixed",
       "type": "example",
       "title": "Rational and irrational",
@@ -71,6 +107,91 @@
         "But $\\sqrt2$ is irrational. That can’t be."
       ],
       "answer": "No. Rational plus irrational is **always** irrational. The same holds for a product, if the rational number is not 0."
+    },
+    {
+      "id": "product-reason",
+      "type": "example",
+      "title": "And times?",
+      "problem": "Can $5 \\cdot \\sqrt2$ be rational?",
+      "work": [
+        "Suppose it is: $5\\sqrt2 = r$, with r rational.",
+        "Then $\\sqrt2 = \\frac{r}{5}$. A rational number divided by 5 is rational.",
+        "But $\\sqrt2$ is irrational. That can’t be."
+      ],
+      "answer": "No. With 0 it is different: $0 \\cdot \\sqrt2 = 0$, and 0 is rational. You can’t divide by 0, so the proof stops there.",
+      "sources": ["im-a1-7-21"]
+    },
+    {
+      "id": "try-product",
+      "type": "check",
+      "title": "A product",
+      "item": {
+        "id": "why-product",
+        "type": "choice",
+        "skills": ["math.algebra.root-fraction-equations"],
+        "prompt": "Why is $\\frac{2}{3} \\cdot \\sqrt5$ irrational?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because the decimals of $\\frac{2}{3}$ never end",
+            "feedback": "They repeat. $\\frac{2}{3}$ is rational."
+          },
+          {
+            "id": "b",
+            "text": "If it were rational, dividing by $\\frac{2}{3}$ would leave $\\sqrt5$ rational."
+          },
+          {
+            "id": "c",
+            "text": "Because a product with $\\sqrt5$ is irrational, whatever the other number is",
+            "feedback": "What is $0 \\cdot \\sqrt5$? And $\\sqrt5 \\cdot \\sqrt5$?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Suppose that the product is rational. How do you get back to $\\sqrt5$?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A rational number divided by $\\frac{2}{3}$ is rational. But $\\sqrt5$ is not. So the product can’t be rational.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-reason",
+      "type": "check",
+      "title": "Find the reason",
+      "item": {
+        "id": "why-irrational",
+        "type": "choice",
+        "skills": ["math.algebra.root-fraction-equations"],
+        "prompt": "Why is $\\frac{1}{2} + \\pi$ irrational?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because its decimals look long",
+            "feedback": "$\\frac{1}{7}$ has long decimals, too, and it is rational."
+          },
+          {
+            "id": "b",
+            "text": "Because a sum with an irrational number is always irrational",
+            "feedback": "$\\pi + (-\\pi)$ is 0. What matters is that $\\frac{1}{2}$ is rational."
+          },
+          {
+            "id": "c",
+            "text": "If it were rational, taking $\\frac{1}{2}$ away would leave π rational."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Suppose that it is rational. What follows for π?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Rational minus rational is rational. So π would have to be rational, and it is not.",
+        "difficulty": 2.3
+      }
     },
     {
       "id": "both",

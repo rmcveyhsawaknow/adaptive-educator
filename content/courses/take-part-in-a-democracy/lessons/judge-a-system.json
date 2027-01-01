@@ -1,0 +1,422 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "judge-a-system",
+  "title": "Judge a system",
+  "summary": "You compare systems by the same questions, and see how taking part has changed.",
+  "skills": ["social-studies.civics.citizens-and-systems"],
+  "modalities": ["read", "interact"],
+  "minutes": 22,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-two-questions",
+        "type": "choice",
+        "skills": ["social-studies.civics.citizens-and-systems"],
+        "prompt": "(Made-up) In country A, 90% of the voters vote, but only landowners are voters. What should you ask before you praise it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "How many people may vote at all?"
+          },
+          {
+            "id": "b",
+            "text": "How large is country A, and how many towns does it have?",
+            "feedback": "This says nothing about who has a say."
+          },
+          {
+            "id": "c",
+            "text": "On which day of the week do they vote?",
+            "feedback": "It can matter a bit, but not as much as who may vote."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "90% of whom?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A high share of a small circle can be few people.",
+        "difficulty": 1.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "“Ours is the best”",
+      "body": "Everyone likes the system they grew up with. To compare fairly, ask every system the *same* questions. If you ask one about its best day and the other about its worst, you will always get the answer that you wanted."
+    },
+    {
+      "id": "questions",
+      "type": "text",
+      "title": "Five questions for every system",
+      "body": "1. Who decides, and who is shut out?\n2. How often can people decide, and about what?\n3. Can those in power be removed without violence?\n4. What protects people who are in the minority?\n5. Does the system help people to be *good citizens*: to be informed, to talk with others, to care for more than themselves?\n\nThe fifth one is easily forgotten. A system that asks people for nothing but a cross every four years teaches them little about each other."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Two systems, the same questions",
+      "problem": "Compare Athens about 2,400 years ago with Switzerland today.",
+      "work": [
+        "Who decides? Athens: free men who are citizens. Switzerland: all adult citizens, women in the whole nation since 1971.",
+        "How often? Athens: at least once a month, in person. Switzerland: about four times a year, on paper.",
+        "Minority? In Athens, hardly any protection. In Switzerland, courts and a constitution, but in 1959, men could still vote against women.",
+        "Good citizens? In Athens, a citizen could be drawn by lot for the council of 500, so many learned how to govern. In Switzerland, voters have to read up on questions each time, though more than half stay at home."
+      ],
+      "answer": "“Switzerland shuts out far fewer people and protects them better. Athens asked more of each citizen.” Both sentences are true. A fair comparison does not end with only one winner.",
+      "sources": ["athens", "swiss", "swiss-women"]
+    },
+    {
+      "id": "try-same-question",
+      "type": "check",
+      "title": "Ask both the same",
+      "item": {
+        "id": "fair-comparison",
+        "type": "choice",
+        "skills": ["social-studies.civics.citizens-and-systems"],
+        "prompt": "(Made-up) A student writes: “Country P is better than Q. In P, 80% vote. In Q, the courts are slow.” What is wrong with this comparison?",
+        "options": [
+          {
+            "id": "a",
+            "text": "80% is too low to praise a country for it.",
+            "feedback": "Most countries would be glad about it."
+          },
+          {
+            "id": "b",
+            "text": "The two countries are asked two different questions, so nothing is compared."
+          },
+          {
+            "id": "c",
+            "text": "Courts have nothing to do with how a country is ruled, so the second sentence can be left out.",
+            "feedback": "They protect people from those in power."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do we know about the courts in P?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Ask both: how many vote, *and* how good are the courts? Only then can you weigh.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "question-of-system",
+          "type": "match",
+          "skills": ["social-studies.civics.citizens-and-systems"],
+          "prompt": "Match each finding with the question that it answers.",
+          "pairs": [
+            {
+              "id": "a",
+              "left": "Women may not vote.",
+              "right": "Who is shut out?"
+            },
+            {
+              "id": "b",
+              "left": "A vote every four years",
+              "right": "How often?"
+            },
+            {
+              "id": "c",
+              "left": "The leader can’t be voted out.",
+              "right": "Can power be removed?"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Look at the five questions.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each finding answers one of them. For a fair picture, you need all five.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "good-citizens-system",
+          "type": "choice",
+          "skills": ["social-studies.civics.citizens-and-systems"],
+          "prompt": "(Made-up) Town X decides everything by a quick vote on the phone. Town Y draws 40 people by lot each year. They hear experts, talk for three days, and give advice before the town votes. Which claim fits best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "X makes better citizens, since more people press a button more often.",
+              "feedback": "What do they learn from it?"
+            },
+            {
+              "id": "b",
+              "text": "Both do the same, since in both towns all people vote in the end.",
+              "feedback": "What comes before the vote?"
+            },
+            {
+              "id": "c",
+              "text": "Y does more to help people inform themselves and hear each other, but only for a few of them each year."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which town asks people to listen?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "More votes are not always more democracy. Y is stronger on question 5, and X on question 2.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "try-good-citizens",
+      "type": "check",
+      "title": "Does it make good citizens?",
+      "item": {
+        "id": "good-citizens-all",
+        "type": "choice",
+        "skills": ["social-studies.civics.citizens-and-systems"],
+        "prompt": "(Made-up) In city A, people get a letter: “Vote on Sunday: new bridge, yes or no.” In city B, there are first two evenings at which neighbors and engineers talk, and then the vote. Use question 5. What is the best judgment?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A is better, since it is quicker and nobody has to leave the house on two evenings",
+            "feedback": "This is about comfort. What is question 5 about?"
+          },
+          {
+            "id": "b",
+            "text": "Both are the same, since in both of them every adult has one vote",
+            "feedback": "That answers question 1."
+          },
+          {
+            "id": "c",
+            "text": "B helps people more to be informed and to hear others, though it reaches only those who have time in the evening"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Informed, talking with others, caring for more than oneself.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A vote counts opinions. Talking first can change them. The fair answer also names the limit: who can’t come?",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "try-compare-build",
+      "type": "check",
+      "title": "Build a whole comparison",
+      "item": {
+        "id": "compare-systems",
+        "type": "task",
+        "skills": ["social-studies.civics.citizens-and-systems"],
+        "prompt": "Compare two systems by the same questions.",
+        "explanation": "The same questions are asked of both. Neither wins all of them. So a fair judgment says at what each one is better.",
+        "difficulty": 2.7,
+        "points": 2,
+        "goal": "(Made-up) **Norrby** is ruled by a council that all adults elect every four years. A court can stop its decisions. Citizens are asked for nothing between elections. **Sund** decides in a monthly meeting of all who come. Most months, 80 of 2,000 come, and nobody can stop them. Put the card with the reason on each chart. Two cards are left over.",
+        "materials": [
+          {
+            "id": "compare-systems-c1",
+            "name": "Chart “Who decides? Norrby is stronger”",
+            "equipment": "chart",
+            "only": true
+          },
+          {
+            "id": "compare-systems-c2",
+            "name": "Chart “Protects a minority? Norrby is stronger”",
+            "equipment": "chart",
+            "only": true
+          },
+          {
+            "id": "compare-systems-c3",
+            "name": "Chart “Helps people to be good citizens? Sund is stronger”",
+            "equipment": "chart",
+            "only": true
+          },
+          {
+            "id": "compare-systems-k2",
+            "name": "Card: a court can stop a decision",
+            "equipment": "card"
+          },
+          {
+            "id": "compare-systems-x1",
+            "name": "Card: its streets are cleaner",
+            "equipment": "card"
+          },
+          {
+            "id": "compare-systems-k1",
+            "name": "Card: all adults choose the council",
+            "equipment": "card"
+          },
+          {
+            "id": "compare-systems-k3",
+            "name": "Card: people meet and talk each month",
+            "equipment": "card"
+          },
+          {
+            "id": "compare-systems-x2",
+            "name": "Card: it is older",
+            "equipment": "card"
+          }
+        ],
+        "stages": [
+          {
+            "id": "compare-systems-stage",
+            "title": "Put it together",
+            "ordered": false,
+            "steps": [
+              {
+                "id": "compare-systems-p1",
+                "instruction": "Put the card that fits on the chart “Who decides? Norrby is stronger”.",
+                "action": "place",
+                "target": "compare-systems-k1",
+                "to": "compare-systems-c1",
+                "check": {
+                  "type": "equals",
+                  "property": "placed",
+                  "value": 1
+                },
+                "feedback": "80 of 2,000 is few."
+              },
+              {
+                "id": "compare-systems-p2",
+                "instruction": "Put the card that fits on the chart “Protects a minority? Norrby is stronger”.",
+                "action": "place",
+                "target": "compare-systems-k2",
+                "to": "compare-systems-c2",
+                "check": {
+                  "type": "equals",
+                  "property": "placed",
+                  "value": 1
+                },
+                "feedback": "Who can stop a majority?"
+              },
+              {
+                "id": "compare-systems-p3",
+                "instruction": "Put the card that fits on the chart “Helps people to be good citizens? Sund is stronger”.",
+                "action": "place",
+                "target": "compare-systems-k3",
+                "to": "compare-systems-c3",
+                "check": {
+                  "type": "equals",
+                  "property": "placed",
+                  "value": 1
+                },
+                "feedback": "What do people learn by taking part?"
+              }
+            ]
+          }
+        ],
+        "hazards": [],
+        "hints": [
+          {
+            "text": "Ask each of the three questions of both towns.",
+            "cost": 0.25
+          }
+        ]
+      }
+    },
+    {
+      "id": "changed",
+      "type": "text",
+      "title": "How Americans take part",
+      "body": "Two things have changed over time.\n\n**Who**: at first, mostly white men with land. Later all white men, then, by the words of the law, Black men, women in 1920, Native people, and people from 18 on in 1971. Between the words and real life there were often many years of fighting.\n\n**How**: torch marches around 1900, radio and TV later, phones today. People also gather signatures: in about half of the states, citizens can bring an idea to a vote of the whole state.",
+      "sources": ["turnout", "ncsl-ballot"]
+    },
+    {
+      "id": "try-change",
+      "type": "check",
+      "title": "What changed?",
+      "item": {
+        "id": "turnout-compare",
+        "type": "choice",
+        "skills": ["social-studies.civics.citizens-and-systems"],
+        "prompt": "In 1876, 82% of the people *who were counted* voted for president. In 2020, it was 63% of all adults of voting age. Which claim is fair?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Americans took more part in 1876 in every way, by marching, writing and voting, and have become lazy since then.",
+            "feedback": "Who was counted in 1876?"
+          },
+          {
+            "id": "b",
+            "text": "The numbers can’t be right, since more people live in the country today.",
+            "feedback": "A percent does not depend on this."
+          },
+          {
+            "id": "c",
+            "text": "The share was higher in 1876, but women were not counted, and many Black men were kept away by force."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Look at the circle, and not only at the percent.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A larger share of a smaller circle. In 2020, far more kinds of people had a say.",
+        "difficulty": 2.3,
+        "sources": ["turnout"]
+      }
+    },
+    {
+      "id": "try-means-change",
+      "type": "check",
+      "title": "New ways to take part",
+      "item": {
+        "id": "ways-changed",
+        "type": "multi",
+        "skills": ["social-studies.civics.citizens-and-systems"],
+        "prompt": "Which are real gains when people take part by phone, compared with a march around 1900? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "People who can’t walk far can join."
+          },
+          {
+            "id": "b",
+            "text": "A call can reach thousands within an hour."
+          },
+          {
+            "id": "c",
+            "text": "Everything that is passed on is true.",
+            "feedback": "False stories travel just as fast."
+          },
+          {
+            "id": "d",
+            "text": "Nobody has to talk with others any more.",
+            "feedback": "Is that a gain?"
+          }
+        ],
+        "answers": ["a", "b"],
+        "hints": [
+          {
+            "text": "What can more people do now?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "More people can join, and faster. But it is harder to know who is speaking, and to hear the other side.",
+        "difficulty": 2.2
+      }
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "In your own words",
+      "problem": "Compare how your school makes decisions with how your town does. Use three of the five questions, and one of them must be question 5.\n\nThink first. Then open the answer and compare.",
+      "work": ["Who is shut out in each?", "What do people learn by taking part?"],
+      "answer": "One answer: “Who decides? In school, the principal, after hearing a student council. In town, a council that all adults elect. Can power be removed? The council, yes. The principal can’t be voted out by students. Good citizens? The student council teaches 20 students how to speak for others, but the other 600 learn little. The town holds open meetings, but hardly anyone comes. So both could do more.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: a meeting where everyone wants something else."
+    }
+  ]
+}

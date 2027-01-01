@@ -1,0 +1,302 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "debate-a-law",
+  "title": "Debate a law",
+  "summary": "Weigh two real rules for software, and build an argument that can stand up to the other side.",
+  "skills": ["computing.design.debate-rules"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-effects",
+        "type": "choice",
+        "skills": ["computing.design.legal-and-ethical"],
+        "prompt": "What is one **social** effect of the attack on the pipeline?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The firm paid 4.4 million dollars to the group that attacked it.",
+            "feedback": "That is an economic effect."
+          },
+          {
+            "id": "b",
+            "text": "People were afraid of having no fuel and lined up."
+          },
+          {
+            "id": "c",
+            "text": "Prices went up.",
+            "feedback": "That is an economic effect."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one is not about money?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Fear and long lines are about people. Ransom and prices are about money.",
+        "difficulty": 2,
+        "sources": ["georgetown-pipeline"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Half and half",
+      "body": "The board asks the council: “Should our state make a law that apps may collect data only if the user says yes to each kind?” Half the council says yes at once, and half says no. How do you get from shouting to a good debate?"
+    },
+    {
+      "id": "laws",
+      "type": "text",
+      "title": "What rules exist",
+      "body": "Rules reach both sides of software. On *making* it: from 2027 on, the apps of large US counties must work for people with disabilities, and those of small ones a year later. On *using* it: one US rule says that a site for children must have the consent of a parent before it collects data from a child under 13. In Europe, a broad law on personal data, the **GDPR**, has been in force since 2018.",
+      "sources": ["ada-web", "law-coppa", "nber-gdpr"]
+    },
+    {
+      "id": "evidence",
+      "type": "text",
+      "title": "Evidence for both sides",
+      "body": "What did the GDPR do? Researchers looked at apps for Android phones. About a third of *all* apps left the store in about a year. Apps that asked for sensitive data left about twice as often: 30 of 100 within three months, and 16 of 100 among the others. That was good for privacy. But the number of *new* apps fell by 47%, and among those that never came may have been good ideas. The same law, and evidence for both sides.",
+      "sources": ["nber-gdpr-paper", "nber-gdpr"]
+    },
+    {
+      "id": "argument",
+      "type": "image",
+      "title": "Five parts",
+      "image": {
+        "src": "media/argument.svg",
+        "alt": "Five parts of an argument: claim, evidence, other side, answer, limit, each with a short description."
+      },
+      "body": "A strong argument has five parts. The **claim** says what should be done. The **evidence** is a fact with its source. Then you give the *best* reason of the other side, not a silly one. You answer it. At last you say what would change your mind. This last part shows that you think and do not only defend."
+    },
+    {
+      "id": "who",
+      "type": "text",
+      "title": "Whom does it touch?",
+      "body": "Before you speak, ask who is touched: users, children, small makers, large firms, the police, people in other countries. A rule that a large firm pays easily can end a small one. Ask also if it can be checked, and what happens if the technology changes."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Build an argument **for** the law on data.",
+      "work": [
+        "Claim: apps should ask before they collect data.",
+        "Evidence: after the GDPR, apps that asked for sensitive data left the store about twice as often as others.",
+        "Other side: new apps fell by 47%, so users may miss good ones.",
+        "Answer: small makers could get a simple form and more time."
+      ],
+      "answer": "“Apps should ask first. In Europe, the curious apps left twice as often as the others. It is true that fewer new apps came. So give small makers a simple form and a year. If good apps still stayed away, I would change the law.”"
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "try-other-side",
+        "type": "choice",
+        "skills": ["computing.design.debate-rules"],
+        "prompt": "You are **for** a rule that county apps must work with a screen reader. Which is the best reason of the **other side** to name?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Some people just do not care about others.”",
+            "feedback": "That is an insult and no reason."
+          },
+          {
+            "id": "b",
+            "text": "“It takes time and money that a small town may not have.”"
+          },
+          {
+            "id": "c",
+            "text": "“Blind people do not use apps.”",
+            "feedback": "That is false, so it is easy to beat and proves nothing."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one would a fair opponent say?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Name the strongest honest reason. Then your answer counts: large counties and small ones get different dates.",
+        "difficulty": 2,
+        "sources": ["ada-web"]
+      },
+      "others": [
+        {
+          "id": "try-order-easy",
+          "type": "order",
+          "skills": ["computing.design.debate-rules"],
+          "prompt": "Put the parts of an argument in order.",
+          "entries": [
+            {
+              "id": "a",
+              "text": "“Sites for children should ask parents first.”"
+            },
+            {
+              "id": "b",
+              "text": "“A US rule has asked for that for children under 13.”"
+            },
+            {
+              "id": "c",
+              "text": "“Some say it keeps children from good sites.”"
+            },
+            {
+              "id": "d",
+              "text": "“But one form for all sites could make it quick.”"
+            }
+          ],
+          "hints": [
+            {
+              "text": "First say what you want.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Claim, evidence, other side, answer.",
+          "difficulty": 1.5,
+          "sources": ["law-coppa"]
+        },
+        {
+          "id": "try-evidence-hard",
+          "type": "choice",
+          "skills": ["computing.design.debate-rules"],
+          "prompt": "Someone says, “The GDPR was a failure: 47% fewer new apps.” What is the fairest answer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“The number is false, since I like the law.”",
+              "feedback": "A wish is no evidence."
+            },
+            {
+              "id": "b",
+              "text": "“Then all laws on data should end.”",
+              "feedback": "One number does not decide that."
+            },
+            {
+              "id": "c",
+              "text": "“The number is right. But count also which apps left, and what people gained in privacy.”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does the number leave out?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The number shows a cost. To judge a law, you need the benefit as well.",
+          "difficulty": 2.5,
+          "sources": ["nber-gdpr"]
+        }
+      ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "Where does it start?",
+      "item": {
+        "id": "making-using",
+        "type": "match",
+        "skills": ["computing.design.debate-rules"],
+        "prompt": "What does each rule regulate?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "how software is made",
+            "right": "From 2027 on, the app of a large county must work for people with disabilities."
+          },
+          {
+            "id": "p2",
+            "left": "how data are collected",
+            "right": "A parent must agree before a site stores data of a child under 13."
+          },
+          {
+            "id": "p3",
+            "left": "how software is used",
+            "right": "No one may enter a computer without permission."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who has to do something: the maker, the site or the user?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Rules can start at the maker, at the data or at the user.",
+        "difficulty": 2,
+        "sources": ["ada-web", "law-coppa", "law-computers"]
+      }
+    },
+    {
+      "id": "also-against",
+      "type": "check",
+      "title": "The other half of the council",
+      "item": {
+        "id": "against",
+        "type": "order",
+        "skills": ["computing.design.debate-rules"],
+        "prompt": "Now argue **against** the law on data. Put the five parts in order: claim, evidence, other side, answer, limit.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "“Our state should not pass this law now.”"
+          },
+          {
+            "id": "b",
+            "text": "“After the law in Europe, 47% fewer new apps came to the store.”"
+          },
+          {
+            "id": "c",
+            "text": "“It is true that many apps take data that no one meant to give.”"
+          },
+          {
+            "id": "d",
+            "text": "“But a clear sign in the store would help with that, and it costs small makers less.”"
+          },
+          {
+            "id": "e",
+            "text": "“If a year with such signs changed nothing, I would vote for the law.”"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does this side want? Start there.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both sides can build a strong argument. Then the board can weigh them: privacy now, or more new apps.",
+        "difficulty": 2,
+        "sources": ["nber-gdpr"]
+      }
+    },
+    {
+      "id": "stretch",
+      "type": "text",
+      "title": "Change sides",
+      "body": "Try it: argue for the side that you do **not** believe in. If you cannot find a good reason for it, you do not know the question well enough yet."
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Your own law",
+      "problem": "Should there be a law on how long apps may keep the photos you delete? Give all five parts.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Claim, evidence, other side, answer, limit.", "Where would you look for evidence?"],
+      "answer": "“Yes, 30 days at most. I would look for a report on how long firms keep them. Some say that old photos help the police. A judge could ask for them to be kept in single cases. If 30 days made theft of accounts easier, I would think again.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you take part in a hearing."
+    }
+  ]
+}

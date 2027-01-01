@@ -1,33 +1,36 @@
 # Texas
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Texas. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Texas. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Texas Education Agency](https://tea.texas.gov/), checked 2026-12-27.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today           | With all courses |
-| -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 2 + 56 of 134   | 2 + 56 of 134    |
-| Math           | 3-5    | 15 + 73 of 150  | 15 + 73 of 150   |
-| Math           | 6-8    | 12 + 119 of 353 | 12 + 119 of 353  |
-| Math           | 9-12   | 16 + 103 of 444 | 16 + 103 of 444  |
-| English        | K-2    | 6 + 38 of 274   | 6 + 38 of 274    |
-| English        | 3-5    | 16 + 90 of 279  | 16 + 90 of 279   |
-| English        | 6-8    | 12 + 85 of 325  | 12 + 85 of 325   |
-| English        | 9-12   | 17 + 89 of 811  | 17 + 89 of 811   |
-| Science        | K-2    | 0 + 30 of 166   | 0 + 30 of 166    |
-| Science        | 3-5    | 2 + 36 of 169   | 2 + 36 of 169    |
-| Science        | 6-8    | 3 + 46 of 193   | 3 + 46 of 193    |
-| Science        | 9-12   | 6 + 70 of 568   | 6 + 70 of 568    |
-| Social studies | K-2    | 10 + 35 of 130  | 10 + 35 of 130   |
-| Social studies | 3-5    | 13 + 47 of 195  | 13 + 47 of 195   |
-| Social studies | 6-8    | 10 + 49 of 240  | 10 + 49 of 240   |
-| Social studies | 9-12   | 2 + 70 of 808   | 2 + 70 of 808    |
+| Subject        | Grades | Today                                   | With all courses                        |
+| -------------- | ------ | --------------------------------------- | --------------------------------------- |
+| Math           | K-2    | 31 + 59 of 134, and 7 with a helper     | 31 + 59 of 134, and 7 with a helper     |
+| Math           | 3-5    | 106 + 21 of 150, and 6 with a helper    | 106 + 21 of 150, and 6 with a helper    |
+| Math           | 6-8    | 180 + 87 of 353                         | 180 + 87 of 353                         |
+| Math           | 9-12   | 132 + 134 of 444, and 1 with a helper   | 132 + 134 of 444, and 1 with a helper   |
+| English        | K-2    | 55 + 95 of 274, and 27 with a helper    | 55 + 95 of 274, and 27 with a helper    |
+| English        | 3-5    | 72 + 132 of 279, and 34 with a helper   | 72 + 132 of 279, and 34 with a helper   |
+| English        | 6-8    | 46 + 140 of 325, and 41 with a helper   | 46 + 140 of 325, and 41 with a helper   |
+| English        | 9-12   | 106 + 247 of 811, and 127 with a helper | 106 + 247 of 811, and 127 with a helper |
+| Science        | K-2    | 19 + 51 of 166, and 8 with a helper     | 19 + 51 of 166, and 8 with a helper     |
+| Science        | 3-5    | 15 + 79 of 169, and 1 with a helper     | 15 + 79 of 169, and 1 with a helper     |
+| Science        | 6-8    | 32 + 60 of 193                          | 32 + 60 of 193                          |
+| Science        | 9-12   | 30 + 187 of 568, and 4 with a helper    | 30 + 187 of 568, and 4 with a helper    |
+| Social studies | K-2    | 21 + 44 of 133, and 6 with a helper     | 21 + 44 of 133, and 6 with a helper     |
+| Social studies | 3-5    | 19 + 72 of 198, and 10 with a helper    | 19 + 72 of 198, and 10 with a helper    |
+| Social studies | 6-8    | 18 + 113 of 240, and 6 with a helper    | 18 + 113 of 240, and 6 with a helper    |
+| Social studies | 9-12   | 10 + 218 of 957, and 20 with a helper   | 10 + 218 of 957, and 20 with a helper   |
+| Computing      | K-2    | 25 + 21 of 61, and 10 with a helper     | 25 + 21 of 61, and 10 with a helper     |
+| Computing      | 3-5    | 4 + 53 of 88, and 1 with a helper       | 4 + 53 of 88, and 1 with a helper       |
+| Computing      | 6-8    | 9 + 51 of 110                           | 9 + 51 of 110                           |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 114 of our courses with tests or program standards of Texas. What they found stands in the result of each course.
+Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 137 of our courses with tests or program standards of Texas. What they found stands in the result of each course.
 
 ## Standards
 
@@ -52,6 +55,7 @@ Not compared: Arts, Computing and Career and technical education. The reviewers 
 | Arts                           | [Texas Essential Knowledge and Skills for Fine Arts (19 TAC Chapter 117)](https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch117a.pdf). Kindergarten to grade 12. Written by the state itself. Adopted in 2013. Schools have used it since fall 2015. A code looks like this: 117.111(b)(1)(A)                                                                    | 2026-12-27 |
 | Computing                      | [Texas Essential Knowledge and Skills for Technology Applications (19 TAC Chapter 126)](https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch126a.pdf). Kindergarten to grade 8. Written by the state itself. Adopted in 2022. Schools have used it since fall 2024. A code looks like this: 126.8(c)(1)(A)                                                         | 2026-12-27 |
 | Computing                      | [Texas Essential Knowledge and Skills for Information Technology, High School (19 TAC Chapter 127, Subchapter M)](https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf). Grades 9 to 12. Written by the state itself. Adopted in 2022. A code looks like this: 127.673(d)(1)(A)                                                                            | 2026-12-27 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                                                                                                                                                                 | 2026-12-31 |
 | Career and technical education | [Texas Essential Knowledge and Skills for Career Development and Career and Technical Education (19 TAC Chapter 127)](https://tea.texas.gov/about-tea/laws-and-rules/texas-administrative-code/19-tac-chapter-127). Written by the state itself. A code looks like this: 127.15(d)(1)(A)                                                                                                       | 2026-12-27 |
 
 ## Tests

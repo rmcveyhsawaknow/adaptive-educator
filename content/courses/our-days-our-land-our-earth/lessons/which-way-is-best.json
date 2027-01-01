@@ -1,0 +1,241 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "which-way-is-best",
+  "title": "Which way is best?",
+  "summary": "Compare two ways to keep the soil on a hill.",
+  "skills": ["science.earth.land-changes"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-dike",
+        "type": "choice",
+        "skills": ["science.earth.land-changes"],
+        "prompt": "What does a dike do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It keeps the water in the river."
+          },
+          {
+            "id": "b",
+            "text": "It makes the wind slow.",
+            "feedback": "That is what a row of trees does."
+          },
+          {
+            "id": "c",
+            "text": "It makes the rain stop.",
+            "feedback": "No one can stop the rain."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Where do you find a dike?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A dike is a wall of earth. It holds back water.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Two good ideas",
+      "transcript": "Rain takes the soil from a hill. Ali says: “Let’s plant grass!” Bea says: “Let’s make the hill less steep!” Who is right? Test both!"
+    },
+    {
+      "id": "test",
+      "type": "text",
+      "title": "A fair test",
+      "body": "To compare two ways, make the test fair. Use the same rain. Use the same time. Then look at how much soil is gone.",
+      "sources": ["ngss-k2"]
+    },
+    {
+      "id": "chart",
+      "type": "image",
+      "title": "What the test shows",
+      "image": {
+        "src": "media/ways-bars.svg",
+        "alt": "A chart: buckets of soil that the rain took. Do nothing: 10. Less steep: 5. Plants: 2."
+      },
+      "body": "This is a test with a small hill of sand. The long bar means: a lot of soil is gone. The short bar means: just a little is gone. So the **short** bar is good here!"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Which way keeps the most soil?",
+      "work": ["Do nothing: 10 buckets are gone.", "Less steep: 5 are gone. Plants: 2 are gone."],
+      "answer": "Plants. Just 2 buckets are gone."
+    },
+    {
+      "id": "try-compare",
+      "type": "check",
+      "title": "Compare",
+      "item": {
+        "id": "compare-less-steep",
+        "type": "choice",
+        "skills": ["science.earth.land-changes"],
+        "prompt": "Look at the chart. Both ways help. How do you know that plants help **more**?",
+        "image": {
+          "src": "media/ways-bars.svg",
+          "alt": "A chart: buckets of soil that the rain took. Do nothing: 10. Less steep: 5. Plants: 2."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "The bar for plants is green.",
+            "feedback": "The color does not tell how much is gone."
+          },
+          {
+            "id": "b",
+            "text": "2 is less than 5, so less soil is gone."
+          },
+          {
+            "id": "c",
+            "text": "Plants look nice.",
+            "feedback": "That is so. But does it hold the soil?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Read the number at the end of each bar.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With plants, the rain took just 2 buckets. On the less steep hill, it took 5.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "both-help",
+          "type": "choice",
+          "skills": ["science.earth.land-changes"],
+          "prompt": "Look at the chart. Does it help to make the hill less steep?",
+          "image": {
+            "src": "media/ways-bars.svg",
+            "alt": "A chart: buckets of soil that the rain took. Do nothing: 10. Less steep: 5. Plants: 2."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes. 5 is less than 10."
+            },
+            {
+              "id": "b",
+              "text": "No. It is the longest bar.",
+              "feedback": "Which bar is the longest?"
+            },
+            {
+              "id": "c",
+              "text": "No. All bars are the same.",
+              "feedback": "Look at the numbers."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Compare it with “do nothing”.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With nothing done, 10 buckets are gone. On the less steep hill, it is 5.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "wind-two-ways",
+          "type": "choice",
+          "skills": ["science.earth.land-changes"],
+          "prompt": "Wind blows sand on a road. With a fence, 3 buckets land on the road. With a row of bushes, it is 1 bucket. With nothing, it is 6. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Put up a fence. 3 is more than 1.",
+              "feedback": "Do you want more sand on the road, or less?"
+            },
+            {
+              "id": "b",
+              "text": "Do nothing.",
+              "feedback": "Then 6 buckets are on the road."
+            },
+            {
+              "id": "c",
+              "text": "Plant bushes. Then the least sand is on the road."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Is a big number good here?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You want little sand on the road. With bushes, it is just 1 bucket.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "try-fits",
+      "type": "check",
+      "title": "What fits here?",
+      "item": {
+        "id": "steep-rock-way",
+        "type": "choice",
+        "skills": ["science.earth.land-changes"],
+        "prompt": "It has not rained for months, and no plants can grow on this hill. Which way fits here?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Plant grass.",
+            "feedback": "Can grass grow here now?"
+          },
+          {
+            "id": "b",
+            "text": "Make the hill less steep."
+          },
+          {
+            "id": "c",
+            "text": "Wait.",
+            "feedback": "Then the next rain takes the soil."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Can plants grow here?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Plants hold more soil. But they do not grow here. So the next best way fits.",
+        "difficulty": -1.6
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Can you do both: make the hill less steep and plant grass? Say your own answer first. Then read on.",
+      "work": ["Each way holds some soil.", "Together they can hold even more."],
+      "answer": "Yes! People often use more than one way."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Make two small hills of wet sand in a box. Put leaves on one. Pour the same cup of water on each. Compare."
+    },
+    {
+      "id": "lab",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you test the hill."
+    }
+  ]
+}

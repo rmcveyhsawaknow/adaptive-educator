@@ -5,7 +5,7 @@
   "summary": "Tell from two slopes if lines are parallel or meet at a right angle.",
   "skills": ["math.geometry.coordinate-proof"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 11,
+  "minutes": 17,
   "place": {
     "bay": "desk"
   },
@@ -70,6 +70,93 @@
       "sources": ["im-g-6-10", "im-g-6-11"]
     },
     {
+      "id": "parallel-proof",
+      "type": "example",
+      "title": "Why the first rule holds",
+      "problem": "Show that $y = mx + b$ and $y = nx + c$, with b and c different, never meet when m = n, and meet when m and n are different.",
+      "work": [
+        "At a meeting point, both heights are equal: $mx + b = nx + c$.",
+        "So $(m - n)x = c - b$.",
+        "If m = n, the left side is 0, and the right side is not. No x works. The lines never meet.",
+        "If m and n are different, divide by m − n. There is one x. So the lines meet."
+      ],
+      "answer": "So two lines like these are parallel exactly when their slopes are the same.",
+      "sources": ["im-g-6-10"]
+    },
+    {
+      "id": "try-parallel-why",
+      "type": "check",
+      "title": "Find the reason",
+      "item": {
+        "id": "parallel-reason",
+        "type": "choice",
+        "skills": ["math.geometry.coordinate-proof"],
+        "prompt": "Why do $y = 2x + 1$ and $y = 2x + 6$ never meet?",
+        "options": [
+          {
+            "id": "a",
+            "text": "For each x, the second line is 5 higher."
+          },
+          {
+            "id": "b",
+            "text": "They start at different heights.",
+            "feedback": "$y = 2x + 1$ and $y = 3x + 6$ do that, too, and they meet."
+          },
+          {
+            "id": "c",
+            "text": "Both slopes are positive.",
+            "feedback": "$y = 2x$ and $y = 3x$ meet at (0, 0)."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Compare the heights at one x. Then at another one.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2x + 6 is always 5 more than 2x + 1. So the heights are never equal.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "try-turn-why",
+      "type": "check",
+      "title": "Now the right angle",
+      "item": {
+        "id": "perpendicular-proof",
+        "type": "order",
+        "skills": ["math.geometry.coordinate-proof"],
+        "prompt": "A line through (0, 0) has the slope $\\frac{b}{a}$, and neither a nor b is 0. Put the steps in order. They show which slope makes a right angle with it.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "The point (a, b) lies on the line."
+          },
+          {
+            "id": "b",
+            "text": "Turn it by 90° around (0, 0). It lands on (−b, a)."
+          },
+          {
+            "id": "c",
+            "text": "The line through (0, 0) and (−b, a) has the slope $-\\frac{a}{b}$."
+          },
+          {
+            "id": "d",
+            "text": "The product is $\\frac{b}{a} \\cdot (-\\frac{a}{b}) = -1$."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which point of the line do you turn?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The turn by 90° makes the right angle. A slide does not change slopes, so the rule holds for lines anywhere.",
+        "difficulty": 2.0
+      }
+    },
+    {
       "id": "worked",
       "type": "example",
       "title": "Find the line",
@@ -79,6 +166,36 @@
         "So $y = -\\frac{1}{2}x + b$. Put in (4, 3): $3 = -2 + b$."
       ],
       "answer": "b = 5: $y = -\\frac{1}{2}x + 5$."
+    },
+    {
+      "id": "try-parallel-line",
+      "type": "check",
+      "title": "A parallel line",
+      "item": {
+        "id": "parallel-start",
+        "type": "numeric",
+        "skills": ["math.geometry.coordinate-proof"],
+        "prompt": "A line goes through (−2, 5). It is parallel to $y = 4x - 3$. How high is it at x = 0?",
+        "answer": 13,
+        "mistakes": [
+          {
+            "answer": -3,
+            "feedback": "Check the sign: 4 × (−2) is −8."
+          },
+          {
+            "answer": 4.5,
+            "feedback": "That is a line at a right angle. A parallel one has the slope 4."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which slope does it have? Put the point in.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "5 = −8 + b, so b = 13. The line is y = 4x + 13.",
+        "difficulty": 2.0
+      }
     },
     {
       "id": "try-slopes",

@@ -1,33 +1,34 @@
 # Colorado
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Colorado. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Colorado. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Colorado Department of Education](https://ed.cde.state.co.us/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today           | With all courses |
-| -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 24 + 52 of 77   | 24 + 52 of 77    |
-| Math           | 3-5    | 63 + 51 of 114  | 63 + 51 of 114   |
-| Math           | 6-8    | 76 + 50 of 126  | 76 + 50 of 126   |
-| Math           | 9-12   | 51 + 109 of 193 | 51 + 109 of 193  |
-| English        | K-2    | 45 + 101 of 347 | 45 + 101 of 347  |
-| English        | 3-5    | 62 + 159 of 352 | 62 + 159 of 352  |
-| English        | 6-8    | 68 + 90 of 290  | 68 + 90 of 290   |
-| English        | 9-12   | 29 + 61 of 198  | 29 + 61 of 198   |
-| Science        | K-2    | 8 + 21 of 73    | 8 + 21 of 73     |
-| Science        | 3-5    | 24 + 18 of 86   | 24 + 18 of 86    |
-| Science        | 6-8    | 34 + 34 of 105  | 34 + 34 of 105   |
-| Science        | 9-12   | 35 + 40 of 116  | 35 + 40 of 116   |
-| Social studies | K-2    | 3 + 16 of 24    | 3 + 16 of 24     |
-| Social studies | 3-5    | 1 + 21 of 24    | 1 + 21 of 24     |
-| Social studies | 6-8    | 0 + 24 of 24    | 0 + 24 of 24     |
-| Social studies | 9-12   | 1 + 11 of 18    | 1 + 11 of 18     |
+| Subject        | Grades             | Today                                  | With all courses                       |
+| -------------- | ------------------ | -------------------------------------- | -------------------------------------- |
+| Math           | K-2                | 59 + 9 of 77, and 9 with a helper      | 59 + 9 of 77, and 9 with a helper      |
+| Math           | 3-5                | 114 + 0 of 114                         | 114 + 0 of 114                         |
+| Math           | 6-8                | 126 + 0 of 126                         | 126 + 0 of 126                         |
+| Math           | 9-12               | 189 + 1 of 193, and 3 with a helper    | 189 + 1 of 193, and 3 with a helper    |
+| English        | K-2                | 111 + 46 of 347, and 75 with a helper  | 111 + 46 of 347, and 75 with a helper  |
+| English        | 3-5                | 200 + 22 of 352, and 128 with a helper | 200 + 22 of 352, and 128 with a helper |
+| English        | 6-8                | 144 + 24 of 290, and 100 with a helper | 144 + 24 of 290, and 100 with a helper |
+| English        | 9-12               | 96 + 10 of 198, and 88 with a helper   | 96 + 10 of 198, and 88 with a helper   |
+| Science        | K-2                | 29 + 32 of 73, and 11 with a helper    | 29 + 32 of 73, and 11 with a helper    |
+| Science        | 3-5                | 63 + 19 of 86, and 2 with a helper     | 63 + 19 of 86, and 2 with a helper     |
+| Science        | 6-8                | 90 + 15 of 105                         | 90 + 15 of 105                         |
+| Science        | 9-12               | 92 + 7 of 116, and 17 with a helper    | 92 + 7 of 116, and 17 with a helper    |
+| Science        | More than one band | 0 + 1 of 3                             | 0 + 1 of 3                             |
+| Social studies | K-2                | 10 + 12 of 24                          | 10 + 12 of 24                          |
+| Social studies | 3-5                | 5 + 13 of 24, and 1 with a helper      | 5 + 13 of 24, and 1 with a helper      |
+| Social studies | 6-8                | 1 + 17 of 24                           | 1 + 17 of 24                           |
+| Social studies | 9-12               | 1 + 10 of 18, and 1 with a helper      | 1 + 10 of 18, and 1 with a helper      |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Colorado. What they found stands in the result of each course.
+Not compared: Arts, Computing, Personal finance and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Colorado. What they found stands in the result of each course.
 
 ## Standards
 
@@ -41,6 +42,7 @@ Not compared: Arts, Computing and Career and technical education. The reviewers 
 | Social studies                 | [Colorado Academic Standards, Social Studies (2022)](https://ed.cde.state.co.us/standardsandinstruction/standards). Kindergarten to grade 12. Adopted in 2022. Schools have used it since fall 2024. A code looks like this: SS.3.1.1                                                                  | 2026-12-28 |
 | Arts                           | [Colorado Academic Standards for Dance, Drama and Theatre Arts, Music, and Visual Arts (2022)](https://ed.cde.state.co.us/standardsandinstruction/standards). Kindergarten to grade 12. Adopted in 2022. Schools have used it since fall 2024. A code looks like this: VA.3.1.1                        | 2026-12-28 |
 | Computing                      | [Colorado Academic Standards, Computer Science (2024)](https://ed.cde.state.co.us/standardsandinstruction/standards). Kindergarten to grade 12. Adopted in 2024. Schools have used it since fall 2026. A code looks like this: CS.1.1.1                                                                | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                                                                         | 2026-12-31 |
 | Career and technical education | We looked and found no answer.                                                                                                                                                                                                                                                                         | 2026-12-28 |
 
 ## Tests

@@ -5,7 +5,7 @@ import { StepChecks } from '../../src/env/procedure/checks'
 import { ProcedureSession } from '../../src/env/procedure/session'
 import { TaskSession } from '../../src/env/procedure/task'
 import { openWorld, placeFor, roomFor } from '../../src/env/registry'
-import { STUDY_MODEL } from '../../src/env/study/model'
+import { shownAs, STUDY_MODEL } from '../../src/env/study/model'
 import type { StudyRequest } from '../../src/env/study/world'
 import type { Course, Lab, ProcedureStep } from '../../src/schema/content'
 import { validateContent } from '../../src/schema/validate'
@@ -43,6 +43,16 @@ export const PROGRAMS: Record<string, string> = {
   'get-box': 'repeat:2 forward end if-gem pick-up end right repeat:3 forward end',
   't-run': 'repeat:4 forward end left repeat:3 forward end',
   't-fix': 'repeat:4 forward end right repeat:3 forward end',
+  // Steps in the right order, for kindergarten to grade 2
+  'make-five': 'set-number:2 add-number:3',
+  'run-steps': 'forward forward forward',
+  'run-repeat': 'repeat:3 forward end',
+  'run-dance': 'repeat:4 forward left end',
+  'run-short': 'repeat:2 forward end',
+  'fix-short': 'repeat:4 forward end',
+  'run-turn': 'forward right forward',
+  'fix-turn': 'forward left forward',
+  'run-test-way': 'repeat:5 forward end',
 }
 
 /** Clears a program board and lays a program such as "repeat:4 forward end". */
@@ -227,11 +237,6 @@ const ROOM_7_BY_5: [number, number][] = [
 export const CORNERS: Record<string, [number, number][]> = {
   'draw-area': ROOM_7_BY_5,
   'draw-walls': ROOM_7_BY_5,
-  'frame-draw': [
-    [0, 0],
-    [6, 0],
-    [3, 4],
-  ],
 }
 
 /** The setting that brings a reading of a graph to its value, by step. */
@@ -244,6 +249,11 @@ const SETTINGS: Record<string, Record<string, number>> = {
   'no-overload': { hydro: 200 },
   'freq-again': { hydro: 200, steam: 250, gas: 400 },
   'a-margin': { 'dial-a': 0.2 },
+  // Simulation boards run after they are set: a lake that keeps its fish, and a house that keeps its heat.
+  'own-share': { lose: 15 },
+  'own-numbers': { grow: 35 },
+  'hold-old': { add: 2 },
+  'hold-new': { add: 1 },
 }
 
 /** Parts of a test's model that lie inside. The goal asks to cut it open first, and no step gives a point for that. */
@@ -275,6 +285,9 @@ const FIRST: Record<string, [string, string | number][]> = {
   'test-sink': SINK,
   't-test-sink': SINK,
 }
+
+/** Looks at a town map that come after every piece has been moved to its square, which no step before asks for. */
+const MOVED_FIRST = new Set(['see-map', 't-see'])
 
 /** Moves the points of a graph board, one after the other. */
 export function drawCorners(world: World, board: string, corners: [number, number][]) {
@@ -319,6 +332,11 @@ export function doStep(world: World, session: ProcedureSession, step: ProcedureS
     if (session.step?.id === step.id) session.check()
     return
   }
+  // In a test, a look at the row or the pond hands it in, so what it asks for is laid first.
+  if (action === 'inspect' && 'property' in check && ['order', 'spells'].includes(check.property))
+    layRow(world, target, check)
+  if (action === 'inspect' && 'property' in check && check.property === 'pieces' && check.type === 'equals')
+    layCounters(world, target, check)
   if (action === 'set' && ['row', 'timeline'].includes(world.thing(target).equipment ?? '')) {
     layRow(world, target, check)
     if (session.step?.id === step.id) session.check()
@@ -378,9 +396,19 @@ export function doStep(world: World, session: ProcedureSession, step: ProcedureS
         )
       if (next) world.perform(next.id)
     }
+    if (SETTINGS[step.id] && world.thing(target).equipment === 'simulation-board') {
+      const run = world.actionsFor(target).find(({ deed }) => deed.action === 'switch-on')
+      if (run) world.perform(run.id)
+    }
     if (session.step?.id === step.id) session.check()
     return
   }
+  if (MOVED_FIRST.has(step.id))
+    for (const { target: piece, check } of step.given ?? [])
+      if (check.type === 'equals' && typeof check.value === 'number') {
+        world.pointAt(piece)
+        world.set(piece, check.property, check.value)
+      }
   // A corner that a lab makes crooked is tapped until it is square.
   if (
     action === 'measure' &&
@@ -516,7 +544,10 @@ export const piecesOf = (materials: Lab['materials'], target: string) =>
 export function studyIn(materials: Lab['materials']): StudyRequest | undefined {
   const shown = materials.find(({ equipment }) => equipment === STUDY_MODEL)
   const model = library.models.get(shown?.model ?? '')
-  return shown && model && { id: shown.id, name: shown.name, model, media: (file) => file }
+  return (
+    shown &&
+    model && { id: shown.id, name: shown.name, model: shownAs(model, shown), media: (file) => file }
+  )
 }
 
 /** Sets what a step has set to something wrong. Returns how to put it right again. */

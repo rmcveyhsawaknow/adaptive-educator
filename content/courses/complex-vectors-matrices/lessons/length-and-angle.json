@@ -1,0 +1,412 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "length-and-angle",
+  "title": "A length and an angle",
+  "summary": "You write a complex number with its length and its angle, and see each calculation as a move.",
+  "skills": ["math.numbers.complex-numbers"],
+  "modalities": ["read", "interact"],
+  "minutes": 22,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From last time",
+      "item": {
+        "id": "recall-modulus",
+        "type": "numeric",
+        "skills": ["math.numbers.complex-numbers"],
+        "prompt": "What is $|5 - 12i|$?",
+        "answer": 13,
+        "mistakes": [
+          {
+            "answer": 17,
+            "feedback": "Do not add the parts. Use Pythagoras."
+          },
+          {
+            "answer": 7,
+            "feedback": "Square both parts, and add the squares."
+          }
+        ],
+        "hints": [
+          {
+            "text": "How far is the point from 0?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$\\sqrt{25 + 144} = 13$.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two ways to say where",
+      "body": "“Go 2 to the right, then 3.46 up.” “Turn to 60°, then go 4.” Both lead to the same place. So there are two ways to write the same complex number."
+    },
+    {
+      "id": "polar",
+      "type": "image",
+      "title": "The same point twice",
+      "image": {
+        "src": "media/length-and-angle.svg",
+        "alt": "An arrow from 0 to the point 2 + 3.46i. It is 4 long and makes an angle of 60° with the axis to the right. A dashed line goes down to 2."
+      },
+      "body": "The **rectangular form** a + bi tells how far across and up. The **polar form** tells the length r and the angle θ:\n\n$r(\\cos\\theta + i\\sin\\theta)$\n\nWhy is it the same number? In the right triangle, the way across is $r\\cos\\theta$, and the way up is $r\\sin\\theta$. So these are just a and b. Here $4\\cos 60° = 2$, and $4\\sin 60° \\approx 3.46$.",
+      "sources": ["mit-polar"]
+    },
+    {
+      "id": "to-polar",
+      "type": "example",
+      "title": "From one form to the other",
+      "problem": "Write −3 + 3i in polar form. Then write 6(cos 120° + i sin 120°) in the form a + bi.",
+      "work": [
+        "Length of −3 + 3i: $\\sqrt{9 + 9} = \\sqrt{18}$, or about 4.24.",
+        "The point lies to the left and up, halfway between 90° and 180°. So the angle is 135°.",
+        "For the second one: 6 cos 120° = −3, and 6 sin 120° ≈ 5.20."
+      ],
+      "answer": "−3 + 3i = $\\sqrt{18}$(cos 135° + i sin 135°), and the second number is about −3 + 5.20i."
+    },
+    {
+      "id": "try-polar",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "polar-form",
+        "type": "choice",
+        "skills": ["math.numbers.complex-numbers"],
+        "prompt": "What is −5i in polar form?",
+        "options": [
+          {
+            "id": "a",
+            "text": "5(cos 90° + i sin 90°)",
+            "feedback": "This is 5i. Where does −5i lie?"
+          },
+          {
+            "id": "b",
+            "text": "5(cos 270° + i sin 270°)"
+          },
+          {
+            "id": "c",
+            "text": "−5(cos 0° + i sin 0°)",
+            "feedback": "This is −5. And the length is never negative."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Find the point −5i on the plane. How far is it from 0, and in which direction?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The point is 5 below 0. So the length is 5, and the angle is 270°.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "polar-easy",
+          "type": "choice",
+          "skills": ["math.numbers.complex-numbers"],
+          "prompt": "What is 7(cos 180° + i sin 180°)?",
+          "options": [
+            {
+              "id": "a",
+              "text": "−7"
+            },
+            {
+              "id": "b",
+              "text": "7i",
+              "feedback": "That is at 90°."
+            },
+            {
+              "id": "c",
+              "text": "7",
+              "feedback": "That is at 0°."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Turn to 180°, and go 7.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "cos 180° = −1, and sin 180° = 0. So it is −7.",
+          "difficulty": 1.85
+        },
+        {
+          "id": "polar-angle",
+          "type": "numeric",
+          "skills": ["math.numbers.complex-numbers"],
+          "prompt": "What is the angle of −2 − 2i in polar form, in degrees? Count counterclockwise from the right, from 0° to 360°.",
+          "answer": 225,
+          "mistakes": [
+            {
+              "answer": 45,
+              "feedback": "The calculator shows 45. But the point lies to the left and below."
+            },
+            {
+              "answer": 135,
+              "feedback": "That is −2 + 2i."
+            }
+          ],
+          "hints": [
+            {
+              "text": "In which direction does the point lie?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It lies to the left and below, halfway between 180° and 270°: 225°.",
+          "difficulty": 2.8,
+          "unit": "°"
+        }
+      ]
+    },
+    {
+      "id": "try-same-number",
+      "type": "check",
+      "title": "Two names, one number",
+      "item": {
+        "id": "why-both-forms",
+        "type": "choice",
+        "skills": ["math.numbers.complex-numbers"],
+        "prompt": "Why do 5(cos 60° + i sin 60°) and 2.5 + 4.33i name the same number, up to rounding?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Each number with the length 5 can also be written as 2.5 + 4.33i.",
+            "feedback": "5 itself has the length 5, too."
+          },
+          {
+            "id": "b",
+            "text": "From 0, 5 cos 60° across is 2.5, and 5 sin 60° up is about 4.33. Both ways end at the same point."
+          },
+          {
+            "id": "c",
+            "text": "The numbers 60, 5, 2.5 and 4.33 have the same sum on both sides.",
+            "feedback": "Look at the triangle under the point."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Draw the point. Which right triangle lies under it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Length and angle lead to the same point as steps across and up. The right triangle under the point changes one into the other.",
+        "difficulty": 2.2
+      }
+    },
+    {
+      "id": "moves",
+      "type": "text",
+      "title": "Each calculation is a move",
+      "body": "- **Add** 2 + i: each number slides 2 to the right and 1 up. With arrows, it is tip to tail.\n\n- **Subtract** 2 + i: slide the other way.\n\n- Take the **conjugate**: the plane is mirrored in the axis of the real numbers.\n\n- **Multiply**: the lengths are multiplied, and the angles are added.",
+      "sources": ["mit-polar"]
+    },
+    {
+      "id": "try-moves",
+      "type": "check",
+      "title": "Which move is it?",
+      "item": {
+        "id": "number-moves",
+        "type": "match",
+        "skills": ["math.numbers.complex-numbers"],
+        "prompt": "Match each calculation with the move that it makes on the complex plane.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "add −3i",
+            "right": "a slide by 3, straight down"
+          },
+          {
+            "id": "b",
+            "left": "multiply by i",
+            "right": "a quarter turn to the left"
+          },
+          {
+            "id": "c",
+            "left": "take the conjugate",
+            "right": "a flip over the real axis"
+          },
+          {
+            "id": "d",
+            "left": "multiply by 3",
+            "right": "three times as far from 0"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What happens to the number 1? And to i?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "i has the length 1 and the angle 90°. So multiplying by i turns by 90° and keeps each length.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-minus-move",
+      "type": "check",
+      "title": "Subtract, and see it",
+      "item": {
+        "id": "minus-move",
+        "type": "choice",
+        "skills": ["math.numbers.complex-numbers"],
+        "prompt": "z = 4 + i is a point on the complex plane. Where is z − (3 − 2i), and how do you get there?",
+        "options": [
+          {
+            "id": "a",
+            "text": "at 7 − i: 3 to the right and 2 down",
+            "feedback": "That is adding 3 − 2i."
+          },
+          {
+            "id": "b",
+            "text": "at 1 − i: 3 to the left and 2 down",
+            "feedback": "Minus −2i goes up."
+          },
+          {
+            "id": "c",
+            "text": "at 1 + 3i: 3 to the left and 2 up"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Subtracting is adding the opposite. What is the opposite of 3 − 2i?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "−(3 − 2i) = −3 + 2i. So z slides 3 to the left and 2 up, to 1 + 3i.",
+        "difficulty": 2.1
+      }
+    },
+    {
+      "id": "power",
+      "type": "example",
+      "title": "Use it for a power",
+      "problem": "What is $(1 + \\sqrt{3}\\,i)^6$? Multiplying it out would take long.",
+      "work": [
+        "The length is $\\sqrt{1 + 3} = 2$, and the angle is 60°.",
+        "Six times the same number: the length is $2^6 = 64$, and the angle is 6 × 60° = 360°.",
+        "360° is the same direction as 0°."
+      ],
+      "answer": "64(cos 360° + i sin 360°) = 64.",
+      "sources": ["mit-polar"]
+    },
+    {
+      "id": "try-power",
+      "type": "check",
+      "title": "A power",
+      "item": {
+        "id": "power-four",
+        "type": "numeric",
+        "skills": ["math.numbers.complex-numbers"],
+        "prompt": "What is $(1 + i)^4$?",
+        "answer": -4,
+        "mistakes": [
+          {
+            "answer": 4,
+            "feedback": "The length is 4. In which direction does the number lie?"
+          },
+          {
+            "answer": 1,
+            "feedback": "The length of 1 + i is not 1."
+          }
+        ],
+        "hints": [
+          {
+            "text": "The length is $\\sqrt2$, and the angle is 45°.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The length is $(\\sqrt2)^4 = 4$, and the angle is 4 × 45° = 180°. So it is −4.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "between",
+      "type": "example",
+      "title": "Distance and middle",
+      "problem": "How far apart are z = 1 + 6i and w = 5 + 3i? Which number lies halfway between them?",
+      "work": [
+        "The arrow from w to z is z − w = −4 + 3i.",
+        "Its length is $\\sqrt{16 + 9} = 5$.",
+        "For the middle, take the mean: (z + w) ÷ 2 = (6 + 9i) ÷ 2."
+      ],
+      "answer": "They are 5 apart: the distance is |z − w|. The number 3 + 4.5i lies halfway."
+    },
+    {
+      "id": "try-distance",
+      "type": "check",
+      "title": "How far apart?",
+      "item": {
+        "id": "distance-numbers",
+        "type": "numeric",
+        "skills": ["math.numbers.complex-numbers"],
+        "prompt": "How far is −2 + 7i from 6 + i on the complex plane?",
+        "answer": 10,
+        "mistakes": [
+          {
+            "answer": 14,
+            "feedback": "Do not add 8 and 6. Use Pythagoras."
+          },
+          {
+            "answer": 8.94,
+            "feedback": "Subtract first: 7 − 1 is 6."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Subtract the numbers. How long is the difference?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The difference is −8 + 6i. Its length is $\\sqrt{64 + 36} = 10$.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-middle",
+      "type": "check",
+      "title": "Halfway",
+      "item": {
+        "id": "middle-number",
+        "type": "choice",
+        "skills": ["math.numbers.complex-numbers"],
+        "prompt": "Which number lies halfway between −2 + 7i and 6 + i?",
+        "options": [
+          {
+            "id": "a",
+            "text": "2 + 4i"
+          },
+          {
+            "id": "b",
+            "text": "4 + 8i",
+            "feedback": "That is the sum. Take half of it."
+          },
+          {
+            "id": "c",
+            "text": "4 − 3i",
+            "feedback": "That is half of the difference."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Take the mean of the two numbers.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The sum is 4 + 8i, and half of it is 2 + 4i.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Turn a photo",
+      "body": "A program turns a photo by 30°. Each point is a complex number. By which number could it multiply all of them?"
+    }
+  ]
+}

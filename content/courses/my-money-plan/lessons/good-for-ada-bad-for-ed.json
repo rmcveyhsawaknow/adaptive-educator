@@ -1,0 +1,300 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "good-for-ada-bad-for-ed",
+  "title": "Good for Ada, bad for Ed",
+  "summary": "Weigh good and bad sides, and decide in five steps.",
+  "skills": ["social-studies.economics.choose-and-save"],
+  "modalities": ["read", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The same bike",
+      "body": "A shop sells a bike for \\$60. Ada, 9, says: “Yes!” Ed, 9, says: “No, thanks.” The bike is the same. Why do they not agree?"
+    },
+    {
+      "id": "sides",
+      "type": "text",
+      "title": "Two sides",
+      "body": "The good side of a choice is a **benefit**. The bad side is a **cost**. Ada lives far from school. For her, the bike saves time each day. Ed lives next door, and has no place to keep it.",
+      "sources": ["words"]
+    },
+    {
+      "id": "try-person",
+      "type": "check",
+      "title": "Good for whom?",
+      "item": {
+        "id": "for-whom-all",
+        "type": "choice",
+        "skills": ["social-studies.economics.choose-and-save"],
+        "prompt": "A pass for the pool costs \\$50 for the summer. For whom is it the best buy?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Joe, who goes one time",
+            "feedback": "A ticket for one day is cheaper."
+          },
+          {
+            "id": "b",
+            "text": "Kim, who swims three times a week"
+          },
+          {
+            "id": "c",
+            "text": "Lou, who is with his dad all summer in another town",
+            "feedback": "He can’t use it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who will use it the most?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The price is the same for all three. What they get for it is not.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "trade",
+      "type": "text",
+      "title": "You can swap, too",
+      "body": "You do not always need money. You can swap a game for a ball. You can fix a bike, and get a cake. This costs no cash. But be fair: is one thing worth much more? Ask at home before you swap."
+    },
+    {
+      "id": "try-swap",
+      "type": "check",
+      "title": "A good swap?",
+      "item": {
+        "id": "swap-sides",
+        "type": "match",
+        "skills": ["social-studies.economics.choose-and-save"],
+        "prompt": "Two friends swap a game for a ball. What is each one?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Each one gets a thing that they will use.",
+            "right": "a good side of this swap"
+          },
+          {
+            "id": "b",
+            "left": "One friend is sad about it the next day.",
+            "right": "a bad side of this swap"
+          },
+          {
+            "id": "c",
+            "left": "The two friends live on Elm Street.",
+            "right": "not about the swap"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Does it help them or hurt them?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A swap can be great. But talk about it first: can we swap back?",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "steps",
+      "type": "text",
+      "title": "Five steps",
+      "body": "1. *What do I want?*\n2. *What can I do?* Find two or three ways.\n3. *What is good and bad about each?*\n4. *Choose.*\n5. *Look back.* Was it a good choice?",
+      "sources": ["curriculum"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Zed needs a helmet",
+      "problem": "Zed must have a helmet by Monday. He has \\$20.",
+      "work": [
+        "Way 1: a new one for \\$35. Too much.",
+        "Way 2: his cousin’s old one, free. It had a fall. Not safe.",
+        "Way 3: a plain new one for \\$18.",
+        "He picks way 3."
+      ],
+      "answer": "Looking back: it fits, he is safe, and \\$2 are left. He does not like the color. It was still a good choice."
+    },
+    {
+      "id": "try-use",
+      "type": "check",
+      "title": "Use the steps",
+      "item": {
+        "id": "use-steps",
+        "type": "choice",
+        "skills": ["social-studies.economics.choose-and-save"],
+        "prompt": "Meg wants to read in bed. Her goal: “a light for under \\$15 that does not wake my sister.” Which one should she choose?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the big lamp for \\$12",
+            "feedback": "It will wake her sister."
+          },
+          {
+            "id": "b",
+            "text": "the small clip light for \\$11"
+          },
+          {
+            "id": "c",
+            "text": "the star lamp for \\$24",
+            "feedback": "It costs too much."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Hold each one next to her goal.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The clip light fits both parts of her goal. In a week, she can look back: does it work?",
+        "difficulty": -0.1
+      }
+    },
+    {
+      "id": "try-steps",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "decide-steps",
+        "type": "order",
+        "skills": ["social-studies.economics.choose-and-save"],
+        "prompt": "Put the steps in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Say what you want."
+          },
+          {
+            "id": "b",
+            "text": "Find two or three ways."
+          },
+          {
+            "id": "c",
+            "text": "Weigh the good and the bad."
+          },
+          {
+            "id": "d",
+            "text": "Choose one."
+          },
+          {
+            "id": "e",
+            "text": "Look back at it."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What do you need before you can choose?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The last step helps you next time.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "cost-benefit-match",
+          "type": "match",
+          "skills": ["social-studies.economics.choose-and-save"],
+          "prompt": "You think of a puppy. Is it a benefit or a cost?",
+          "pairs": [
+            {
+              "id": "a",
+              "left": "You have a friend to play with.",
+              "right": "benefit"
+            },
+            {
+              "id": "b",
+              "left": "You must walk it in the rain.",
+              "right": "cost"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Is it a good side or a bad side?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Most choices have both.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "fit-person",
+          "type": "choice",
+          "skills": ["social-studies.economics.choose-and-save"],
+          "prompt": "A \\$40 raincoat lasts for 5 years. For whom is it the *best* buy?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a boy of 8 who grows fast",
+              "feedback": "It will not fit next year."
+            },
+            {
+              "id": "b",
+              "text": "a girl who lives in a dry desert",
+              "feedback": "She will not use it much."
+            },
+            {
+              "id": "c",
+              "text": "a mail carrier in a rainy town"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who uses it for the longest time?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The price is the same. The benefit is not.",
+          "difficulty": -0.1
+        }
+      ]
+    },
+    {
+      "id": "try-back",
+      "type": "check",
+      "title": "Look back",
+      "item": {
+        "id": "look-back",
+        "type": "choice",
+        "skills": ["social-studies.economics.choose-and-save"],
+        "prompt": "Ivy bought a cheap kite for \\$4. It broke on day one. What does she learn when she looks back?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Next time, she will check how strong it is."
+          },
+          {
+            "id": "b",
+            "text": "She will never buy a thing again.",
+            "feedback": "This helps nobody."
+          },
+          {
+            "id": "c",
+            "text": "The kite was a good buy, as it was cheap.",
+            "feedback": "It broke at once."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What could she do in another way?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A bad buy can teach you something.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Who is pushing you?” All your friends have one."
+    }
+  ]
+}

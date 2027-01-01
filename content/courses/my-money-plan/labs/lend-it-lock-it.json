@@ -1,0 +1,300 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "lend-it-lock-it",
+  "minutes": 14,
+  "title": "Lend it, lock it",
+  "summary": "Pay back a loan, choose whom to lend to, keep facts private, and stop a scam.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["social-studies.economics.lend-and-borrow", "social-studies.economics.keep-it-safe"],
+  "difficulty": -0.6,
+  "goal": "The numbers are made up. Do the parts in order.\n\n1. *Pay it back.* Max borrows \\$60 for a scooter. He pays \\$11 a month for 6 months. Set the line “Paid back” to all that he pays. Then set the line “Interest” to what he pays *more* than \\$60.\n2. *Whom do you trust?* Three children want to borrow your ball. Bring the one you can trust most to the round table “My choice”.\n3. *Private or not?* Bring each fact to “Private” or “Fine to share”.\n4. *A message comes.* Bring each one to “Stop” if it is a trick. Bring it to “Go on” if it is not.",
+  "materials": [
+    {
+      "id": "paid",
+      "name": "Line “Paid back”",
+      "equipment": "number-line",
+      "values": {
+        "from": 50,
+        "to": 80,
+        "step": 1,
+        "start": 50,
+        "label-every": 5
+      }
+    },
+    {
+      "id": "more",
+      "name": "Line “Interest”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 12,
+        "step": 1,
+        "start": 0,
+        "label-every": 2
+      }
+    },
+    {
+      "id": "choice",
+      "name": "Round table “My choice”",
+      "equipment": "place-round-table",
+      "only": true
+    },
+    {
+      "id": "l-ann",
+      "name": "Card “Ann: still has two of your books”",
+      "equipment": "thing-id-card"
+    },
+    {
+      "id": "l-ben",
+      "name": "Card “Ben: always brings things back”",
+      "equipment": "thing-id-card"
+    },
+    {
+      "id": "l-cat",
+      "name": "Card “Cat: lost the last ball”",
+      "equipment": "thing-id-card"
+    },
+    {
+      "id": "priv",
+      "name": "Safe “Private”",
+      "equipment": "place-safe",
+      "only": true
+    },
+    {
+      "id": "share",
+      "name": "Notice board “Fine to share”",
+      "equipment": "place-notice",
+      "only": true
+    },
+    {
+      "id": "f-home",
+      "name": "Town “Where I live”",
+      "equipment": "thing-small-town"
+    },
+    {
+      "id": "f-pass",
+      "name": "Padlock “My password”",
+      "equipment": "thing-padlock"
+    },
+    {
+      "id": "f-fish",
+      "name": "Fish “My favorite animal”",
+      "equipment": "thing-fish"
+    },
+    {
+      "id": "f-music",
+      "name": "Metronome “The music I like”",
+      "equipment": "thing-metronome"
+    },
+    {
+      "id": "stop",
+      "name": "Stop sign “Stop”",
+      "equipment": "place-stop",
+      "only": true
+    },
+    {
+      "id": "go",
+      "name": "Open gate “Go on”",
+      "equipment": "place-open-gate",
+      "only": true
+    },
+    {
+      "id": "m-prize",
+      "name": "Phone “You won! Pay $10 first!”",
+      "equipment": "thing-phone"
+    },
+    {
+      "id": "m-pin",
+      "name": "Bank paper “Tell us your PIN!”",
+      "equipment": "thing-invoice"
+    },
+    {
+      "id": "m-book",
+      "name": "Book “Your library book is due on Friday.”",
+      "equipment": "thing-law-book"
+    }
+  ],
+  "stages": [
+    {
+      "id": "loan-stage",
+      "title": "Pay it back",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-paid",
+          "instruction": "Max pays \\$11 a month for 6 months. Set the line “Paid back” to all that he pays.",
+          "action": "set",
+          "target": "paid",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 66
+          },
+          "hint": "6 × 11.",
+          "feedback": "6 × 11 = 66.",
+          "stays": true
+        },
+        {
+          "id": "set-more",
+          "instruction": "He borrowed \\$60. Set the line “Interest” to what he pays more.",
+          "action": "set",
+          "target": "more",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 6
+          },
+          "hint": "66 − 60.",
+          "feedback": "The scooter now costs him \\$6 more.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "trust-stage",
+      "title": "Whom do you trust?",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "choose",
+          "instruction": "Bring the child you can trust most to the table “My choice”.",
+          "action": "place",
+          "target": "l-ben",
+          "to": "choice",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "What did each one do before?",
+          "hint": "Who brings things back?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "private-stage",
+      "title": "Private or not?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-home",
+          "instruction": "“Where I live”. Bring it to “Private” or “Fine to share”.",
+          "action": "place",
+          "target": "f-home",
+          "to": "priv",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Could a stranger find you with it?",
+          "feedback": "An address leads to your door."
+        },
+        {
+          "id": "put-pass",
+          "instruction": "“My password”. Bring it to “Private” or “Fine to share”.",
+          "action": "place",
+          "target": "f-pass",
+          "to": "priv",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Could somebody act as if they were you?",
+          "feedback": "A password is a key."
+        },
+        {
+          "id": "put-fish",
+          "instruction": "“My favorite animal”. Bring it to “Private” or “Fine to share”.",
+          "action": "place",
+          "target": "f-fish",
+          "to": "share",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Could a stranger find you with it?",
+          "feedback": "Many people like fish."
+        },
+        {
+          "id": "put-music",
+          "instruction": "“The music I like”. Bring it to “Private” or “Fine to share”.",
+          "action": "place",
+          "target": "f-music",
+          "to": "share",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Could a stranger find you with it?",
+          "feedback": "It does not say who or where you are."
+        }
+      ]
+    },
+    {
+      "id": "scam-stage",
+      "title": "A message comes",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-prize",
+          "instruction": "“You won! Pay \\$10 first!” Bring it to “Stop” or “Go on”.",
+          "action": "place",
+          "target": "m-prize",
+          "to": "stop",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Must you pay to get a prize?",
+          "feedback": "A real prize costs nothing."
+        },
+        {
+          "id": "put-pin",
+          "instruction": "“Tell us your PIN!” Bring it to “Stop” or “Go on”.",
+          "action": "place",
+          "target": "m-pin",
+          "to": "stop",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does a bank ask for this?",
+          "feedback": "A real bank never asks for your PIN."
+        },
+        {
+          "id": "put-book",
+          "instruction": "“Your library book is due on Friday.” Bring it to “Stop” or “Go on”.",
+          "action": "place",
+          "target": "m-book",
+          "to": "go",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it ask for money or a secret?",
+          "feedback": "It asks for no money and no secret."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 14,
+    "passScore": 0.7
+  },
+  "sources": ["handbook", "passwords"]
+}

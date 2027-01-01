@@ -1,0 +1,836 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "draw-your-data",
+  "minutes": 21,
+  "title": "Draw your data",
+  "summary": "Make a dot plot, a box plot, a two-way table and a scatter plot from lists.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["math.data.bell-curve", "math.data.two-way-tables", "math.data.fit-lines"],
+  "difficulty": 1.8,
+  "goal": "Turn lists into pictures and tables. All numbers in this lab are made up. Do the parts in order. Inside a part, the order is up to you, but the look comes last. Press Check each time you have set something.\n\nA bus was late on 12 days. The minutes are 5, 1, 7, 3, 8, 2, 5, 4, 3, 6, 7 and 12.\n\n1. **Dot plot.** On the graph “Dot plot”, the minutes go across. The first eight days are drawn. Move the points to the places of the last four days: A to 3, B to 6, C to 7 and D to 12. Equal values stand on top of each other, with no gap. Look closely at the graph.\n2. **Box plot.** Find the median of all 12 days, and show it on the number line “Median”. On the graph “Box plot”, move point A to the smallest value, B to the lower quartile, C to the upper quartile, and D to the largest value. The points stay at height 2. Look closely at the graph.\n3. **Two-way table.** Ten visitors say how they came and where they got their ticket: bus-online, car-door, bus-door, bus-online, car-door, bus-online, car-online, bus-door, bus-online, car-door. Fill the four cells of the table with the bar chart “Table”: bar 1 is “bus and online”, bar 2 is “bus and door”, bar 3 is “car and online”, and bar 4 is “car and door”. Then show on the number line “Share” what percent of all visitors came by bus.\n4. **Scatter plot.** Seven people typed a page. Each pair is (weeks of practice, mistakes): (2, 14), (5, 8), (7, 3), and then A (1, 16), B (3, 13), C (4, 9) and D (6, 6). On the graph “Practice and mistakes”, the weeks go across, and the mistakes go up. The first three pairs are drawn. Move points A, B, C and D to their pairs. Look closely at the graph when all four are there. Also put the card that says how the two are related on the chart “What the dots show”. Two cards stay on the desk.",
+  "materials": [
+    {
+      "id": "dots",
+      "name": "Graph “Dot plot”",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 13,
+        "y-from": 0,
+        "y-to": 5,
+        "points": 4,
+        "dot-1-x": 5,
+        "dot-1-y": 1,
+        "dot-2-x": 1,
+        "dot-2-y": 1,
+        "dot-3-x": 7,
+        "dot-3-y": 1,
+        "dot-4-x": 3,
+        "dot-4-y": 1,
+        "dot-5-x": 8,
+        "dot-5-y": 1,
+        "dot-6-x": 2,
+        "dot-6-y": 1,
+        "dot-7-x": 5,
+        "dot-7-y": 2,
+        "dot-8-x": 4,
+        "dot-8-y": 1,
+        "start-x1": 1,
+        "start-y1": 4,
+        "start-x2": 4,
+        "start-y2": 4,
+        "start-x3": 9,
+        "start-y3": 4,
+        "start-x4": 11,
+        "start-y4": 4
+      }
+    },
+    {
+      "id": "median-line",
+      "name": "Number line “Median”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 10
+      }
+    },
+    {
+      "id": "box",
+      "name": "Graph “Box plot”",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 13,
+        "y-from": 0,
+        "y-to": 4,
+        "points": 4,
+        "join": 4,
+        "join-2": 4,
+        "start-x1": 4,
+        "start-y1": 2,
+        "start-x2": 5,
+        "start-y2": 2,
+        "start-x3": 8,
+        "start-y3": 2,
+        "start-x4": 10,
+        "start-y4": 2
+      }
+    },
+    {
+      "id": "table",
+      "name": "Bar chart “Table”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 4,
+        "most": 10
+      }
+    },
+    {
+      "id": "share",
+      "name": "Number line “Share”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 100,
+        "step": 10
+      }
+    },
+    {
+      "id": "spread",
+      "name": "Graph “Practice and mistakes”",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 8,
+        "y-from": 0,
+        "y-to": 20,
+        "points": 4,
+        "start-x1": 2,
+        "start-y1": 2,
+        "start-x2": 5,
+        "start-y2": 2,
+        "start-x3": 5,
+        "start-y3": 18,
+        "start-x4": 7,
+        "start-y4": 18,
+        "dot-1-x": 2,
+        "dot-1-y": 14,
+        "dot-2-x": 5,
+        "dot-2-y": 8,
+        "dot-3-x": 7,
+        "dot-3-y": 3
+      }
+    },
+    {
+      "id": "sp-chart",
+      "name": "Chart “What the dots show”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "sp-up",
+      "name": "Card: more practice, more mistakes",
+      "equipment": "card"
+    },
+    {
+      "id": "sp-down",
+      "name": "Card: more practice, fewer mistakes, close to a line",
+      "equipment": "card"
+    },
+    {
+      "id": "sp-none",
+      "name": "Card: no pattern at all",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "dot-stage",
+      "title": "Make a dot plot",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "dot-a-x",
+          "instruction": "The first missing day was 3 minutes late. Move point A across to it.",
+          "action": "set",
+          "target": "dots",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": 3
+          },
+          "hint": "Minutes go across.",
+          "feedback": "Minutes go across."
+        },
+        {
+          "id": "dot-a-y",
+          "instruction": "Move point A up to the right height.",
+          "action": "set",
+          "target": "dots",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": 2
+          },
+          "hint": "One dot stands over 3 already. The new one goes on top of it.",
+          "feedback": "One dot stands over 3 already. The new one goes on top of it."
+        },
+        {
+          "id": "dot-b-x",
+          "instruction": "The next one was 6 minutes late. Move point B across to it.",
+          "action": "set",
+          "target": "dots",
+          "check": {
+            "type": "equals",
+            "property": "x2",
+            "value": 6
+          },
+          "hint": "Minutes go across.",
+          "feedback": "Minutes go across."
+        },
+        {
+          "id": "dot-b-y",
+          "instruction": "Move point B up to the right height.",
+          "action": "set",
+          "target": "dots",
+          "check": {
+            "type": "equals",
+            "property": "y2",
+            "value": 1
+          },
+          "hint": "No dot stands over 6 yet.",
+          "feedback": "No dot stands over 6 yet."
+        },
+        {
+          "id": "dot-c-x",
+          "instruction": "The next one was 7 minutes late. Move point C across to it.",
+          "action": "set",
+          "target": "dots",
+          "check": {
+            "type": "equals",
+            "property": "x3",
+            "value": 7
+          },
+          "hint": "Minutes go across.",
+          "feedback": "Minutes go across."
+        },
+        {
+          "id": "dot-c-y",
+          "instruction": "Move point C up to the right height.",
+          "action": "set",
+          "target": "dots",
+          "check": {
+            "type": "equals",
+            "property": "y3",
+            "value": 2
+          },
+          "hint": "One dot stands over 7 already.",
+          "feedback": "One dot stands over 7 already."
+        },
+        {
+          "id": "dot-d-x",
+          "instruction": "The last one was 12 minutes late. Move point D across to it.",
+          "action": "set",
+          "target": "dots",
+          "check": {
+            "type": "equals",
+            "property": "x4",
+            "value": 12
+          },
+          "hint": "Minutes go across.",
+          "feedback": "Minutes go across."
+        },
+        {
+          "id": "dot-d-y",
+          "instruction": "Move point D up to the right height.",
+          "action": "set",
+          "target": "dots",
+          "check": {
+            "type": "equals",
+            "property": "y4",
+            "value": 1
+          },
+          "hint": "No dot stands over 12 yet.",
+          "feedback": "No dot stands over 12 yet."
+        },
+        {
+          "id": "dot-look",
+          "instruction": "Look closely at the graph “Dot plot” when all four dots are there.",
+          "action": "inspect",
+          "target": "dots",
+          "check": {
+            "type": "done"
+          },
+          "feedback": "Look when A, B, C and D are at their places.",
+          "given": [
+            {
+              "target": "dots",
+              "check": {
+                "type": "range",
+                "property": "x1",
+                "min": 3,
+                "max": 3
+              },
+              "feedback": "Not every point is at its place yet. Check them, and look again."
+            },
+            {
+              "target": "dots",
+              "check": {
+                "type": "range",
+                "property": "y1",
+                "min": 2,
+                "max": 2
+              },
+              "feedback": "Not every point is at its place yet. Check them, and look again."
+            },
+            {
+              "target": "dots",
+              "check": {
+                "type": "range",
+                "property": "x2",
+                "min": 6,
+                "max": 6
+              },
+              "feedback": "Not every point is at its place yet. Check them, and look again."
+            },
+            {
+              "target": "dots",
+              "check": {
+                "type": "range",
+                "property": "y2",
+                "min": 1,
+                "max": 1
+              },
+              "feedback": "Not every point is at its place yet. Check them, and look again."
+            },
+            {
+              "target": "dots",
+              "check": {
+                "type": "range",
+                "property": "x3",
+                "min": 7,
+                "max": 7
+              },
+              "feedback": "Not every point is at its place yet. Check them, and look again."
+            },
+            {
+              "target": "dots",
+              "check": {
+                "type": "range",
+                "property": "y3",
+                "min": 2,
+                "max": 2
+              },
+              "feedback": "Not every point is at its place yet. Check them, and look again."
+            },
+            {
+              "target": "dots",
+              "check": {
+                "type": "range",
+                "property": "x4",
+                "min": 12,
+                "max": 12
+              },
+              "feedback": "Not every point is at its place yet. Check them, and look again."
+            },
+            {
+              "target": "dots",
+              "check": {
+                "type": "range",
+                "property": "y4",
+                "min": 1,
+                "max": 1
+              },
+              "feedback": "Not every point is at its place yet. Check them, and look again."
+            }
+          ],
+          "until": ["dots"],
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "box-stage",
+      "title": "Make a box plot",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "median",
+          "instruction": "Find the median of the 12 days, and show it on the number line “Median”.",
+          "action": "set",
+          "target": "median-line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 5
+          },
+          "hint": "Sort the 12 days. With 12 values, the median is halfway between the 6th and the 7th.",
+          "feedback": "Sorted: 1, 2, 3, 3, 4, 5, 5, 6, 7, 7, 8, 12. What is halfway between the 6th and the 7th?"
+        },
+        {
+          "id": "box-a-x",
+          "instruction": "Point A is the smallest value. Move point A across to it.",
+          "action": "set",
+          "target": "box",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": 1
+          },
+          "hint": "Which day was the bus least late?",
+          "feedback": "Which day was the bus least late?"
+        },
+        {
+          "id": "box-b-x",
+          "instruction": "Point B is the lower quartile. The box begins there. Move point B across to it.",
+          "action": "set",
+          "target": "box",
+          "check": {
+            "type": "equals",
+            "property": "x2",
+            "value": 3
+          },
+          "hint": "The lower quartile is the middle of the first 6 values. It is halfway between the 3rd and the 4th.",
+          "feedback": "The lower quartile is the middle of the first 6 values. It is halfway between the 3rd and the 4th."
+        },
+        {
+          "id": "box-c-x",
+          "instruction": "Point C is the upper quartile. The box ends there. Move point C across to it.",
+          "action": "set",
+          "target": "box",
+          "check": {
+            "type": "equals",
+            "property": "x3",
+            "value": 7
+          },
+          "hint": "The upper quartile is the middle of the last 6 values.",
+          "feedback": "The upper quartile is the middle of the last 6 values."
+        },
+        {
+          "id": "box-d-x",
+          "instruction": "Point D is the largest value. Move point D across to it.",
+          "action": "set",
+          "target": "box",
+          "check": {
+            "type": "equals",
+            "property": "x4",
+            "value": 12
+          },
+          "hint": "On which day was the bus most late?",
+          "feedback": "On which day was the bus most late?"
+        },
+        {
+          "id": "box-look",
+          "instruction": "Look closely at the graph “Box plot”. A line goes from A to B, and one from C to D. The box lies between B and C.",
+          "action": "inspect",
+          "target": "box",
+          "check": {
+            "type": "done"
+          },
+          "feedback": "Look when A, B, C and D are at their places.",
+          "given": [
+            {
+              "target": "box",
+              "check": {
+                "type": "range",
+                "property": "x1",
+                "min": 1,
+                "max": 1
+              },
+              "feedback": "Not every point is at its place yet. All four have to be at height 2 and over the right number."
+            },
+            {
+              "target": "box",
+              "check": {
+                "type": "range",
+                "property": "y1",
+                "min": 2,
+                "max": 2
+              },
+              "feedback": "Not every point is at its place yet. All four have to be at height 2 and over the right number."
+            },
+            {
+              "target": "box",
+              "check": {
+                "type": "range",
+                "property": "x2",
+                "min": 3,
+                "max": 3
+              },
+              "feedback": "Not every point is at its place yet. All four have to be at height 2 and over the right number."
+            },
+            {
+              "target": "box",
+              "check": {
+                "type": "range",
+                "property": "y2",
+                "min": 2,
+                "max": 2
+              },
+              "feedback": "Not every point is at its place yet. All four have to be at height 2 and over the right number."
+            },
+            {
+              "target": "box",
+              "check": {
+                "type": "range",
+                "property": "x3",
+                "min": 7,
+                "max": 7
+              },
+              "feedback": "Not every point is at its place yet. All four have to be at height 2 and over the right number."
+            },
+            {
+              "target": "box",
+              "check": {
+                "type": "range",
+                "property": "y3",
+                "min": 2,
+                "max": 2
+              },
+              "feedback": "Not every point is at its place yet. All four have to be at height 2 and over the right number."
+            },
+            {
+              "target": "box",
+              "check": {
+                "type": "range",
+                "property": "x4",
+                "min": 12,
+                "max": 12
+              },
+              "feedback": "Not every point is at its place yet. All four have to be at height 2 and over the right number."
+            },
+            {
+              "target": "box",
+              "check": {
+                "type": "range",
+                "property": "y4",
+                "min": 2,
+                "max": 2
+              },
+              "feedback": "Not every point is at its place yet. All four have to be at height 2 and over the right number."
+            },
+            {
+              "target": "median-line",
+              "check": {
+                "type": "range",
+                "property": "at",
+                "min": 5,
+                "max": 5
+              },
+              "feedback": "The median on the number line has to be right, too. It is halfway between the 6th and the 7th value."
+            }
+          ],
+          "until": ["box", "median-line"],
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "table-stage",
+      "title": "Build a table",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "cell-1",
+          "instruction": "Set bar 1 to the number for “bus and online”.",
+          "action": "set",
+          "target": "table",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 4
+          },
+          "hint": "Count each pair in the list once.",
+          "feedback": "Go through the list again, and count only this pair. The four bars together must make 10."
+        },
+        {
+          "id": "cell-2",
+          "instruction": "Set bar 2 to the number for “bus and door”.",
+          "action": "set",
+          "target": "table",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 2
+          },
+          "hint": "Count each pair in the list once.",
+          "feedback": "Go through the list again, and count only this pair. The four bars together must make 10."
+        },
+        {
+          "id": "cell-3",
+          "instruction": "Set bar 3 to the number for “car and online”.",
+          "action": "set",
+          "target": "table",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 1
+          },
+          "hint": "Count each pair in the list once.",
+          "feedback": "Go through the list again, and count only this pair. The four bars together must make 10."
+        },
+        {
+          "id": "cell-4",
+          "instruction": "Set bar 4 to the number for “car and door”.",
+          "action": "set",
+          "target": "table",
+          "check": {
+            "type": "equals",
+            "property": "bar-4",
+            "value": 3
+          },
+          "hint": "Count each pair in the list once.",
+          "feedback": "Go through the list again, and count only this pair. The four bars together must make 10."
+        },
+        {
+          "id": "edge",
+          "instruction": "Now find a total at the edge: what percent of all ten visitors came by bus? Show it on the number line “Share”.",
+          "action": "set",
+          "target": "share",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 60
+          },
+          "hint": "Which two cells belong to the bus?",
+          "feedback": "Bars 1 and 2 are the visitors who came by bus. How many are that, out of 10?"
+        }
+      ]
+    },
+    {
+      "id": "scatter-stage",
+      "title": "Make a scatter plot",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "sp-a-x",
+          "instruction": "Point A is the pair (1, 16). Move point A across to its place.",
+          "action": "set",
+          "target": "spread",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": 1
+          },
+          "hint": "The first number of the pair (1, 16): weeks go across.",
+          "feedback": "The first number of the pair (1, 16): weeks go across."
+        },
+        {
+          "id": "sp-a-y",
+          "instruction": "Point A is the pair (1, 16). Move point A up to its place.",
+          "action": "set",
+          "target": "spread",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": 16
+          },
+          "hint": "The second number of the pair (1, 16): mistakes go up.",
+          "feedback": "The second number of the pair (1, 16): mistakes go up."
+        },
+        {
+          "id": "sp-b-x",
+          "instruction": "Point B is the pair (3, 13). Move point B across to its place.",
+          "action": "set",
+          "target": "spread",
+          "check": {
+            "type": "equals",
+            "property": "x2",
+            "value": 3
+          },
+          "hint": "The first number of the pair (3, 13): weeks go across.",
+          "feedback": "The first number of the pair (3, 13): weeks go across."
+        },
+        {
+          "id": "sp-b-y",
+          "instruction": "Point B is the pair (3, 13). Move point B up to its place.",
+          "action": "set",
+          "target": "spread",
+          "check": {
+            "type": "equals",
+            "property": "y2",
+            "value": 13
+          },
+          "hint": "The second number of the pair (3, 13): mistakes go up.",
+          "feedback": "The second number of the pair (3, 13): mistakes go up."
+        },
+        {
+          "id": "sp-c-x",
+          "instruction": "Point C is the pair (4, 9). Move point C across to its place.",
+          "action": "set",
+          "target": "spread",
+          "check": {
+            "type": "equals",
+            "property": "x3",
+            "value": 4
+          },
+          "hint": "The first number of the pair (4, 9): weeks go across.",
+          "feedback": "The first number of the pair (4, 9): weeks go across."
+        },
+        {
+          "id": "sp-c-y",
+          "instruction": "Point C is the pair (4, 9). Move point C up to its place.",
+          "action": "set",
+          "target": "spread",
+          "check": {
+            "type": "equals",
+            "property": "y3",
+            "value": 9
+          },
+          "hint": "The second number of the pair (4, 9): mistakes go up.",
+          "feedback": "The second number of the pair (4, 9): mistakes go up."
+        },
+        {
+          "id": "sp-d-x",
+          "instruction": "Point D is the pair (6, 6). Move point D across to its place.",
+          "action": "set",
+          "target": "spread",
+          "check": {
+            "type": "equals",
+            "property": "x4",
+            "value": 6
+          },
+          "hint": "The first number of the pair (6, 6): weeks go across.",
+          "feedback": "The first number of the pair (6, 6): weeks go across."
+        },
+        {
+          "id": "sp-d-y",
+          "instruction": "Point D is the pair (6, 6). Move point D up to its place.",
+          "action": "set",
+          "target": "spread",
+          "check": {
+            "type": "equals",
+            "property": "y4",
+            "value": 6
+          },
+          "hint": "The second number of the pair (6, 6): mistakes go up.",
+          "feedback": "The second number of the pair (6, 6): mistakes go up."
+        },
+        {
+          "id": "sp-look",
+          "instruction": "Look closely at the graph when all four pairs are there.",
+          "action": "inspect",
+          "target": "spread",
+          "check": {
+            "type": "done"
+          },
+          "feedback": "Look when A, B, C and D are at their places.",
+          "given": [
+            {
+              "target": "spread",
+              "check": {
+                "type": "range",
+                "property": "x1",
+                "min": 1,
+                "max": 1
+              },
+              "feedback": "Not every pair has its dot yet. Check the points, and look again."
+            },
+            {
+              "target": "spread",
+              "check": {
+                "type": "range",
+                "property": "y1",
+                "min": 16,
+                "max": 16
+              },
+              "feedback": "Not every pair has its dot yet. Check the points, and look again."
+            },
+            {
+              "target": "spread",
+              "check": {
+                "type": "range",
+                "property": "x2",
+                "min": 3,
+                "max": 3
+              },
+              "feedback": "Not every pair has its dot yet. Check the points, and look again."
+            },
+            {
+              "target": "spread",
+              "check": {
+                "type": "range",
+                "property": "y2",
+                "min": 13,
+                "max": 13
+              },
+              "feedback": "Not every pair has its dot yet. Check the points, and look again."
+            },
+            {
+              "target": "spread",
+              "check": {
+                "type": "range",
+                "property": "x3",
+                "min": 4,
+                "max": 4
+              },
+              "feedback": "Not every pair has its dot yet. Check the points, and look again."
+            },
+            {
+              "target": "spread",
+              "check": {
+                "type": "range",
+                "property": "y3",
+                "min": 9,
+                "max": 9
+              },
+              "feedback": "Not every pair has its dot yet. Check the points, and look again."
+            },
+            {
+              "target": "spread",
+              "check": {
+                "type": "range",
+                "property": "x4",
+                "min": 6,
+                "max": 6
+              },
+              "feedback": "Not every pair has its dot yet. Check the points, and look again."
+            },
+            {
+              "target": "spread",
+              "check": {
+                "type": "range",
+                "property": "y4",
+                "min": 6,
+                "max": 6
+              },
+              "feedback": "Not every pair has its dot yet. Check the points, and look again."
+            }
+          ],
+          "until": ["spread"],
+          "stays": true
+        },
+        {
+          "id": "sp-say",
+          "instruction": "How are weeks and mistakes related? Put the card that fits on the chart.",
+          "action": "place",
+          "target": "sp-down",
+          "to": "sp-chart",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Go from left to right. Do the dots rise or fall?",
+          "feedback": "From left to right, the dots fall, and they lie close to a line.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 21,
+    "passScore": 0.7
+  },
+  "place": {
+    "bay": "desk"
+  },
+  "sources": ["im-a1-1-2", "im-a1-3-2"]
+}

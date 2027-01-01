@@ -1,357 +1,34 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "store-check",
-  "minutes": 20,
+  "minutes": 22,
   "title": "Show what you can do",
-  "summary": "Eighteen questions about rounding, adding, taking away, large numbers, multiplying and sharing.",
+  "summary": "Twenty-one questions about multiplying, sharing, and stories with more than one step.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
   "parts": [
     {
-      "id": "rounding",
-      "title": "Round to estimate",
-      "domains": ["math.place-value.rounding"],
-      "floor": 0.25
-    },
-    {
-      "id": "add-sub-1000",
-      "title": "Add and take away",
-      "domains": ["math.place-value.add-sub-1000"],
-      "floor": 0.25
-    },
-    {
-      "id": "large-numbers",
-      "title": "Large numbers",
-      "domains": ["math.place-value.large-numbers"],
-      "floor": 0.15
-    },
-    {
       "id": "multi-digit-multiply",
       "title": "Multiply",
       "domains": ["math.place-value.multi-digit-multiply"],
-      "floor": 0.15
+      "floor": 0.12
     },
     {
       "id": "long-division",
       "title": "Divide",
       "domains": ["math.place-value.long-division"],
-      "floor": 0.25
+      "floor": 0.15
+    },
+    {
+      "id": "multi-step-stories",
+      "title": "Stories with steps",
+      "domains": ["math.operations.multi-step-stories"],
+      "floor": 0.09
     }
   ],
   "items": [
-    {
-      "id": "check-round-ten",
-      "type": "numeric",
-      "skills": ["math.place-value.rounding"],
-      "prompt": "What is 83 rounded to the nearest ten?",
-      "answer": 80,
-      "hints": [
-        {
-          "text": "Which two tens is it between?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "83 is 3 away from 80 and 7 away from 90.",
-      "difficulty": -1.8,
-      "mistakes": [
-        {
-          "answer": 90,
-          "feedback": "Which ten is closer to 83?"
-        }
-      ]
-    },
-    {
-      "id": "check-round-hundred",
-      "type": "numeric",
-      "skills": ["math.place-value.rounding"],
-      "prompt": "A ship carries 750 boxes. What is 750 rounded to the nearest **hundred**?",
-      "answer": 800,
-      "hints": [
-        {
-          "text": "Which two hundreds is it between? Where is the middle?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "750 is exactly in the middle between 700 and 800. Then we round up.",
-      "difficulty": -1.3,
-      "mistakes": [
-        {
-          "answer": 700,
-          "feedback": "750 is exactly in the middle. Which way do we go then?"
-        },
-        {
-          "answer": 750,
-          "feedback": "750 ends in 50. Which hundred does it round to?"
-        }
-      ]
-    },
-    {
-      "id": "check-round-back",
-      "type": "choice",
-      "skills": ["math.place-value.rounding"],
-      "prompt": "A number is rounded to the nearest **ten**. The result is 90. Which number could it be?",
-      "options": [
-        {
-          "id": "a",
-          "text": "84",
-          "feedback": "84 is between 80 and 90. Which one is closer?"
-        },
-        {
-          "id": "b",
-          "text": "96",
-          "feedback": "96 is between 90 and 100. Which one is closer?"
-        },
-        {
-          "id": "c",
-          "text": "94"
-        }
-      ],
-      "answer": "c",
-      "hints": [
-        {
-          "text": "Round each number to the nearest ten.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "94 is 4 away from 90 and 6 away from 100. 84 rounds to 80, and 96 rounds to 100.",
-      "difficulty": -0.8
-    },
-    {
-      "id": "check-round-to-4000",
-      "type": "multi",
-      "skills": ["math.place-value.large-numbers"],
-      "prompt": "Which numbers round to 4,000, to the nearest thousand? Pick every right answer.",
-      "options": [
-        {
-          "id": "a",
-          "text": "3,618"
-        },
-        {
-          "id": "b",
-          "text": "4,512",
-          "feedback": "The hundreds digit is 5. So it rounds up to 5,000."
-        },
-        {
-          "id": "c",
-          "text": "4,499"
-        },
-        {
-          "id": "d",
-          "text": "3,489",
-          "feedback": "3,489 is closer to 3,000."
-        }
-      ],
-      "answers": ["a", "c"],
-      "hints": [
-        {
-          "text": "Look at the hundreds digit of each number.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "3,618 rounds up to 4,000. 4,499 rounds down to 4,000.",
-      "difficulty": -0.4
-    },
-    {
-      "id": "check-add",
-      "type": "numeric",
-      "skills": ["math.place-value.add-sub-1000"],
-      "prompt": "What is 431 + 246?",
-      "answer": 677,
-      "hints": [
-        {
-          "text": "Work place by place.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "400 + 200 = 600. 30 + 40 = 70. 1 + 6 = 7.",
-      "difficulty": -1.8,
-      "mistakes": [
-        {
-          "answer": 185,
-          "feedback": "You took away. Look at the sign."
-        }
-      ]
-    },
-    {
-      "id": "check-subtract",
-      "type": "numeric",
-      "skills": ["math.place-value.add-sub-1000"],
-      "prompt": "A path is 603 meters long. Tala has walked 247 meters. How many meters are still ahead?",
-      "answer": 356,
-      "hints": [
-        {
-          "text": "Count up from 247.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "From 247 to 250 is 3. From 250 to 600 is 350. From 600 to 603 is 3. 3 + 350 + 3 = 356.",
-      "difficulty": -1.3,
-      "mistakes": [
-        {
-          "answer": 444,
-          "feedback": "It looks as if you took the smaller digit from the larger one in each place. Try to count up."
-        },
-        {
-          "answer": 850,
-          "feedback": "You added. How far is left to go?"
-        },
-        {
-          "answer": 456,
-          "feedback": "Look at the hundreds. Did you trade one of them?"
-        }
-      ]
-    },
-    {
-      "id": "check-two-steps",
-      "type": "numeric",
-      "skills": ["math.place-value.add-sub-1000"],
-      "prompt": "A theater has 540 seats. 285 people come in one group, and 170 in another. How many seats stay empty?",
-      "answer": 85,
-      "hints": [
-        {
-          "text": "First find out how many people come.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "285 + 170 = 455 people. 540 − 455 = 85 seats.",
-      "difficulty": -0.8,
-      "mistakes": [
-        {
-          "answer": 455,
-          "feedback": "That is how many people come. How many seats are left?"
-        },
-        {
-          "answer": 255,
-          "feedback": "You took away only the first group."
-        },
-        {
-          "answer": 370,
-          "feedback": "You took away only the second group."
-        }
-      ]
-    },
-    {
-      "id": "check-expanded",
-      "type": "choice",
-      "skills": ["math.place-value.large-numbers"],
-      "prompt": "Which number is 30,000 + 5,000 + 60 + 2?",
-      "options": [
-        {
-          "id": "a",
-          "text": "35,062"
-        },
-        {
-          "id": "b",
-          "text": "3,562",
-          "feedback": "How many thousands are 30,000 and 5,000 together?"
-        },
-        {
-          "id": "c",
-          "text": "35,620",
-          "feedback": "The 6 must be worth 60. What is it worth here?"
-        }
-      ],
-      "answer": "a",
-      "hints": [
-        {
-          "text": "How many hundreds are there? Which digit holds that place open?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "There are 35 thousands, no hundreds, 6 tens and 2 ones.",
-      "difficulty": -1.1
-    },
-    {
-      "id": "check-compare",
-      "type": "choice",
-      "skills": ["math.place-value.large-numbers"],
-      "prompt": "Which one is true?",
-      "options": [
-        {
-          "id": "a",
-          "text": "40,785 < 40,758",
-          "feedback": "Both have 407 hundreds. Compare the tens. Which side is greater?"
-        },
-        {
-          "id": "b",
-          "text": "40,785 = 40,758",
-          "feedback": "The digits are the same, but are they in the same places?"
-        },
-        {
-          "id": "c",
-          "text": "40,785 > 40,758"
-        }
-      ],
-      "answer": "c",
-      "hints": [
-        {
-          "text": "Start at the left. Where do the numbers differ first?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Both have 4 ten thousands, no thousands and 7 hundreds. 8 tens is more than 5 tens.",
-      "difficulty": -0.6
-    },
-    {
-      "id": "check-ten-times",
-      "type": "numeric",
-      "skills": ["math.place-value.large-numbers"],
-      "prompt": "Look at the number 44,150. The first 4 is worth how many times as much as the second 4?",
-      "answer": 10,
-      "hints": [
-        {
-          "text": "What is each 4 worth?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "The first 4 is worth 40,000. The second 4 is worth 4,000. 10 × 4,000 = 40,000.",
-      "difficulty": -0.6,
-      "mistakes": [
-        {
-          "answer": 40000,
-          "feedback": "That is what the first 4 is worth. How many times 4,000 is that?"
-        },
-        {
-          "answer": 1000,
-          "feedback": "Compare 40,000 with 4,000."
-        },
-        {
-          "answer": 1,
-          "feedback": "The digits are the same. But are they worth the same?"
-        }
-      ]
-    },
-    {
-      "id": "check-round-large",
-      "type": "numeric",
-      "skills": ["math.place-value.large-numbers"],
-      "prompt": "A film was seen by 638,509 people. What is that to the nearest **thousand**?",
-      "answer": 639000,
-      "hints": [
-        {
-          "text": "Which two thousands is it between? Where is the middle?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "It is between 638,000 and 639,000. The middle is 638,500. 638,509 is just past it.",
-      "difficulty": -0.1,
-      "mistakes": [
-        {
-          "answer": 638000,
-          "feedback": "Look closely at the middle: 638,500."
-        },
-        {
-          "answer": 640000,
-          "feedback": "That is the nearest ten thousand."
-        },
-        {
-          "answer": 638500,
-          "feedback": "That is the nearest hundred. Look for thousands."
-        }
-      ]
-    },
     {
       "id": "check-seats",
       "type": "numeric",
@@ -457,6 +134,62 @@
       ]
     },
     {
+      "id": "check-why-times",
+      "type": "choice",
+      "skills": ["math.place-value.multi-digit-multiply"],
+      "prompt": "Which line shows **why** 23 × 14 is 322?",
+      "options": [
+        {
+          "id": "a",
+          "text": "20 × 10 + 3 × 4",
+          "feedback": "That is only 212. Two of the four parts are missing."
+        },
+        {
+          "id": "b",
+          "text": "23 × 10 + 4",
+          "feedback": "That is only 234. The 23 has to be taken 4 more times."
+        },
+        {
+          "id": "c",
+          "text": "20 × 10 + 3 × 10 + 20 × 4 + 3 × 4"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Cut both numbers into tens and ones. How many parts do you get?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "23 is 20 + 3, and 14 is 10 + 4. That makes four parts: 200 + 30 + 80 + 12 = 322.",
+      "difficulty": -0.3
+    },
+    {
+      "id": "check-square",
+      "type": "numeric",
+      "skills": ["math.place-value.multi-digit-multiply"],
+      "prompt": "A square garden has 14 rows of 14 plants. How many plants is that?",
+      "answer": 196,
+      "hints": [
+        {
+          "text": "Cut 14 into 10 and 4, both ways.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "100 + 40 + 40 + 16 = 196.",
+      "difficulty": -0.4,
+      "mistakes": [
+        {
+          "answer": 116,
+          "feedback": "You have 10 × 10 and 4 × 4. Two more parts are missing."
+        },
+        {
+          "answer": 28,
+          "feedback": "You added 14 and 14. Here you need 14 rows of 14."
+        }
+      ]
+    },
+    {
       "id": "check-divide-tens",
       "type": "numeric",
       "skills": ["math.place-value.long-division"],
@@ -534,6 +267,361 @@
           "feedback": "155 crates hold 1,240 bottles. How many are left?"
         }
       ]
+    },
+    {
+      "id": "check-estimate-divide",
+      "type": "choice",
+      "skills": ["math.place-value.long-division"],
+      "prompt": "What is the best estimate for 4,189 ÷ 6?",
+      "options": [
+        {
+          "id": "a",
+          "text": "About 70",
+          "feedback": "6 × 70 is only 420."
+        },
+        {
+          "id": "b",
+          "text": "About 700"
+        },
+        {
+          "id": "c",
+          "text": "About 7,000",
+          "feedback": "6 × 7,000 is 42,000."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which easy number near 4,189 can you share by 6?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4,200 ÷ 6 = 700.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-divide-columns",
+      "type": "numeric",
+      "skills": ["math.place-value.long-division"],
+      "prompt": "What is 5,824 ÷ 7?",
+      "answer": 832,
+      "hints": [
+        {
+          "text": "7 does not fit into 5. Start with 58 hundreds.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "7 × 8 = 56, and 2 hundreds are left. 22 tens: 7 × 3 = 21, and 1 ten is left. 14 ones: 7 × 2 = 14. The answer is 832.",
+      "difficulty": 0,
+      "mistakes": [
+        {
+          "answer": 830,
+          "feedback": "7 × 830 = 5,810. 14 are still left."
+        },
+        {
+          "answer": 802,
+          "feedback": "2 hundreds are left after the first step. They go on with the tens."
+        }
+      ]
+    },
+    {
+      "id": "check-why-divide",
+      "type": "choice",
+      "skills": ["math.place-value.long-division"],
+      "prompt": "Which line shows **why** 2,406 ÷ 3 is 802?",
+      "options": [
+        {
+          "id": "a",
+          "text": "24 ÷ 3 + 6 ÷ 3",
+          "feedback": "That is only 10. The 24 in 2,406 stands for 2,400."
+        },
+        {
+          "id": "b",
+          "text": "2,400 ÷ 3 + 6 ÷ 3"
+        },
+        {
+          "id": "c",
+          "text": "2,400 ÷ 3 + 6",
+          "feedback": "Here the 6 is not shared."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Cut 2,406 into two easy parts. Both have to be shared.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2,406 is 2,400 + 6. Share both parts by 3: 800 + 2 = 802.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-story-letter",
+      "type": "numeric",
+      "skills": ["math.operations.multi-step-stories"],
+      "prompt": "Kim has 4 packs of 36 cards and 15 single cards. Let c be the number of all the cards: 4 × 36 + 15 = c. What is c?",
+      "answer": 159,
+      "hints": [
+        {
+          "text": "How many cards are in the 4 packs?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4 × 36 = 144. 144 + 15 = 159.",
+      "difficulty": -1.1,
+      "mistakes": [
+        {
+          "answer": 144,
+          "feedback": "Those are the cards in the packs. There are 15 more."
+        },
+        {
+          "answer": 204,
+          "feedback": "You took 36 + 15 four times. Only the packs come 4 times."
+        }
+      ]
+    },
+    {
+      "id": "check-story-equation",
+      "type": "choice",
+      "skills": ["math.operations.multi-step-stories"],
+      "prompt": "A school has 500 chairs. 12 stand on the stage, and the others stand in 8 equal rows. Let r be the number of chairs in one row. Which equation fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "8 × r + 12 = 500"
+        },
+        {
+          "id": "b",
+          "text": "8 × r = 500 + 12",
+          "feedback": "Here there are 512 chairs in the rows. But there are only 500 in all."
+        },
+        {
+          "id": "c",
+          "text": "8 + r + 12 = 500",
+          "feedback": "Each of the 8 rows has r chairs. So you need 8 times r."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How many chairs are in 8 rows? Which chairs are not in a row?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The rows hold 8 × r chairs. With the 12 on the stage, that makes 500.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-story-steps",
+      "type": "numeric",
+      "skills": ["math.operations.multi-step-stories"],
+      "prompt": "A team needs 1,200 dollars for a trip. 9 players sell 14 cakes each. Each cake brings in 8 dollars. How many dollars are still missing?",
+      "answer": 192,
+      "hints": [
+        {
+          "text": "First find out how many cakes they sell.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "9 × 14 = 126 cakes. 126 × 8 = 1,008 dollars. 1,200 − 1,008 = 192.",
+      "difficulty": -0.1,
+      "mistakes": [
+        {
+          "answer": 1008,
+          "feedback": "That is what they earn. How much is missing up to 1,200?"
+        },
+        {
+          "answer": 1088,
+          "feedback": "That is what is missing after one player. There are 9 players."
+        }
+      ]
+    },
+    {
+      "id": "check-story-plan",
+      "type": "order",
+      "skills": ["math.operations.multi-step-stories"],
+      "prompt": "A shop has 340 eggs. 28 break. The rest go into boxes of 6. You want to know how many boxes the shop fills. Put your work in order.",
+      "entries": [
+        {
+          "id": "e1",
+          "text": "Write down what you know and what you look for."
+        },
+        {
+          "id": "e2",
+          "text": "340 − 28 = 312 eggs are left."
+        },
+        {
+          "id": "e3",
+          "text": "312 ÷ 6 = 52 boxes"
+        },
+        {
+          "id": "e4",
+          "text": "Look back: 50 × 6 = 300. That is close to 312, so 52 makes sense."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What do you have to know before you can fill the boxes?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "First understand the story. Then take away the broken eggs, because they do not go into a box. Then divide. Looking back comes last.",
+      "difficulty": -0.4
+    },
+    {
+      "id": "check-story-sense",
+      "type": "choice",
+      "skills": ["math.operations.multi-step-stories"],
+      "prompt": "Lea works out 6 × 289 + 150 and gets 3,234. Which estimate shows that this is wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text": "6 × 200 + 100 = 1,300, so it must be less than 1,300.",
+          "feedback": "Both numbers were made smaller. So the answer must be **more** than 1,300."
+        },
+        {
+          "id": "b",
+          "text": "289 + 150 is about 450, so it must be about 450.",
+          "feedback": "The 289 has to be taken 6 times."
+        },
+        {
+          "id": "c",
+          "text": "6 × 300 + 150 = 1,950, so it must be less than 1,950."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Make 289 an easy number. Do you make it larger or smaller?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "300 is a little more than 289. So 6 × 300 + 150 is a little more than the right answer, and 3,234 is far too large.",
+      "difficulty": -0.2
+    },
+    {
+      "id": "check-story-tool",
+      "type": "choice",
+      "skills": ["math.operations.multi-step-stories"],
+      "prompt": "For which job do you need an **exact** answer, and not an estimate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "See if 50 dollars are enough for 4 tickets at 9 dollars.",
+          "feedback": "4 × 10 = 40. An estimate shows that it is enough."
+        },
+        {
+          "id": "b",
+          "text": "Give each of 7 people a fair share of a bill."
+        },
+        {
+          "id": "c",
+          "text": "Say how many people came to a large parade.",
+          "feedback": "Nobody can count them one by one. “About” is enough."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "In which job would “about” not be fair?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If each one pays “about” the right amount, the sum does not fit the bill. For the other jobs, an estimate is enough.",
+      "difficulty": -0.7
+    },
+    {
+      "id": "check-second-way",
+      "type": "choice",
+      "skills": ["math.operations.multi-step-stories"],
+      "prompt": "12 teams each get 7 red balls and 3 blue balls. Kai works out 12 × 7 = 84 and 12 × 3 = 36, and then 84 + 36 = 120. Which second way shows that this is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "12 + 7 + 3 = 22",
+          "feedback": "Each team gets the balls. You cannot add teams and balls."
+        },
+        {
+          "id": "b",
+          "text": "7 + 3 = 10, and 12 × 10 = 120"
+        },
+        {
+          "id": "c",
+          "text": "12 × 7 × 3 = 252",
+          "feedback": "Red and blue balls are added, not multiplied."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How many balls does one team get?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One team gets 10 balls. 12 teams get 12 × 10 = 120. Both ways agree.",
+      "difficulty": -0.3
+    },
+    {
+      "id": "check-prove-right",
+      "type": "choice",
+      "skills": ["math.operations.multi-step-stories"],
+      "prompt": "A baker fills 8 trays with 25 rolls each. 30 rolls are sold. The baker says that 170 are left. Which one shows that this is **right**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "170 is less than 200.",
+          "feedback": "Many wrong answers are less than 200, too."
+        },
+        {
+          "id": "b",
+          "text": "8 + 25 + 30 = 63",
+          "feedback": "This does not follow the story."
+        },
+        {
+          "id": "c",
+          "text": "170 + 30 = 200, and 200 ÷ 8 = 25"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Start with 170, and go back through the story.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Put the 30 rolls back: 200. Share them onto 8 trays: 25 on each. That is how the story starts.",
+      "difficulty": -0.2
+    },
+    {
+      "id": "check-tool",
+      "type": "choice",
+      "skills": ["math.operations.multi-step-stories"],
+      "prompt": "Bus 1 leaves every 6 minutes, and bus 2 every 9 minutes. Both leave now. You want to know when they leave together again. Which tool fits **best**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An estimate, because “about” is enough",
+          "feedback": "You need the exact minute."
+        },
+        {
+          "id": "b",
+          "text": "A table with the times of both buses"
+        },
+        {
+          "id": "c",
+          "text": "Adding 6 and 9 on paper",
+          "feedback": "15 minutes is not a time at which bus 2 leaves."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Two things go on side by side.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In a table, you write 6, 12, 18 and 9, 18. 18 is in both rows.",
+      "difficulty": -0.3
     }
   ]
 }

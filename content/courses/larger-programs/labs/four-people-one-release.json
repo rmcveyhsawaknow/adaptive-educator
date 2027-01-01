@@ -1,0 +1,406 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "four-people-one-release",
+  "minutes": 20,
+  "title": "Four people, one release",
+  "summary": "Search the history, solve a conflict, release what is ready, and plan three projects.",
+  "skills": ["computing.programming.team-tools", "computing.programming.choose-a-process"],
+  "difficulty": 2,
+  "goal": "The commit that broke the siren lies on the tray “Look here first.” The rack “One line” joins both wishes. The rack “After the conflict” shows the steps in order, with the review at the end. Each change is in the commit whose message fits it. What is ready is in the main version, and the rest is on “Back to the branch.” Each project lies with the way of working that fits it.",
+  "materials": [
+    {
+      "id": "lookhere",
+      "name": "Tray “Look here first”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "comcolor",
+      "name": "Commit “New color for the map”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "comsiren",
+      "name": "Commit “Ask for two values before the siren”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "comtypo",
+      "name": "Commit “Correct a word in the help text”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "oneline",
+      "name": "Rack “One line”",
+      "equipment": "row"
+    },
+    {
+      "id": "twice",
+      "name": "Piece “and before > 75”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "limit",
+      "name": "Piece “if cm > 75”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "oldlimit",
+      "name": "Piece “if cm > 80”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "marker",
+      "name": "Piece “<<<<<<< HEAD”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "solve",
+      "name": "Rack “After the conflict”",
+      "equipment": "row"
+    },
+    {
+      "id": "review",
+      "name": "Step “ask for a review”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "markers",
+      "name": "Step “remove the markers”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "test",
+      "name": "Step “run the tests”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "commit",
+      "name": "Step “commit with a message”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "commitlimit",
+      "name": "Commit “Warn from 75 cm”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "commitphoto",
+      "name": "Commit “Show what the bridge looks like”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "newlimit",
+      "name": "Change “limit = 75”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "newtest",
+      "name": "Change “test with 76 cm”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "newphoto",
+      "name": "Change “photo of the bridge”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "mainversion",
+      "name": "Main version",
+      "equipment": "place-computer",
+      "only": true
+    },
+    {
+      "id": "backtray",
+      "name": "Tray “Back to the branch”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "sirenwork",
+      "name": "Work “siren”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "photowork",
+      "name": "Work “photos”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "docwork",
+      "name": "Work “how to start”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "water",
+      "name": "Tray “Waterfall”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "roundstray",
+      "name": "Tray “Agile rounds”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "spiraltray",
+      "name": "Tray “Spiral”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "taxes",
+      "name": "Project “tax form”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "club",
+      "name": "Project “club app”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "ship",
+      "name": "Project “ship without a crew”",
+      "equipment": "word-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "history",
+      "title": "Since Tuesday",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-comsiren",
+          "instruction": "The siren has been silent since Tuesday. Three commits came in on Tuesday: a new color for the map, two values before the siren, and a word in the help text. Lay the commit that you check first on the tray “Look here first.”",
+          "action": "place",
+          "target": "comsiren",
+          "to": "lookhere",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Which one touches the siren?",
+          "feedback": "It is the only one that changes when the siren sounds.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "join",
+      "title": "Two wishes, one line",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "lay-line",
+          "instruction": "Noor wants to warn from 75 instead of 80. Eli wants two high values in a row. Build one line for both wishes on the rack “One line.” It has two pieces.",
+          "action": "set",
+          "target": "oneline",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "limit-twice"
+          },
+          "hint": "Start with “if.” Which limit did Noor want?",
+          "feedback": "Noor’s limit first, then Eli’s second value. Markers and the old limit stay out."
+        },
+        {
+          "id": "lay-solve",
+          "instruction": "What comes now? In this team, people review what has been committed. Lay the four steps on the rack “After the conflict.”",
+          "action": "set",
+          "target": "solve",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "markers-test-commit-review"
+          },
+          "hint": "With the markers still in the file, no test can run.",
+          "feedback": "Clean the file, test it, commit it, and then hand it to someone else."
+        }
+      ]
+    },
+    {
+      "id": "commits",
+      "title": "Small commits",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-newlimit",
+          "instruction": "Noor has changed three things today and makes two commits. The first change: `limit = 75`. Which commit does it go into? Lay it on that tray.",
+          "action": "place",
+          "target": "newlimit",
+          "to": "commitlimit",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Which message speaks of this change?",
+          "feedback": "The message says what changes for the people at the creek.",
+          "stays": true
+        },
+        {
+          "id": "put-newtest",
+          "instruction": "Her second change is a new test: “At 76 cm, the program must warn.” Which commit does it go into? Lay it on that tray.",
+          "action": "place",
+          "target": "newtest",
+          "to": "commitlimit",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What does this test check?",
+          "feedback": "The test belongs to the change that it checks. Whoever takes one back takes back both.",
+          "stays": true
+        },
+        {
+          "id": "put-newphoto",
+          "instruction": "Her third change is a photo on the start page. Which commit does it go into? Lay it on that tray.",
+          "action": "place",
+          "target": "newphoto",
+          "to": "commitphoto",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Does it have anything to do with the limit?",
+          "feedback": "It has another purpose, so it gets a commit of its own. If the photo has to go, the limit stays.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "release",
+      "title": "What is ready?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-sirenwork",
+          "instruction": "Eli’s siren: all tests pass, and Tasha has reviewed it. Does it go into the main version, or back to its branch?",
+          "action": "place",
+          "target": "sirenwork",
+          "to": "mainversion",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What must be done before a merge?",
+          "feedback": "Tested and read by a second person: it is ready.",
+          "stays": true
+        },
+        {
+          "id": "put-photowork",
+          "instruction": "Sam’s photos: two of nine tests fail, and no one has looked at it. Does it go into the main version, or back to its branch?",
+          "action": "place",
+          "target": "photowork",
+          "to": "backtray",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What would users notice?",
+          "feedback": "The main version has to keep running, so it waits until the tests pass.",
+          "stays": true
+        },
+        {
+          "id": "put-docwork",
+          "instruction": "Noor’s text “How to start River Watch”: two new people followed it, and it worked. Eli has reviewed it. Does it go into the main version, or back to its branch?",
+          "action": "place",
+          "target": "docwork",
+          "to": "mainversion",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Has someone tried it and read it?",
+          "feedback": "Documentation is a part of the program, and this one is tested, too.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "title": "Which way of working?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-taxes",
+          "instruction": "The state needs a tax form online. A law fixes each line, and nothing will change for two years. Which way of working fits best? Lay it on that tray.",
+          "action": "place",
+          "target": "taxes",
+          "to": "water",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Will the wishes change on the way?",
+          "feedback": "The wishes are fixed, so all can be planned first.",
+          "stays": true
+        },
+        {
+          "id": "put-club",
+          "instruction": "A chess club wants an app, and has new ideas each week. Its members like to try things. Which way of working fits best? Lay it on that tray.",
+          "action": "place",
+          "target": "club",
+          "to": "roundstray",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "How often can users tell you something?",
+          "feedback": "Short rounds make use of new ideas and of people who try it.",
+          "stays": true
+        },
+        {
+          "id": "put-ship",
+          "instruction": "A firm with 300 people builds the control for a ship without a crew. No one knows yet if it can see small boats at night. Which way of working fits best? Lay it on that tray.",
+          "action": "place",
+          "target": "ship",
+          "to": "spiraltray",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What could go wrong, and how bad would it be?",
+          "feedback": "Large and risky: find out the most dangerous point first.",
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "passScore": 0.7,
+    "targetMinutes": 20
+  },
+  "sources": ["git-about", "git-branches", "uw-lifecycles", "edinburgh-spiral"]
+}

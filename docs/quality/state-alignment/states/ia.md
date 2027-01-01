@@ -1,33 +1,37 @@
 # Iowa
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Iowa. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Iowa. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Iowa Department of Education](https://educate.iowa.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today           | With all courses |
-| -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 22 + 56 of 91   | 22 + 56 of 91    |
-| Math           | 3-5    | 61 + 53 of 114  | 61 + 53 of 114   |
-| Math           | 6-8    | 68 + 53 of 123  | 68 + 53 of 123   |
-| Math           | 9-12   | 65 + 117 of 284 | 65 + 117 of 284  |
-| English        | K-2    | 32 + 87 of 242  | 32 + 87 of 242   |
-| English        | 3-5    | 65 + 153 of 267 | 65 + 153 of 267  |
-| English        | 6-8    | 70 + 103 of 289 | 70 + 103 of 289  |
-| English        | 9-12   | 49 + 71 of 232  | 49 + 71 of 232   |
-| Science        | K-2    | 8 + 30 of 39    | 8 + 30 of 39     |
-| Science        | 3-5    | 26 + 25 of 51   | 26 + 25 of 51    |
-| Science        | 6-8    | 33 + 34 of 67   | 33 + 34 of 67    |
-| Science        | 9-12   | 26 + 42 of 71   | 26 + 42 of 71    |
-| Social studies | K-2    | 8 + 31 of 64    | 8 + 31 of 64     |
-| Social studies | 3-5    | 0 + 40 of 71    | 0 + 40 of 71     |
-| Social studies | 6-8    | 5 + 48 of 142   | 5 + 48 of 142    |
-| Social studies | 9-12   | 1 + 49 of 212   | 1 + 49 of 212    |
+| Subject        | Grades | Today                                  | With all courses                       |
+| -------------- | ------ | -------------------------------------- | -------------------------------------- |
+| Math           | K-2    | 63 + 14 of 91, and 9 with a helper     | 63 + 14 of 91, and 9 with a helper     |
+| Math           | 3-5    | 113 + 1 of 114                         | 113 + 1 of 114                         |
+| Math           | 6-8    | 122 + 1 of 123                         | 122 + 1 of 123                         |
+| Math           | 9-12   | 209 + 29 of 284, and 3 with a helper   | 209 + 29 of 284, and 3 with a helper   |
+| English        | K-2    | 84 + 23 of 242, and 37 with a helper   | 84 + 23 of 242, and 37 with a helper   |
+| English        | 3-5    | 153 + 3 of 267, and 100 with a helper  | 153 + 3 of 267, and 100 with a helper  |
+| English        | 6-8    | 143 + 14 of 289, and 104 with a helper | 143 + 14 of 289, and 104 with a helper |
+| English        | 9-12   | 111 + 13 of 232, and 102 with a helper | 111 + 13 of 232, and 102 with a helper |
+| Science        | K-2    | 25 + 4 of 39, and 9 with a helper      | 25 + 4 of 39, and 9 with a helper      |
+| Science        | 3-5    | 50 + 0 of 51, and 1 with a helper      | 50 + 0 of 51, and 1 with a helper      |
+| Science        | 6-8    | 67 + 0 of 67                           | 67 + 0 of 67                           |
+| Science        | 9-12   | 62 + 1 of 71, and 8 with a helper      | 62 + 1 of 71, and 8 with a helper      |
+| Social studies | K-2    | 13 + 31 of 64, and 4 with a helper     | 13 + 31 of 64, and 4 with a helper     |
+| Social studies | 3-5    | 7 + 39 of 71, and 3 with a helper      | 7 + 39 of 71, and 3 with a helper      |
+| Social studies | 6-8    | 19 + 56 of 142                         | 19 + 56 of 142                         |
+| Social studies | 9-12   | 13 + 95 of 212, and 4 with a helper    | 13 + 95 of 212, and 4 with a helper    |
+| Computing      | K-2    | 12 + 0 of 18, and 6 with a helper      | 12 + 0 of 18, and 6 with a helper      |
+| Computing      | 3-5    | 9 + 12 of 21                           | 9 + 12 of 21                           |
+| Computing      | 6-8    | 10 + 9 of 23                           | 10 + 9 of 23                           |
+| Computing      | 9-12   | 9 + 33 of 58                           | 9 + 33 of 58                           |
 
-Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Iowa itself.
+Not compared: Arts, Personal finance and Career and technical education. No course was compared with a test of Iowa itself.
 
 ## Standards
 
@@ -39,6 +43,7 @@ Not compared: Arts, Computing and Career and technical education. No course was 
 | Social studies                 | [Iowa Academic Standards for Social Studies](https://educate.iowa.gov/pk-12/standards/academics/social-studies). Kindergarten to grade 12. Adopted in 2026. Schools have used it since fall 2026. A code looks like this: SS.K.1                                                                          | 2026-12-28 |
 | Arts                           | [Iowa Fine Arts Standards](https://educate.iowa.gov/pk-12/standards/instruction/fine-arts). Kindergarten to grade 12. Based on: ncas. The state made changes. Adopted in 2017. A code looks like this: MU:Cr1.1.1                                                                                         | 2026-12-28 |
 | Computing                      | [Iowa Computer Science Standards](https://educate.iowa.gov/pk-12/standards/instruction/computer-science). Kindergarten to grade 12. The same as: csta. Adopted in 2018. A code looks like this: 1A-CS-01                                                                                                  | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                                                                            | 2026-12-31 |
 | Career and technical education | [Iowa Career and Technical Education Standards](https://educate.iowa.gov/higher-ed/cte/iowa-quality/programs-study/cte-standards). A code looks like this: IT 1.1.1                                                                                                                                       | 2026-12-28 |
 
 ## Tests

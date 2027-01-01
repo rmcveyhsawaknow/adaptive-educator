@@ -5,7 +5,7 @@
   "summary": "Decide if two events are independent.",
   "skills": ["math.data.events"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 11,
+  "minutes": 13,
   "place": {
     "bay": "desk"
   },
@@ -66,12 +66,84 @@
       "answer": "Yes. Adults buy drinks as often as children do: 18 of 60 is 30%, the same as for all visitors."
     },
     {
+      "id": "try-product",
+      "type": "check",
+      "title": "Decide with the product",
+      "item": {
+        "id": "product-decides",
+        "type": "choice",
+        "skills": ["math.data.events"],
+        "prompt": "Of all students, 40% play an instrument and 30% do a sport. 18% do both. Are “plays an instrument” and “does a sport” independent?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, because 18% is less than 30% and less than 40%.",
+            "feedback": "“And” is never larger than its parts. Compare with the product."
+          },
+          {
+            "id": "b",
+            "text": "Yes, because some students do both.",
+            "feedback": "Independent does not mean that both can happen."
+          },
+          {
+            "id": "c",
+            "text": "No, because 0.4 × 0.3 is 0.12, and not 0.18."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What would the share of “both” be if they were independent?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Independent events would give 12%. In fact, 18% do both. So those who play an instrument do a sport more often than others.",
+        "difficulty": 2.2
+      }
+    },
+    {
       "id": "depends",
       "type": "example",
       "title": "One that matters",
       "problem": "A bus is late on 15% of all days, but on 30% of the days with rain. Independent?",
       "work": ["Compare P(late | rain) with P(late)."],
       "answer": "No. 30% is not 15%. Rain and being late are linked. This does not prove yet **why**."
+    },
+    {
+      "id": "try-everyday",
+      "type": "check",
+      "title": "In everyday life",
+      "item": {
+        "id": "explain-link",
+        "type": "choice",
+        "skills": ["math.data.events"],
+        "prompt": "12% of all visitors of a doctor have a certain illness. Of those whose test is positive, 60% have it. Which sentence explains this best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The two are independent, because a test can’t make you ill.",
+            "feedback": "Independent means that knowing one does not change the chance of the other. Here it changes a lot."
+          },
+          {
+            "id": "b",
+            "text": "The two depend on each other, so everyone with a positive test is ill.",
+            "feedback": "It is 60%, not 100%."
+          },
+          {
+            "id": "c",
+            "text": "The two depend on each other: a positive test makes the illness more likely."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Compare the chance before and after you know the result.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Before, the chance is 12%. When you know that the test is positive, it is 60%. The chance changes, so the two are not independent.",
+        "difficulty": 1.8
+      }
     },
     {
       "id": "real",
@@ -192,8 +264,8 @@
     {
       "id": "next",
       "type": "text",
-      "title": "Next, the lab",
-      "body": "In the lab, you measure a candle, fit a line, and test two kinds of wicks."
+      "title": "What comes next",
+      "body": "Next, you learn to count groups and orders without a list, and turn the counts into chances."
     }
   ]
 }

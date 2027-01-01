@@ -5,7 +5,7 @@
   "summary": "When the parts are the same size, count them.",
   "skills": ["math.fractions.add-like"],
   "modalities": ["read", "watch", "interact", "listen"],
-  "minutes": 11,
+  "minutes": 15,
   "steps": [
     {
       "id": "hook",
@@ -155,6 +155,66 @@
       ]
     },
     {
+      "id": "try-fence",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "fence-painted",
+        "type": "numeric",
+        "skills": ["math.fractions.add-like"],
+        "prompt": "Lin paints $\\frac{2}{10}$ of a fence in the morning and $\\frac{5}{10}$ of it in the afternoon. What fraction of the fence is painted now?",
+        "answer": "7/10",
+        "hints": [
+          {
+            "text": "Are the parts the same size? Then count them.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2 tenths and 5 tenths are 7 tenths.",
+        "difficulty": -0.8,
+        "mistakes": [
+          {
+            "answer": "7/20",
+            "feedback": "You added the bottom numbers, too. The parts are still tenths."
+          },
+          {
+            "answer": "3/10",
+            "feedback": "You took 2 tenths away. Lin paints both parts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "try-bottle",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "bottle-left",
+        "type": "numeric",
+        "skills": ["math.fractions.add-like"],
+        "prompt": "A bottle is $\\frac{7}{8}$ full. Omar drinks $\\frac{4}{8}$ of a bottle. What fraction of the bottle is still full?",
+        "answer": "3/8",
+        "hints": [
+          {
+            "text": "How many eighths are left?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "7 eighths take away 4 eighths is 3 eighths.",
+        "difficulty": -0.8,
+        "mistakes": [
+          {
+            "answer": "11/8",
+            "feedback": "You added. Omar drinks some of it, so less is left."
+          },
+          {
+            "answer": "3/16",
+            "feedback": "The parts are still eighths."
+          }
+        ]
+      }
+    },
+    {
       "id": "what-went-wrong",
       "type": "check",
       "item": {
@@ -194,6 +254,86 @@
       "type": "text",
       "title": "One fraction, many sums",
       "body": "You can also go the other way and split a fraction. $\\frac{5}{8}$ is 5 eighths, so it is $\\frac{1}{8}$ + $\\frac{1}{8}$ + $\\frac{1}{8}$ + $\\frac{1}{8}$ + $\\frac{1}{8}$. It is also $\\frac{3}{8}$ + $\\frac{2}{8}$, and $\\frac{4}{8}$ + $\\frac{1}{8}$. Each time there are 5 eighths in all."
+    },
+    {
+      "id": "split-picture",
+      "type": "image",
+      "title": "See why it works",
+      "image": {
+        "src": "media/split-seven-fourths.svg",
+        "alt": "Two strips of 4 fourths each. In the first strip, all 4 fourths are filled. In the second strip, 3 of the 4 fourths are filled."
+      },
+      "body": "A fraction greater than 1 can be split, too. Here each filled part is one fourth, and there are 7 of them. So $\\frac{7}{4}$ is $\\frac{1}{4}$ + $\\frac{1}{4}$ + $\\frac{1}{4}$ + $\\frac{1}{4}$ + $\\frac{1}{4}$ + $\\frac{1}{4}$ + $\\frac{1}{4}$. Look at the two strips, and you also see $\\frac{4}{4}$ + $\\frac{3}{4}$. No part was added, and none was lost."
+    },
+    {
+      "id": "try-unit-sum",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "unit-sum-fifths",
+        "type": "numeric",
+        "skills": ["math.fractions.add-like"],
+        "prompt": "You write $\\frac{8}{5}$ as a sum of fifths, with only $\\frac{1}{5}$ in it: $\\frac{1}{5}$ + $\\frac{1}{5}$ + … How many times do you write $\\frac{1}{5}$?",
+        "answer": 8,
+        "hints": [
+          {
+            "text": "What does the top number count?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The top number counts the fifths. There are 8, so you write $\\frac{1}{5}$ eight times.",
+        "difficulty": -0.6,
+        "mistakes": [
+          {
+            "answer": 5,
+            "feedback": "5 fifths make only 1. $\\frac{8}{5}$ is more than 1."
+          },
+          {
+            "answer": 3,
+            "feedback": "That is only the part after the first whole. Count all the fifths."
+          }
+        ]
+      }
+    },
+    {
+      "id": "try-why-split",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "why-two-and-three-sixths",
+        "type": "choice",
+        "skills": ["math.fractions.add-like"],
+        "prompt": "The strip shows $\\frac{2}{6}$ + $\\frac{3}{6}$. **Why** does this sum make $\\frac{5}{6}$?",
+        "image": {
+          "src": "media/why-five-sixths.svg",
+          "alt": "A strip with 6 equal parts. 2 parts are orange, 3 are blue, and 1 is empty."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Because 6 + 6 is 12, and half of 12 is 6",
+            "feedback": "The strip still has 6 parts. Look at how many are filled."
+          },
+          {
+            "id": "b",
+            "text": "Because 2 sixths and 3 sixths are 5 parts of the same size"
+          },
+          {
+            "id": "c",
+            "text": "Because the strip has 5 parts",
+            "feedback": "The strip has 6 parts, and 5 of them are filled."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Count the filled parts. Are they all the same size?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "All the parts are sixths. 2 of them and 3 more are 5 sixths. The one empty part shows that it is less than a whole.",
+        "difficulty": -0.5
+      }
     },
     {
       "id": "try-splitting",

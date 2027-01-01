@@ -1,0 +1,221 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "why-saving-is-hard",
+  "title": "Why saving is hard",
+  "summary": "Find out what gets in the way of saving, and build tricks that work without willpower.",
+  "skills": ["social-studies.economics.savings-plan"],
+  "modalities": ["read", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Gone again",
+      "body": "On Monday, Sofia decides to save \\$50 a week. On Friday, the \\$50 are gone. She is not lazy, and she can count. So what went wrong?"
+    },
+    {
+      "id": "inside",
+      "type": "text",
+      "title": "What pulls from inside",
+      "body": "- **Now beats later**: a pizza tonight feels larger than \\$20 next year.\n- *Feelings*: people shop when they are sad, bored, tired or proud.\n- *It is too small to matter*: “\\$5 won’t make me rich.”\n- *Too much at once*: a goal of \\$10,000 is so far away that you never begin."
+    },
+    {
+      "id": "outside",
+      "type": "text",
+      "title": "What pulls from outside",
+      "body": "- *Friends*: everybody orders, so you do, too.\n- *Family*: some learn to save at home. Some are asked for help each month.\n- *Social media*: it shows new shoes, and not the bill behind them. The ad appears at the moment when you are most tempted.\n\nA **trigger** is what starts the spending: a place, a time, an app, a mood. If you know yours, you can plan for it."
+    },
+    {
+      "id": "try-trigger",
+      "type": "check",
+      "title": "Find the trigger",
+      "item": {
+        "id": "triggers",
+        "type": "match",
+        "skills": ["social-studies.economics.savings-plan"],
+        "prompt": "Match each trigger with a plan against it.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "I shop on my phone in bed when I can’t sleep.",
+            "right": "delete the store app and the saved card"
+          },
+          {
+            "id": "b",
+            "left": "My friends meet in an expensive café.",
+            "right": "suggest a walk or a picnic twice a month"
+          },
+          {
+            "id": "c",
+            "left": "I buy sweets each time I pass the station.",
+            "right": "take another way home"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What makes the first step harder?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A good plan changes the situation. Then you need less willpower at the moment itself.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "present-bias",
+          "type": "choice",
+          "skills": ["social-studies.economics.savings-plan"],
+          "prompt": "Why do many people put off saving?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They do not know that saving helps.",
+              "feedback": "Most of them know it well."
+            },
+            {
+              "id": "b",
+              "text": "Saving is only allowed from the age of 21.",
+              "feedback": "There is no such rule."
+            },
+            {
+              "id": "c",
+              "text": "What we can have now feels larger."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which feels closer: tonight or next year?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The reward for saving is far away, and the price is paid today.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "social-media",
+          "type": "choice",
+          "skills": ["social-studies.economics.savings-plan"],
+          "prompt": "Leo follows people who show a new outfit each day. He now saves half as much as before. Which step tackles the *cause*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Earn more, so that he can keep up with them",
+              "feedback": "The wish would grow along."
+            },
+            {
+              "id": "b",
+              "text": "Unfollow them, or hide the ads for a month"
+            },
+            {
+              "id": "c",
+              "text": "Feel bad about it each evening",
+              "feedback": "Feeling bad often leads to more shopping."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where does the wish come from?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If the push gets weaker, saving gets easier. He can look again after a month, and decide.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "first",
+      "type": "text",
+      "title": "Pay yourself first",
+      "body": "Sofia saves what is *left* at the end of the week. There is never anything left. **Pay yourself first** turns it around: on payday, the savings go out before anything else. The rest is for spending.\n\nThe best trick is that nobody has to remember it. An *automatic* transfer on payday, or a part of the paycheck that goes straight to savings, works in good and bad weeks. If an employer adds a match to a retirement plan, it even pays you for it.",
+      "sources": ["first"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Ten percent, by itself",
+      "problem": "Sofia is paid \\$640 every two weeks. She sends 10% to savings on payday. What does she have after a year?",
+      "work": ["10% of 640 = \\$64.", "26 paydays: 26 × 64 = \\$1,664."],
+      "answer": "\\$1,664, without a single decision after the first one."
+    },
+    {
+      "id": "try-auto",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "auto-save",
+        "type": "numeric",
+        "skills": ["social-studies.economics.savings-plan"],
+        "prompt": "Ed is paid \\$900 twice a month. He sends 6% of each check to savings. How many dollars does he save in a year?",
+        "answer": 1296,
+        "mistakes": [
+          {
+            "answer": 648,
+            "feedback": "He is paid twice a month."
+          },
+          {
+            "answer": 54,
+            "feedback": "This is one payday."
+          },
+          {
+            "answer": 1404,
+            "feedback": "Twice a month is 24 times, and not 26."
+          }
+        ],
+        "hints": [
+          {
+            "text": "6% of 900. Then count the paydays.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6% of 900 is 54. 24 × 54 = 1,296.",
+        "difficulty": 2.0,
+        "unit": "dollars"
+      }
+    },
+    {
+      "id": "try-raise",
+      "type": "check",
+      "title": "A raise",
+      "item": {
+        "id": "raise-trick",
+        "type": "choice",
+        "skills": ["social-studies.economics.savings-plan"],
+        "prompt": "Ed wants to save more, but he does not want to feel poorer. Which plan fits best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "When he gets a raise, half of it goes to savings."
+          },
+          {
+            "id": "b",
+            "text": "From tomorrow on, half of all he earns goes to savings.",
+            "feedback": "He would feel it at once, and stop."
+          },
+          {
+            "id": "c",
+            "text": "He waits until he has nothing more to buy.",
+            "feedback": "This day never comes."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "When does he not notice the change?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "He never had the money in his hands, so he does not miss it. He still feels a part of the raise.",
+        "difficulty": 2.45
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Money and two people”. What if someone else spends from the same pot?"
+    }
+  ]
+}

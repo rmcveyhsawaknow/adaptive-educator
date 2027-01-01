@@ -1,26 +1,14 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "share-and-multiply",
-  "minutes": 25,
+  "minutes": 27,
   "title": "Show what you can do",
-  "summary": "Nineteen questions on multiplying, sharing and dividing fractions, and on line plots.",
+  "summary": "Eighteen questions about sharing, multiplying and dividing fractions.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
   "parts": [
-    {
-      "id": "multiply-whole",
-      "title": "Fractions many times",
-      "domains": ["math.fractions.multiply-whole"],
-      "floor": 0.15
-    },
-    {
-      "id": "line-plots",
-      "title": "Line plots",
-      "domains": ["math.data.line-plots"],
-      "floor": 0.15
-    },
     {
       "id": "as-division",
       "title": "Fair shares",
@@ -41,205 +29,6 @@
     }
   ],
   "items": [
-    {
-      "id": "check-drums",
-      "type": "numeric",
-      "skills": ["math.fractions.multiply-whole"],
-      "prompt": "A drum beat takes $\\frac{1}{6}$ of a second. How long do 5 beats take, in seconds? Type a fraction.",
-      "answer": "5/6",
-      "hints": [
-        {
-          "text": "Count the sixths.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "5 pieces of one sixth are $\\frac{5}{6}$.",
-      "difficulty": -1.1,
-      "mistakes": [
-        {
-          "answer": "5/30",
-          "feedback": "That is only as much as one beat. The pieces are still sixths, and there are 5 beats."
-        },
-        {
-          "answer": "6/6",
-          "feedback": "You added 5 and 1. How many sixths are there?"
-        }
-      ]
-    },
-    {
-      "id": "check-paper",
-      "type": "numeric",
-      "skills": ["math.fractions.multiply-whole"],
-      "prompt": "One poster takes $\\frac{3}{10}$ of a roll of paper. How many rolls do 6 posters take? Type a fraction, or a mixed number with a space after the whole number.",
-      "answer": "18/10",
-      "hints": [
-        {
-          "text": "How many tenths does one poster take?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "6 × 3 tenths = 18 tenths. That is $1\\frac{8}{10}$ rolls.",
-      "difficulty": -0.6,
-      "mistakes": [
-        {
-          "answer": "18/60",
-          "feedback": "That is only as much as one poster takes. The pieces are still tenths, and there are 6 posters."
-        },
-        {
-          "answer": "9/10",
-          "feedback": "You added 6 and 3. Each of the 6 posters takes 3 tenths."
-        }
-      ]
-    },
-    {
-      "id": "check-same-as",
-      "type": "choice",
-      "skills": ["math.fractions.multiply-whole"],
-      "prompt": "Which one is the same as 4 × $\\frac{2}{7}$?",
-      "options": [
-        {
-          "id": "a",
-          "text": "8 × $\\frac{1}{7}$"
-        },
-        {
-          "id": "b",
-          "text": "4 × 2 × 7",
-          "feedback": "Each piece is a seventh, not 7."
-        },
-        {
-          "id": "c",
-          "text": "2 × $\\frac{4}{28}$",
-          "feedback": "The pieces are still sevenths. The bottom number does not change."
-        }
-      ],
-      "answer": "a",
-      "hints": [
-        {
-          "text": "How many sevenths is it in all?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "4 times 2 sevenths is 8 sevenths. That is 8 pieces of one seventh.",
-      "difficulty": -0.1
-    },
-    {
-      "id": "check-equal-products",
-      "type": "multi",
-      "skills": ["math.fractions.multiply-whole"],
-      "prompt": "Which ones are equal to 3 × $\\frac{4}{5}$? Pick every right answer.",
-      "options": [
-        {
-          "id": "a",
-          "text": "$\\frac{4}{5}$ + $\\frac{4}{5}$ + $\\frac{4}{5}$"
-        },
-        {
-          "id": "b",
-          "text": "$\\frac{12}{15}$",
-          "feedback": "Only the top is multiplied by 3. The parts stay fifths."
-        },
-        {
-          "id": "c",
-          "text": "12 × $\\frac{1}{5}$"
-        },
-        {
-          "id": "d",
-          "text": "$\\frac{7}{5}$",
-          "feedback": "You added 3 and 4. Take 4 fifths three times."
-        }
-      ],
-      "answers": ["a", "c"],
-      "hints": [
-        {
-          "text": "How many fifths are there in all?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "3 × 4 fifths are 12 fifths. The sum and 12 × $\\frac{1}{5}$ both make 12 fifths.",
-      "difficulty": -0.4
-    },
-    {
-      "id": "check-plot-count",
-      "type": "numeric",
-      "skills": ["math.data.line-plots"],
-      "prompt": "Look at the line plot. How many shells are there in all?",
-      "image": {
-        "src": "media/shells.svg",
-        "alt": "A line plot of shell length in inches. 1: none. 1 and 1 fourth: 2 marks. 1 and 1 half: 1 mark. 1 and 3 fourths: 3 marks. 2: 2 marks."
-      },
-      "answer": 8,
-      "hints": [
-        {
-          "text": "What does one X stand for?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "2 + 1 + 3 + 2 = 8. Each X is one shell.",
-      "difficulty": -1.1,
-      "mistakes": [
-        {
-          "answer": 5,
-          "feedback": "You counted the places on the line. Count the X marks."
-        },
-        {
-          "answer": 3,
-          "feedback": "That is only the tallest stack."
-        }
-      ]
-    },
-    {
-      "id": "check-make-plot",
-      "type": "numeric",
-      "skills": ["math.data.line-plots"],
-      "prompt": "You make a line plot of these 7 leaves, in inches: $3\\frac{1}{2}$, 3, $3\\frac{1}{4}$, $3\\frac{1}{2}$, 4, $3\\frac{1}{2}$, $3\\frac{1}{4}$. How many X marks go over $3\\frac{1}{4}$?",
-      "answer": 2,
-      "hints": [
-        {
-          "text": "Go through the list, one leaf at a time.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Two leaves in the list are $3\\frac{1}{4}$ inches long. Each one gets an X.",
-      "difficulty": -0.6,
-      "mistakes": [
-        {
-          "answer": 3,
-          "feedback": "That is the stack over $3\\frac{1}{2}$. Read the fractions again."
-        },
-        {
-          "answer": 7,
-          "feedback": "That is how many X marks there are in all."
-        }
-      ]
-    },
-    {
-      "id": "check-plot-difference",
-      "type": "numeric",
-      "skills": ["math.data.line-plots"],
-      "prompt": "How much longer is the longest shell than the shortest shell, in inches? Type a fraction.",
-      "image": {
-        "src": "media/shells.svg",
-        "alt": "A line plot of shell length in inches. 1: none. 1 and 1 fourth: 2 marks. 1 and 1 half: 1 mark. 1 and 3 fourths: 3 marks. 2: 2 marks."
-      },
-      "answer": "3/4",
-      "hints": [
-        {
-          "text": "Find the first and the last place that has an X.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "The longest shells are 2 inches and the shortest are $1\\frac{1}{4}$. 2 − $1\\frac{1}{4}$ = $\\frac{3}{4}$.",
-      "difficulty": -0.1,
-      "mistakes": [
-        {
-          "answer": "1/1",
-          "feedback": "The line starts at 1, but no shell is 1 inch long."
-        },
-        {
-          "answer": "2/1",
-          "feedback": "That is the longest shell. Take away the shortest one."
-        }
-      ]
-    },
     {
       "id": "check-plot-even",
       "type": "numeric",
@@ -355,6 +144,21 @@
       ],
       "explanation": "Table 1: 2 ÷ 3 = $\\frac{2}{3}$ = $\\frac{4}{6}$. Table 2: 5 ÷ 6 = $\\frac{5}{6}$. That is more.",
       "difficulty": 0.5
+    },
+    {
+      "id": "check-mixed-share",
+      "type": "numeric",
+      "skills": ["math.fractions.as-division"],
+      "prompt": "11 pounds of nuts go into 4 bags, the same in each. How many pounds are in one bag? Type a fraction, or a mixed number with a space after the whole number.",
+      "answer": "11/4",
+      "mistakes": [
+        {
+          "answer": "4/11",
+          "feedback": "The 11 pounds are shared, so the 11 goes on top."
+        }
+      ],
+      "explanation": "11 ÷ 4 = $\\frac{11}{4}$. That is $2\\frac{3}{4}$ pounds.",
+      "difficulty": 0
     },
     {
       "id": "check-wall",
@@ -489,6 +293,137 @@
         }
       ],
       "explanation": "$\\frac{11}{10}$ is a little more than 1. So the answer is a little more than $\\frac{8}{9}$.",
+      "difficulty": 0.1
+    },
+    {
+      "id": "check-less-than",
+      "type": "choice",
+      "skills": ["math.fractions.multiply"],
+      "prompt": "Do **not** work it out. $\\frac{5}{6}$ × 48 is less than 48. **Why?**",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{5}{6}$ is a fraction, and a product with a fraction is always less.",
+          "feedback": "$\\frac{7}{6}$ is a fraction, too, but $\\frac{7}{6}$ × 48 is more than 48."
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{5}{6}$ is less than 1, so you take only a part of 48."
+        },
+        {
+          "id": "c",
+          "text": "48 is a large number.",
+          "feedback": "$\\frac{5}{6}$ × 2 is less than 2, too."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Times 1 leaves 48 as it is. $\\frac{5}{6}$ is less than 1, so you get only a part of 48.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-new-name",
+      "type": "choice",
+      "skills": ["math.fractions.multiply"],
+      "prompt": "$\\frac{5}{5}$ × $\\frac{3}{8}$ = $\\frac{15}{40}$. Why is $\\frac{15}{40}$ the same amount as $\\frac{3}{8}$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "15 and 40 are both greater, by the same number.",
+          "feedback": "3 to 15 is 12 more, and 8 to 40 is 32 more."
+        },
+        {
+          "id": "b",
+          "text": "Both fractions are less than 1.",
+          "feedback": "$\\frac{1}{2}$ is less than 1, too, but it is not the same amount."
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{5}{5}$ is 1, and times 1 does not change an amount."
+        }
+      ],
+      "answer": "c",
+      "explanation": "5 fifths make one whole. So you multiply by 1, and only the name of the fraction changes.",
+      "difficulty": 0.1
+    },
+    {
+      "id": "check-count-tiles",
+      "type": "numeric",
+      "skills": ["math.fractions.multiply"],
+      "prompt": "The heavy line shows 1 square yard. A rug covers the orange tiles. It is longer than 1 yard. What is its area, in square yards? **Count the tiles.** Type a fraction.",
+      "image": {
+        "src": "media/tiles-long-rug.svg",
+        "alt": "Tiles in 6 columns and 3 rows. A heavy line marks 1 square yard: 4 columns and 3 rows. The tiles in 5 columns and 2 rows are orange."
+      },
+      "answer": "10/12",
+      "mistakes": [
+        {
+          "answer": 10,
+          "feedback": "10 is the number of orange tiles. What part of a square yard is one tile?"
+        },
+        {
+          "answer": "10/18",
+          "feedback": "18 is the number of all the tiles in the picture. How many are inside the heavy line?"
+        },
+        {
+          "answer": "8/12",
+          "feedback": "Count all orange tiles, also the ones outside the heavy line."
+        }
+      ],
+      "explanation": "12 tiles fill the square yard, so each one is $\\frac{1}{12}$ of it. The rug covers 10 tiles: $\\frac{10}{12}$. Its sides give the same: $\\frac{5}{4}$ × $\\frac{2}{3}$ = $\\frac{10}{12}$. That is $\\frac{5}{6}$ of a square yard.",
+      "difficulty": 0.2
+    },
+    {
+      "id": "check-both-ways",
+      "type": "multi",
+      "skills": ["math.fractions.multiply"],
+      "prompt": "A mat is $\\frac{3}{4}$ yard long and $\\frac{2}{5}$ yard wide. Ben draws 1 square yard with 4 columns and 5 rows of equal tiles. The mat covers 3 columns and 2 rows. Which lines show that counting tiles and multiplying the sides give the **same** area? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Counting: 6 tiles of $\\frac{1}{20}$ each make $\\frac{6}{20}$."
+        },
+        {
+          "id": "b",
+          "text": "Counting: 6 tiles of $\\frac{1}{9}$ each make $\\frac{6}{9}$.",
+          "feedback": "How many tiles fill the whole square yard? It has 4 columns and 5 rows."
+        },
+        {
+          "id": "c",
+          "text": "Multiplying: $\\frac{3}{4}$ × $\\frac{2}{5}$ = $\\frac{6}{20}$."
+        },
+        {
+          "id": "d",
+          "text": "Multiplying: $\\frac{3}{4}$ × $\\frac{2}{5}$ = $\\frac{5}{9}$.",
+          "feedback": "This adds the tops and the bottoms. To multiply, take top times top and bottom times bottom."
+        }
+      ],
+      "answers": ["a", "c"],
+      "explanation": "The square yard has 4 × 5 = 20 tiles, and the mat covers 3 × 2 = 6 of them. That is just what you do when you multiply: 3 × 2 above and 4 × 5 below. Both ways give $\\frac{6}{20}$ of a square yard.",
+      "difficulty": 0.2
+    },
+    {
+      "id": "check-why-more",
+      "type": "choice",
+      "skills": ["math.fractions.multiply"],
+      "prompt": "Do **not** work it out. $\\frac{9}{8}$ × 72 is more than 72. **Why?**",
+      "options": [
+        {
+          "id": "a",
+          "text": "A product is always more than the numbers that you multiply.",
+          "feedback": "$\\frac{1}{2}$ × 72 is only 36."
+        },
+        {
+          "id": "b",
+          "text": "9 and 8 are both whole numbers.",
+          "feedback": "7 and 8 are whole numbers, too, and $\\frac{7}{8}$ × 72 is less than 72."
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{9}{8}$ is more than 1, so you get all of 72 and a part more."
+        }
+      ],
+      "answer": "c",
+      "explanation": "1 × 72 is 72. $\\frac{9}{8}$ is $\\frac{1}{8}$ more than 1, so another part of 72 comes on top.",
       "difficulty": 0.1
     },
     {

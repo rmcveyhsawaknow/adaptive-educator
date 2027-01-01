@@ -5,7 +5,7 @@
   "summary": "Show that two figures are similar, and why two angles are enough.",
   "skills": ["math.geometry.similar-figures"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 19,
   "place": {
     "bay": "desk"
   },
@@ -54,6 +54,42 @@
       "sources": ["im-g-3-6"]
     },
     {
+      "id": "try-why-similar",
+      "type": "check",
+      "title": "Why the angles are equal",
+      "item": {
+        "id": "similar-reason",
+        "type": "choice",
+        "skills": ["math.geometry.similar-figures"],
+        "prompt": "Two triangles are similar. Why are all their matching angles equal?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because the three angles of every triangle add up to 180°",
+            "feedback": "This is true for triangles that are not similar, too."
+          },
+          {
+            "id": "b",
+            "text": "Because all matching sides are equally long",
+            "feedback": "They only have the same factor."
+          },
+          {
+            "id": "c",
+            "text": "Because dilations and moves keep all angles"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What carries one triangle onto the other?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A dilation and some moves carry one onto the other. The dilation multiplies all sides by one factor and keeps the angles. The moves keep both.",
+        "difficulty": 2.0
+      }
+    },
+    {
       "id": "worked",
       "type": "example",
       "title": "One factor for all",
@@ -64,6 +100,78 @@
         "So enlarge the first one by 1.5. It gets the sides 6, 9 and 13.5, and by SSS it is congruent to the second one."
       ],
       "answer": "Yes, with the factor 1.5. If one of the three quotients were different, they would not be similar."
+    },
+    {
+      "id": "try-sides",
+      "type": "check",
+      "title": "Compare the sides",
+      "item": {
+        "id": "sides-factor",
+        "type": "choice",
+        "skills": ["math.geometry.similar-figures"],
+        "prompt": "Triangle 1 has the sides 6, 10 and 14. Which triangle is similar to it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "8, 12 and 16",
+            "feedback": "8 ÷ 6 is 1.33, but 12 ÷ 10 is 1.2. Adding 2 changes the shape."
+          },
+          {
+            "id": "b",
+            "text": "9, 15 and 20",
+            "feedback": "20 ÷ 14 is not 1.5."
+          },
+          {
+            "id": "c",
+            "text": "9, 15 and 21"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Divide matching sides. Is it always the same number?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "9 ÷ 6, 15 ÷ 10 and 21 ÷ 14 are all 1.5. So one dilation gives the right size.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "try-carry",
+      "type": "check",
+      "title": "Name the dilation and the move",
+      "item": {
+        "id": "name-dilation",
+        "type": "choice",
+        "skills": ["math.geometry.similar-figures"],
+        "prompt": "Triangle S has the corners (1, 1), (3, 1), (1, 2). Triangle T has (−2, 2), (−6, 2), (−2, 4), in the same order. What carries S onto T?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a dilation from (0, 0) with the factor 2, then a flip across the y-axis"
+          },
+          {
+            "id": "b",
+            "text": "a dilation from (0, 0) with the factor 2, then a quarter turn around (0, 0)",
+            "feedback": "A quarter turn takes (2, 2) to (−2, 2), but (6, 2) to (−2, 6)."
+          },
+          {
+            "id": "c",
+            "text": "a slide 3 to the left and 1 up",
+            "feedback": "Then T would be as large as S."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How long are the level sides? Then look at the signs.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The dilation gives (2, 2), (6, 2), (2, 4). The flip changes the sign of the first number.",
+        "difficulty": 2.0
+      }
     },
     {
       "id": "two-angles",
@@ -85,7 +193,45 @@
         "Its angles have not changed: 67° and 50°.",
         "Now both triangles agree in two angles and the side between them. By ASA, they are congruent."
       ],
-      "answer": "So a dilation and some moves carry the small one onto the large one. Two pairs of equal angles are enough. This is called **AA**."
+      "answer": "So a dilation and some moves carry the small one onto the large one. Two pairs of equal angles are enough. This is called **AA**.",
+      "sources": ["im-g-3-9"]
+    },
+    {
+      "id": "try-aa",
+      "type": "check",
+      "title": "Build the reason",
+      "item": {
+        "id": "aa-proof",
+        "type": "order",
+        "skills": ["math.geometry.similar-figures"],
+        "prompt": "The angles at A and D are equal, and so are those at B and E. Put the steps in order. They show that ABC and DEF are similar.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Enlarge or shrink ABC with the factor DE ÷ AB."
+          },
+          {
+            "id": "b",
+            "text": "Now the side AB is as long as DE, and all angles are as before."
+          },
+          {
+            "id": "c",
+            "text": "So the new triangle and DEF agree in two angles and the side between them."
+          },
+          {
+            "id": "d",
+            "text": "By ASA, slides, turns and flips carry it onto DEF."
+          }
+        ],
+        "hints": [
+          {
+            "text": "You need one pair of equal sides before you can use ASA.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A dilation and moves carry ABC onto DEF. That is what similar means, so two angles are enough.",
+        "difficulty": 2.0
+      }
     },
     {
       "id": "try-similar",

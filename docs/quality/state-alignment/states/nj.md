@@ -1,33 +1,41 @@
 # New Jersey
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of New Jersey. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of New Jersey. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [New Jersey Department of Education](https://www.nj.gov/education/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today           | With all courses |
-| -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 24 + 52 of 82   | 24 + 52 of 82    |
-| Math           | 3-5    | 61 + 53 of 124  | 61 + 53 of 124   |
-| Math           | 6-8    | 77 + 50 of 129  | 77 + 50 of 129   |
-| Math           | 9-12   | 52 + 106 of 193 | 52 + 106 of 193  |
-| English        | K-2    | 19 + 96 of 287  | 19 + 96 of 287   |
-| English        | 3-5    | 34 + 156 of 253 | 34 + 156 of 253  |
-| English        | 6-8    | 33 + 119 of 211 | 33 + 119 of 211  |
-| English        | 9-12   | 20 + 67 of 135  | 20 + 67 of 135   |
-| Science        | K-2    | 8 + 24 of 33    | 8 + 24 of 33     |
-| Science        | 3-5    | 25 + 20 of 45   | 25 + 20 of 45    |
-| Science        | 6-8    | 30 + 29 of 59   | 30 + 29 of 59    |
-| Science        | 9-12   | 33 + 35 of 71   | 33 + 35 of 71    |
-| Social studies | K-2    | 7 + 30 of 54    | 7 + 30 of 54     |
-| Social studies | 3-5    | 6 + 43 of 100   | 6 + 43 of 100    |
-| Social studies | 6-8    | 0 + 44 of 109   | 0 + 44 of 109    |
-| Social studies | 9-12   | 1 + 65 of 266   | 1 + 65 of 266    |
+| Subject          | Grades | Today                                 | With all courses                      |
+| ---------------- | ------ | ------------------------------------- | ------------------------------------- |
+| Math             | K-2    | 59 + 11 of 82, and 9 with a helper    | 59 + 11 of 82, and 9 with a helper    |
+| Math             | 3-5    | 114 + 1 of 124                        | 114 + 1 of 124                        |
+| Math             | 6-8    | 129 + 0 of 129                        | 129 + 0 of 129                        |
+| Math             | 9-12   | 190 + 0 of 193, and 3 with a helper   | 190 + 0 of 193, and 3 with a helper   |
+| English          | K-2    | 95 + 67 of 287, and 59 with a helper  | 95 + 67 of 287, and 59 with a helper  |
+| English          | 3-5    | 118 + 50 of 253, and 83 with a helper | 118 + 50 of 253, and 83 with a helper |
+| English          | 6-8    | 109 + 29 of 211, and 59 with a helper | 109 + 29 of 211, and 59 with a helper |
+| English          | 9-12   | 62 + 16 of 135, and 57 with a helper  | 62 + 16 of 135, and 57 with a helper  |
+| Science          | K-2    | 23 + 2 of 33, and 7 with a helper     | 23 + 2 of 33, and 7 with a helper     |
+| Science          | 3-5    | 44 + 0 of 45, and 1 with a helper     | 44 + 0 of 45, and 1 with a helper     |
+| Science          | 6-8    | 59 + 0 of 59                          | 59 + 0 of 59                          |
+| Science          | 9-12   | 62 + 0 of 71, and 9 with a helper     | 62 + 0 of 71, and 9 with a helper     |
+| Social studies   | K-2    | 18 + 22 of 54, and 1 with a helper    | 18 + 22 of 54, and 1 with a helper    |
+| Social studies   | 3-5    | 15 + 48 of 100                        | 15 + 48 of 100                        |
+| Social studies   | 6-8    | 1 + 59 of 109                         | 1 + 59 of 109                         |
+| Social studies   | 9-12   | 3 + 205 of 266                        | 3 + 205 of 266                        |
+| Computing        | K-2    | 13 + 9 of 34, and 2 with a helper     | 13 + 9 of 34, and 2 with a helper     |
+| Computing        | 3-5    | 8 + 17 of 38                          | 8 + 17 of 38                          |
+| Computing        | 6-8    | 8 + 23 of 47                          | 8 + 23 of 47                          |
+| Computing        | 9-12   | 4 + 26 of 44                          | 4 + 26 of 44                          |
+| Personal finance | K-2    | 7 + 1 of 9                            | 7 + 1 of 9                            |
+| Personal finance | 3-5    | 7 + 5 of 17                           | 7 + 5 of 17                           |
+| Personal finance | 6-8    | 13 + 21 of 44, and 3 with a helper    | 13 + 21 of 44, and 3 with a helper    |
+| Personal finance | 9-12   | 25 + 15 of 55                         | 25 + 15 of 55                         |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 26 of our courses with tests or program standards of New Jersey. What they found stands in the result of each course.
+Not compared: Arts and Career and technical education. The reviewers compared 29 of our courses with tests or program standards of New Jersey. What they found stands in the result of each course.
 
 ## Standards
 
@@ -40,6 +48,7 @@ Not compared: Arts, Computing and Career and technical education. The reviewers 
 | Arts                           | [2020 New Jersey Student Learning Standards for Visual and Performing Arts](https://www.nj.gov/education/standards/vpa/index.shtml). Kindergarten to grade 12. Adopted in 2020. Schools have used it since fall 2022. Its use ends in spring 2028. A code looks like this: 1.5.5.Cr1a | 2026-12-28 |
 | Arts                           | [2026 New Jersey Student Learning Standards for Visual and Performing Arts](https://www.nj.gov/education/standards/vpa/index.shtml). Kindergarten to grade 12. Adopted in 2026. Schools start to use it in fall 2028. A code looks like this: 1.1.5.Cr1a                              | 2026-12-28 |
 | Computing                      | [2020 New Jersey Student Learning Standards for Computer Science and Design Thinking](https://www.nj.gov/education/standards/compsci/index.shtml). Kindergarten to grade 12. Adopted in 2020. Schools have used it since fall 2022. A code looks like this: 8.1.5.CS.1                | 2026-12-28 |
+| Personal finance               | [2020 New Jersey Student Learning Standards, 9.1 Personal Financial Literacy](https://www.nj.gov/education/standards/clicks/Docs/2020NJSLS-9.1FinancialLiteracy.pdf). Kindergarten to grade 12. Written by the state itself. Adopted in 2020. A code looks like this: 9.1.5.FP.1      | 2026-12-31 |
 | Career and technical education | [2020 New Jersey Student Learning Standards for Career Readiness, Life Literacies, and Key Skills](https://www.nj.gov/education/standards/clicks/index.shtml). Kindergarten to grade 12. Adopted in 2020. Schools have used it since fall 2022. A code looks like this: 9.4.5.CI.1    | 2026-12-28 |
 | Career and technical education | [Standard 9.3: Career and Technical Education](https://www.nj.gov/education/standards/clicks/index.shtml). A code looks like this: 9.3.12.AC.1                                                                                                                                        | 2026-12-28 |
 

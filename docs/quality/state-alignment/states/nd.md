@@ -1,29 +1,40 @@
 # North Dakota
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of North Dakota. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of North Dakota. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [North Dakota Department of Public Instruction](https://www.nd.gov/dpi/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
-| Subject | Grades | Today           | With all courses |
-| ------- | ------ | --------------- | ---------------- |
-| Math    | K-2    | 7 + 51 of 80    | 7 + 51 of 80     |
-| Math    | 3-5    | 18 + 55 of 91   | 18 + 55 of 91    |
-| Math    | 6-8    | 22 + 49 of 79   | 22 + 49 of 79    |
-| Math    | 9-12   | 30 + 114 of 197 | 30 + 114 of 197  |
-| English | K-2    | 2 + 50 of 202   | 2 + 50 of 202    |
-| English | 3-5    | 9 + 108 of 211  | 9 + 108 of 211   |
-| English | 6-8    | 14 + 60 of 123  | 14 + 60 of 123   |
-| English | 9-12   | 9 + 51 of 101   | 9 + 51 of 101    |
-| Science | K-2    | 6 + 26 of 33    | 6 + 26 of 33     |
-| Science | 3-5    | 16 + 26 of 42   | 16 + 26 of 42    |
-| Science | 6-8    | 24 + 34 of 58   | 24 + 34 of 58    |
-| Science | 9-12   | 27 + 39 of 69   | 27 + 39 of 69    |
+| Subject          | Grades             | Today                                | With all courses                     |
+| ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
+| Math             | K-2                | 35 + 26 of 80, and 8 with a helper   | 35 + 26 of 80, and 8 with a helper   |
+| Math             | 3-5                | 68 + 19 of 91, and 2 with a helper   | 68 + 19 of 91, and 2 with a helper   |
+| Math             | 6-8                | 67 + 8 of 79                         | 67 + 8 of 79                         |
+| Math             | 9-12               | 167 + 22 of 197, and 3 with a helper | 167 + 22 of 197, and 3 with a helper |
+| English          | K-2                | 51 + 64 of 202, and 34 with a helper | 51 + 64 of 202, and 34 with a helper |
+| English          | 3-5                | 73 + 78 of 211, and 49 with a helper | 73 + 78 of 211, and 49 with a helper |
+| English          | 6-8                | 31 + 30 of 123, and 47 with a helper | 31 + 30 of 123, and 47 with a helper |
+| English          | 9-12               | 30 + 22 of 101, and 48 with a helper | 30 + 22 of 101, and 48 with a helper |
+| Science          | K-2                | 23 + 3 of 33, and 6 with a helper    | 23 + 3 of 33, and 6 with a helper    |
+| Science          | 3-5                | 41 + 1 of 42                         | 41 + 1 of 42                         |
+| Science          | 6-8                | 57 + 1 of 58                         | 57 + 1 of 58                         |
+| Science          | 9-12               | 57 + 4 of 69, and 8 with a helper    | 57 + 4 of 69, and 8 with a helper    |
+| Social studies   | K-2                | 2 + 2 of 19                          | 2 + 2 of 19                          |
+| Social studies   | 3-5                | 4 + 12 of 33, and 1 with a helper    | 4 + 12 of 33, and 1 with a helper    |
+| Social studies   | More than one band | 8 + 42 of 147, and 1 with a helper   | 8 + 42 of 147, and 1 with a helper   |
+| Computing        | K-2                | 34 + 14 of 79, and 7 with a helper   | 34 + 14 of 79, and 7 with a helper   |
+| Computing        | 3-5                | 15 + 37 of 79, and 2 with a helper   | 15 + 37 of 79, and 2 with a helper   |
+| Computing        | 6-8                | 9 + 45 of 82                         | 9 + 45 of 82                         |
+| Computing        | 9-12               | 2 + 21 of 50                         | 2 + 21 of 50                         |
+| Personal finance | K-2                | 24 + 9 of 48, and 4 with a helper    | 24 + 9 of 48, and 4 with a helper    |
+| Personal finance | 3-5                | 26 + 16 of 57, and 1 with a helper   | 26 + 16 of 57, and 1 with a helper   |
+| Personal finance | 6-8                | 45 + 16 of 69, and 4 with a helper   | 45 + 16 of 69, and 4 with a helper   |
+| Personal finance | 9-12               | 24 + 3 of 44                         | 24 + 3 of 44                         |
 
-Not compared: Social studies, Arts, Computing and Career and technical education. No course was compared with a test of North Dakota itself.
+Not compared: Arts and Career and technical education. No course was compared with a test of North Dakota itself.
 
 ## Standards
 
@@ -36,6 +47,7 @@ Not compared: Social studies, Arts, Computing and Career and technical education
 | Social studies                 | [2025 North Dakota Financial Literacy Content Standards](https://www.nd.gov/dpi/districtsschools/north-dakota-education-content-standards/financial-literacy). Kindergarten to grade 12. Adopted in 2025. Schools have used it since fall 2026. A code looks like this: 9-10.FA.T.1                        | 2026-12-28 |
 | Arts                           | [2019 North Dakota Fine Arts Content Standards](https://www.nd.gov/dpi/districtsschools/north-dakota-education-content-standards/fine-arts). Kindergarten to grade 12. Adopted in 2019. A code looks like this: VA:Cr1.7a                                                                                  | 2026-12-28 |
 | Computing                      | [2025 North Dakota Computer Science and Cybersecurity Content Standards](https://www.nd.gov/dpi/districtsschools/north-dakota-education-content-standards/computer-science-cybersecurity). Kindergarten to grade 12. Adopted in 2025. Schools have used it since fall 2026. A code looks like this: 3.NI.1 | 2026-12-28 |
+| Personal finance               | [2025 North Dakota Financial Literacy Content Standards](https://www.nd.gov/dpi/sites/default/files/documents/Academic%20Support/Financial%20Literacy%20Standards%202025-ada.pdf). Kindergarten to grade 12. Written by the state itself. Adopted in 2025. A code looks like this: 6.MM.B.2                | 2026-12-31 |
 | Career and technical education | [North Dakota Career and Technical Education content standards](https://www.cte.nd.gov/standards-frameworks-course-codes). A code looks like this: 1.1.1                                                                                                                                                   | 2026-12-28 |
 
 ## Tests

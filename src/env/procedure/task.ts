@@ -2,7 +2,7 @@ import { speakable } from '../../app/text/speakable'
 import type { LabAction } from '../../schema/content'
 import type { Deed, Guard, Outcome, World } from '../interaction/world'
 import { isSetting, StepChecks, type Hazard, type Procedure, type Step } from './checks'
-import { Presses } from './presses'
+import { isPress, Presses } from './presses'
 import { Proofs } from './proofs'
 
 const PREPARING: ReadonlySet<LabAction> = new Set(['inspect', 'pick-up', 'wear', 'travel'])
@@ -44,12 +44,18 @@ export class TaskSession {
   readonly #checks: StepChecks
   readonly #proofs = new Proofs()
   readonly #presses = new Presses()
+  /** Settings of a machine that were right while it did its work, such as the clamps of a mill during the cut. */
+  readonly #served = new Set<string>()
   /** Steps that were right but for something else, and which of their `given` that was. */
   readonly #missing = new Map<string, number>()
+  /** When a try of a step showed something wrong. */
+  readonly #failed = new Map<string, number>()
   /** What each thing was on before its last deed. Taking one thing puts another back first, which is a deed too. */
   readonly #from = new Map<string, string | undefined>()
   readonly #world: World
   readonly #passed = new Set<string>()
+  /** For a row with several answers, the step that a wrong last look took away. */
+  readonly #taken = new Map<string, string>()
   /** When the deed of a step was last done, right or not, and when a measurement counted. */
   readonly #tried = new Map<string, number>()
   readonly #credited = new Map<string, number>()
@@ -299,13 +305,22 @@ export class TaskSession {
     }
     this.#warning = undefined
     this.#proofs.follow(this.#checks, this.#steps, deed, this.#from.get(deed.target), readings)
+    // No step asks for the lever of a drill press, but it works all the same while the drill press runs.
+    if (this.#runs(deed)) this.#serve(deed.target)
     const { unit, property } = this.#setting ?? {}
     if (deed.action !== 'set' || deed.target !== unit || deed.property !== property) {
       this.#settle(this.#passed)
       this.#setting = undefined
     }
     const left = this.#steps.filter(({ id }) => !this.#passed.has(id))
-    this.#presses.follow(this.#world, this.#checks, left, outcome)
+    const press = this.#presses.follow(this.#world, this.#checks, left, outcome)
+    if (press) this.#serve(deed.target, press)
+    // Someone who sets the work before a failed step anew is going to try that step again.
+    const placed = matching.map((step) => this.#steps.indexOf(step))
+    if (matching.some(isSetting))
+      for (const id of this.#failed.keys())
+        if (placed.every((at) => at < this.#steps.findIndex((step) => step.id === id)))
+          this.#failed.delete(id)
     const settings = matching.filter(isSetting)
     const others = matching.filter((step) => !isSetting(step))
     if (settings.length) this.#setting = { steps: settings, unit: deed.target, property: deed.property }
@@ -316,10 +331,9 @@ export class TaskSession {
       for (const step of open) {
         const missing = this.#checks.missing(step, deed.target)
         // Without a check of its own, any look at the thing would seem to be this step.
-        const isNear =
-          missing &&
-          step.check.type !== 'done' &&
-          this.#checks.passes({ ...step, given: [] }, readings, deed.target)
+        const isRight = this.#checks.passes({ ...step, given: [] }, readings, deed.target)
+        if (!isRight && !right) this.#failed.set(step.id, this.#deeds)
+        const isNear = missing && step.check.type !== 'done' && isRight && !this.#isBehind(step)
         if (isNear) this.#missing.set(step.id, step.given!.indexOf(missing))
         else this.#missing.delete(step.id)
       }
@@ -328,8 +342,25 @@ export class TaskSession {
         this.#credited.set(right.id, this.#deeds + 1)
       }
       // Doing it once more replaces the last try. Measuring something else as well undoes nothing.
-      else if (!open.length && deed.action !== 'measure' && !passes(others.at(-1)!))
-        this.#passed.delete(others.at(-1)!.id)
+      else if (!open.length && deed.action !== 'measure' && !passes(others.at(-1)!)) {
+        const last = others.at(-1)!.id
+        const isOneOfSeveral = deed.action === 'inspect' && others.length > 1 && this.#isRow(deed.target)
+        if (!isOneOfSeveral) this.#passed.delete(last)
+        else if (!others.some(passes) && !this.#isEmpty(deed.target)) {
+          this.#passed.delete(last)
+          this.#taken.set(deed.target, last)
+        }
+      }
+      // The wrong word was about an earlier answer, and it is put right.
+      const taken = this.#taken.get(deed.target)
+      if (
+        taken &&
+        deed.action === 'inspect' &&
+        others.some((step) => this.#passed.has(step.id) && passes(step))
+      ) {
+        this.#passed.add(taken)
+        this.#taken.delete(deed.target)
+      }
     }
     if (deed.action === 'inspect') this.#look(deed.target)
     this.#deeds++
@@ -352,6 +383,18 @@ export class TaskSession {
   }
 
   /**
+   * A row is cleared for each answer, so what lies there is one answer of several. A machine or a map is one piece of
+   * work, and its last state counts.
+   */
+  #isRow(unit: string): boolean {
+    return this.#world.thing(unit).equipment === 'row'
+  }
+
+  #isEmpty(row: string): boolean {
+    return this.#world.value(row, 'pieces') === 0
+  }
+
+  /**
    * A last look or test proves something about the work before it. One that came earlier, such as a look at closed
    * bottles before anything was done, was never what the step asks for.
    */
@@ -362,6 +405,23 @@ export class TaskSession {
       this.#steps
         .slice(0, this.#steps.indexOf(step))
         .every(({ id }) => this.#tried.has(id) || this.#passed.has(id) || this.#unsafe.has(id))
+    )
+  }
+
+  /**
+   * The learner tried this step, it was wrong, and they went on with the work after it. What they measure now is for a
+   * later step, such as the last test of a board, and says nothing about this one.
+   */
+  #isBehind(step: Step): boolean {
+    const failed = this.#failed.get(step.id)
+    return (
+      failed !== undefined &&
+      this.#steps
+        .slice(this.#steps.indexOf(step) + 1)
+        .some(
+          ({ id, action }) =>
+            action !== 'measure' && action !== 'inspect' && (this.#tried.get(id) ?? 0) > failed,
+        )
     )
   }
 
@@ -408,11 +468,47 @@ export class TaskSession {
       passed.delete(steps[0]!.id)
   }
 
+  /** A press on a machine that is switched on. */
+  #runs(deed: Deed): boolean {
+    if (!isPress(this.#world, deed)) return false
+    const { controls = [] } = this.#world.thing(deed.target)
+    return controls.some(
+      ({ type, property }) => type === 'switch' && this.#world.value(deed.target, property) === true,
+    )
+  }
+
+  /** A machine did its work. The settings that were right for it have served, and the last work counts. */
+  #serve(unit: string, press?: Step) {
+    const before = press ? this.#steps.slice(0, this.#steps.indexOf(press)) : this.#steps
+    for (const step of before) {
+      if (!isSetting(step) || step.target !== this.#checks.material(unit)) continue
+      if (this.#checks.passes(step, [], unit)) this.#served.add(step.id)
+      // It was changed for this work, so what was right before is not the last try.
+      else if (this.#served.delete(step.id) && !this.#isUsed(step) && !this.#isSetAgain(step))
+        this.#passed.delete(step.id)
+    }
+  }
+
+  /** Another step sets the same control, so it cannot be right for both at the end. */
+  #isSetAgain(step: Step): boolean {
+    const propertyOf = ({ check }: Step) => (check.type === 'done' ? undefined : check.property)
+    return this.#steps.some(
+      (other) =>
+        other !== step &&
+        isSetting(other) &&
+        other.target === step.target &&
+        propertyOf(other) === propertyOf(step),
+    )
+  }
+
   /** It has served for what comes after it, such as a vise for the cut or a voltage for a measurement. */
   #isUsed(step: Step): boolean {
-    return this.#steps
-      .slice(this.#steps.indexOf(step) + 1)
-      .some(({ id, action }) => WORK.has(action) && this.#passed.has(id))
+    return (
+      this.#served.has(step.id) ||
+      this.#steps
+        .slice(this.#steps.indexOf(step) + 1)
+        .some(({ id, action }) => WORK.has(action) && this.#passed.has(id))
+    )
   }
 
   /** Something put in place or switched on can be undone, and taking one too many away puts a step right. */

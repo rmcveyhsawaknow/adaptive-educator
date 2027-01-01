@@ -1,0 +1,328 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-feed-that-learns",
+  "title": "A feed that learns",
+  "summary": "Explain how a feed learns what you like, and how it can narrow what you see.",
+  "skills": ["computing.design.talk-and-feeds"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-both",
+        "type": "choice",
+        "skills": ["computing.design.talk-and-feeds"],
+        "prompt": "Why does a joke in a text go wrong more often than one at the table?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Texts are slower than speech, so the point comes too late.",
+            "feedback": "They are fast."
+          },
+          {
+            "id": "b",
+            "text": "The reader has no voice and no face to go by."
+          },
+          {
+            "id": "c",
+            "text": "Texts may not hold jokes.",
+            "feedback": "They may."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is missing in a text?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Tone and face tell us how something is meant.",
+        "difficulty": 2
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two worlds in one app",
+      "body": "Jonah and his sister open the same video app. He sees motors, motors and motors. She sees dances and news about a strike. Neither has ever told the app what they like. How does it know?"
+    },
+    {
+      "id": "learn",
+      "type": "text",
+      "title": "How it learns",
+      "body": "The app keeps a record of what you do: what you watch to the end, skip, like, search for, and at what time. It compares this with millions of others: “People who watched this also watched that.” Then it guesses what will keep you there longest. Each guess is a test, and your next tap is the answer. So it **learns your preferences** without asking.",
+      "sources": ["berkeley-feeds"]
+    },
+    {
+      "id": "loop",
+      "type": "image",
+      "title": "The loop",
+      "image": {
+        "src": "media/loop.svg",
+        "alt": "A circle: you watch, it learns, it shows more of the same, you see less else, and again you watch."
+      },
+      "body": "Now look at the circle. You watch a clip on motors. The app shows more of them. So you watch more of them, and it feels sure. This is a **feedback loop**: the result goes back in as a new cause. After some weeks, other things hardly show up."
+    },
+    {
+      "id": "ads",
+      "type": "text",
+      "title": "Targeted ads",
+      "body": "Ads use the same data. While a page loads, an auction can run. The app tells many firms who is looking: age group, rough place, interests. The highest bid wins the space. This is a *targeted ad*. It pays for free apps. But all the firms in the auction get the data, and not only the winner.",
+      "sources": ["eff-ads"]
+    },
+    {
+      "id": "shape",
+      "type": "text",
+      "title": "How views narrow",
+      "body": "Loops can shape *views*. In computer models, a feed that wants you to stay moves people to tastes that are easy to serve. A study with 163 people looked at an **echo chamber**, where you hear only your own opinion back. People in it became more fixed in their views. When some posts came in by chance, that effect was weaker. So the design matters, and it can be changed.",
+      "sources": ["berkeley-feeds", "rochester"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Ana reads two posts against a new bike lane. A month later, her feed is full of them. She says, “Everybody is against it.” What has happened?",
+      "work": [
+        "The app learned from two taps and showed more.",
+        "She read more, so the loop turned on.",
+        "She takes her feed for the town."
+      ],
+      "answer": "She sees a part that was chosen for her. To know what the town thinks, she needs a survey, or sources that do not know her."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "try-loop",
+        "type": "order",
+        "skills": ["computing.design.talk-and-feeds"],
+        "prompt": "Put the feedback loop in order. Start with the first tap.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Mia watches a clip on a diet."
+          },
+          {
+            "id": "b",
+            "text": "The app notes that she watched it to the end."
+          },
+          {
+            "id": "c",
+            "text": "It shows her five more of the kind."
+          },
+          {
+            "id": "d",
+            "text": "She watches some of them, and other topics become rare."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does the app need before it can choose?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Tap, record, more of the same, narrower view. Then it starts again.",
+        "difficulty": 2,
+        "sources": ["berkeley-feeds"]
+      },
+      "others": [
+        {
+          "id": "try-learn-easy",
+          "type": "choice",
+          "skills": ["computing.design.talk-and-feeds"],
+          "prompt": "How does a video app learn what you like?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It records what you watch, skip and like."
+            },
+            {
+              "id": "b",
+              "text": "It asks your school.",
+              "feedback": "It does not need to."
+            },
+            {
+              "id": "c",
+              "text": "It cannot know anything unless you fill in a form.",
+              "feedback": "Your taps tell it a lot."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do you leave behind when you use it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "What you do is the answer to its guesses.",
+          "difficulty": 1.5,
+          "sources": ["berkeley-feeds"]
+        },
+        {
+          "id": "try-critique-hard",
+          "type": "choice",
+          "skills": ["computing.design.talk-and-feeds"],
+          "prompt": "An app says, “We only show people what they want.” What is the best critique?",
+          "options": [
+            {
+              "id": "a",
+              "text": "People should never be shown anything they like, since that is bad for them.",
+              "feedback": "That would help no one."
+            },
+            {
+              "id": "b",
+              "text": "The feed also shapes what they want, and hides what it leaves out."
+            },
+            {
+              "id": "c",
+              "text": "It is true, so there is nothing to say.",
+              "feedback": "The loop works in both directions."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Does the arrow go only one way?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "What you see changes what you choose next. So “what they want” is partly made by the feed.",
+          "difficulty": 2.5,
+          "sources": ["berkeley-feeds", "rochester"]
+        }
+      ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "Open the circle",
+      "item": {
+        "id": "widen",
+        "type": "choice",
+        "skills": ["computing.design.talk-and-feeds"],
+        "prompt": "Which change to a feed would most likely keep views **wider**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Show more of what the person watched last, and in better quality.",
+            "feedback": "That makes the loop tighter."
+          },
+          {
+            "id": "b",
+            "text": "Show the same clip more often.",
+            "feedback": "That adds nothing new."
+          },
+          {
+            "id": "c",
+            "text": "Mix in some posts that have nothing to do with past taps."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What breaks the circle?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In the study, some chance made people less fixed in their views.",
+        "difficulty": 2,
+        "sources": ["rochester"]
+      }
+    },
+    {
+      "id": "also-ad",
+      "type": "check",
+      "title": "How the ad got there",
+      "item": {
+        "id": "ad-auction",
+        "type": "order",
+        "skills": ["computing.design.talk-and-feeds"],
+        "prompt": "You open a free page, and an ad for tents appears. Put the steps in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "The page begins to load."
+          },
+          {
+            "id": "b",
+            "text": "Many firms are told who is looking: age group, rough place, interests."
+          },
+          {
+            "id": "c",
+            "text": "The firms bid for the space."
+          },
+          {
+            "id": "d",
+            "text": "The ad of the highest bidder appears."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What do the firms need to know before they bid?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It takes less than a second. The firms that lost stay out of sight.",
+        "difficulty": 2,
+        "sources": ["eff-ads"]
+      }
+    },
+    {
+      "id": "also-loop",
+      "type": "check",
+      "title": "Judge the loop",
+      "item": {
+        "id": "judge-loop",
+        "type": "choice",
+        "skills": ["computing.design.talk-and-feeds"],
+        "prompt": "Which judgment of a feed that learns names a strong **and** a weak side?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“It is free, and it has nice colors.”",
+            "feedback": "Neither is about what it shows you."
+          },
+          {
+            "id": "b",
+            "text": "“It is always right, since it knows me better than I do.”",
+            "feedback": "It knows your taps, and it names only one side."
+          },
+          {
+            "id": "c",
+            "text": "“I soon find what I like, but I no longer notice what it leaves out.”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does the loop give, and what does it take?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "That is the trade: less to search, and a narrower view that you do not see.",
+        "difficulty": 2,
+        "sources": ["berkeley-feeds", "rochester"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Ten things",
+      "problem": "Look at the first ten things in one of your feeds. What did the app learn about you? What is missing?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What do most of them have in common?", "Where else could you find the rest?"],
+      "answer": "“Eight of ten are about soccer. Nothing about my town. I will read the local paper once a week.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you use trends to look ahead."
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "hold-a-meeting",
+  "title": "Hold a meeting",
+  "summary": "You led a real meeting to a decision, and a helper saw how you did it.",
+  "skills": ["social-studies.civics.talk-and-decide"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "plan-meeting",
+      "type": "text",
+      "title": "Plan it",
+      "body": "You need at least two more people: family, friends or classmates. Pick a question that you can really decide together, such as what to cook on Sunday or which game to play. Then choose *how* you will decide: more than half, two-thirds, or all. Say this at the start, and not after you know who would win."
+    },
+    {
+      "id": "sample-meeting",
+      "type": "example",
+      "title": "How it can sound",
+      "problem": "Three people have one evening and two films. How can the one who leads get to a fair decision?",
+      "work": [
+        "“We have ten minutes. We decide together, and all three have to agree.”",
+        "“Each one speaks once before anyone speaks twice.”",
+        "“So you want something funny, and you want something short. Is that right?”",
+        "“How about the short, funny one? Who is against it?”",
+        "“Then it is decided. Sam gets the film, and I make popcorn at seven.”"
+      ],
+      "answer": "All were heard, the way to decide was clear from the start, and everybody knows what happens next."
+    },
+    {
+      "id": "check-lead",
+      "type": "check",
+      "title": "Before you begin",
+      "item": {
+        "id": "rule-first",
+        "type": "choice",
+        "skills": ["social-studies.civics.talk-and-decide"],
+        "prompt": "A group of eight has talked for a while. Now the leader sees that five are for her plan. She says: “Let’s say that more than half is enough.” What is unfair about this?",
+        "options": [
+          {
+            "id": "a",
+            "text": "More than half is never a fair rule for a group of eight",
+            "feedback": "It can be fair. *When* did she choose it?"
+          },
+          {
+            "id": "b",
+            "text": "She chose the rule only when she knew that she would win"
+          },
+          {
+            "id": "c",
+            "text": "A leader may not have a plan of her own",
+            "feedback": "She may. What did she do with the rule?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "When should a group agree on the way to decide?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The way to decide has to be clear before anyone knows who would win. Otherwise the rule serves one side.",
+        "difficulty": 1
+      },
+      "others": [
+        {
+          "id": "all-heard",
+          "type": "choice",
+          "skills": ["social-studies.civics.talk-and-decide"],
+          "prompt": "Two people talk all the time, and one has not said a word. What should the leader do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "ask the quiet one what they think"
+            },
+            {
+              "id": "b",
+              "text": "close the meeting",
+              "feedback": "Has the group decided?"
+            },
+            {
+              "id": "c",
+              "text": "let the two go on, as they have the most to say",
+              "feedback": "Whose view is missing?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who has not been heard?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The leader makes sure that each one gets a turn.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "after-vote",
+          "type": "choice",
+          "skills": ["social-studies.civics.talk-and-decide"],
+          "prompt": "Your group votes 4 to 3. The three are upset. What helps most to make the decision hold?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Tell the three that they have lost, and that they should keep quiet now",
+              "feedback": "Would you help with the plan after that?"
+            },
+            {
+              "id": "b",
+              "text": "Ask what worries them, and see if the plan can take care of a part of it"
+            },
+            {
+              "id": "c",
+              "text": "Vote again and again until the three get tired",
+              "feedback": "Tired people do not agree. They give up."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What do the three need so that they can live with it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A close vote can split a group. A small change for the three costs little, and then all can help to carry it out.",
+          "difficulty": 1.5
+        }
+      ]
+    },
+    {
+      "id": "your-meeting",
+      "title": "Lead the meeting",
+      "type": "helper",
+      "skills": ["social-studies.civics.talk-and-decide"],
+      "difficulty": 1,
+      "body": "1. Open the meeting. Say the question, how long you have, and how you will decide.\n2. Let each person speak. Say back what they mean, and look for the interest below it.\n3. Collect at least two ideas. Then decide in the way that you agreed on.\n4. Close it: say what was decided, who does what, and by when.\n5. Do what you decided. A day later, tell your helper what you did, and if it worked. Only then does your helper fill in the last point.",
+      "minutes": 12,
+      "things": ["a clock", "paper for the ideas"],
+      "lookFor": [
+        {
+          "id": "rule-start",
+          "text": "Said at the start how the group would decide, and kept to it",
+          "must": true,
+          "back": "plan-meeting"
+        },
+        {
+          "id": "each-turn",
+          "text": "Made sure that each person spoke",
+          "must": true,
+          "back": "sample-meeting"
+        },
+        {
+          "id": "said-back",
+          "text": "Said back in own words what someone wanted, and why",
+          "must": true,
+          "back": "sample-meeting"
+        },
+        {
+          "id": "two-ideas",
+          "text": "Collected at least two ideas before the group decided",
+          "must": true,
+          "back": "plan-meeting"
+        },
+        {
+          "id": "who-when",
+          "text": "Closed with a decision, and with who does what by when",
+          "must": true,
+          "back": "sample-meeting"
+        },
+        {
+          "id": "did-it",
+          "text": "A day later: did what was decided, and told if it worked",
+          "must": true,
+          "back": "plan-meeting"
+        }
+      ],
+      "enough": 6
+    }
+  ]
+}

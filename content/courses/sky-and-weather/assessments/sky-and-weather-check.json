@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "sky-and-weather-check",
-  "minutes": 10,
+  "minutes": 13,
   "title": "Show what you know about sky and weather",
-  "summary": "Ten questions, and one of them is with a thermometer.",
+  "summary": "Eleven questions and two tasks about weather, the sky and maps.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -19,13 +19,13 @@
       "id": "sun-patterns",
       "title": "Sun, moon and stars",
       "domains": ["science.earth.sun-patterns"],
-      "floor": 0.25
+      "floor": 0.15
     },
     {
       "id": "maps-landforms",
       "title": "Land and water",
       "domains": ["science.earth.maps-landforms"],
-      "floor": 0.25
+      "floor": 0.15
     }
   ],
   "items": [
@@ -303,6 +303,68 @@
       "difficulty": -2.6
     },
     {
+      "id": "b-star-later",
+      "type": "choice",
+      "skills": ["science.earth.sun-patterns"],
+      "prompt": "In the evening, Theo sees three stars come up over the hill. He looks again when it is very late. Where are the three stars?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They are at the same place.",
+          "feedback": "Do the stars stay where they are?"
+        },
+        {
+          "id": "b",
+          "text": "They are higher up, over his house."
+        },
+        {
+          "id": "c",
+          "text": "They fell down.",
+          "feedback": "Stars do not fall down like that."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do the sun and the moon do after they come up?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Stars rise, and then they go higher and across the sky.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "b-no-stars",
+      "type": "choice",
+      "skills": ["science.earth.sun-patterns"],
+      "prompt": "You want to look at the stars. When do you go out with your dad?",
+      "options": [
+        {
+          "id": "a",
+          "text": "when it is dark"
+        },
+        {
+          "id": "b",
+          "text": "at noon",
+          "feedback": "It is too bright then."
+        },
+        {
+          "id": "c",
+          "text": "right after school",
+          "feedback": "It is still bright then."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "When is the sky dark?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "At night the sky is dark. Then you can see the stars.",
+      "difficulty": -3.1
+    },
+    {
       "id": "a-map-ocean",
       "type": "choice",
       "skills": ["science.earth.maps-landforms"],
@@ -406,6 +468,90 @@
       ],
       "explanation": "The river goes from the mountains down to the ocean.",
       "difficulty": -1.6
+    },
+    {
+      "id": "b-make-map",
+      "type": "task",
+      "skills": ["science.earth.maps-landforms"],
+      "prompt": "Make a map of this land: “At the top there are high mountains. At the bottom there is a lake.”",
+      "explanation": "Peaks show high land. A round blue spot is water with land all around it: a lake.",
+      "difficulty": -1.6,
+      "points": 1,
+      "goal": "The mountains are at the top of the map. The lake is at the bottom.",
+      "materials": [
+        {
+          "id": "t-top",
+          "name": "Map: top",
+          "equipment": "tray",
+          "only": true
+        },
+        {
+          "id": "t-bottom",
+          "name": "Map: bottom",
+          "equipment": "tray",
+          "only": true
+        },
+        {
+          "id": "t-peaks",
+          "name": "Brown peaks",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "t-round",
+          "name": "Round blue spot",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "t-line",
+          "name": "Long blue line",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "make",
+          "title": "Make it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "m-peaks",
+              "instruction": "What do you put at the top for the high mountains?",
+              "action": "place",
+              "target": "t-peaks",
+              "to": "t-top",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "What shows high land?"
+            },
+            {
+              "id": "m-lake",
+              "instruction": "What do you put at the bottom for the lake: a long blue line, or a round blue spot?",
+              "action": "place",
+              "target": "t-round",
+              "to": "t-bottom",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "A river is long. What is a lake like?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
     }
   ]
 }

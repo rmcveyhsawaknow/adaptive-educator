@@ -1,0 +1,340 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "not-in-one-basket",
+  "title": "Not in one basket",
+  "summary": "Tell asset allocation from diversification, and suggest a mix for a goal and a person.",
+  "skills": ["social-studies.economics.investment-choices"],
+  "modalities": ["read", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The best company in town",
+      "body": "Grandpa put all his savings into the firm where he worked. It was a good firm. Then it closed. In one week, he lost his pay *and* his savings. What would you have told him?"
+    },
+    {
+      "id": "two",
+      "type": "text",
+      "title": "Two ways to spread",
+      "body": "**Asset allocation** answers: how much goes into *each kind*, such as stocks, bonds and cash? **Diversification** answers: how many *different ones* within a kind? 100 companies in 10 industries, and not one.\n\nBoth are needed. Ten banks are ten firms, but if banks have a bad year, all ten fall.",
+      "sources": ["smart"]
+    },
+    {
+      "id": "mix",
+      "type": "image",
+      "title": "The goal decides",
+      "image": {
+        "src": "media/mix.svg",
+        "alt": "Table of made-up mixes. Car in 2 years: 80 percent cash, 20 bonds, 0 stocks. Home in 8 years: 20, 50, 30. Old age in 40 years: 0, 10, 90."
+      },
+      "body": "The longer the time, the more swings you can sit out. These mixes are examples, and not advice. A person who can’t sleep when prices fall should hold fewer stocks, even with 40 years to go."
+    },
+    {
+      "id": "try-word",
+      "type": "check",
+      "title": "Which word fits?",
+      "item": {
+        "id": "spread-words",
+        "type": "match",
+        "skills": ["social-studies.economics.investment-choices"],
+        "prompt": "Match each decision with its name.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "60% stocks, 30% bonds, 10% cash",
+            "right": "asset allocation"
+          },
+          {
+            "id": "b",
+            "left": "stocks of 300 firms from 20 countries",
+            "right": "diversification"
+          },
+          {
+            "id": "c",
+            "left": "all of it in the firm where you work",
+            "right": "neither of the two"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is it about kinds, or about how many within a kind?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The share of each kind is the allocation. Many different firms within a kind are diversification.",
+        "difficulty": 2.3,
+        "sources": ["smart"]
+      },
+      "others": [
+        {
+          "id": "why-spread",
+          "type": "choice",
+          "skills": ["social-studies.economics.investment-choices"],
+          "prompt": "What does diversification do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It makes sure that you never lose money.",
+              "feedback": "If all stocks fall, you lose as well."
+            },
+            {
+              "id": "b",
+              "text": "One bad firm can’t ruin you."
+            },
+            {
+              "id": "c",
+              "text": "It gives you the best stock of the year.",
+              "feedback": "You own the best and the worst."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What if one firm fails?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If you own 300 firms and one fails, you lose a very small part.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "one-fails",
+          "type": "numeric",
+          "skills": ["social-studies.economics.investment-choices"],
+          "prompt": "Portfolio A: \\$6,000 in 2 firms, the same sum in each. Portfolio B: \\$6,000 in 60 firms, the same sum in each. One firm in each portfolio goes to zero, and the others do not move. How many dollars more does A lose than B?",
+          "answer": 2900,
+          "mistakes": [
+            {
+              "answer": 3000,
+              "feedback": "B loses something, too."
+            },
+            {
+              "answer": 100,
+              "feedback": "This is what B loses."
+            }
+          ],
+          "hints": [
+            {
+              "text": "How much is in one firm of A, and of B?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A: 3,000. B: 6,000 ÷ 60 = 100. 3,000 − 100 = 2,900.",
+          "difficulty": 2.75,
+          "unit": "dollars"
+        }
+      ]
+    },
+    {
+      "id": "fund",
+      "type": "text",
+      "title": "One fund or five stocks?",
+      "body": "A fund with hundreds of stocks spreads the risk with one purchase, even with \\$50. You pay a yearly cost, and you will never have the one great winner alone.\n\nFive single stocks cost no yearly fee and are fun to follow. But one failure costs a fifth of your money, and it takes time to watch them.\n\nA **target date fund** has a year in its name, such as 2065. It starts with mostly stocks, and moves to bonds and cash by itself as the year comes closer.",
+      "sources": ["smart"]
+    },
+    {
+      "id": "try-fund",
+      "type": "check",
+      "title": "One fund or a few?",
+      "item": {
+        "id": "fund-or-few",
+        "type": "choice",
+        "skills": ["social-studies.economics.investment-choices"],
+        "prompt": "Tess has \\$900. She can buy three single stocks, or a fund with 500 stocks that costs 0.1% a year. What does she gain, and what does she give up with the fund?",
+        "options": [
+          {
+            "id": "a",
+            "text": "She gains a sure profit, and gives up nothing.",
+            "feedback": "A fund can lose, too."
+          },
+          {
+            "id": "b",
+            "text": "One failure hardly hurts. She gives up the chance of one huge winner."
+          },
+          {
+            "id": "c",
+            "text": "She pays less tax, but the firms are smaller.",
+            "feedback": "Tax and size have nothing to do with it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What happens in each case if one firm goes broke?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With three stocks, one failure costs up to \\$300. In the fund, it costs a few dollars. The yearly cost is 90 cents.",
+        "difficulty": 2.3,
+        "sources": ["smart"]
+      }
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "How a target date fund moves",
+      "problem": "A fund for 2065 holds 90% stocks in 2027. Each five years, it moves 7% from stocks to bonds. What does it hold in 2057?",
+      "work": ["From 2027 to 2057 are 30 years: six steps.", "6 × 7 = 42.", "90 − 42 = 48% stocks."],
+      "answer": "About half. A crash shortly before the goal now hurts far less. Nobody had to remember it."
+    },
+    {
+      "id": "try-shift",
+      "type": "check",
+      "title": "The fund that grows older with you",
+      "item": {
+        "id": "target-shift",
+        "type": "order",
+        "skills": ["social-studies.economics.investment-choices"],
+        "prompt": "A target date fund has three mixes on its way to 2065. Put them in order, from the first year to the last.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "90% stocks, 10% bonds and cash"
+          },
+          {
+            "id": "b",
+            "text": "60% stocks, 40% bonds and cash"
+          },
+          {
+            "id": "c",
+            "text": "30% stocks, 70% bonds and cash"
+          }
+        ],
+        "hints": [
+          {
+            "text": "When can you still sit out a bad year?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Far from the date, it holds mostly stocks. As the year comes closer, it moves to bonds and cash by itself.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-mix",
+      "type": "check",
+      "title": "Suggest a mix",
+      "item": {
+        "id": "suggest-mix",
+        "type": "match",
+        "skills": ["social-studies.economics.investment-choices"],
+        "prompt": "Match each person with the mix that fits best.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Jo, 23, saves for old age and stays calm in a crash.",
+            "right": "90% stocks, 10% bonds"
+          },
+          {
+            "id": "b",
+            "left": "Al, 23, saves for old age, but sold all in panic last time.",
+            "right": "50% stocks, 50% bonds"
+          },
+          {
+            "id": "c",
+            "left": "Bea needs the money for college in 18 months.",
+            "right": "cash and short bonds"
+          }
+        ],
+        "hints": [
+          {
+            "text": "How long is it? What would they do in a crash?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Jo and Al have the same time, but not the same nerves. Bea has no time to wait after a fall.",
+        "difficulty": 2.75
+      }
+    },
+    {
+      "id": "life",
+      "type": "text",
+      "title": "Needs at each stage of life",
+      "body": "Goals change, and the mix changes with them.\n\n- *Around 20*: training, a first car, an emergency fund → savings you can reach\n- *Around 30*: children, a home → CDs and bonds for the home, stocks for old age\n- *Around 45*: college for the children → from stocks to bonds as the date comes near\n- *Around 60*: old age is close → more bonds and cash, some stocks for the later years\n\nAlso ask how fast you can turn it into cash. This is **liquidity**. A savings account is very liquid. Stocks can be sold in a day, but perhaps at a bad price. A house can take months."
+    },
+    {
+      "id": "try-needs",
+      "type": "check",
+      "title": "Which need comes when?",
+      "item": {
+        "id": "need-when",
+        "type": "match",
+        "skills": ["social-studies.economics.investment-choices"],
+        "prompt": "Match each time in life with the need that mostly comes with it.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Bo, 19, starts a training",
+            "right": "money that can be reached at once"
+          },
+          {
+            "id": "b",
+            "left": "Ana, 31, has a baby and rents",
+            "right": "a down payment, and a start for old age"
+          },
+          {
+            "id": "c",
+            "left": "Raj, 46, has a daughter of 15",
+            "right": "college costs in three years"
+          },
+          {
+            "id": "d",
+            "left": "Sue, 62, works three more years",
+            "right": "income that lasts for the years without work"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What is close for each of them, and what is far?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Needs change with age, so a mix that was right at 19 is not right at 46.",
+        "difficulty": 1.8
+      }
+    },
+    {
+      "id": "try-stage",
+      "type": "check",
+      "title": "Which one for which need?",
+      "item": {
+        "id": "life-stage",
+        "type": "match",
+        "skills": ["social-studies.economics.investment-choices"],
+        "prompt": "Match each need with the choice that fits.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "an emergency fund that must be ready today",
+            "right": "savings account"
+          },
+          {
+            "id": "b",
+            "left": "a down payment for a home in exactly two years",
+            "right": "CD or short bond"
+          },
+          {
+            "id": "c",
+            "left": "old age in 38 years",
+            "right": "broad stock fund"
+          }
+        ],
+        "hints": [
+          {
+            "text": "How soon? How sure must it be?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "What you may need today has to be liquid. What has a near date has to be safe. Only the far goal can live with swings.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A yardstick for your money”. Your fund made 9%. Is this good?"
+    }
+  ]
+}

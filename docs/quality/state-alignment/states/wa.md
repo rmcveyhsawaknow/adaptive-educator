@@ -1,33 +1,42 @@
 # Washington
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Washington. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Washington. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Office of Superintendent of Public Instruction](https://ospi.k12.wa.us/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today           | With all courses |
-| -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 24 + 52 of 77   | 24 + 52 of 77    |
-| Math           | 3-5    | 64 + 50 of 114  | 64 + 50 of 114   |
-| Math           | 6-8    | 77 + 49 of 126  | 77 + 49 of 126   |
-| Math           | 9-12   | 52 + 107 of 192 | 52 + 107 of 192  |
-| English        | K-2    | 46 + 88 of 224  | 46 + 88 of 224   |
-| English        | 3-5    | 70 + 156 of 262 | 70 + 156 of 262  |
-| English        | 6-8    | 81 + 94 of 273  | 81 + 94 of 273   |
-| English        | 9-12   | 53 + 65 of 228  | 53 + 65 of 228   |
-| Science        | K-2    | 8 + 24 of 33    | 8 + 24 of 33     |
-| Science        | 3-5    | 25 + 20 of 45   | 25 + 20 of 45    |
-| Science        | 6-8    | 30 + 29 of 59   | 30 + 29 of 59    |
-| Science        | 9-12   | 33 + 35 of 71   | 33 + 35 of 71    |
-| Social studies | K-2    | 16 + 35 of 141  | 16 + 35 of 141   |
-| Social studies | 3-5    | 31 + 53 of 194  | 31 + 53 of 194   |
-| Social studies | 6-8    | 2 + 36 of 72    | 2 + 36 of 72     |
-| Social studies | 9-12   | 21 + 48 of 132  | 21 + 48 of 132   |
+| Subject          | Grades             | Today                                  | With all courses                       |
+| ---------------- | ------------------ | -------------------------------------- | -------------------------------------- |
+| Math             | K-2                | 59 + 9 of 77, and 9 with a helper      | 59 + 9 of 77, and 9 with a helper      |
+| Math             | 3-5                | 114 + 0 of 114                         | 114 + 0 of 114                         |
+| Math             | 6-8                | 126 + 0 of 126                         | 126 + 0 of 126                         |
+| Math             | 9-12               | 189 + 0 of 192, and 3 with a helper    | 189 + 0 of 192, and 3 with a helper    |
+| English          | K-2                | 100 + 6 of 224, and 39 with a helper   | 100 + 6 of 224, and 39 with a helper   |
+| English          | 3-5                | 158 + 0 of 262, and 104 with a helper  | 158 + 0 of 262, and 104 with a helper  |
+| English          | 6-8                | 141 + 11 of 273, and 102 with a helper | 141 + 11 of 273, and 102 with a helper |
+| English          | 9-12               | 116 + 0 of 228, and 110 with a helper  | 116 + 0 of 228, and 110 with a helper  |
+| English          | More than one band | 0 + 0 of 1                             | 0 + 0 of 1                             |
+| Science          | K-2                | 23 + 2 of 33, and 7 with a helper      | 23 + 2 of 33, and 7 with a helper      |
+| Science          | 3-5                | 44 + 0 of 45, and 1 with a helper      | 44 + 0 of 45, and 1 with a helper      |
+| Science          | 6-8                | 59 + 0 of 59                           | 59 + 0 of 59                           |
+| Science          | 9-12               | 62 + 0 of 71, and 9 with a helper      | 62 + 0 of 71, and 9 with a helper      |
+| Social studies   | K-2                | 47 + 52 of 141, and 1 with a helper    | 47 + 52 of 141, and 1 with a helper    |
+| Social studies   | 3-5                | 76 + 61 of 194, and 12 with a helper   | 76 + 61 of 194, and 12 with a helper   |
+| Social studies   | 6-8                | 9 + 37 of 72, and 3 with a helper      | 9 + 37 of 72, and 3 with a helper      |
+| Social studies   | 9-12               | 53 + 46 of 132, and 8 with a helper    | 53 + 46 of 132, and 8 with a helper    |
+| Computing        | K-2                | 12 + 0 of 18, and 6 with a helper      | 12 + 0 of 18, and 6 with a helper      |
+| Computing        | 3-5                | 9 + 12 of 21                           | 9 + 12 of 21                           |
+| Computing        | 6-8                | 10 + 9 of 23                           | 10 + 9 of 23                           |
+| Computing        | 9-12               | 9 + 33 of 58                           | 9 + 33 of 58                           |
+| Personal finance | K-2                | 31 + 16 of 68, and 3 with a helper     | 31 + 16 of 68, and 3 with a helper     |
+| Personal finance | 3-5                | 46 + 39 of 115, and 13 with a helper   | 46 + 39 of 115, and 13 with a helper   |
+| Personal finance | 6-8                | 103 + 58 of 219, and 16 with a helper  | 103 + 58 of 219, and 16 with a helper  |
+| Personal finance | 9-12               | 138 + 52 of 253, and 7 with a helper   | 138 + 52 of 253, and 7 with a helper   |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 25 of our courses with tests or program standards of Washington. What they found stands in the result of each course.
+Not compared: Arts and Career and technical education. The reviewers compared 27 of our courses with tests or program standards of Washington. What they found stands in the result of each course.
 
 ## Standards
 
@@ -43,6 +52,7 @@ Not compared: Arts, Computing and Career and technical education. The reviewers 
 | Arts                           | [Arts K–12 Learning Standards](https://ospi.k12.wa.us/student-success/resources-subject-area/arts/arts-k-12-learning-standards). Kindergarten to grade 12. Based on: ncas. The state made changes. Adopted in 2017. A code looks like this: MU:Cr1.1.K                                                                                                                           | 2026-12-28 |
 | Computing                      | [Computer Science K–12 Learning Standards](https://ospi.k12.wa.us/student-success/resources-subject-area/computer-science/computer-science-k-12-learning-standards). Kindergarten to grade 12. The same as: csta. Adopted in 2018. A code looks like this: 1A-CS-01                                                                                                              | 2026-12-28 |
 | Computing                      | [Educational Technology K–12 Learning Standards](https://ospi.k12.wa.us/student-success/resources-subject-area/educational-technology-edtech/educational-technology-learning-standards). Kindergarten to grade 12. Based on: ISTE Standards for Students. The state made changes. Adopted in 2018. A code looks like this: 1.a.                                                  | 2026-12-28 |
+| Personal finance               | [Financial Education K-12 Learning Standards (2016)](https://ospi.k12.wa.us/sites/default/files/2023-08/fek-12learningstandardsoct2016.pdf). Kindergarten to grade 12. Adopted in 2016. A code looks like this: 6.SS.1                                                                                                                                                           | 2026-12-31 |
 | Career and technical education | [Career and Technical Education Program Standards](https://ospi.k12.wa.us/student-success/career-technical-education-cte/cte-course-and-program-approval).                                                                                                                                                                                                                       | 2026-12-28 |
 
 ## Tests

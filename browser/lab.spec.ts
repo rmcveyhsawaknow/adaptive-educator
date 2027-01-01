@@ -188,3 +188,72 @@ test('a lab says so when its room cannot be opened', async ({ page }) => {
   await expect(title(page)).toHaveText('The room did not open')
   await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible()
 })
+
+test('the step stands over the 3D view, and says what just happened', async ({ page }) => {
+  await start(page)
+  const words = page.locator('.scene-words')
+  await expect(words).toContainText(/^Step 1 of \d+\. Look at the whole strip\./)
+  await act(page, 'inspect:whole')
+  await expect(words).toContainText(/^Step 2 of \d+\. Look at a one-fourth strip\./)
+  // On a wide screen in the top left corner, clear of the buttons. On a phone below the picture.
+  const [said, buttons, view] = await Promise.all(
+    ['.scene-words', '.scene-buttons', '.scene-view'].map((one) => page.locator(one).boundingBox()),
+  )
+  if (view!.width >= 640) {
+    expect(said!.x - view!.x).toBeLessThan(20)
+    expect(said!.y - view!.y).toBeLessThan(20)
+    expect(said!.x + said!.width).toBeLessThanOrEqual(buttons!.x)
+  } else expect(said!.y).toBeGreaterThanOrEqual(view!.y + view!.height - 1)
+  // The page has the same words, so they are not read twice.
+  await expect(words).toHaveAttribute('aria-hidden', 'true')
+  await page.getByRole('button', { name: 'Flat view' }).click()
+  await expect(words).toBeHidden()
+})
+
+for (const view of ['3D', 'flat'])
+  test(`the goal can be opened again during the steps with the keyboard, in ${view} view`, async ({
+    page,
+  }) => {
+    if (view === 'flat') await disableWebGL(page)
+    await page.route(/fraction-strips[^/]*\.json/, (route) =>
+      route.fulfill({ json: { ...sample, goal: 'Sort the weights.\n\nTest 3 weighs **140 g**.' } }),
+    )
+    await start(page)
+    const goal = page.locator('.lab').getByText('Test 3 weighs 140 g.')
+    const opener = page.locator('.lab summary', { hasText: 'Your goal' })
+    await expect(goal).toBeHidden()
+    await opener.press('Enter')
+    await expect(goal).toBeVisible()
+    // Help that arrives leaves the learner where they are.
+    await expect(opener).toBeFocused()
+    await act(page, 'inspect:whole')
+    await expect(title(page)).toHaveText('Look at a one-fourth strip.')
+    await expect(goal).toBeVisible()
+    await opener.press('Enter')
+    await expect(goal).toBeHidden()
+  })
+
+test('the background can be hidden with the keyboard, and stays hidden', async ({ page }) => {
+  await withLearner(page)
+  await start(page)
+  await page.getByRole('button', { name: 'Hide background' }).press('Enter')
+  await expect(page.getByRole('button', { name: 'Show background' })).toBeFocused()
+  await act(page, 'inspect:whole')
+  await expect(title(page)).toHaveText('Look at a one-fourth strip.')
+  // A busy machine takes a moment to store it.
+  const saved = () =>
+    page.evaluate(async () => {
+      const path = '/src/app/storage/store.ts'
+      const { openStore } = await import(/* @vite-ignore */ path)
+      const store = await openStore()
+      const { background } = await store.preferences((await store.activeProfile()).id)
+      store.close()
+      return background as boolean
+    })
+  await expect.poll(saved, ON_A_BUSY_MACHINE).toBe(false)
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Show background' })).toBeVisible(ON_A_BUSY_MACHINE)
+  // There is no room behind the cards of the flat view.
+  await page.getByRole('button', { name: 'Flat view' }).click()
+  await expect(page.getByRole('button', { name: 'Show background' })).toBeHidden()
+})

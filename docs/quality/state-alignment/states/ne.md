@@ -1,33 +1,34 @@
 # Nebraska
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Nebraska. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Nebraska. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Nebraska Department of Education](https://www.education.ne.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today           | With all courses |
-| -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 14 + 50 of 118  | 14 + 50 of 118   |
-| Math           | 3-5    | 23 + 55 of 115  | 23 + 55 of 115   |
-| Math           | 6-8    | 37 + 45 of 126  | 37 + 45 of 126   |
-| Math           | 9-12   | 7 + 67 of 141   | 7 + 67 of 141    |
-| English        | K-2    | 10 + 72 of 264  | 10 + 72 of 264   |
-| English        | 3-5    | 23 + 118 of 233 | 23 + 118 of 233  |
-| English        | 6-8    | 31 + 89 of 215  | 31 + 89 of 215   |
-| English        | 9-12   | 13 + 56 of 139  | 13 + 56 of 139   |
-| Science        | K-2    | 7 + 25 of 42    | 7 + 25 of 42     |
-| Science        | 3-5    | 22 + 23 of 58   | 22 + 23 of 58    |
-| Science        | 6-8    | 24 + 34 of 77   | 24 + 34 of 77    |
-| Science        | 9-12   | 37 + 61 of 225  | 37 + 61 of 225   |
-| Social studies | K-2    | 12 + 30 of 142  | 12 + 30 of 142   |
-| Social studies | 3-5    | 3 + 66 of 164   | 3 + 66 of 164    |
-| Social studies | 6-8    | 10 + 54 of 145  | 10 + 54 of 145   |
-| Social studies | 9-12   | 2 + 37 of 91    | 2 + 37 of 91     |
+| Subject        | Grades | Today                                 | With all courses                      |
+| -------------- | ------ | ------------------------------------- | ------------------------------------- |
+| Math           | K-2    | 66 + 36 of 118, and 9 with a helper   | 66 + 36 of 118, and 9 with a helper   |
+| Math           | 3-5    | 93 + 18 of 115                        | 93 + 18 of 115                        |
+| Math           | 6-8    | 96 + 26 of 126                        | 96 + 26 of 126                        |
+| Math           | 9-12   | 61 + 62 of 141                        | 61 + 62 of 141                        |
+| English        | K-2    | 58 + 67 of 264, and 52 with a helper  | 58 + 67 of 264, and 52 with a helper  |
+| English        | 3-5    | 75 + 59 of 233, and 83 with a helper  | 75 + 59 of 233, and 83 with a helper  |
+| English        | 6-8    | 77 + 47 of 215, and 63 with a helper  | 77 + 47 of 215, and 63 with a helper  |
+| English        | 9-12   | 43 + 33 of 139, and 54 with a helper  | 43 + 33 of 139, and 54 with a helper  |
+| Science        | K-2    | 26 + 5 of 42, and 10 with a helper    | 26 + 5 of 42, and 10 with a helper    |
+| Science        | 3-5    | 53 + 3 of 58, and 2 with a helper     | 53 + 3 of 58, and 2 with a helper     |
+| Science        | 6-8    | 71 + 6 of 77                          | 71 + 6 of 77                          |
+| Science        | 9-12   | 108 + 44 of 225, and 22 with a helper | 108 + 44 of 225, and 22 with a helper |
+| Social studies | K-2    | 27 + 65 of 142, and 1 with a helper   | 27 + 65 of 142, and 1 with a helper   |
+| Social studies | 3-5    | 14 + 98 of 164                        | 14 + 98 of 164                        |
+| Social studies | 6-8    | 23 + 77 of 145, and 6 with a helper   | 23 + 77 of 145, and 6 with a helper   |
+| Social studies | 9-12   | 8 + 55 of 91, and 4 with a helper     | 8 + 55 of 91, and 4 with a helper     |
+| Computing      | 9-12   | 2 + 18 of 31, and 2 with a helper     | 2 + 18 of 31, and 2 with a helper     |
 
-Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Nebraska itself.
+Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 3 of our courses with tests or program standards of Nebraska. What they found stands in the result of each course.
 
 ## Standards
 
@@ -40,6 +41,7 @@ Not compared: Arts, Computing and Career and technical education. No course was 
 | Arts                           | [Nebraska's College and Career Ready Standards for Arts Education](https://www.education.ne.gov/finearts/nebraska-arts-education-standards/). Kindergarten to grade 12. Schools start to use it in fall 2027. A code looks like this: NE.FA.1.1.1.A        | 2026-12-28 |
 | Arts                           | [Nebraska Fine Arts Standards](https://www.education.ne.gov/finearts/nebraska-arts-education-standards/). Kindergarten to grade 12. Adopted in 2014. Its use ends in spring 2027. A code looks like this: FA 5.4.1                                         | 2026-12-28 |
 | Computing                      | [Nebraska Computer Science and Technology Standards](https://www.education.ne.gov/nce/cst/). Grades 9 to 12. Adopted in 2024. Schools have used it since fall 2024. A code looks like this: CS.HS.1.a                                                      | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                             | 2026-12-31 |
 | Career and technical education | [State Model Programs of Study and course standards](https://www.education.ne.gov/nce/state-model-programs-of-study/). Schools have used it since fall 2023.                                                                                               | 2026-12-28 |
 
 ## Tests

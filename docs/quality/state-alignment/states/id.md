@@ -1,32 +1,37 @@
 # Idaho
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Idaho. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Idaho. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Idaho Department of Education](https://www.sde.idaho.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today           | With all courses |
-| -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 22 + 57 of 112  | 22 + 57 of 112   |
-| Math           | 3-5    | 54 + 69 of 175  | 54 + 69 of 175   |
-| Math           | 6-8    | 70 + 55 of 153  | 70 + 55 of 153   |
-| Math           | 9-12   | 50 + 114 of 214 | 50 + 114 of 214  |
-| English        | K-2    | 17 + 69 of 198  | 17 + 69 of 198   |
-| English        | 3-5    | 23 + 96 of 174  | 23 + 96 of 174   |
-| English        | 6-8    | 23 + 74 of 165  | 23 + 74 of 165   |
-| English        | 9-12   | 19 + 43 of 111  | 19 + 43 of 111   |
-| Science        | K-2    | 5 + 23 of 31    | 5 + 23 of 31     |
-| Science        | 3-5    | 18 + 21 of 42   | 18 + 21 of 42    |
-| Science        | 6-8    | 18 + 34 of 54   | 18 + 34 of 54    |
-| Science        | 9-12   | 26 + 39 of 71   | 26 + 39 of 71    |
-| Social studies | K-2    | 11 + 18 of 70   | 11 + 18 of 70    |
-| Social studies | 3-5    | 0 + 41 of 122   | 0 + 41 of 122    |
-| Social studies | 9-12   | 0 + 30 of 83    | 0 + 30 of 83     |
+| Subject        | Grades             | Today                                 | With all courses                      |
+| -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
+| Math           | K-2                | 63 + 14 of 112, and 14 with a helper  | 63 + 14 of 112, and 14 with a helper  |
+| Math           | 3-5                | 151 + 9 of 175                        | 151 + 9 of 175                        |
+| Math           | 6-8                | 126 + 3 of 153                        | 126 + 3 of 153                        |
+| Math           | 9-12               | 198 + 3 of 214, and 3 with a helper   | 198 + 3 of 214, and 3 with a helper   |
+| English        | K-2                | 78 + 29 of 198, and 28 with a helper  | 78 + 29 of 198, and 28 with a helper  |
+| English        | 3-5                | 102 + 28 of 174, and 40 with a helper | 102 + 28 of 174, and 40 with a helper |
+| English        | 6-8                | 81 + 28 of 165, and 32 with a helper  | 81 + 28 of 165, and 32 with a helper  |
+| English        | 9-12               | 61 + 23 of 111, and 20 with a helper  | 61 + 23 of 111, and 20 with a helper  |
+| Science        | K-2                | 20 + 3 of 31, and 6 with a helper     | 20 + 3 of 31, and 6 with a helper     |
+| Science        | 3-5                | 40 + 1 of 42, and 1 with a helper     | 40 + 1 of 42, and 1 with a helper     |
+| Science        | 6-8                | 47 + 7 of 54                          | 47 + 7 of 54                          |
+| Science        | 9-12               | 58 + 2 of 71, and 11 with a helper    | 58 + 2 of 71, and 11 with a helper    |
+| Social studies | K-2                | 18 + 15 of 70, and 1 with a helper    | 18 + 15 of 70, and 1 with a helper    |
+| Social studies | 3-5                | 12 + 34 of 122                        | 12 + 34 of 122                        |
+| Social studies | 9-12               | 6 + 40 of 83                          | 6 + 40 of 83                          |
+| Social studies | More than one band | 9 + 31 of 159                         | 9 + 31 of 159                         |
+| Computing      | K-2                | 8 + 14 of 31, and 4 with a helper     | 8 + 14 of 31, and 4 with a helper     |
+| Computing      | 3-5                | 3 + 22 of 32                          | 3 + 22 of 32                          |
+| Computing      | 6-8                | 5 + 25 of 44, and 1 with a helper     | 5 + 25 of 44, and 1 with a helper     |
+| Computing      | 9-12               | 3 + 31 of 52                          | 3 + 31 of 52                          |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 22 of our courses with tests or program standards of Idaho. What they found stands in the result of each course.
+Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 22 of our courses with tests or program standards of Idaho. What they found stands in the result of each course.
 
 ## Standards
 
@@ -39,6 +44,7 @@ Not compared: Arts, Computing and Career and technical education. The reviewers 
 | Arts                           | [Idaho Content Standards for the arts and humanities](https://www.sde.idaho.gov/about-us/departments/content-and-curriculum/arts-and-humanities/). Kindergarten to grade 12. Adopted in 2024. Schools have used it since fall 2025. A code looks like this: K-2.VA.1.1      | 2026-12-28 |
 | Computing                      | [K-8 Technology Standards](https://www.sde.idaho.gov/about-us/departments/content-and-curriculum/computer-science/). Kindergarten to grade 8. A code looks like this: K-2.CT.1.1                                                                                            | 2026-12-28 |
 | Computing                      | [Computer Science, grades 9-12](https://www.sde.idaho.gov/about-us/departments/content-and-curriculum/computer-science/). Grades 9 to 12. Adopted in 2024. Schools have used it since fall 2025. A code looks like this: 9-12.CS.1.1                                        | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                                              | 2026-12-31 |
 | Career and technical education | [Idaho Career Technical Education Program Standards](https://cte.idaho.gov/programs/). Written by the state itself. A code looks like this: 2.1.6                                                                                                                           | 2026-12-28 |
 
 ## Tests

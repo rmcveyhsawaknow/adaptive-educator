@@ -1,0 +1,401 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "the-tank-that-runs-over",
+  "minutes": 22,
+  "title": "The tank that runs over",
+  "summary": "Find out why one tank runs over, make its program safer, and write the log.",
+  "skills": ["computing.systems.find-the-fault", "computing.systems.hardware-with-software"],
+  "difficulty": 1,
+  "goal": "The rack “Plan” shows a good order for the search. You ran the same program on two tanks, and found out which kind of part is to blame. Tank B no longer runs over. The rack “Log” tells what happened, in order.",
+  "materials": [
+    {
+      "id": "plan-rack",
+      "name": "Rack “Plan”",
+      "equipment": "row"
+    },
+    {
+      "id": "swap",
+      "name": "Step “Test one cause: swap one thing”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "say",
+      "name": "Step “Say exactly what is wrong”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "verify",
+      "name": "Step “Check that it works, and write it down”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "easy",
+      "name": "Step “Check the quick and easy things”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "buy",
+      "name": "Step “Buy new parts”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "brain",
+      "name": "Microcontroller",
+      "equipment": "microcontroller"
+    },
+    {
+      "id": "line-1",
+      "name": "Program line 1",
+      "equipment": "program-line",
+      "values": {
+        "reading": 450,
+        "value": 255
+      }
+    },
+    {
+      "id": "line-2",
+      "name": "Program line 2",
+      "equipment": "program-line",
+      "values": {
+        "reading": 859
+      }
+    },
+    {
+      "id": "line-3",
+      "name": "Program line 3",
+      "equipment": "program-line"
+    },
+    {
+      "id": "tank-a",
+      "name": "Tank A",
+      "equipment": "tank-rig"
+    },
+    {
+      "id": "tank-b",
+      "name": "Tank B",
+      "equipment": "tank-rig",
+      "values": {
+        "wire-breaks-at": 250
+      }
+    },
+    {
+      "id": "blame",
+      "name": "Tray “To blame”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "theprogram",
+      "name": "Card “The program”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "hardware",
+      "name": "Card “A part of tank B”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "water",
+      "name": "Card “The water”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "log-rack",
+      "name": "Rack “Log”",
+      "equipment": "row"
+    },
+    {
+      "id": "guard",
+      "name": "Log “New line 3: below 100, pump off. No more flood.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "flood",
+      "name": "Log “Tank B ran over in the trial.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "cause",
+      "name": "Log “So the cause is a part of tank B. Its pin reads 0.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "same",
+      "name": "Log “Same program on tank A: all fine.”",
+      "equipment": "word-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "plan",
+      "title": "Make a plan",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "lay-plan",
+          "instruction": "Tank B ran over last night. Lay the four steps of a good search on the rack “Plan,” from the first to the last. One card is not needed yet.",
+          "action": "set",
+          "target": "plan-rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "say-easy-swap-verify"
+          },
+          "hint": "You cannot test before you know what is wrong. And writing it down comes last.",
+          "feedback": "Read it from the left. Do you know what is wrong before you check? Do the quick checks come before the swap?"
+        }
+      ]
+    },
+    {
+      "id": "see",
+      "title": "See it happen",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-1",
+          "instruction": "Line 1 says: below 450, pump on. Place it on the microcontroller.",
+          "action": "place",
+          "target": "line-1",
+          "to": "brain",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "It is on the table with the program lines.",
+          "feedback": "The line belongs on the microcontroller.",
+          "stays": true
+        },
+        {
+          "id": "line-2-above",
+          "instruction": "Line 2 stops the pump when the tank is full. It should act when the pin reads *above* 859. Set the side.",
+          "action": "set",
+          "target": "line-2",
+          "check": {
+            "type": "equals",
+            "property": "when",
+            "value": "above"
+          },
+          "hint": "The side is a setting of the line.",
+          "feedback": "Choose “above.”",
+          "stays": true
+        },
+        {
+          "id": "put-2",
+          "instruction": "Line 2 says: above 859, pump off. Place it below line 1.",
+          "action": "place",
+          "target": "line-2",
+          "to": "brain",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "It is on the table with the program lines.",
+          "feedback": "The line belongs on the microcontroller.",
+          "stays": true
+        },
+        {
+          "id": "join-b",
+          "instruction": "Let the microcontroller control tank B.",
+          "action": "set",
+          "target": "tank-b",
+          "check": {
+            "type": "equals",
+            "property": "controlled-by",
+            "value": "microcontroller"
+          },
+          "hint": "“Controlled by” is a setting of the tank.",
+          "feedback": "Choose the microcontroller.",
+          "stays": true
+        },
+        {
+          "id": "run-b",
+          "instruction": "Start the trial of tank B.",
+          "action": "switch-on",
+          "target": "tank-b",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The trial is a switch on the tank.",
+          "feedback": "The trial has not started yet."
+        },
+        {
+          "id": "see-b",
+          "instruction": "Take a close look at tank B. What is wrong?",
+          "action": "inspect",
+          "target": "tank-b",
+          "check": {
+            "type": "equals",
+            "property": "overflows",
+            "value": true
+          },
+          "hint": "Read what the page says about the tank.",
+          "feedback": "Start the trial of tank B with both lines first."
+        }
+      ]
+    },
+    {
+      "id": "swap",
+      "title": "Swap one thing",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "join-a",
+          "instruction": "Is the program to blame? Run the same program on another tank, and change nothing else. Let the microcontroller control tank A.",
+          "action": "set",
+          "target": "tank-a",
+          "check": {
+            "type": "equals",
+            "property": "controlled-by",
+            "value": "microcontroller"
+          },
+          "hint": "“Controlled by” is a setting of the tank.",
+          "feedback": "Choose the microcontroller.",
+          "stays": true
+        },
+        {
+          "id": "run-a",
+          "instruction": "Start the trial of tank A.",
+          "action": "switch-on",
+          "target": "tank-a",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The trial is a switch on the tank.",
+          "feedback": "The trial has not started yet."
+        },
+        {
+          "id": "see-a",
+          "instruction": "Take a close look at tank A. Does it run over, too?",
+          "action": "inspect",
+          "target": "tank-a",
+          "check": {
+            "type": "equals",
+            "property": "overflows",
+            "value": false
+          },
+          "hint": "Read what the page says about the tank.",
+          "feedback": "Start the trial of tank A with both lines first."
+        },
+        {
+          "id": "put-hardware",
+          "instruction": "The same program works on tank A. What is to blame for the flood in tank B? Place this card on the tray “To blame.”",
+          "action": "place",
+          "target": "hardware",
+          "to": "blame",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What did you change between the two trials, and what stayed the same?",
+          "feedback": "The program is the same for both tanks. What is different?",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "guard",
+      "title": "Make it safer",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "guard-100",
+          "instruction": "A look at tank B shows a broken sensor wire. Without the wire, the pin reads 0, and the program thinks the tank is empty. No real level reads below 205. So line 3 stops the pump if the pin reads below 100. Set its number. Its value is 0 already.",
+          "action": "set",
+          "target": "line-3",
+          "check": {
+            "type": "range",
+            "property": "reading",
+            "min": 100,
+            "max": 100
+          },
+          "hint": "The number is a setting of the line.",
+          "feedback": "Set the number of line 3 to 100.",
+          "stays": true
+        },
+        {
+          "id": "put-3",
+          "instruction": "Place line 3 below the others. The last line that fits decides.",
+          "action": "place",
+          "target": "line-3",
+          "to": "brain",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "It goes on the microcontroller, below line 2.",
+          "feedback": "The line belongs on the microcontroller.",
+          "stays": true
+        },
+        {
+          "id": "see-again",
+          "instruction": "The trials ran again. Take a close look at tank B. Does it still run over?",
+          "action": "inspect",
+          "target": "tank-b",
+          "check": {
+            "type": "equals",
+            "property": "overflows",
+            "value": false
+          },
+          "hint": "Read what the page says about the tank.",
+          "feedback": "Line 3 must say: below 100, pump off. Check its side, its number and its value of 0. It lies last, below lines 1 and 2.",
+          "until": ["brain", "line-1", "line-2", "line-3", "tank-b"],
+          "stays": true
+        },
+        {
+          "id": "see-a-still",
+          "instruction": "The new line must not spoil the other tank. Take a close look at tank A, too. Does it fill up, and stop in time?",
+          "action": "inspect",
+          "target": "tank-a",
+          "check": {
+            "type": "range",
+            "property": "highest",
+            "min": 60,
+            "max": 95
+          },
+          "hint": "Read what the page says about the tank.",
+          "feedback": "Tank A should fill up and not run over. Check the numbers of the three lines: 450, 859 and 100.",
+          "until": ["brain", "line-1", "line-2", "line-3", "tank-a"],
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "log",
+      "title": "Write the log",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "lay-log",
+          "instruction": "The wire must still be replaced. Lay the four lines of the log on the rack “Log,” in the order in which it happened.",
+          "action": "set",
+          "target": "log-rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "flood-same-cause-guard"
+          },
+          "hint": "First the problem, then the test, then the cause, then the fix.",
+          "feedback": "Read it from the left. First the flood, then the test with tank A, then what you concluded, and last what you changed."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "passScore": 0.7,
+    "targetMinutes": 22
+  },
+  "sources": ["csun"]
+}

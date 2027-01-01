@@ -1,0 +1,220 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "who-pays-for-school",
+  "title": "Who pays for school?",
+  "summary": "Name the sources that pay for training, find the net price, and see what a community college can save.",
+  "skills": ["social-studies.economics.pay-for-training"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "\\$42,000 can be cheaper",
+      "body": "Oak College costs \\$42,000 a year. River College costs \\$19,000. Hana crosses out Oak at once. That was a mistake. Why? (The numbers are made up.)"
+    },
+    {
+      "id": "sources",
+      "type": "text",
+      "title": "Five sources",
+      "body": "Most students and families mix them.\n\n- **Grant**: a gift, mostly for families with low incomes, such as the federal *Pell Grant*\n- **Scholarship**: a gift for good grades, sports, a talent, a job field, a town or a club\n- **Work-study**: a part-time job, often on campus, with help from the government\n- *Savings*, from you or your family\n- *Loans*, which you pay back with interest\n\nGifts come first, loans last. This is true for a trade school, too. And an apprentice earns while learning.\n\nA grant can turn into a debt if you leave school early. And a short program is not always covered: ask the school if federal aid pays for it.\n\n**Look for yourself.** Write down five things about you: your grades, your talents, your town, your faith or club, and the work that you want to do. Then ask your counselor and your library which gifts fit each one. Many small ones have few applicants.",
+      "sources": ["aid"]
+    },
+    {
+      "id": "net",
+      "type": "image",
+      "title": "Compare what is left",
+      "image": {
+        "src": "media/net-price.svg",
+        "alt": "Table for a year. Oak: 42,000 dollars, grants 26,000, net price 16,000, still to pay 13,500. River: 19,000, grants 4,000, net price 15,000, still to pay 15,000."
+      },
+      "body": "The **net price** is the full cost of a year minus all gifts. Every college that takes part in federal aid has a tool for this on its site. With her work-study job, Hana would pay less at the “expensive” school.",
+      "sources": ["net-tool"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Two years next door",
+      "problem": "Hana finds a third way: two years at a community college, and then two years at River. She pays \\$5,000 a year at the community college, and lives at home.",
+      "work": [
+        "Four years at River: 4 × 15,000 = \\$60,000.",
+        "2 × 5,000 + 2 × 15,000 = \\$40,000.",
+        "60,000 − 40,000 = \\$20,000 less."
+      ],
+      "answer": "If she had to borrow it all, this would be \\$20,000 less debt. She has to ask River first which courses it will count."
+    },
+    {
+      "id": "try-net",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "net-price",
+        "type": "numeric",
+        "skills": ["social-studies.economics.pay-for-training"],
+        "prompt": "A school costs \\$27,500 a year. Leo gets a grant of \\$6,200, a scholarship of \\$1,800, and a loan offer of \\$5,500. What is the net price, in dollars?",
+        "answer": 19500,
+        "mistakes": [
+          {
+            "answer": 14000,
+            "feedback": "A loan is not a gift. He pays it back."
+          },
+          {
+            "answer": 21300,
+            "feedback": "Take off the scholarship, too."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Only gifts lower the net price.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "27,500 − 6,200 − 1,800 = 19,500.",
+        "difficulty": 2.6,
+        "unit": "dollars"
+      },
+      "others": [
+        {
+          "id": "aid-kinds",
+          "type": "match",
+          "skills": ["social-studies.economics.pay-for-training"],
+          "prompt": "Match each kind of money with what you do for it.",
+          "pairs": [
+            {
+              "id": "a",
+              "left": "a grant",
+              "right": "nothing to pay back"
+            },
+            {
+              "id": "b",
+              "left": "a loan",
+              "right": "pay it back with interest"
+            },
+            {
+              "id": "c",
+              "left": "work-study",
+              "right": "work some hours a week"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Gift, debt or job?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "An offer from a school often lists all three in one sum. Take it apart.",
+          "difficulty": 2.1,
+          "sources": ["aid"]
+        },
+        {
+          "id": "transfer",
+          "type": "numeric",
+          "skills": ["social-studies.economics.pay-for-training"],
+          "prompt": "University: \\$14,000 net a year. Community college: \\$4,000 net a year. Zoe can save \\$4,000 a year from work, and borrows the rest. How many dollars less debt has she after four years if she does the first two years at the community college?",
+          "answer": 20000,
+          "mistakes": [
+            {
+              "answer": 10000,
+              "feedback": "This is for one year."
+            },
+            {
+              "answer": 40000,
+              "feedback": "This is the debt of four years at the university."
+            }
+          ],
+          "hints": [
+            {
+              "text": "How much does she borrow in each year?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "At the university, she borrows 10,000 a year. At the community college, nothing. So two years with no loan: 20,000 less.",
+          "difficulty": 3.1,
+          "unit": "dollars"
+        }
+      ]
+    },
+    {
+      "id": "try-find",
+      "type": "check",
+      "title": "Which ones could you get?",
+      "item": {
+        "id": "eligible",
+        "type": "multi",
+        "skills": ["social-studies.economics.pay-for-training"],
+        "prompt": "Ivan has good grades, a low family income, and his mother is a member of a union. Which could he ask for? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "a Pell Grant"
+          },
+          {
+            "id": "b",
+            "text": "a scholarship from the union"
+          },
+          {
+            "id": "c",
+            "text": "a scholarship for daughters of pilots",
+            "feedback": "He does not fit."
+          },
+          {
+            "id": "d",
+            "text": "a state grant for good grades"
+          }
+        ],
+        "answers": ["a", "b", "d"],
+        "hints": [
+          {
+            "text": "Read who may ask for it.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "There are thousands of small scholarships with few people asking. Look at school, work, clubs, faith groups and your state. Never pay a fee to apply.",
+        "difficulty": 2.6,
+        "sources": ["aid"]
+      }
+    },
+    {
+      "id": "try-value",
+      "type": "check",
+      "title": "Is it worth it?",
+      "item": {
+        "id": "worth",
+        "type": "choice",
+        "skills": ["social-studies.economics.pay-for-training"],
+        "prompt": "Two programs train for the same job at the same pay. One is a 1-year certificate for \\$6,000. The other is a 4-year degree for \\$60,000. When can the degree still be the better choice?",
+        "options": [
+          {
+            "id": "a",
+            "text": "if the campus is nicer and the school has a famous name",
+            "feedback": "This does not pay the loan."
+          },
+          {
+            "id": "b",
+            "text": "never, because it costs ten times as much",
+            "feedback": "Look at the whole working life."
+          },
+          {
+            "id": "c",
+            "text": "if it opens better jobs later"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What could change after ten years?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Compare the full cost with what each path opens. Ask people in the job what they needed.",
+        "difficulty": 3.1
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “One form for many doors”. Hana’s father says: “We earn too much. Don’t even try.”"
+    }
+  ]
+}

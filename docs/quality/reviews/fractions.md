@@ -1,8 +1,8 @@
 # Review of Fractions
 
 - Verdict: passed
-- Fingerprint: 0422a2e3d1f6cf18
-- Reviewed: 2026-12-30
+- Fingerprint: f59bdf5208405a10
+- Reviewed: 2026-12-31
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -50,3 +50,5 @@
 - 2026-12-29: Rechecked by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person: the test now needs at least one right answer in each skill, and two “Think about it” questions show a model answer. Their numbers were worked out again. Nothing else changed. The whole course was played again in 3D, and in flat view with the keyboard.
 - 2026-12-29: Rechecked after the fixes for [#971](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/971) by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person: both labs have a new order of steps, and nothing else changed. They were played to the end in 3D, and in flat view with the keyboard. In “Make a border that fits” strip B was laid before strip A, strip D was tried as the last strip, and the border was measured with a strip too many and with one missing. The lab takes A and B in any order, refuses D with a reason, and does not end until the border is 5 inches. In “Match the strips” the two-thirds strip was covered first. The two-thirds strip was also measured against the one-half strip. This reads right and does not end the lab, and the step now says which strip to take in the hand.
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The last story takes away, 2 1/4 minus 1 2/3, and the story that adds is an extra question. The numbers and the wrong answers were worked out again. Every change was read. The changed lessons and tests were played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at.
+- 2026-12-31, [#1636](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1636), rechecked by the Quality team, not the author. More of grade 4 math for Delaware and Texas. New steps and questions in three lessons and the test. The changed lessons and the test were played in flat view with the keyboard on a desktop. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at. The summary of the test names the right number of questions now.
+- 2026-12-31, [#1636](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1636), second round, rechecked by the Quality team, not the author. New: a picture, two questions in “Add and take away equal parts”, and two questions in the test. The lab “Match the strips” says to look at both strips first. The changed lessons and the test were played in flat view with the keyboard on a desktop, the lab in 3D, too. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.

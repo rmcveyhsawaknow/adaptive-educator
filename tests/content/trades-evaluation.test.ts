@@ -288,15 +288,56 @@ describe('gas and an arc', () => {
     const { attempt, to, alarm } = await start('cut-and-choose-metals', id)
     to(`${p}oxygen-loose`)
     attempt(`${p}oxygen`)
-    expect(alarm()).toBe('A bottle opened with a tight regulator')
+    expect(alarm()).toBe('A bottle opened without making sure that both screws are loose')
+  })
+  it.each(PLACES)('ask for the test before the repair, and let the work go on, in %s', async (id, p) => {
+    const { world, attempt, to, act, alarm, task, session, finish, steps } = await start(
+      'cut-and-choose-metals',
+      id,
+    )
+    to(`${p}oxygen-loose`)
+    act('torch', 'set', 'joints', 'tightened')
+    expect(alarm()).toBe('Repairing a joint before the test')
+    expect(world.value('torch', 'joints')).toBe('as-found')
+    if (!task) {
+      session.goOn()
+      finish()
+      expect(session.result?.passed).toBe(true)
+      return
+    }
+    task.goOn()
+    for (const step of steps.slice(1)) attempt(step.id)
+    expect(steps.map(({ id }) => id).filter((id) => !task.passed.includes(id))).toEqual(['t-tighten'])
+  })
+  it('count a look at the loose screws before the chain is on, and before the repair', async () => {
+    const { to, attempt, finish, alarm, session } = await start(
+      'cut-and-choose-metals',
+      'one-cut-with-gas-one-with-air',
+    )
+    for (const id of ['oxygen-loose', 'fuel-loose', 'loose', 'chain', 'oxygen']) attempt(id)
+    expect(alarm()).toBeUndefined()
+    to('oxygen-loose-again')
+    for (const id of ['oxygen-loose-again', 'fuel-loose-again', 'loose-again']) attempt(id)
+    expect(session.isDone('loose-again')).toBe(true)
+    attempt('tighten')
+    finish()
+    expect(alarm()).toBeUndefined()
+    expect(session.result?.missed).toEqual([])
+    expect(session.result?.passed).toBe(true)
+  })
+  it('give a reason that is true when the screws are loose and only the look is missing', async () => {
+    const { attempt, alarm, world } = await start('cut-and-choose-metals', 'one-cut-with-gas-one-with-air')
+    for (const id of ['chain', 'oxygen-loose', 'fuel-loose', 'oxygen']) attempt(id)
+    expect(world.value('torch', 'oxygen-pressure')).toBe(0)
+    expect(alarm()).toBe('A bottle opened without making sure that both screws are loose')
   })
   it.each(PLACES)('start with loose regulators after a repair, too, in %s', async (id, p) => {
     for (const gas of ['oxygen', 'fuel']) {
       const { world, attempt, to, act, alarm } = await start('cut-and-choose-metals', id)
-      to(`${p}tighten`)
-      attempt(`${p}tighten`)
+      to(`${p}oxygen-loose-again`)
+      if (world.value('torch', 'joints') !== 'tightened') attempt(`${p}tighten`)
       act('torch', 'set', `${gas}-valve`, 'open')
-      expect(alarm(), gas).toBe('A bottle opened with a tight regulator')
+      expect(alarm(), gas).toBe('A bottle opened without making sure that both screws are loose')
       expect(world.value('torch', `${gas}-valve`), gas).toBe('closed')
     }
   })
@@ -535,7 +576,9 @@ describe('the test of a sink', () => {
     session.check()
     expect(session.isDone(`${p}test-sink`)).toBe(false)
     const { feedback } = steps.find((step) => step.id === `${p}test-sink`)!
-    expect(session.feedback?.text).toBe(feedback)
+    expect(session.feedback?.text).toBe(
+      p ? 'There is nothing new to check yet. Work on the sink next.' : feedback,
+    )
   })
   it.each(PLACES)('has to be done again after the trap was off in %s', async (id, p) => {
     const { world, session, task, to, act, finish } = await start('sinks-toilets-water-heaters', id)
@@ -669,6 +712,64 @@ describe('the end of the work', () => {
   })
 })
 
+describe('the clamps of the mill', () => {
+  // #1624
+  const task = () => start('shape-metal', 'check-plate-task')
+
+  it('have served once the cut is done', async () => {
+    const { session, task: work, steps, to, act, attempt } = await task()
+    to('t-pass')
+    session.leave()
+    attempt('t-pass')
+    act('mill', 'set', 'table', 'at-the-start')
+    act('mill', 'switch-off')
+    act('mill', 'set', 'clamped', 'no')
+    for (const { id } of steps.slice(steps.findIndex(({ id }) => id === 't-thin'))) attempt(id)
+    expect(work!.passed).toEqual(steps.map(({ id }) => id))
+  })
+
+  it('are like the bit of the drill press, which has served once the hole is there', async () => {
+    const { session, task: work, steps, to, act, attempt } = await task()
+    to('t-a-look')
+    session.leave()
+    act('press', 'set', 'bit')
+    for (const { id } of steps.slice(steps.findIndex(({ id }) => id === 't-a-look'))) attempt(id)
+    expect(work!.passed).toEqual(steps.map(({ id }) => id))
+  })
+
+  it('are unlike a bit that was changed for a wrong hole', async () => {
+    const { session, task: work, to, act } = await task()
+    to('t-a-look')
+    session.leave()
+    expect(work!.passed).toContain('t-bit')
+    act('press', 'set', 'bit', 'quarter-inch')
+    act('press', 'switch-on')
+    act('press', 'set', 'lever', 'down')
+    act('press', 'set', 'lever', 'up')
+    act('press', 'switch-off')
+    expect(work!.passed).not.toContain('t-bit')
+  })
+
+  it('are unlike a bit that drilled nothing', async () => {
+    const { task: work, to, act } = await task()
+    to('t-back-x')
+    act('press', 'set', 'bit')
+    act('press', 'inspect')
+    expect(work!.passed).not.toContain('t-bit')
+  })
+
+  it('do not count when they are loosened before the cut', async () => {
+    const { task: work, to, act, attempt } = await task()
+    to('t-mill-on')
+    act('mill', 'set', 'clamped', 'no')
+    act('mill', 'set', 'speed')
+    expect(work!.passed).not.toContain('t-clamp')
+    act('mill', 'set', 'clamped', 'yes')
+    attempt('t-mill-speed')
+    expect(work!.passed).toContain('t-clamp')
+  })
+})
+
 // #1619
 describe('the review of a task tells the true reason', () => {
   const why = async (
@@ -716,6 +817,61 @@ describe('the review of a task tells the true reason', () => {
       't-closed',
     )
     expect(reason).toMatch(/^Nobody has looked since/)
+  })
+
+  it.each([
+    ['measured with the breaker on', true, /^There was still voltage from hot to ground/],
+    [
+      'only tested with the breaker off',
+      false,
+      /only while the breaker is on and the light is off\. If the breaker trips, leave it off/,
+    ],
+  ])('for a switch in the white wire that was %s', async (_, isMeasured, expected) => {
+    const reason = await why(
+      'wire-a-light',
+      'wire-to-plan',
+      ({ steps, attempt, act }) => {
+        for (const { id } of steps) {
+          if (id === 'choose-wire') act('switch', 'set', 'wire', 'neutral')
+          else if (id !== 'holder-dead' || isMeasured) attempt(id)
+        }
+      },
+      'holder-dead',
+    )
+    expect(reason).toMatch(expected)
+  })
+
+  it('for a repaired switch that was tested with the breaker off', async () => {
+    const reason = await why(
+      'wire-a-light',
+      'wire-to-plan',
+      ({ steps, attempt, act }) => {
+        for (const { id } of steps) {
+          if (id === 'choose-wire') act('switch', 'set', 'wire', 'neutral')
+          else attempt(id)
+        }
+        for (const id of ['lock-off', 'prove-dead', 'choose-wire', 'tighten', 'leave-dead']) attempt(id)
+      },
+      'holder-dead',
+    )
+    expect(reason).toMatch(
+      /only while the breaker is on and the light is off\. If the breaker trips, leave it off/,
+    )
+  })
+
+  it('for a light that was on before the breaker', async () => {
+    const reason = await why(
+      'wire-a-light',
+      'wire-to-plan',
+      ({ steps, attempt, act }) => {
+        for (const { id } of steps) {
+          if (id === 'power-on') act('switch', 'switch-on')
+          if (id !== 'lamp-on') attempt(id)
+        }
+      },
+      'lamp-on',
+    )
+    expect(reason).toMatch(/^The light was not switched on after the breaker, or the lamp stayed dark/)
   })
 
   it('with the danger that the learner read about', async () => {

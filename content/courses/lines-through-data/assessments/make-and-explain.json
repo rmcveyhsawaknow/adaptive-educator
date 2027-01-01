@@ -1,0 +1,1313 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "make-and-explain",
+  "minutes": 40,
+  "title": "Make it and explain it",
+  "summary": "Twenty tasks: make a dot plot, a box plot, a scatter plot, a table and a line, and explain what data and chances say.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "fit-lines",
+      "title": "Lines",
+      "domains": ["math.data.fit-lines"],
+      "floor": 0.3
+    },
+    {
+      "id": "bell-curve",
+      "title": "Shapes and the bell curve",
+      "domains": ["math.data.bell-curve"],
+      "floor": 0.3
+    },
+    {
+      "id": "two-way-tables",
+      "title": "Tables",
+      "domains": ["math.data.two-way-tables"],
+      "floor": 0.3
+    },
+    {
+      "id": "events",
+      "title": "Events",
+      "domains": ["math.data.events"],
+      "floor": 0.3
+    }
+  ],
+  "items": [
+    {
+      "id": "t-situation",
+      "type": "numeric",
+      "skills": ["math.data.fit-lines"],
+      "prompt": "For houses in a town, y is the heating cost of a month in dollars, and x is the temperature outside in °C. The best-fit line is $y = -8x + 190$. What cost does it predict for a month with 5 °C?",
+      "answer": 150,
+      "mistakes": [
+        {
+          "answer": 230,
+          "feedback": "Check the sign: −8 × 5 is −40."
+        },
+        {
+          "answer": 182,
+          "feedback": "You used 1 °C."
+        }
+      ],
+      "explanation": "−8 × 5 + 190 = 150 dollars.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "t-compute-r",
+      "type": "numeric",
+      "skills": ["math.data.fit-lines"],
+      "prompt": "Five phones, with their age in years and how long the battery lasts in hours: (2, 30), (4, 27), (6, 21), (8, 22), (10, 14). Work out r with a spreadsheet or a calculator. Round to two decimal places.",
+      "answer": -0.95,
+      "mistakes": [
+        {
+          "answer": 0.95,
+          "feedback": "The battery lasts less with each year. Which sign does r have?"
+        },
+        {
+          "answer": 0.91,
+          "feedback": "That is r²."
+        },
+        {
+          "answer": -1.85,
+          "feedback": "That is the slope of the best-fit line."
+        }
+      ],
+      "explanation": "r is about −0.95. The dots fall, and they lie close to a line.",
+      "difficulty": 1.8,
+      "tolerance": 0.006
+    },
+    {
+      "id": "t-area",
+      "type": "numeric",
+      "skills": ["math.data.bell-curve"],
+      "prompt": "The time for a bus ride is normal, with the mean 30 minutes and the standard deviation 4 minutes. A spreadsheet gives the area below 33 minutes as 0.773, and below 27 minutes as 0.227. What percent of the rides take **between 27 and 33** minutes? Round to a whole percent.",
+      "answer": 55,
+      "mistakes": [
+        {
+          "answer": 77,
+          "feedback": "That is everything below 33. Take away what is below 27."
+        },
+        {
+          "answer": 100,
+          "feedback": "You added the two areas. Subtract the smaller one."
+        }
+      ],
+      "explanation": "0.773 − 0.227 = 0.546, or about 55%.",
+      "difficulty": 2.0,
+      "unit": "%",
+      "tolerance": 0.5
+    },
+    {
+      "id": "t-marginal",
+      "type": "numeric",
+      "skills": ["math.data.two-way-tables"],
+      "prompt": "Of 60 books, 21 are new and thick, and 9 are old and thick. 15 are new and thin. The rest are old and thin. What percent of all books are **new**?",
+      "answer": 60,
+      "mistakes": [
+        {
+          "answer": 35,
+          "feedback": "That is only the cell “new and thick”."
+        },
+        {
+          "answer": 36,
+          "feedback": "That is a count. What percent of 60 is it?"
+        },
+        {
+          "answer": 70,
+          "feedback": "That is the share of new ones among the thick books."
+        }
+      ],
+      "explanation": "21 + 15 = 36 new books. 36 of 60 is 60%.",
+      "difficulty": 1.8,
+      "unit": "%"
+    },
+    {
+      "id": "t-table",
+      "type": "choice",
+      "skills": ["math.data.two-way-tables"],
+      "prompt": "Eight people name a pet and a home: cat-house, dog-house, cat-flat, cat-flat, dog-house, cat-house, dog-flat, cat-flat. The rows are cat and dog. The columns are house and flat. Which two-way table is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "cat: 3 and 2, dog: 1 and 2",
+          "feedback": "The first number in each row is for “house”."
+        },
+        {
+          "id": "b",
+          "text": "cat: 2 and 3, dog: 2 and 1"
+        },
+        {
+          "id": "c",
+          "text": "cat: 2 and 2, dog: 3 and 1",
+          "feedback": "How often does “dog-house” come?"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Cat-house 2, cat-flat 3, dog-house 2, dog-flat 1. Together, that is 8.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "t-sets",
+      "type": "multi",
+      "skills": ["math.data.events"],
+      "prompt": "You draw a number from 1 to 10. A is “a multiple of 3”. B is “less than 5”. Which sets are right? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "A and B: 3"
+        },
+        {
+          "id": "b",
+          "text": "not A: 1, 2, 4, 5, 7, 8",
+          "feedback": "10 is not a multiple of 3 either."
+        },
+        {
+          "id": "c",
+          "text": "A or B: 1, 2, 3, 4, 6, 9"
+        },
+        {
+          "id": "d",
+          "text": "not B: 5, 6, 7, 8, 9, 10"
+        }
+      ],
+      "answers": ["a", "c", "d"],
+      "explanation": "A is 3, 6, 9, and B is 1, 2, 3, 4. Not A is 1, 2, 4, 5, 7, 8, 10.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "t-everyday",
+      "type": "choice",
+      "skills": ["math.data.events"],
+      "prompt": "A train is late on 10% of all days. On days with snow, it is late in 45% of the cases. Which sentence explains this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Snow and being late are independent, because it seldom snows.",
+          "feedback": "How often it snows does not matter. Does knowing about the snow change the chance?"
+        },
+        {
+          "id": "b",
+          "text": "When you know that it snows, a late train is more likely. So the two are not independent."
+        },
+        {
+          "id": "c",
+          "text": "Snow and being late are not independent, so the train is late whenever it snows.",
+          "feedback": "It is 45%, not 100%."
+        }
+      ],
+      "answer": "b",
+      "explanation": "P(late) is 10%, but P(late | snow) is 45%. Knowing one changes the chance of the other.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-groups",
+      "type": "numeric",
+      "skills": ["math.data.events"],
+      "prompt": "A class has 9 students who can help. The teacher picks 2 of them by lot. How many pairs are possible?",
+      "answer": 36,
+      "mistakes": [
+        {
+          "answer": 72,
+          "feedback": "You counted each pair twice."
+        },
+        {
+          "answer": 18,
+          "feedback": "That is 9 × 2. How many are left for the second place?"
+        },
+        {
+          "answer": 81,
+          "feedback": "Nobody can be picked twice."
+        }
+      ],
+      "explanation": "9 × 8 = 72, and each pair was counted twice: 36.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "t-chance-groups",
+      "type": "numeric",
+      "skills": ["math.data.events"],
+      "prompt": "Of 6 keys, 4 fit an old door. You take 2 keys without looking. What is the chance that **both** fit, in percent?",
+      "answer": 40,
+      "mistakes": [
+        {
+          "answer": 44,
+          "feedback": "That is $\\frac{4}{6} \\cdot \\frac{4}{6}$. After the first key, only 3 of 5 fit."
+        },
+        {
+          "answer": 67,
+          "feedback": "That is the chance for one key."
+        }
+      ],
+      "explanation": "All pairs: 6 × 5 ÷ 2 = 15. Pairs that fit: 4 × 3 ÷ 2 = 6. 6 of 15 is 40%.",
+      "difficulty": 2.0,
+      "unit": "%",
+      "tolerance": 0.5
+    },
+    {
+      "id": "t-order",
+      "type": "choice",
+      "skills": ["math.data.events"],
+      "prompt": "Five runners win places 1 to 3 in many different ways. Why is the number 5 × 4 × 3, and not that divided by 6?",
+      "options": [
+        {
+          "id": "a",
+          "text": "because no runner can win two places in one race",
+          "feedback": "True, but this explains why it is not 5 × 5 × 5."
+        },
+        {
+          "id": "b",
+          "text": "because five is less than six",
+          "feedback": "The 6 stands for the orders of three runners."
+        },
+        {
+          "id": "c",
+          "text": "because another order of the three is another result"
+        }
+      ],
+      "answer": "c",
+      "explanation": "First, second and third are different places. So the order counts, and you do not divide.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "t-residual-plot",
+      "type": "choice",
+      "skills": ["math.data.fit-lines"],
+      "prompt": "The line $y = 2x + 1$ predicts the values for x = 1, 2, 3, 4 and 5. The real values are 4, 4, 8, 8 and 12. Which graph shows the residuals, and what does it say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "P, and the line is the wrong kind of model",
+          "feedback": "P is right. But is there a bend?"
+        },
+        {
+          "id": "b",
+          "text": "P, and a line fits, because there is no bend"
+        },
+        {
+          "id": "c",
+          "text": "Q, and a line fits, because there is no bend",
+          "feedback": "The residual is the real value minus the predicted one."
+        },
+        {
+          "id": "d",
+          "text": "R, and the line gets worse to the right",
+          "feedback": "Work out the last residual: 12 − 11."
+        }
+      ],
+      "answer": "b",
+      "explanation": "The line predicts 3, 5, 7, 9 and 11. The residuals are +1, −1, +1, −1 and +1. They lie above and below 0 without a bend.",
+      "difficulty": 2.7,
+      "image": {
+        "src": "media/t-residual-plots.svg",
+        "alt": "Three graphs with five dots each around a level line. P: up, down, up, down, up. Q: down, up, down, up, down. R: falling from above to below."
+      }
+    },
+    {
+      "id": "t-start",
+      "type": "choice",
+      "skills": ["math.data.fit-lines"],
+      "prompt": "For a water tank, y = 60 − 4x fits the data. x is the time in hours, and y the water in liters. What do the numbers mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It held 60 liters at the start and loses 4 liters each hour."
+        },
+        {
+          "id": "b",
+          "text": "It holds 60 liters after the first 4 hours, and then it is full.",
+          "feedback": "Put in x = 4."
+        },
+        {
+          "id": "c",
+          "text": "It loses 60 liters each hour and is empty after 4 hours.",
+          "feedback": "Which number belongs to x?"
+        }
+      ],
+      "answer": "a",
+      "explanation": "For x = 0, y is 60: this is the start. The slope −4 is the change in each hour.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-orders",
+      "type": "numeric",
+      "skills": ["math.data.events"],
+      "prompt": "A club has 9 members. How many ways are there to choose a head and a treasurer?",
+      "answer": 72,
+      "mistakes": [
+        {
+          "answer": 36,
+          "feedback": "This counts pairs. Here it matters who does what."
+        },
+        {
+          "answer": 81,
+          "feedback": "One person can’t do both."
+        },
+        {
+          "answer": 17,
+          "feedback": "Multiply for the two places."
+        }
+      ],
+      "explanation": "9 × 8 = 72. The order counts, because the two places differ.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "t-chance-orders",
+      "type": "choice",
+      "skills": ["math.data.events"],
+      "prompt": "Five numbered cards, 1 to 5, are mixed. You turn over three of them, one after the other. What is the chance that you see 1, 2, 3 in this order?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{1}{10}$",
+          "feedback": "This counts groups. Here the order matters."
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{1}{60}$"
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{1}{125}$",
+          "feedback": "A card can’t come twice."
+        }
+      ],
+      "answer": "b",
+      "explanation": "There are 5 × 4 × 3 = 60 orders of three cards, and all are equally likely. One of them is 1, 2, 3.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "t-scatter",
+      "type": "task",
+      "skills": ["math.data.fit-lines"],
+      "prompt": "Make a scatter plot, and say what it shows.",
+      "explanation": "Each pair is one dot: across first, then up. The dots rise from left to right and lie close to a line, so more hours go with more loaves.",
+      "difficulty": 2.0,
+      "points": 2,
+      "goal": "A bakery was open for a different number of hours on each of seven days. Each pair is (hours, loaves sold): (1, 4), (5, 10), (8, 15), (2, 5), (4, 9), (6, 12) and (9, 17). (Made up.) The hours go across, and the loaves go up. The first three pairs are drawn. Move points A to D to the other four, in this order. Look closely at the graph. Then put the card that fits on the chart “What the dots show”. Three cards stay on the desk.",
+      "materials": [
+        {
+          "id": "t-spread",
+          "name": "Graph “Hours and loaves”",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": 0,
+            "x-to": 10,
+            "y-from": 0,
+            "y-to": 20,
+            "points": 4,
+            "start-x1": 3,
+            "start-y1": 18,
+            "start-x2": 1,
+            "start-y2": 12,
+            "start-x3": 8,
+            "start-y3": 2,
+            "start-x4": 5,
+            "start-y4": 2,
+            "dot-1-x": 1,
+            "dot-1-y": 4,
+            "dot-2-x": 5,
+            "dot-2-y": 10,
+            "dot-3-x": 8,
+            "dot-3-y": 15
+          }
+        },
+        {
+          "id": "t-sp-chart",
+          "name": "Chart “What the dots show”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-sp-down",
+          "name": "Card: more hours, fewer loaves, close to a line",
+          "equipment": "card"
+        },
+        {
+          "id": "t-sp-up",
+          "name": "Card: more hours, more loaves, close to a line",
+          "equipment": "card"
+        },
+        {
+          "id": "t-sp-curve",
+          "name": "Card: more and more loaves up to noon, and then fewer",
+          "equipment": "card"
+        },
+        {
+          "id": "t-sp-none",
+          "name": "Card: no pattern at all",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-sp-stage",
+          "title": "Make a scatter plot",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-sp-a-x",
+              "instruction": "Point A is the pair (2, 5). Move point A across to its place.",
+              "action": "set",
+              "target": "t-spread",
+              "check": {
+                "type": "equals",
+                "property": "x1",
+                "value": 2
+              },
+              "feedback": "The first number of the pair (2, 5): hours go across."
+            },
+            {
+              "id": "t-sp-a-y",
+              "instruction": "Point A is the pair (2, 5). Move point A up to its place.",
+              "action": "set",
+              "target": "t-spread",
+              "check": {
+                "type": "equals",
+                "property": "y1",
+                "value": 5
+              },
+              "feedback": "The second number of the pair (2, 5): loaves go up."
+            },
+            {
+              "id": "t-sp-b-x",
+              "instruction": "Point B is the pair (4, 9). Move point B across to its place.",
+              "action": "set",
+              "target": "t-spread",
+              "check": {
+                "type": "equals",
+                "property": "x2",
+                "value": 4
+              },
+              "feedback": "The first number of the pair (4, 9): hours go across."
+            },
+            {
+              "id": "t-sp-b-y",
+              "instruction": "Point B is the pair (4, 9). Move point B up to its place.",
+              "action": "set",
+              "target": "t-spread",
+              "check": {
+                "type": "equals",
+                "property": "y2",
+                "value": 9
+              },
+              "feedback": "The second number of the pair (4, 9): loaves go up."
+            },
+            {
+              "id": "t-sp-c-x",
+              "instruction": "Point C is the pair (6, 12). Move point C across to its place.",
+              "action": "set",
+              "target": "t-spread",
+              "check": {
+                "type": "equals",
+                "property": "x3",
+                "value": 6
+              },
+              "feedback": "The first number of the pair (6, 12): hours go across."
+            },
+            {
+              "id": "t-sp-c-y",
+              "instruction": "Point C is the pair (6, 12). Move point C up to its place.",
+              "action": "set",
+              "target": "t-spread",
+              "check": {
+                "type": "equals",
+                "property": "y3",
+                "value": 12
+              },
+              "feedback": "The second number of the pair (6, 12): loaves go up."
+            },
+            {
+              "id": "t-sp-d-x",
+              "instruction": "Point D is the pair (9, 17). Move point D across to its place.",
+              "action": "set",
+              "target": "t-spread",
+              "check": {
+                "type": "equals",
+                "property": "x4",
+                "value": 9
+              },
+              "feedback": "The first number of the pair (9, 17): hours go across."
+            },
+            {
+              "id": "t-sp-d-y",
+              "instruction": "Point D is the pair (9, 17). Move point D up to its place.",
+              "action": "set",
+              "target": "t-spread",
+              "check": {
+                "type": "equals",
+                "property": "y4",
+                "value": 17
+              },
+              "feedback": "The second number of the pair (9, 17): loaves go up."
+            },
+            {
+              "id": "t-sp-look",
+              "instruction": "Look closely at the graph when all four pairs are there.",
+              "action": "inspect",
+              "target": "t-spread",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Look when A, B, C and D are at their places.",
+              "given": [
+                {
+                  "target": "t-spread",
+                  "check": {
+                    "type": "range",
+                    "property": "x1",
+                    "min": 2,
+                    "max": 2
+                  },
+                  "feedback": "Not every pair has its dot yet. Check the points, and look again."
+                },
+                {
+                  "target": "t-spread",
+                  "check": {
+                    "type": "range",
+                    "property": "y1",
+                    "min": 5,
+                    "max": 5
+                  },
+                  "feedback": "Not every pair has its dot yet. Check the points, and look again."
+                },
+                {
+                  "target": "t-spread",
+                  "check": {
+                    "type": "range",
+                    "property": "x2",
+                    "min": 4,
+                    "max": 4
+                  },
+                  "feedback": "Not every pair has its dot yet. Check the points, and look again."
+                },
+                {
+                  "target": "t-spread",
+                  "check": {
+                    "type": "range",
+                    "property": "y2",
+                    "min": 9,
+                    "max": 9
+                  },
+                  "feedback": "Not every pair has its dot yet. Check the points, and look again."
+                },
+                {
+                  "target": "t-spread",
+                  "check": {
+                    "type": "range",
+                    "property": "x3",
+                    "min": 6,
+                    "max": 6
+                  },
+                  "feedback": "Not every pair has its dot yet. Check the points, and look again."
+                },
+                {
+                  "target": "t-spread",
+                  "check": {
+                    "type": "range",
+                    "property": "y3",
+                    "min": 12,
+                    "max": 12
+                  },
+                  "feedback": "Not every pair has its dot yet. Check the points, and look again."
+                },
+                {
+                  "target": "t-spread",
+                  "check": {
+                    "type": "range",
+                    "property": "x4",
+                    "min": 9,
+                    "max": 9
+                  },
+                  "feedback": "Not every pair has its dot yet. Check the points, and look again."
+                },
+                {
+                  "target": "t-spread",
+                  "check": {
+                    "type": "range",
+                    "property": "y4",
+                    "min": 17,
+                    "max": 17
+                  },
+                  "feedback": "Not every pair has its dot yet. Check the points, and look again."
+                }
+              ],
+              "until": ["t-spread"],
+              "stays": true
+            },
+            {
+              "id": "t-sp-say",
+              "instruction": "Put the card that fits on the chart “What the dots show”.",
+              "action": "place",
+              "target": "t-sp-up",
+              "to": "t-sp-chart",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Go from left to right. Do the dots rise or fall? Are they close to a line?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-line",
+      "type": "task",
+      "skills": ["math.data.fit-lines"],
+      "prompt": "Fit a line.",
+      "explanation": "About 2 more for each day, starting near 3: $y = 2x + 3$ fits well.",
+      "difficulty": 1.8,
+      "points": 1,
+      "goal": "The dots show how tall six (made-up) bean plants are, in centimeters, after 1 to 6 days in the sun. The days go across, and the height goes up. Set the slope and the start of a line that runs through the middle of the dots. On average, the dots should be at most 1 away from your line. Look closely at the graph when it fits.",
+      "materials": [
+        {
+          "id": "scatter",
+          "name": "Graph “Bean plants”",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": 0,
+            "x-to": 8,
+            "y-from": 0,
+            "y-to": 20,
+            "lines": 1,
+            "slope-step": 0.5,
+            "start-slope": 0,
+            "start-start": 10,
+            "dot-1-x": 1,
+            "dot-1-y": 5,
+            "dot-2-x": 2,
+            "dot-2-y": 8,
+            "dot-3-x": 3,
+            "dot-3-y": 8,
+            "dot-4-x": 4,
+            "dot-4-y": 12,
+            "dot-5-x": 5,
+            "dot-5-y": 12,
+            "dot-6-x": 6,
+            "dot-6-y": 16
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-line-stage",
+          "title": "Fit the line",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-slope",
+              "instruction": "Set the slope of your line.",
+              "action": "set",
+              "target": "scatter",
+              "check": {
+                "type": "range",
+                "property": "slope",
+                "min": 1.5,
+                "max": 2.5
+              },
+              "feedback": "How much taller are the plants for each day, about?"
+            },
+            {
+              "id": "t-start",
+              "instruction": "Set the start of your line.",
+              "action": "set",
+              "target": "scatter",
+              "check": {
+                "type": "range",
+                "property": "start",
+                "min": 1,
+                "max": 5
+              },
+              "feedback": "There should be about as many dots above the line as below it."
+            },
+            {
+              "id": "t-near",
+              "instruction": "Look closely at the graph when the line fits.",
+              "action": "inspect",
+              "target": "scatter",
+              "check": {
+                "type": "range",
+                "property": "miss",
+                "min": 0,
+                "max": 1
+              },
+              "feedback": "The dots are too far from your line.",
+              "stays": true,
+              "until": ["scatter"]
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-dot-plot",
+      "type": "task",
+      "skills": ["math.data.bell-curve"],
+      "prompt": "Finish a dot plot.",
+      "explanation": "The second 4 stands at height 2, the third 8 at height 3. 9 and 10 have one dot each.",
+      "difficulty": 1.8,
+      "points": 1,
+      "goal": "Ten friends count their books: 5, 8, 4, 8, 10, 6, 5, 4, 8 and 9. The numbers go across. The dots for 5, 8, 4, 8, 6 and 5 are drawn. Four are missing. Move point A to the place of the second 4, B to the place of the third 8, C to 9, and D to 10. Equal values stand on top of each other, with no gap. Look closely at the graph when it is right.",
+      "materials": [
+        {
+          "id": "t-dots",
+          "name": "Graph “Books”",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": 0,
+            "x-to": 12,
+            "y-from": 0,
+            "y-to": 5,
+            "points": 4,
+            "dot-1-x": 5,
+            "dot-1-y": 1,
+            "dot-2-x": 8,
+            "dot-2-y": 1,
+            "dot-3-x": 4,
+            "dot-3-y": 1,
+            "dot-4-x": 8,
+            "dot-4-y": 2,
+            "dot-5-x": 6,
+            "dot-5-y": 1,
+            "dot-6-x": 5,
+            "dot-6-y": 2,
+            "start-x1": 1,
+            "start-y1": 4,
+            "start-x2": 3,
+            "start-y2": 4,
+            "start-x3": 7,
+            "start-y3": 4,
+            "start-x4": 11,
+            "start-y4": 4
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-dot-stage",
+          "title": "Set the dots",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-dot-a-x",
+              "instruction": "Point A is the second 4. Move point A across to it.",
+              "action": "set",
+              "target": "t-dots",
+              "check": {
+                "type": "equals",
+                "property": "x1",
+                "value": 4
+              },
+              "feedback": "The numbers of books go across."
+            },
+            {
+              "id": "t-dot-a-y",
+              "instruction": "Move point A up to the right height.",
+              "action": "set",
+              "target": "t-dots",
+              "check": {
+                "type": "equals",
+                "property": "y1",
+                "value": 2
+              },
+              "feedback": "It goes on top of the dots that are there, with no gap."
+            },
+            {
+              "id": "t-dot-b-x",
+              "instruction": "Point B is the third 8. Move point B across to it.",
+              "action": "set",
+              "target": "t-dots",
+              "check": {
+                "type": "equals",
+                "property": "x2",
+                "value": 8
+              },
+              "feedback": "The numbers of books go across."
+            },
+            {
+              "id": "t-dot-b-y",
+              "instruction": "Move point B up to the right height.",
+              "action": "set",
+              "target": "t-dots",
+              "check": {
+                "type": "equals",
+                "property": "y2",
+                "value": 3
+              },
+              "feedback": "It goes on top of the dots that are there, with no gap."
+            },
+            {
+              "id": "t-dot-c-x",
+              "instruction": "Point C is the 9. Move point C across to it.",
+              "action": "set",
+              "target": "t-dots",
+              "check": {
+                "type": "equals",
+                "property": "x3",
+                "value": 9
+              },
+              "feedback": "The numbers of books go across."
+            },
+            {
+              "id": "t-dot-c-y",
+              "instruction": "Move point C up to the right height.",
+              "action": "set",
+              "target": "t-dots",
+              "check": {
+                "type": "equals",
+                "property": "y3",
+                "value": 1
+              },
+              "feedback": "It goes on top of the dots that are there, with no gap."
+            },
+            {
+              "id": "t-dot-d-x",
+              "instruction": "Point D is the 10. Move point D across to it.",
+              "action": "set",
+              "target": "t-dots",
+              "check": {
+                "type": "equals",
+                "property": "x4",
+                "value": 10
+              },
+              "feedback": "The numbers of books go across."
+            },
+            {
+              "id": "t-dot-d-y",
+              "instruction": "Move point D up to the right height.",
+              "action": "set",
+              "target": "t-dots",
+              "check": {
+                "type": "equals",
+                "property": "y4",
+                "value": 1
+              },
+              "feedback": "It goes on top of the dots that are there, with no gap."
+            },
+            {
+              "id": "t-dot-look",
+              "instruction": "Look closely at the graph when it is right.",
+              "action": "inspect",
+              "target": "t-dots",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "All dots have to be right when you look.",
+              "given": [
+                {
+                  "target": "t-dots",
+                  "check": {
+                    "type": "range",
+                    "property": "x1",
+                    "min": 4,
+                    "max": 4
+                  },
+                  "feedback": "All dots have to be right when you look."
+                },
+                {
+                  "target": "t-dots",
+                  "check": {
+                    "type": "range",
+                    "property": "y1",
+                    "min": 2,
+                    "max": 2
+                  },
+                  "feedback": "All dots have to be right when you look."
+                },
+                {
+                  "target": "t-dots",
+                  "check": {
+                    "type": "range",
+                    "property": "x2",
+                    "min": 8,
+                    "max": 8
+                  },
+                  "feedback": "All dots have to be right when you look."
+                },
+                {
+                  "target": "t-dots",
+                  "check": {
+                    "type": "range",
+                    "property": "y2",
+                    "min": 3,
+                    "max": 3
+                  },
+                  "feedback": "All dots have to be right when you look."
+                },
+                {
+                  "target": "t-dots",
+                  "check": {
+                    "type": "range",
+                    "property": "x3",
+                    "min": 9,
+                    "max": 9
+                  },
+                  "feedback": "All dots have to be right when you look."
+                },
+                {
+                  "target": "t-dots",
+                  "check": {
+                    "type": "range",
+                    "property": "y3",
+                    "min": 1,
+                    "max": 1
+                  },
+                  "feedback": "All dots have to be right when you look."
+                },
+                {
+                  "target": "t-dots",
+                  "check": {
+                    "type": "range",
+                    "property": "x4",
+                    "min": 10,
+                    "max": 10
+                  },
+                  "feedback": "All dots have to be right when you look."
+                },
+                {
+                  "target": "t-dots",
+                  "check": {
+                    "type": "range",
+                    "property": "y4",
+                    "min": 1,
+                    "max": 1
+                  },
+                  "feedback": "All dots have to be right when you look."
+                }
+              ],
+              "until": ["t-dots"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-box",
+      "type": "task",
+      "skills": ["math.data.bell-curve"],
+      "prompt": "Draw a box plot.",
+      "explanation": "The five numbers are 4, 5, 7, 8 and 10. The median 7 lies halfway between 6 and 8.",
+      "difficulty": 2.0,
+      "points": 1,
+      "goal": "The same ten friends: 4, 4, 5, 5, 6, 8, 8, 8, 9 and 10 books. Draw the box plot. Move point A to the smallest value, B to the lower quartile, C to the upper quartile, and D to the largest value. The points stay at height 2. Show the median on the number line. The look comes last: when the box plot **and** the number line are right, look closely at the graph.",
+      "materials": [
+        {
+          "id": "t-box-board",
+          "name": "Graph “Box plot”",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": 0,
+            "x-to": 12,
+            "y-from": 0,
+            "y-to": 4,
+            "points": 4,
+            "join": 4,
+            "join-2": 4,
+            "start-x1": 2,
+            "start-y1": 2,
+            "start-x2": 3,
+            "start-y2": 2,
+            "start-x3": 6,
+            "start-y3": 2,
+            "start-x4": 11,
+            "start-y4": 2
+          }
+        },
+        {
+          "id": "t-median-line",
+          "name": "Number line “Median”",
+          "equipment": "number-line",
+          "values": {
+            "from": 0,
+            "to": 10
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-box-stage",
+          "title": "Draw the box plot",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-median",
+              "instruction": "Show the median on the number line.",
+              "action": "set",
+              "target": "t-median-line",
+              "check": {
+                "type": "equals",
+                "property": "at",
+                "value": 7
+              },
+              "feedback": "With 10 values, the median is halfway between the 5th and the 6th."
+            },
+            {
+              "id": "t-box-a-x",
+              "instruction": "Point A is the smallest value. Move point A across to it.",
+              "action": "set",
+              "target": "t-box-board",
+              "check": {
+                "type": "equals",
+                "property": "x1",
+                "value": 4
+              },
+              "feedback": "Which is the smallest value?"
+            },
+            {
+              "id": "t-box-b-x",
+              "instruction": "Point B is the lower quartile. Move point B across to it.",
+              "action": "set",
+              "target": "t-box-board",
+              "check": {
+                "type": "equals",
+                "property": "x2",
+                "value": 5
+              },
+              "feedback": "Take the middle of the first five values."
+            },
+            {
+              "id": "t-box-c-x",
+              "instruction": "Point C is the upper quartile. Move point C across to it.",
+              "action": "set",
+              "target": "t-box-board",
+              "check": {
+                "type": "equals",
+                "property": "x3",
+                "value": 8
+              },
+              "feedback": "Take the middle of the last five values."
+            },
+            {
+              "id": "t-box-d-x",
+              "instruction": "Point D is the largest value. Move point D across to it.",
+              "action": "set",
+              "target": "t-box-board",
+              "check": {
+                "type": "equals",
+                "property": "x4",
+                "value": 10
+              },
+              "feedback": "Which is the largest value?"
+            },
+            {
+              "id": "t-box-look",
+              "instruction": "Look closely at the graph when the box plot and the number line are right.",
+              "action": "inspect",
+              "target": "t-box-board",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "All four points have to be right when you look.",
+              "given": [
+                {
+                  "target": "t-box-board",
+                  "check": {
+                    "type": "range",
+                    "property": "x1",
+                    "min": 4,
+                    "max": 4
+                  },
+                  "feedback": "All four points have to be right when you look."
+                },
+                {
+                  "target": "t-box-board",
+                  "check": {
+                    "type": "range",
+                    "property": "y1",
+                    "min": 2,
+                    "max": 2
+                  },
+                  "feedback": "All four points have to be right when you look."
+                },
+                {
+                  "target": "t-box-board",
+                  "check": {
+                    "type": "range",
+                    "property": "x2",
+                    "min": 5,
+                    "max": 5
+                  },
+                  "feedback": "All four points have to be right when you look."
+                },
+                {
+                  "target": "t-box-board",
+                  "check": {
+                    "type": "range",
+                    "property": "y2",
+                    "min": 2,
+                    "max": 2
+                  },
+                  "feedback": "All four points have to be right when you look."
+                },
+                {
+                  "target": "t-box-board",
+                  "check": {
+                    "type": "range",
+                    "property": "x3",
+                    "min": 8,
+                    "max": 8
+                  },
+                  "feedback": "All four points have to be right when you look."
+                },
+                {
+                  "target": "t-box-board",
+                  "check": {
+                    "type": "range",
+                    "property": "y3",
+                    "min": 2,
+                    "max": 2
+                  },
+                  "feedback": "All four points have to be right when you look."
+                },
+                {
+                  "target": "t-box-board",
+                  "check": {
+                    "type": "range",
+                    "property": "x4",
+                    "min": 10,
+                    "max": 10
+                  },
+                  "feedback": "All four points have to be right when you look."
+                },
+                {
+                  "target": "t-box-board",
+                  "check": {
+                    "type": "range",
+                    "property": "y4",
+                    "min": 2,
+                    "max": 2
+                  },
+                  "feedback": "All four points have to be right when you look."
+                },
+                {
+                  "target": "t-median-line",
+                  "check": {
+                    "type": "range",
+                    "property": "at",
+                    "min": 7,
+                    "max": 7
+                  },
+                  "feedback": "The median on the number line has to be right, too."
+                }
+              ],
+              "until": ["t-box-board", "t-median-line"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-build",
+      "type": "task",
+      "skills": ["math.data.two-way-tables"],
+      "prompt": "Build a two-way table.",
+      "explanation": "4, 1, 1 and 3. The totals at the edge are 5 for ball, 4 for run, 5 for day and 4 for night.",
+      "difficulty": 1.8,
+      "points": 1,
+      "goal": "Nine players name their sport and when they train: ball-day, run-night, ball-day, ball-night, run-day, run-night, ball-day, run-night, ball-day. Fill the table with the bar chart. Bar 1 is “ball and day”, bar 2 is “ball and night”, bar 3 is “run and day”, and bar 4 is “run and night”.",
+      "materials": [
+        {
+          "id": "t-table-chart",
+          "name": "Bar chart “Table”",
+          "equipment": "bar-chart",
+          "values": {
+            "bars": 4,
+            "most": 10
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-build-stage",
+          "title": "Fill the cells",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-cell-1",
+              "instruction": "Set bar 1 to the number for “ball and day”.",
+              "action": "set",
+              "target": "t-table-chart",
+              "check": {
+                "type": "equals",
+                "property": "bar-1",
+                "value": 4
+              },
+              "feedback": "Count this pair again. Together, the bars must make 9."
+            },
+            {
+              "id": "t-cell-2",
+              "instruction": "Set bar 2 to the number for “ball and night”.",
+              "action": "set",
+              "target": "t-table-chart",
+              "check": {
+                "type": "equals",
+                "property": "bar-2",
+                "value": 1
+              },
+              "feedback": "Count this pair again. Together, the bars must make 9."
+            },
+            {
+              "id": "t-cell-3",
+              "instruction": "Set bar 3 to the number for “run and day”.",
+              "action": "set",
+              "target": "t-table-chart",
+              "check": {
+                "type": "equals",
+                "property": "bar-3",
+                "value": 1
+              },
+              "feedback": "Count this pair again. Together, the bars must make 9."
+            },
+            {
+              "id": "t-cell-4",
+              "instruction": "Set bar 4 to the number for “run and night”.",
+              "action": "set",
+              "target": "t-table-chart",
+              "check": {
+                "type": "equals",
+                "property": "bar-4",
+                "value": 3
+              },
+              "feedback": "Count this pair again. Together, the bars must make 9."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-not-normal",
+      "type": "choice",
+      "skills": ["math.data.bell-curve"],
+      "prompt": "The time that people stay on a web page has the mean 40 seconds and the standard deviation 60 seconds. Why can it not be normal?",
+      "options": [
+        {
+          "id": "a",
+          "text": "About a fourth of all times would be below 0."
+        },
+        {
+          "id": "b",
+          "text": "The standard deviation must never be a round number.",
+          "feedback": "It can be any number from 0 on."
+        },
+        {
+          "id": "c",
+          "text": "A normal curve needs a mean of 100.",
+          "feedback": "It can have any mean."
+        }
+      ],
+      "answer": "a",
+      "explanation": "One standard deviation below the mean is already −20 seconds. In a normal curve, about 16% would lie below that. So the real data have a long tail to the right.",
+      "difficulty": 1.8
+    }
+  ]
+}

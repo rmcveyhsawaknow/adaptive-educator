@@ -5,6 +5,7 @@ import type { Course, Hazard, Lab } from '../../schema/content.ts'
 import { button, choices, el, note, progress, type Child } from '../../ui'
 import '../lesson/lesson.css'
 import type { Narrator } from '../narrator.ts'
+import type { SceneStep } from '../screen.ts'
 import { neededThings, thingsToLeave } from '../text/item-words.ts'
 import { inlineMarkdown, markdown } from '../text/markdown.ts'
 import { speakable } from '../text/speakable.ts'
@@ -24,6 +25,8 @@ export interface LabViewOptions {
   after?: (passed: boolean) => Promise<Child[]>
   /** The words on the button that calls `onExit`. */
   exit?: string
+  /** Puts the step over the 3D view, or takes it away. */
+  onStep?: (step: SceneStep | null) => void
   onAgain: (guidance: Guidance) => void
   onExit: () => void
 }
@@ -54,7 +57,7 @@ function duration(seconds: number): string {
 
 export function createLabView(options: LabViewOptions): LabView {
   const { lab, sources, start, narrator, narrate = false, nextUp, after, onAgain, onExit } = options
-  const { exit = 'Back to the course' } = options
+  const { exit = 'Back to the course', onStep } = options
   const element = el('section', { class: 'lesson lab', 'aria-label': lab.title })
   let title = el('h2', { tabindex: -1 }, lab.title)
   let session: ProcedureSession | undefined
@@ -83,6 +86,23 @@ export function createLabView(options: LabViewOptions): LabView {
     release = listen?.release ?? (() => {})
     return el('div', { class: 'lesson-title' }, listen?.element, title)
   }
+
+  // With steps, the goal can be opened again, because it often holds numbers that the steps need. It is the same
+  // element for the whole lab, so it stays open from step to step.
+  const listenToGoal = narrator.can({ words: lab.goal })
+    ? narrator.button(
+        () => ({ words: speakable(lab.goal) }),
+        () => session?.markReadAloud(),
+        'Read the goal aloud',
+      )
+    : undefined
+  const goal = el(
+    'details',
+    { class: 'lab-goal' },
+    el('summary', {}, 'Your goal'),
+    listenToGoal?.element,
+    ...markdown(lab.goal),
+  )
 
   const cited = (ids: readonly string[] = []) => {
     const used = sources.filter(({ id }) => ids.includes(id))
@@ -195,6 +215,7 @@ export function createLabView(options: LabViewOptions): LabView {
           needsCheck &&
             button(alone ? 'Check my work' : 'Check', { kind: 'main', onPress: () => session!.check() }),
         ),
+        !alone && goal,
       ),
     )
   }
@@ -293,19 +314,25 @@ export function createLabView(options: LabViewOptions): LabView {
             ? 'alarm'
             : `step ${session.guidance === 'independent' ? '' : session.step?.id}`
     const changed = state !== shown
-    const wasHere = page.contains(document.activeElement)
-    const pressed = document.activeElement?.textContent
+    const active = document.activeElement
+    const wasHere = page.contains(active)
+    const pressed = active?.textContent
     if (changed) narrator.stop()
     if (broken) drawBroken()
     else if (!session) drawIntro()
     else if (session.result) drawResult()
     else if (session.alarm) drawAlarm(session.alarm)
     else drawStep()
+    onStep?.(sceneStep())
     shown = state
+    // Someone who reads the goal stays there.
+    const isReading = !changed && active instanceof HTMLElement && goal.contains(active)
     // A stop and the end take the learner to the words, wherever they were working.
     if (move || (changed && !state.startsWith('step') && state !== 'intro')) {
       element.scrollIntoView({ block: 'start' })
       title.focus()
+    } else if (isReading) {
+      active.focus()
     } else if (wasHere) {
       const same = [...page.querySelectorAll('button')].find(({ textContent }) => textContent === pressed)
       const said = page.querySelector<HTMLElement>(pressed === 'Hint' ? '.lab-hint' : '.note')
@@ -322,7 +349,7 @@ export function createLabView(options: LabViewOptions): LabView {
         // With step by step words, the next step says that the last one was right.
         ((alone || !changed) && feedback?.kind === 'good') ||
         // After Show me where, the focus goes to these words.
-        (!wasHere && feedback?.kind === 'find')
+        ((!wasHere || isReading) && feedback?.kind === 'find')
       const miss = said ? speakable(feedback.text) : ''
       const next = changed && !alone && step ? `Next: ${speakable(step.instruction)}` : ''
       // What was said about the last try must not stay when that is over.
@@ -345,6 +372,20 @@ export function createLabView(options: LabViewOptions): LabView {
       const now = changed && !help.join(' ').endsWith(aloud(state)) && aloud(state)
       const words = [...help, now].filter(Boolean).join(' ')
       narrator.play({ words }, changed && !alarm && !result ? heard : undefined)
+    }
+  }
+
+  /** The same words as on the page, in short, for over the picture. */
+  const sceneStep = (): SceneStep | null => {
+    if (!session || broken || session.result) return null
+    const { alarm, step, feedback, guidance: level, progress: how } = session
+    if (alarm) return { title: 'Stop', isStop: true, words: inlineMarkdown(alarm.name) }
+    if (!step) return null
+    const alone = level === 'independent'
+    return {
+      title: alone ? 'Your goal' : `Step ${Math.min(how.done + 1, how.of)} of ${how.of}`,
+      words: inlineMarkdown(alone ? lab.goal.split('\n')[0]! : step.instruction),
+      ...(feedback && { said: { kind: feedback.kind, words: inlineMarkdown(feedback.text) } }),
     }
   }
 
@@ -374,6 +415,7 @@ export function createLabView(options: LabViewOptions): LabView {
     destroy() {
       document.removeEventListener('visibilitychange', onVisibility)
       release()
+      listenToGoal?.release()
       narrator.stop()
       session?.leave()
     },

@@ -1,0 +1,259 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-price-of-a-policy",
+  "title": "The price of a policy",
+  "summary": "See what makes a premium higher or lower, and choose a deductible.",
+  "skills": ["social-studies.economics.insurance-choices"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Same street, same car",
+      "body": "Two neighbors drive the same car. One pays \\$900 a year, and the other pays \\$1,700. Nobody made a mistake. What does the company know about them?"
+    },
+    {
+      "id": "factors",
+      "type": "text",
+      "title": "What moves the premium",
+      "body": "A company asks: How likely is a claim? How large will it be?\n\n*Car*: your record of crashes and tickets, how far you drive, your age, where you live, the type of car, a safe-driving course, good grades, and air bags or alarms.\n\n*Home*: where it stands, its age, the type of building, the distance to a fire station, smoke detectors, locks and alarms, and earlier claims.\n\nA course can bring a discount because people who took it have fewer or smaller claims. You can’t change your age, but you can change some of the rest.",
+      "sources": ["handbook", "home-premium"]
+    },
+    {
+      "id": "try-lower",
+      "type": "check",
+      "title": "What helps?",
+      "item": {
+        "id": "lower-premium",
+        "type": "multi",
+        "skills": ["social-studies.economics.insurance-choices"],
+        "prompt": "What can lower the premium for a car? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "a safe-driving course"
+          },
+          {
+            "id": "b",
+            "text": "a year without tickets"
+          },
+          {
+            "id": "c",
+            "text": "a second crash",
+            "feedback": "This raises it."
+          },
+          {
+            "id": "d",
+            "text": "driving fewer miles"
+          }
+        ],
+        "answers": ["a", "b", "d"],
+        "hints": [
+          {
+            "text": "What makes a claim less likely?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "All that makes a claim less likely or smaller can lower the price. Ask about each discount, because nobody will remind you.",
+        "difficulty": 2.0,
+        "sources": ["handbook"]
+      },
+      "others": [
+        {
+          "id": "young-driver",
+          "type": "choice",
+          "skills": ["social-studies.economics.insurance-choices"],
+          "prompt": "Why do drivers of 17 usually pay more than drivers of 40?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They drive larger and more expensive cars.",
+              "feedback": "Many drive small, old ones."
+            },
+            {
+              "id": "b",
+              "text": "As a group, they crash more often."
+            },
+            {
+              "id": "c",
+              "text": "The state wants fewer young people on the road.",
+              "feedback": "The company sets the price."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does the company expect?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A premium follows the claims of a whole group. A clean record lowers it over the years.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "discounts",
+          "type": "numeric",
+          "skills": ["social-studies.economics.insurance-choices"],
+          "prompt": "The premium is \\$1,500. A course takes off 10%. Then an alarm takes 5% off what is left. The course costs \\$60. How many dollars does Ali save in the first year?",
+          "answer": 157.5,
+          "mistakes": [
+            {
+              "answer": 217.5,
+              "feedback": "Take off the price of the course."
+            },
+            {
+              "answer": 225,
+              "feedback": "The 5% are taken from the lower price."
+            },
+            {
+              "answer": 165,
+              "feedback": "The 5% are taken from the lower price."
+            }
+          ],
+          "hints": [
+            {
+              "text": "1,500 × 0.9 × 0.95.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1,500 − 150 = 1,350, and 1,350 − 67.50 = 1,282.50. He saves 217.50, minus 60 for the course is 157.50.",
+          "difficulty": 2.45,
+          "unit": "dollars"
+        }
+      ]
+    },
+    {
+      "id": "policies",
+      "type": "image",
+      "title": "Two policies for one car",
+      "image": {
+        "src": "media/two-policies.svg",
+        "alt": "Table. Premium a year: policy A 1,200 dollars, B 900. Deductible: A 500, B 1,500. No crash: 1,200 and 900. One crash of 4,000: 1,700 and 2,400."
+      },
+      "body": "The **deductible** is the part of a loss that you pay yourself, before the company pays. With a high deductible, you carry more of the risk, so the premium is lower. (The numbers are made up.)\n\nHealth insurance often has a **copayment**, too: a fixed sum that you pay at each visit to a doctor, such as \\$20. It works in the same way. With a larger copayment, the premium is lower.",
+      "sources": ["deductible", "health-words"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "How long until it pays?",
+      "problem": "Policy B saves money each year, but costs more in a crash. When is it better?",
+      "work": [
+        "Saved each year: 1,200 − 900 = \\$300.",
+        "More to pay in a crash: 1,500 − 500 = \\$1,000.",
+        "1,000 ÷ 300 ≈ 3.3 years."
+      ],
+      "answer": "If you have fewer than one crash in about three years, B is cheaper. But only choose B if you have \\$1,500 ready."
+    },
+    {
+      "id": "try-lever",
+      "type": "check",
+      "title": "What makes it cheaper?",
+      "item": {
+        "id": "levers",
+        "type": "match",
+        "skills": ["social-studies.economics.insurance-choices"],
+        "prompt": "A policy costs less, but for a reason. Match.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "a deductible of \\$1,000 in place of \\$250",
+            "right": "you carry more of each loss"
+          },
+          {
+            "id": "b",
+            "left": "a \\$50 copayment in place of \\$20",
+            "right": "you pay more at each visit"
+          },
+          {
+            "id": "c",
+            "left": "a safe-driving course",
+            "right": "the company expects fewer claims"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does the company save in each case?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two of these move a part of the cost to you. The course makes the risk itself smaller, so it is the best way to save.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "try-years",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "break-even",
+        "type": "numeric",
+        "skills": ["social-studies.economics.insurance-choices"],
+        "prompt": "Policy A costs \\$1,400 with a \\$250 deductible. Policy B costs \\$1,220 with a \\$1,150 deductible. After how many years without a crash has B saved as much as it costs more in one crash?",
+        "answer": 5,
+        "mistakes": [
+          {
+            "answer": 900,
+            "feedback": "This is what B costs more in a crash. Divide it by the yearly saving."
+          },
+          {
+            "answer": 180,
+            "feedback": "This is the yearly saving."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Compare the premiums, then the deductibles.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1,400 − 1,220 = 180, and 1,150 − 250 = 900. 900 ÷ 180 = 5.",
+        "difficulty": 2.0,
+        "unit": "years"
+      }
+    },
+    {
+      "id": "try-who",
+      "type": "check",
+      "title": "Who should take it?",
+      "item": {
+        "id": "high-deductible",
+        "type": "choice",
+        "skills": ["social-studies.economics.insurance-choices"],
+        "prompt": "For whom is a \\$2,000 deductible a *bad* idea?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a careful driver with \\$9,000 in savings",
+            "feedback": "They can pay the \\$2,000."
+          },
+          {
+            "id": "b",
+            "text": "someone who has had no crash in twelve years",
+            "feedback": "A lower premium fits them."
+          },
+          {
+            "id": "c",
+            "text": "someone with \\$150 in savings"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Who can pay the deductible?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "After a crash, the car stands still until the \\$2,000 are there. The saving in the premium does not help then.",
+        "difficulty": 2.45
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Is the warranty worth it?” The seller asks: “Do you want to protect it for just \\$89?”"
+    }
+  ]
+}

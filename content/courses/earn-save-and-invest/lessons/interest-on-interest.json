@@ -1,0 +1,285 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "interest-on-interest",
+  "title": "Interest on interest",
+  "summary": "Tell simple from compound interest, and use the Rule of 72.",
+  "skills": ["social-studies.economics.save-and-grow"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The snowball",
+      "body": "Two sisters each put \\$1,000 away for 30 years, at 6%. One takes the interest out each year. The other never touches it. The first has \\$2,800 in all. How much does the other have? Guess. (The numbers are made up.)"
+    },
+    {
+      "id": "words",
+      "type": "text",
+      "title": "Two parts",
+      "body": "The sum that you put in is the **principal**. What the bank adds is *interest*.\n\n- **Simple interest** comes only on the principal.\n- **Compound interest** comes on the principal *and* on the interest from before."
+    },
+    {
+      "id": "try-parts",
+      "type": "check",
+      "title": "Name the parts",
+      "item": {
+        "id": "parts-all",
+        "type": "match",
+        "skills": ["social-studies.economics.save-and-grow"],
+        "prompt": "You put in \\$800. After a year, the account shows \\$824. Match.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "\\$800",
+            "right": "principal"
+          },
+          {
+            "id": "b",
+            "left": "\\$24",
+            "right": "interest"
+          },
+          {
+            "id": "c",
+            "left": "3%",
+            "right": "the rate for a year"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What did you put in? What came on top?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "24 ÷ 800 = 0.03 = 3%. If you leave the \\$24 in, next year’s interest is counted on \\$824.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "three-years",
+      "type": "image",
+      "title": "Watch the interest grow",
+      "image": {
+        "src": "media/grow.svg",
+        "alt": "Table at 10 percent. Year 1: 1,000 dollars, interest 100, end 1,100. Year 2: 1,100, interest 110, end 1,210. Year 3: 1,210, interest 121, end 1,331."
+      },
+      "body": "The rate is always 10%. But the interest is \\$100, then \\$110, then \\$121. With simple interest, it would be \\$100 each year. (Real savings accounts pay far less than 10%.)",
+      "sources": ["ok-money"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Two years at 5%",
+      "problem": "You save \\$400 at 5%, and leave the interest in.",
+      "work": [
+        "Year 1: 5% of 400 = \\$20. Now \\$420.",
+        "Year 2: 5% of 420 = \\$21. Now \\$441.",
+        "Simple interest would make \\$440."
+      ],
+      "answer": "\\$441. One dollar more looks like nothing. Wait 30 years."
+    },
+    {
+      "id": "try-simple",
+      "type": "check",
+      "title": "Simple or compound?",
+      "item": {
+        "id": "simple-all",
+        "type": "numeric",
+        "skills": ["social-studies.economics.save-and-grow"],
+        "prompt": "You save \\$1,000 at 10% for two years. How many dollars more does compound interest bring than simple interest?",
+        "answer": 10,
+        "mistakes": [
+          {
+            "answer": 210,
+            "feedback": "This is all of the compound interest."
+          },
+          {
+            "answer": 200,
+            "feedback": "This is all of the simple interest."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Work out both. Where does the second year differ?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Simple: 100 + 100 = 200. Compound: 100 + 110 = 210. The \\$10 are interest on interest.",
+        "difficulty": 1.45,
+        "unit": "dollars"
+      }
+    },
+    {
+      "id": "try-two",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "two-years",
+        "type": "numeric",
+        "skills": ["social-studies.economics.save-and-grow"],
+        "prompt": "You save \\$500 at 4%. The interest stays in. How many dollars are there after two years?",
+        "answer": 540.8,
+        "mistakes": [
+          {
+            "answer": 540,
+            "feedback": "In year 2, you also get interest on the \\$20."
+          },
+          {
+            "answer": 520,
+            "feedback": "This is after one year."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Year 1: 520. And then?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4% of 520 = 20.80, and 520 + 20.80 = 540.80.",
+        "difficulty": 0.95,
+        "unit": "dollars"
+      },
+      "others": [
+        {
+          "id": "principal-is",
+          "type": "choice",
+          "skills": ["social-studies.economics.save-and-grow"],
+          "prompt": "You save \\$300, and the bank adds \\$6. What is the *principal*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "\\$6",
+              "feedback": "This is the interest."
+            },
+            {
+              "id": "b",
+              "text": "\\$306",
+              "feedback": "This is both together."
+            },
+            {
+              "id": "c",
+              "text": "\\$300"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What did *you* put in?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Principal is what you put in. Interest is what comes on top.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "simple-compound",
+          "type": "numeric",
+          "skills": ["social-studies.economics.save-and-grow"],
+          "prompt": "\\$1,000 at 10% for three years: how many dollars more do you have with compound interest than with simple interest?",
+          "answer": 31,
+          "mistakes": [
+            {
+              "answer": 331,
+              "feedback": "This is all of the compound interest."
+            },
+            {
+              "answer": 300,
+              "feedback": "This is all of the simple interest."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Look at the table. Simple interest is 3 × 100.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1,331 − 1,300 = 31.",
+          "difficulty": 1.45,
+          "unit": "dollars"
+        }
+      ]
+    },
+    {
+      "id": "rule",
+      "type": "text",
+      "title": "The Rule of 72",
+      "body": "How long until money doubles? Divide 72 by the rate. At 6%, it takes about 72 ÷ 6 = 12 years. This is the **Rule of 72**.\n\nSo what does the second sister have? In 30 years, her money doubles two and a half times. She has about \\$5,740, and her sister only \\$2,800.",
+      "sources": ["first"]
+    },
+    {
+      "id": "try-72",
+      "type": "check",
+      "title": "Use the rule",
+      "item": {
+        "id": "rule-72",
+        "type": "numeric",
+        "skills": ["social-studies.economics.save-and-grow"],
+        "prompt": "A sum grows by 8% a year. Use the Rule of 72. In about how many years does the money double?",
+        "answer": 9,
+        "mistakes": [
+          {
+            "answer": 8,
+            "feedback": "This is the rate."
+          },
+          {
+            "answer": 12.5,
+            "feedback": "Use 72, and not 100."
+          }
+        ],
+        "hints": [
+          {
+            "text": "72 ÷ 8.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "72 ÷ 8 = 9.",
+        "difficulty": 0.95,
+        "unit": "years",
+        "sources": ["first"]
+      }
+    },
+    {
+      "id": "try-sooner",
+      "type": "check",
+      "title": "A better rate",
+      "item": {
+        "id": "rate-sooner",
+        "type": "choice",
+        "skills": ["social-studies.economics.save-and-grow"],
+        "prompt": "Bank A pays 2%, and bank B pays 4%. When does \\$500 become \\$1,000?",
+        "options": [
+          {
+            "id": "a",
+            "text": "in both after the same time",
+            "feedback": "The rate matters."
+          },
+          {
+            "id": "b",
+            "text": "in B after 18 years, and in A after 36"
+          },
+          {
+            "id": "c",
+            "text": "in B after 36 years, and in A after 18",
+            "feedback": "A higher rate is faster."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Use the Rule of 72 for both.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "72 ÷ 4 = 18, and 72 ÷ 2 = 36. Twice the rate takes half the time.",
+        "difficulty": 1.45,
+        "sources": ["first"]
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, the lab: “One, five, ten years”. You build a plan for three goals."
+    }
+  ]
+}

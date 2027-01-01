@@ -1,0 +1,183 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "three-short-pages",
+  "minutes": 10,
+  "title": "Three short pages",
+  "summary": "Build a page that tells why, a page of facts, and a story in the press.",
+  "skills": ["ela.writing.say-why", "ela.writing.tell-facts", "ela.writing.tell-in-order"],
+  "goal": "The press prints three pages, one after the other. First, build the page that tells what you think about the library. Next, build the page of facts about a tent. At the end, build the story about the rain.",
+  "difficulty": -2.6,
+  "materials": [
+    {
+      "id": "rack",
+      "name": "Press",
+      "equipment": "row",
+      "values": {
+        "press": 1
+      }
+    },
+    {
+      "id": "think",
+      "name": "Block “I love the library”",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "because",
+      "name": "Block “because it is quiet.”",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "also",
+      "name": "Block “Also, the books are free.”",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "so",
+      "name": "Block “So come with me!”",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "what",
+      "name": "Block “A tent is a small house of cloth.”",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "fact",
+      "name": "Block “You can fold it up.”",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "now",
+      "name": "Block “Now you know what a tent is.”",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "peas",
+      "name": "Block “I do not like peas.”",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "first",
+      "name": "Block “First, it began to rain.”",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "thought",
+      "name": "Block “I thought: my cake!”",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    },
+    {
+      "id": "last",
+      "name": "Block “At last, I got it in, and it was dry.”",
+      "equipment": "word-card",
+      "values": {
+        "block": 1
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "why",
+      "title": "What you think",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "l-why",
+          "instruction": "Build a page about the library with four blocks. First what you think. Then the reason with “because”. Then “Also”. Then the end.",
+          "action": "set",
+          "target": "rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "think-because-also-so"
+          },
+          "hint": "“I love the library because …” Then one more reason. “So” comes at the end.",
+          "feedback": "What you think, then “because”, then “also”, then “so”."
+        }
+      ]
+    },
+    {
+      "id": "facts",
+      "title": "What you know",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "l-facts",
+          "instruction": "Clear the press. Build a page about a tent with three blocks. First tell what a tent is. Then a fact. Then the end. One block does not fit on any page: leave it out.",
+          "action": "set",
+          "target": "rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "what-fact-now"
+          },
+          "hint": "Start with “A tent is …”. End with “Now you know …”.",
+          "feedback": "First what a tent is, then the fact, then the end."
+        }
+      ]
+    },
+    {
+      "id": "story",
+      "title": "What happened",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "l-story",
+          "instruction": "Clear the press. Build the story about the rain with three blocks: what happened first, what you thought, and how it ended.",
+          "action": "set",
+          "target": "rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "first-thought-last"
+          },
+          "hint": "Look for “First” and “At last”.",
+          "feedback": "First the rain, then the thought, then the end."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  },
+  "sources": ["ccss-w1", "ccss-w2"]
+}

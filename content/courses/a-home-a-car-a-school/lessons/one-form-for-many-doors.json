@@ -1,0 +1,281 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-form-for-many-doors",
+  "title": "One form for many doors",
+  "summary": "Follow the steps of the FAFSA, collect what you need, and read the answer.",
+  "skills": ["social-studies.economics.pay-for-training"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "“We earn too much”",
+      "body": "Hana’s father wants to skip the form. But without it, she can’t get a federal loan or a work-study job. Many states and schools use the same form for *their* gifts. How long would it take to try?"
+    },
+    {
+      "id": "what",
+      "type": "text",
+      "title": "What the FAFSA does",
+      "body": "The **FAFSA** is the *Free Application for Federal Student Aid*. It costs nothing. If a site asks for money, you are on the wrong one: the real one is studentaid.gov.\n\nFrom your answers comes the **Student Aid Index**, a number that shows how much help you may need. The lower it is, the more help. Schools use it to make you an offer. The one form opens several doors: federal grants, federal loans, work-study, and often the aid of your state and your school.\n\nYou need a new FAFSA for *each* school year. States and schools have their own last days, and some gifts go to those who come first.",
+      "sources": ["fafsa-law", "fafsa-help", "aid"]
+    },
+    {
+      "id": "try-doors",
+      "type": "check",
+      "title": "Which doors does it open?",
+      "item": {
+        "id": "fafsa-doors",
+        "type": "multi",
+        "skills": ["social-studies.economics.pay-for-training"],
+        "prompt": "What can you get *through the FAFSA*? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "a Pell Grant"
+          },
+          {
+            "id": "b",
+            "text": "a federal loan"
+          },
+          {
+            "id": "c",
+            "text": "a loan from a bank for any purpose",
+            "feedback": "You go to the bank for this."
+          },
+          {
+            "id": "d",
+            "text": "a work-study job"
+          },
+          {
+            "id": "e",
+            "text": "aid from many states and schools"
+          }
+        ],
+        "answers": ["a", "b", "d", "e"],
+        "hints": [
+          {
+            "text": "Which money comes from the government or the school?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One free form opens all of these doors. So fill it in, even if you think that you earn too much.",
+        "difficulty": 2.1,
+        "sources": ["aid", "fafsa-help"]
+      }
+    },
+    {
+      "id": "need",
+      "type": "text",
+      "title": "What to have ready",
+      "body": "- your *Social Security number*, if you have one\n- your tax return, and that of your parents if you depend on them\n- what is in bank accounts, and what investments are worth\n- the names of the schools, as many as you think about\n- an email address that you will still have after school\n\nFor most students under 24, the parents count, too. Each person whose numbers are needed is a **contributor**. All of them make their own accounts and must give *consent*, so that the tax office can send the numbers. If one says no, there is no federal aid. A parent without a Social Security number is no reason to give up: ask the aid office of the school how this parent takes part. If you have no contact with your parents, or it is not safe, tell the aid office. It can count you alone.\n\nFederal aid is for US citizens, permanent residents and some others. Some states and schools help other students with a form of their own. Ask a counselor whom you trust.",
+      "sources": ["fafsa-law", "fafsa-help", "who-can", "under-24"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Hana does it",
+      "problem": "She sits down with her father on a Sunday.",
+      "work": [
+        "1. Both make an account at studentaid.gov, some days before.",
+        "2. She fills in her part, and names four schools.",
+        "3. He gets an email, gives consent and fills in his part.",
+        "4. Both sign, and she sends it.",
+        "5. A few days later, she reads the summary and looks for mistakes.",
+        "6. In spring, she compares the offers of the schools."
+      ],
+      "answer": "It took about an hour, and it was free. Oak offered \\$26,000 in gifts.",
+      "sources": ["fafsa-help"]
+    },
+    {
+      "id": "try-steps",
+      "type": "check",
+      "title": "Put it in order",
+      "item": {
+        "id": "fafsa-order",
+        "type": "order",
+        "skills": ["social-studies.economics.pay-for-training"],
+        "prompt": "Put the steps in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "make an account, and ask your contributors to make one"
+          },
+          {
+            "id": "b",
+            "text": "you and your contributors give consent and fill in your parts"
+          },
+          {
+            "id": "c",
+            "text": "sign and send the form"
+          },
+          {
+            "id": "d",
+            "text": "check the summary that comes back for mistakes"
+          },
+          {
+            "id": "e",
+            "text": "compare the offers of the schools"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What do you need before you can start?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "An account can take some days, so begin early.",
+        "difficulty": 2.6,
+        "sources": ["fafsa-help"]
+      },
+      "others": [
+        {
+          "id": "fafsa-cost",
+          "type": "choice",
+          "skills": ["social-studies.economics.pay-for-training"],
+          "prompt": "A site asks for \\$79 to send your FAFSA. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "pay it, because the grants are worth far more",
+              "feedback": "The form is free."
+            },
+            {
+              "id": "b",
+              "text": "pay only if they promise you a grant",
+              "feedback": "Nobody can promise this."
+            },
+            {
+              "id": "c",
+              "text": "leave, and go to studentaid.gov"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does the F at the start stand for?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "F stands for *Free*. Your school’s counselor can help you for nothing.",
+          "difficulty": 2.1,
+          "sources": ["fafsa-law"]
+        },
+        {
+          "id": "consent",
+          "type": "choice",
+          "skills": ["social-studies.economics.pay-for-training"],
+          "prompt": "Kim, 18, depends on her parents. Her stepfather gives his numbers, but clicks “no” on the consent page. What happens?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Kim gets only half of the federal aid.",
+              "feedback": "It is all or nothing."
+            },
+            {
+              "id": "b",
+              "text": "Nothing, because the numbers are there.",
+              "feedback": "The consent is needed as well."
+            },
+            {
+              "id": "c",
+              "text": "Kim gets no federal aid."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What may the tax office do without his yes?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "All contributors must give consent. If there is a problem at home, the aid office of the school can look at the case.",
+          "difficulty": 3.1,
+          "sources": ["fafsa-help"]
+        }
+      ]
+    },
+    {
+      "id": "try-ready",
+      "type": "check",
+      "title": "What does she need?",
+      "item": {
+        "id": "fafsa-needs",
+        "type": "multi",
+        "skills": ["social-studies.economics.pay-for-training"],
+        "prompt": "What does a student need for the FAFSA? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "tax information"
+          },
+          {
+            "id": "b",
+            "text": "the names of the schools"
+          },
+          {
+            "id": "c",
+            "text": "a letter that says a school has taken you",
+            "feedback": "You can fill it in before that."
+          },
+          {
+            "id": "d",
+            "text": "what is in the bank accounts"
+          }
+        ],
+        "answers": ["a", "b", "d"],
+        "hints": [
+          {
+            "text": "Does it ask about money, or about grades?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The form looks at money and family. It does not ask for grades or a letter from a school.",
+        "difficulty": 2.6,
+        "sources": ["fafsa-law"]
+      }
+    },
+    {
+      "id": "try-offer",
+      "type": "check",
+      "title": "Read the offer",
+      "item": {
+        "id": "offer",
+        "type": "numeric",
+        "skills": ["social-studies.economics.pay-for-training"],
+        "prompt": "“Your aid: \\$21,000!” The list says: grant \\$7,500, scholarship \\$3,000, work-study \\$2,500, federal loans \\$5,500, private loan \\$2,500. How many dollars of this are gifts?",
+        "answer": 10500,
+        "mistakes": [
+          {
+            "answer": 13000,
+            "feedback": "Work-study is paid for work."
+          },
+          {
+            "answer": 7500,
+            "feedback": "A scholarship is a gift, too."
+          },
+          {
+            "answer": 21000,
+            "feedback": "This is all of it, with loans and work."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which lines do you never pay back or work for?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "7,500 + 3,000 = 10,500. This is half of the \\$21,000.",
+        "difficulty": 3.1,
+        "unit": "dollars",
+        "sources": ["aid"]
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Which loan comes first?” Hana still needs \\$3,500."
+    }
+  ]
+}

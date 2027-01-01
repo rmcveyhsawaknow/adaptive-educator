@@ -1,47 +1,57 @@
 # Ohio
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Ohio. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Ohio. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Ohio Department of Education and Workforce](https://education.ohio.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today           | With all courses |
-| -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 20 + 55 of 79   | 20 + 55 of 79    |
-| Math           | 3-5    | 59 + 54 of 121  | 59 + 54 of 121   |
-| Math           | 6-8    | 72 + 55 of 143  | 72 + 55 of 143   |
-| Math           | 9-12   | 49 + 118 of 234 | 49 + 118 of 234  |
-| English        | K-2    | 42 + 89 of 232  | 42 + 89 of 232   |
-| English        | 3-5    | 62 + 160 of 272 | 62 + 160 of 272  |
-| English        | 6-8    | 78 + 121 of 299 | 78 + 121 of 299  |
-| English        | 9-12   | 21 + 65 of 126  | 21 + 65 of 126   |
-| Science        | K-2    | 0 + 9 of 18     | 0 + 9 of 18      |
-| Science        | 3-5    | 3 + 10 of 23    | 3 + 10 of 23     |
-| Science        | 6-8    | 1 + 23 of 33    | 1 + 23 of 33     |
-| Science        | 9-12   | 1 + 45 of 115   | 1 + 45 of 115    |
-| Social studies | K-2    | 5 + 24 of 43    | 5 + 24 of 43     |
-| Social studies | 3-5    | 3 + 29 of 58    | 3 + 29 of 58     |
-| Social studies | 6-8    | 5 + 30 of 63    | 5 + 30 of 63     |
+| Subject          | Grades             | Today                                 | With all courses                      |
+| ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
+| Math             | K-2                | 56 + 14 of 79, and 9 with a helper    | 56 + 14 of 79, and 9 with a helper    |
+| Math             | 3-5                | 114 + 7 of 121                        | 114 + 7 of 121                        |
+| Math             | 6-8                | 128 + 13 of 143                       | 128 + 13 of 143                       |
+| Math             | 9-12               | 214 + 16 of 234, and 3 with a helper  | 214 + 16 of 234, and 3 with a helper  |
+| English          | K-2                | 106 + 9 of 232, and 39 with a helper  | 106 + 9 of 232, and 39 with a helper  |
+| English          | 3-5                | 164 + 6 of 272, and 102 with a helper | 164 + 6 of 272, and 102 with a helper |
+| English          | 6-8                | 158 + 19 of 299, and 99 with a helper | 158 + 19 of 299, and 99 with a helper |
+| English          | 9-12               | 61 + 8 of 126, and 57 with a helper   | 61 + 8 of 126, and 57 with a helper   |
+| English          | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
+| Science          | K-2                | 5 + 7 of 18, and 1 with a helper      | 5 + 7 of 18, and 1 with a helper      |
+| Science          | 3-5                | 11 + 7 of 23                          | 11 + 7 of 23                          |
+| Science          | 6-8                | 18 + 7 of 33                          | 18 + 7 of 33                          |
+| Science          | 9-12               | 23 + 39 of 115, and 1 with a helper   | 23 + 39 of 115, and 1 with a helper   |
+| Social studies   | K-2                | 9 + 18 of 43, and 1 with a helper     | 9 + 18 of 43, and 1 with a helper     |
+| Social studies   | 3-5                | 8 + 29 of 58                          | 8 + 29 of 58                          |
+| Social studies   | 6-8                | 8 + 34 of 63                          | 8 + 34 of 63                          |
+| Computing        | K-2                | 31 + 15 of 88, and 16 with a helper   | 31 + 15 of 88, and 16 with a helper   |
+| Computing        | 3-5                | 20 + 53 of 108                        | 20 + 53 of 108                        |
+| Computing        | 6-8                | 25 + 67 of 131                        | 25 + 67 of 131                        |
+| Computing        | 9-12               | 5 + 50 of 97                          | 5 + 50 of 97                          |
+| Personal finance | K-2                | 2 + 4 of 8                            | 2 + 4 of 8                            |
+| Personal finance | 3-5                | 5 + 5 of 10                           | 5 + 5 of 10                           |
+| Personal finance | 6-8                | 8 + 15 of 23                          | 8 + 15 of 23                          |
+| Personal finance | 9-12               | 7 + 12 of 26                          | 7 + 12 of 26                          |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 13 of our courses with tests or program standards of Ohio. What they found stands in the result of each course.
+Not compared: Arts and Career and technical education. The reviewers compared 15 of our courses with tests or program standards of Ohio. What they found stands in the result of each course.
 
 ## Standards
 
-| Subject                        | Document                                                                                                                                                                                                                                                                                  | Checked    |
-| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| Math                           | [Ohio's Learning Standards for Mathematics](https://education.ohio.gov/Topics/Learning-in-Ohio/Mathematics/Ohio-s-Learning-Standards-in-Mathematics). Kindergarten to grade 12. Adopted in 2017. A code looks like this: 4.NF.1                                                           | 2026-12-28 |
-| English                        | [Ohio's Learning Standards for English Language Arts (Adopted 2017)](https://education.ohio.gov/Topics/Learning-in-Ohio/English-Language-Art/English-Language-Arts-Standards). Kindergarten to grade 12. Adopted in 2017. Its use ends in spring 2027. A code looks like this: RI.4.3     | 2026-12-28 |
-| English                        | [2026 Ohio's Learning Standards for English Language Arts K-12](https://education.ohio.gov/Topics/Learning-in-Ohio/English-Language-Art/English-Language-Arts-Standards). Kindergarten to grade 12. Adopted in 2026. Schools start to use it in fall 2027. A code looks like this: RI.4.3 | 2026-12-28 |
-| Science                        | [Ohio's Learning Standards and Model Curriculum for Science](https://education.ohio.gov/Topics/Learning-in-Ohio/Science/Ohios-Learning-Standards-and-MC). Kindergarten to grade 12. Adopted in 2018. A code looks like this: 1.PS.1                                                       | 2026-12-28 |
-| Social studies                 | [Ohio's Learning Standards for Social Studies](https://education.ohio.gov/Topics/Learning-in-Ohio/Social-Studies/Ohio-s-Learning-Standards-for-Social-Studies). Kindergarten to grade 12. Adopted in 2018.                                                                                | 2026-12-28 |
-| Social studies                 | [Ohio's K-8 Learning Standards for Social Studies (2026)](https://education.ohio.gov/Topics/Learning-in-Ohio/Social-Studies/Ohio-s-Learning-Standards-for-Social-Studies). Kindergarten to grade 8. Schools start to use it in fall 2027.                                                 | 2026-12-28 |
-| Arts                           | [Ohio's Learning Standards for Fine Arts](https://education.ohio.gov/Topics/Learning-in-Ohio/Fine-Arts/Fine-Arts-Standards). Kindergarten to grade 12. A code looks like this: K.1CR                                                                                                      | 2026-12-28 |
-| Computing                      | [Ohio's Learning Standards for Computer Science](https://education.ohio.gov/Topics/Learning-in-Ohio/Computer-Science/Ohio-s-Learning-Standards-in-Computer-Science). Kindergarten to grade 12. Adopted in 2022. A code looks like this: CS.D.1.a                                          | 2026-12-28 |
-| Computing                      | [The 2025 Ohio Learning Standards for Technology](https://education.ohio.gov/Topics/Learning-in-Ohio/Technology/Ohios-Learning-Standards-for-Technology). Kindergarten to grade 12. The same as: ISTE Standards for Students (2024). Adopted in 2025. A code looks like this: K-2.EL.1.a  | 2026-12-28 |
-| Career and technical education | [Career Field Technical Content Standards](https://education.ohio.gov/Topics/Career-Tech/Career-Fields). A code looks like this: 1.1.1                                                                                                                                                    | 2026-12-28 |
+| Subject                        | Document                                                                                                                                                                                                                                                                                                                  | Checked    |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Math                           | [Ohio's Learning Standards for Mathematics](https://education.ohio.gov/Topics/Learning-in-Ohio/Mathematics/Ohio-s-Learning-Standards-in-Mathematics). Kindergarten to grade 12. Adopted in 2017. A code looks like this: 4.NF.1                                                                                           | 2026-12-28 |
+| English                        | [Ohio's Learning Standards for English Language Arts (Adopted 2017)](https://education.ohio.gov/Topics/Learning-in-Ohio/English-Language-Art/English-Language-Arts-Standards). Kindergarten to grade 12. Adopted in 2017. Its use ends in spring 2027. A code looks like this: RI.4.3                                     | 2026-12-28 |
+| English                        | [2026 Ohio's Learning Standards for English Language Arts K-12](https://education.ohio.gov/Topics/Learning-in-Ohio/English-Language-Art/English-Language-Arts-Standards). Kindergarten to grade 12. Adopted in 2026. Schools start to use it in fall 2027. A code looks like this: RI.4.3                                 | 2026-12-28 |
+| Science                        | [Ohio's Learning Standards and Model Curriculum for Science](https://education.ohio.gov/Topics/Learning-in-Ohio/Science/Ohios-Learning-Standards-and-MC). Kindergarten to grade 12. Adopted in 2018. A code looks like this: 1.PS.1                                                                                       | 2026-12-28 |
+| Social studies                 | [Ohio's Learning Standards for Social Studies](https://education.ohio.gov/Topics/Learning-in-Ohio/Social-Studies/Ohio-s-Learning-Standards-for-Social-Studies). Kindergarten to grade 12. Adopted in 2018.                                                                                                                | 2026-12-28 |
+| Social studies                 | [Ohio's K-8 Learning Standards for Social Studies (2026)](https://education.ohio.gov/Topics/Learning-in-Ohio/Social-Studies/Ohio-s-Learning-Standards-for-Social-Studies). Kindergarten to grade 8. Schools start to use it in fall 2027.                                                                                 | 2026-12-28 |
+| Arts                           | [Ohio's Learning Standards for Fine Arts](https://education.ohio.gov/Topics/Learning-in-Ohio/Fine-Arts/Fine-Arts-Standards). Kindergarten to grade 12. A code looks like this: K.1CR                                                                                                                                      | 2026-12-28 |
+| Computing                      | [Ohio's Learning Standards for Computer Science](https://education.ohio.gov/Topics/Learning-in-Ohio/Computer-Science/Ohio-s-Learning-Standards-in-Computer-Science). Kindergarten to grade 12. Adopted in 2022. A code looks like this: CS.D.1.a                                                                          | 2026-12-28 |
+| Computing                      | [The 2025 Ohio Learning Standards for Technology](https://education.ohio.gov/Topics/Learning-in-Ohio/Technology/Ohios-Learning-Standards-for-Technology). Kindergarten to grade 12. The same as: ISTE Standards for Students (2024). Adopted in 2025. A code looks like this: K-2.EL.1.a                                  | 2026-12-28 |
+| Personal finance               | [Ohio’s Learning Standards and Model Curriculum for Financial Literacy](https://education.ohio.gov/getattachment/Topics/Learning-in-Ohio/Financial-Literacy/Financial-Literacy-Standards/2026OhiosLearningStandardsandMC-FL.pdf.aspx?lang=en-US). Kindergarten to grade 12. Written by the state itself. Adopted in 2025. | 2026-12-31 |
+| Career and technical education | [Career Field Technical Content Standards](https://education.ohio.gov/Topics/Career-Tech/Career-Fields). A code looks like this: 1.1.1                                                                                                                                                                                    | 2026-12-28 |
 
 ## Tests
 

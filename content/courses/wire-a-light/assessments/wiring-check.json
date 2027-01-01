@@ -476,7 +476,7 @@
       "explanation": "The breaker is locked. The meter is checked on a live outlet before and after the board is proved dead. Only then do wires go in. The switch cuts the hot wire. Before the power comes on, all screws are tight, the tools are away, and everyone knows. The lock comes off last. With the light off and the breaker on, the lamp holder shows 0 volts to ground. At the end the board is dead again, and the meter shows it.",
       "difficulty": 2.4,
       "points": 6,
-      "goal": "A tested light circuit with the switch in the right wire. The lamp holder is dead when the light is off, and the board is dead when you leave it. To pass, connect the lamp and the switch, with the switch in the right wire. Keep your safety glasses on. Put your lock on, prove the board dead, and only then work on it. Tighten every screw. Cut the power at the end, and prove that the board is dead.",
+      "goal": "A tested light circuit with the switch in the right wire. The lamp holder is dead when the light is off, and the board is dead when you leave it. To pass, connect the lamp and the switch, with the switch in the right wire. Keep your safety glasses on. Put your lock on, prove the board dead, and only then work on it. Tighten every screw. Switch on the breaker first, and then the light. Cut the power at the end, and prove that the board is dead.",
       "materials": [
         {
           "id": "board",
@@ -734,7 +734,7 @@
                 "property": "lit",
                 "value": true
               },
-              "feedback": "The lamp is still dark. Is the breaker on? If it is, switch off the breaker, lock it and prove the board dead before you touch a wire."
+              "feedback": "The light was not switched on after the breaker, or the lamp stayed dark. If it stays dark with the breaker on, switch off the breaker, lock it and prove the board dead before you touch a wire."
             },
             {
               "id": "test-live",
@@ -776,7 +776,7 @@
                 "max": 1,
                 "unit": "V"
               },
-              "feedback": "There is still voltage from hot to ground. The light has to be off, and its switch has to be in the black hot wire.",
+              "feedback": "There was still voltage from hot to ground, or nobody measured the holder with the light off and the breaker on. The switch has to be in the black hot wire.",
               "given": [
                 {
                   "target": "panel",
@@ -785,7 +785,7 @@
                     "property": "on",
                     "value": true
                   },
-                  "feedback": "The breaker is off, so 0 volts says nothing about the switch. Switch the breaker on first."
+                  "feedback": "0 volts says something about the switch only while the breaker is on and the light is off. If the breaker trips, leave it off, lock it, and prove the board dead before you look for the mistake."
                 }
               ]
             },

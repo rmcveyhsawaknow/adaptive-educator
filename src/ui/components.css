@@ -265,6 +265,29 @@
     background: var(--chosen-edge);
     box-shadow: 0 0 0 2px var(--surface);
   }
+  /* Three parts told apart by pattern as well as by color. A tiny part still shows. */
+  .reach {
+    display: flex;
+    gap: 2px;
+    height: 0.75em;
+    overflow: hidden;
+    border: 1px solid var(--edge);
+    border-radius: 99px;
+    background: var(--sunken);
+  }
+  .reach > span {
+    flex-basis: 0;
+    min-width: 3px;
+  }
+  .reach > .full {
+    background: var(--primary);
+  }
+  .reach > .helper {
+    background: repeating-linear-gradient(90deg, var(--primary) 0 4px, var(--surface) 4px 6px);
+  }
+  .reach > .part {
+    background: repeating-linear-gradient(135deg, var(--primary) 0 1.5px, var(--surface) 1.5px 6px);
+  }
   .strength {
     display: grid;
     gap: 0.45em;
@@ -530,7 +553,11 @@
     overflow: hidden;
     background: var(--sunken);
   }
-  .scene-box > canvas {
+  .scene-view {
+    position: absolute;
+    inset: 0;
+  }
+  :is(.scene-box, .scene-view) > canvas {
     position: absolute;
     inset: 0;
     display: block;
@@ -667,10 +694,18 @@
      of its own. */
   @media (forced-colors: active) {
     .track > .fill,
-    .track > .spread {
+    .track > .spread,
+    .reach > .full {
       background: Highlight;
     }
-    .track > span {
+    .reach > .helper {
+      background: repeating-linear-gradient(90deg, Highlight 0 4px, Canvas 4px 6px);
+    }
+    .reach > .part {
+      background: repeating-linear-gradient(135deg, Highlight 0 1.5px, Canvas 1.5px 6px);
+    }
+    .track > span,
+    .reach > span {
       forced-color-adjust: none;
     }
     .track > .point,

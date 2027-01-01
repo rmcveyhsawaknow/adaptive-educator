@@ -22,6 +22,8 @@ Every feature must follow the rules below. Cite them by number in issues and pul
 | **P12** | **The privacy page stays true.** A change to what is stored or linked updates `privacy.html` in the same pull request. | Review |
 | **P13** | **Age is a range, and nobody has to give it.** The app never asks for a birth date, a birth year or an exact age. See [Age and working years](#age-and-working-years). | `browser/age.spec.ts`, schema tests, review |
 
+A recording at home is not part of the app, so P7 still holds. One lesson (`record-it-at-home` in `listen-ask-answer`) asks a grown-up at home to record a child reading aloud, on the family's own device. The app never gets the recording. Ryan allowed this on 2027-01-01, and [the writing guide](content/authoring.md#a-task-for-a-helper) says what such a lesson must tell the family.
+
 ## Age and working years
 
 The fields and industries page sets the need for workers against the years in which a learner will work. It needs only a rough age for that, because the official projections cover ten years. These rules apply to that page and to any later feature that needs an age.

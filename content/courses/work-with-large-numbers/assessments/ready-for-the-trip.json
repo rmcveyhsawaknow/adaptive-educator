@@ -1,32 +1,14 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "ready-for-the-trip",
-  "minutes": 25,
+  "minutes": 24,
   "title": "Show what you can do",
-  "summary": "Twenty-one questions about large numbers, decimals and units.",
+  "summary": "Fourteen questions and two tasks about multiplying, dividing, units in stories and number lines.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
   "parts": [
-    {
-      "id": "add-sub",
-      "title": "Add and take away",
-      "domains": ["math.place-value.add-sub-large"],
-      "floor": 0.25
-    },
-    {
-      "id": "powers",
-      "title": "Powers of ten",
-      "domains": ["math.place-value.powers-of-ten"],
-      "floor": 0.15
-    },
-    {
-      "id": "round",
-      "title": "Round decimals",
-      "domains": ["math.place-value.round-decimals"],
-      "floor": 0.25
-    },
     {
       "id": "multiply",
       "title": "Multiply",
@@ -47,337 +29,6 @@
     }
   ],
   "items": [
-    {
-      "id": "check-add",
-      "type": "numeric",
-      "skills": ["math.place-value.add-sub-large"],
-      "prompt": "A town has 52,780 people. The next town has 16,455. How many people is that in all?",
-      "answer": 69235,
-      "hints": [
-        {
-          "text": "Write ones under ones.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "0 + 5 = 5. 8 + 5 = 13: write 3, and 1 goes to the hundreds. 7 + 4 + 1 = 12: write 2, and 1 goes to the thousands. 2 + 6 + 1 = 9. 5 + 1 = 6.",
-      "difficulty": -1.1,
-      "mistakes": [
-        {
-          "answer": 68135,
-          "feedback": "You left out the small 1s. Ten of one place make one of the next."
-        },
-        {
-          "answer": 69135,
-          "feedback": "8 tens and 5 tens are 13 tens. The 1 goes to the hundreds."
-        },
-        {
-          "answer": 36325,
-          "feedback": "You took away. The question asks for both towns together."
-        }
-      ]
-    },
-    {
-      "id": "check-zeros",
-      "type": "numeric",
-      "skills": ["math.place-value.add-sub-large"],
-      "prompt": "What is 70,405 − 23,168?",
-      "answer": 47237,
-      "hints": [
-        {
-          "text": "There are no tens to take from. Go one place further to the left.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "15 − 8 = 7. Take 1 hundred for the tens: 9 − 6 = 3. 3 − 1 = 2. 10 − 3 = 7. 6 − 2 = 4.",
-      "difficulty": -0.6,
-      "mistakes": [
-        {
-          "answer": 53363,
-          "feedback": "You took the smaller digit from the larger one in each column. Take from the place on the left when the top digit is too small."
-        },
-        {
-          "answer": 47337,
-          "feedback": "You used 1 hundred for the tens. So only 3 hundreds are left."
-        },
-        {
-          "answer": 57237,
-          "feedback": "You used 1 ten thousand for the thousands. So only 6 ten thousands are left."
-        }
-      ]
-    },
-    {
-      "id": "check-visitors",
-      "type": "numeric",
-      "skills": ["math.place-value.add-sub-large"],
-      "prompt": "Last year, 128,940 people came to a museum. This year, 97,586 people came. How many fewer is that?",
-      "answer": 31354,
-      "hints": [
-        {
-          "text": "“How many fewer” asks for the difference.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "128,940 − 97,586 = 31,354. Check: 97,586 + 31,354 = 128,940.",
-      "difficulty": -0.1,
-      "mistakes": [
-        {
-          "answer": 171446,
-          "feedback": "You took the smaller digit from the larger one in each column. Take from the place on the left when the top digit is too small."
-        },
-        {
-          "answer": 226526,
-          "feedback": "You added both years. “How many fewer” asks for the difference."
-        }
-      ]
-    },
-    {
-      "id": "check-power",
-      "type": "choice",
-      "skills": ["math.place-value.powers-of-ten"],
-      "prompt": "Which number is the same as $10^{6}$?",
-      "options": [
-        {
-          "id": "a",
-          "text": "60",
-          "feedback": "You did 10 × 6. The 6 tells how many tens you multiply."
-        },
-        {
-          "id": "b",
-          "text": "1,000,000"
-        },
-        {
-          "id": "c",
-          "text": "100,000",
-          "feedback": "That is $10^{5}$. It has one ten too few."
-        }
-      ],
-      "answer": "b",
-      "hints": [
-        {
-          "text": "Write out all the tens.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Six tens, six zeros: 1,000,000. That is one million.",
-      "difficulty": -0.5
-    },
-    {
-      "id": "check-same-3400",
-      "type": "multi",
-      "skills": ["math.place-value.powers-of-ten"],
-      "prompt": "Which of these equal 3,400? Pick every right answer.",
-      "options": [
-        {
-          "id": "a",
-          "text": "3.4 × $10^{3}$"
-        },
-        {
-          "id": "b",
-          "text": "0.34 × $10^{3}$",
-          "feedback": "The digits move three places. That gives 340."
-        },
-        {
-          "id": "c",
-          "text": "34 × $10^{2}$"
-        },
-        {
-          "id": "d",
-          "text": "340 × $10^{2}$",
-          "feedback": "The digits move two places. That gives 34,000."
-        }
-      ],
-      "answers": ["a", "c"],
-      "hints": [
-        {
-          "text": "Move the digits in each one, and see what you get.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "3.4 × 1,000 = 3,400, and 34 × 100 = 3,400.",
-      "difficulty": 0.1
-    },
-    {
-      "id": "check-times-power",
-      "type": "numeric",
-      "skills": ["math.place-value.powers-of-ten"],
-      "prompt": "What is 0.72 × $10^{4}$?",
-      "answer": 7200,
-      "hints": [
-        {
-          "text": "How many places does each digit move?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Each digit moves four places to the left. 7 tenths turn into 7 thousands, and 2 hundredths turn into 2 hundreds.",
-      "difficulty": 0,
-      "mistakes": [
-        {
-          "answer": 720,
-          "feedback": "The digits moved three places. The exponent is 4."
-        },
-        {
-          "answer": 72000,
-          "feedback": "The digits moved five places. The exponent is 4."
-        },
-        {
-          "answer": 28.8,
-          "feedback": "That is 0.72 × 40. The 4 tells how many tens you multiply."
-        },
-        {
-          "answer": 0.72,
-          "feedback": "Zeros after the last decimal place change nothing. Move the digits."
-        }
-      ]
-    },
-    {
-      "id": "check-why-moves",
-      "type": "choice",
-      "skills": ["math.place-value.powers-of-ten"],
-      "prompt": "5.26 × $10^{2}$ = 526. Why are there no digits after the point anymore?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Two zeros were put at the end of the number",
-          "feedback": "5.2600 is still 5.26. What happens to the worth of each digit?"
-        },
-        {
-          "id": "b",
-          "text": "Multiplying takes the point away",
-          "feedback": "5.26 × 10 is 52.6, and that still has a point."
-        },
-        {
-          "id": "c",
-          "text": "Each digit is worth 100 times as much"
-        }
-      ],
-      "answer": "c",
-      "hints": [
-        {
-          "text": "What was the 6 worth before? What is it worth now?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "The 6 hundredths turn into 6 ones. So all digits now stand in the ones place or to the left of it.",
-      "difficulty": 0.2
-    },
-    {
-      "id": "check-divide-power",
-      "type": "numeric",
-      "skills": ["math.place-value.powers-of-ten"],
-      "prompt": "What is 5,160 ÷ $10^{2}$?",
-      "answer": 51.6,
-      "hints": [
-        {
-          "text": "Which way do the digits move when you divide?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Each digit moves two places to the right. 5 thousands turn into 5 tens, 1 hundred into 1 one, and 6 tens into 6 tenths.",
-      "difficulty": 0.5,
-      "mistakes": [
-        {
-          "answer": 5.16,
-          "feedback": "The digits moved three places. The exponent is 2."
-        },
-        {
-          "answer": 516,
-          "feedback": "The digits moved one place. The exponent is 2."
-        },
-        {
-          "answer": 258,
-          "feedback": "That is 5,160 ÷ 20. $10^{2}$ is 10 × 10 = 100."
-        },
-        {
-          "answer": 516000,
-          "feedback": "You multiplied. Dividing makes this number smaller."
-        }
-      ]
-    },
-    {
-      "id": "check-tenth",
-      "type": "numeric",
-      "skills": ["math.place-value.round-decimals"],
-      "prompt": "Round 12.438 to the nearest tenth.",
-      "answer": 12.4,
-      "hints": [
-        {
-          "text": "Look at one digit only: the hundredths.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "The digit after the tenths is 3. So the 4 stays.",
-      "difficulty": -0.5,
-      "mistakes": [
-        {
-          "answer": 12.5,
-          "feedback": "The hundredths digit is 3. So the 4 stays."
-        },
-        {
-          "answer": 12.44,
-          "feedback": "That is the nearest hundredth."
-        },
-        {
-          "answer": 12,
-          "feedback": "That is the nearest whole number."
-        }
-      ]
-    },
-    {
-      "id": "check-hundredth",
-      "type": "numeric",
-      "skills": ["math.place-value.round-decimals"],
-      "prompt": "A bolt is 0.845 inch long. Round it to the nearest hundredth.",
-      "answer": 0.85,
-      "hints": [
-        {
-          "text": "Look at the thousandths digit.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "0.845 is exactly in the middle between 0.84 and 0.85. A number in the middle goes up.",
-      "difficulty": 0,
-      "mistakes": [
-        {
-          "answer": 0.84,
-          "feedback": "The next digit is 5. So the 4 goes up."
-        },
-        {
-          "answer": 0.8,
-          "feedback": "That is the nearest tenth."
-        }
-      ]
-    },
-    {
-      "id": "check-smallest",
-      "type": "choice",
-      "skills": ["math.place-value.round-decimals"],
-      "prompt": "A number has three digits after the point. To the nearest hundredth, it rounds to 7.30. What is the **smallest** it can be?",
-      "options": [
-        {
-          "id": "a",
-          "text": "7.295"
-        },
-        {
-          "id": "b",
-          "text": "7.290",
-          "feedback": "7.290 rounds to 7.29."
-        },
-        {
-          "id": "c",
-          "text": "7.299",
-          "feedback": "7.299 rounds to 7.30. But there is a smaller number that does, too."
-        }
-      ],
-      "answer": "a",
-      "hints": [
-        {
-          "text": "Which number is in the middle between 7.29 and 7.30?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "The middle between 7.29 and 7.30 is 7.295. It goes up to 7.30. All smaller ones round to 7.29 or less.",
-      "difficulty": 0.5
-    },
     {
       "id": "check-times",
       "type": "numeric",
@@ -574,6 +225,31 @@
       ]
     },
     {
+      "id": "check-explain-divide",
+      "type": "choice",
+      "skills": ["math.place-value.divide-two-digits"],
+      "prompt": "Which line shows **why** 1,632 ÷ 51 is 32?",
+      "options": [
+        {
+          "id": "a",
+          "text": "51 × 30 + 2 = 1,532",
+          "feedback": "The 2 stands for 2 more groups of 51."
+        },
+        {
+          "id": "b",
+          "text": "50 × 32 = 1,600",
+          "feedback": "That is close, but it is only an estimate."
+        },
+        {
+          "id": "c",
+          "text": "51 × 30 + 51 × 2 = 1,632"
+        }
+      ],
+      "answer": "c",
+      "explanation": "51 × 30 = 1,530 and 51 × 2 = 102. Together that is 1,632.",
+      "difficulty": 0.1
+    },
+    {
       "id": "check-rope",
       "type": "numeric",
       "skills": ["math.measurement.convert-stories"],
@@ -657,6 +333,201 @@
           "feedback": "That is in quarts. The jars hold pints."
         }
       ]
+    },
+    {
+      "id": "check-lines",
+      "type": "task",
+      "skills": ["math.measurement.convert-stories"],
+      "prompt": "Show two stories on a line.",
+      "explanation": "1 and a half km and 2 km make 3 and a half km. 45 minutes are 3 steps of 15 minutes, so 1 and a half hours and 45 minutes make 2 and a quarter hours.",
+      "difficulty": 0.1,
+      "points": 1,
+      "goal": "There are two lines with a scale. The path line shows kilometers. Ana starts at 0. She runs 1.5 km, rests, and then runs 2,000 m more. Set the marker to the place where she is then. The time line shows hours, and each hour has 4 steps. A film takes $1\\frac{1}{2}$ hours. A talk of 45 minutes comes right after it. Set the marker to the time when the talk ends.",
+      "materials": [
+        {
+          "id": "path-line",
+          "name": "Path line, in kilometers",
+          "equipment": "number-line",
+          "values": {
+            "from": 0,
+            "to": 5,
+            "step": 0.5,
+            "label-every": 1
+          }
+        },
+        {
+          "id": "time-line",
+          "name": "Time line, in hours",
+          "equipment": "number-line",
+          "values": {
+            "from": 0,
+            "to": 3,
+            "step": 0.25,
+            "label-every": 1
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "check-lines-stage",
+          "title": "Mark the lines",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "mark-path",
+              "instruction": "Set the marker of the path line to the place where Ana is after both runs.",
+              "action": "set",
+              "target": "path-line",
+              "check": {
+                "type": "range",
+                "property": "at",
+                "min": 3.5,
+                "max": 3.5
+              },
+              "feedback": "2,000 m are 2 km. How far are 1.5 km and 2 km together?"
+            },
+            {
+              "id": "mark-time",
+              "instruction": "Set the marker of the time line to the time when the talk ends.",
+              "action": "set",
+              "target": "time-line",
+              "check": {
+                "type": "range",
+                "property": "at",
+                "min": 2.25,
+                "max": 2.25
+              },
+              "feedback": "One step is 15 minutes. How many steps is the film? How many is the talk?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-cable",
+      "type": "numeric",
+      "skills": ["math.measurement.convert-stories"],
+      "prompt": "25 cm of cable cost \\$0.40. Omar buys 2 m. How many dollars does he pay?",
+      "answer": 3.2,
+      "hints": [
+        {
+          "text": "How many pieces of 25 cm are in 2 m?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2 m are 200 cm. That is 8 times 25 cm. 8 × 0.40 = 3.20.",
+      "difficulty": 0.2,
+      "mistakes": [
+        {
+          "answer": 0.8,
+          "feedback": "\\$0.40 pays for only 25 cm, and not for 1 m."
+        },
+        {
+          "answer": 1.6,
+          "feedback": "That is the price of 1 m."
+        }
+      ]
+    },
+    {
+      "id": "check-melons",
+      "type": "numeric",
+      "skills": ["math.measurement.convert-stories"],
+      "prompt": "A crate with 6 melons weighs 4.5 kg. Each melon weighs 700 g. How many **grams** does the empty crate weigh?",
+      "answer": 300,
+      "hints": [
+        {
+          "text": "Change 4.5 kg to grams first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4.5 kg are 4,500 g. 6 × 700 = 4,200 g. 4,500 − 4,200 = 300 g.",
+      "difficulty": 0.1
+    },
+    {
+      "id": "check-tiles-feet",
+      "type": "numeric",
+      "skills": ["math.measurement.convert-stories"],
+      "prompt": "9 tiles lie in a row. Each one is 16 inches long. 12 inches are 1 foot. How many **feet** long is the row?",
+      "answer": 12,
+      "mistakes": [
+        {
+          "answer": 144,
+          "feedback": "That is in inches. A foot is larger, so divide by 12."
+        }
+      ],
+      "explanation": "9 × 16 = 144 inches. 144 ÷ 12 = 12 feet.",
+      "difficulty": 0.1
+    },
+    {
+      "id": "check-set-large",
+      "type": "task",
+      "skills": ["math.place-value.large-numbers"],
+      "prompt": "Set two numbers on a line.",
+      "explanation": "358,000,000 is 358 million: 8 steps after 350 million. 8,370 is 7 steps of 10 after 8,300.",
+      "difficulty": -0.2,
+      "points": 1,
+      "goal": "There are two number lines, and each has a red marker. The visitor line counts in millions. A website had 358,000,000 visitors. Set its marker there. On the seat line, each small step is 10. A stadium has 8,370 seats. Set its marker there.",
+      "materials": [
+        {
+          "id": "visitor-line",
+          "name": "Visitor line, in millions",
+          "equipment": "number-line",
+          "values": {
+            "from": 300,
+            "to": 400,
+            "step": 1,
+            "label-every": 10
+          }
+        },
+        {
+          "id": "seat-line",
+          "name": "Seat line",
+          "equipment": "number-line",
+          "values": {
+            "from": 8000,
+            "to": 9000,
+            "step": 10,
+            "label-every": 200
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "check-set-large-stage",
+          "title": "Set the markers",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "set-visitors",
+              "instruction": "Set the marker of the visitor line to 358,000,000.",
+              "action": "set",
+              "target": "visitor-line",
+              "check": {
+                "type": "range",
+                "property": "at",
+                "min": 358,
+                "max": 358
+              },
+              "feedback": "358,000,000 is 358 million. It lies between 350 and 360 on this line."
+            },
+            {
+              "id": "set-seats",
+              "instruction": "Set the marker of the seat line to 8,370.",
+              "action": "set",
+              "target": "seat-line",
+              "check": {
+                "type": "range",
+                "property": "at",
+                "min": 8370,
+                "max": 8370
+              },
+              "feedback": "8,370 lies between 8,200 and 8,400. Each small step is 10."
+            }
+          ]
+        }
+      ],
+      "hazards": []
     }
   ]
 }

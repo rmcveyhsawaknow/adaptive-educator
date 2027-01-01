@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "word-cracker-check",
-  "minutes": 25,
+  "minutes": 37,
   "title": "Show what you can do",
-  "summary": "Twenty-four questions about reading long words, clues, word parts, dictionaries, shades, signals, and pairs of words.",
+  "summary": "Thirty-seven questions about reading long words, clues, word parts, dictionaries, shades, signals, and pairs of words.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -150,6 +150,68 @@
       ],
       "explanation": "With another vowel sound, you hear a word you know: *cab-in*.",
       "difficulty": -0.1
+    },
+    {
+      "id": "check-where-split",
+      "type": "choice",
+      "skills": ["ela.foundations.unfamiliar-words"],
+      "prompt": "You do not know the word *talented* yet. You try “tay-len-ted.” It does not sound right. What do you try next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Split it as “tale-nted.”",
+          "feedback": "Can you say “nted”?"
+        },
+        {
+          "id": "b",
+          "text": "Split after the “l”: “tal-en-ted.”"
+        },
+        {
+          "id": "c",
+          "text": "Leave out the middle: “tal-ted.”",
+          "feedback": "Each vowel sound needs its part."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where else can you split?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With one consonant between two vowels, try both ways. A short “a” gives you a word: *tal-en-ted*.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-le",
+      "type": "choice",
+      "skills": ["ela.foundations.unfamiliar-words"],
+      "prompt": "Which split is right for **enjoyable**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "en / joy / a / ble"
+        },
+        {
+          "id": "b",
+          "text": "enj / oy / able",
+          "feedback": "“J” belongs to the next part."
+        },
+        {
+          "id": "c",
+          "text": "en / jo / ya / ble",
+          "feedback": "“Oy” is a team. Do not split it."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Look for a team of letters and for the end.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“N” and “j” part, “oy” stays together, and “-ble” is the last syllable.",
+      "difficulty": -0.4
     },
     {
       "id": "check-cause",
@@ -384,6 +446,72 @@
       "difficulty": -0.1
     },
     {
+      "id": "check-latin",
+      "type": "choice",
+      "skills": ["ela.vocabulary.known-parts"],
+      "prompt": "*Rupt* means “break.” “The news **disrupted** the show.” What did the news do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It made the show longer and better.",
+          "feedback": "Look at the root. What does “rupt” mean?"
+        },
+        {
+          "id": "b",
+          "text": "It told people about the show.",
+          "feedback": "That is what news can do. But what does the word say?"
+        },
+        {
+          "id": "c",
+          "text": "It broke into the show, so that it could not go on."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Use the root.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Rupt” is “break.” The show was broken off.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-latin-family",
+      "type": "multi",
+      "skills": ["ela.vocabulary.known-parts"],
+      "prompt": "*Spect* means “look.” In which words can you find this root? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "inspector"
+        },
+        {
+          "id": "b",
+          "text": "special",
+          "feedback": "“Spec-” is there, but not “spect.”"
+        },
+        {
+          "id": "c",
+          "text": "spectacles"
+        },
+        {
+          "id": "d",
+          "text": "spelling",
+          "feedback": "Only the first letters are the same."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Look for all five letters.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An inspector looks closely. Spectacles are glasses that you look through.",
+      "difficulty": -0.4
+    },
+    {
       "id": "check-entry",
       "type": "choice",
       "skills": ["ela.vocabulary.look-it-up"],
@@ -480,6 +608,165 @@
       ],
       "explanation": "“The people in the play bowed at the end” makes sense.",
       "difficulty": -0.1
+    },
+    {
+      "id": "check-say-it",
+      "type": "choice",
+      "skills": ["ela.vocabulary.look-it-up"],
+      "prompt": "A dictionary shows: **canal** (say: kuh-NAL). What does this tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The word has three parts.",
+          "feedback": "Count the parts between the little lines."
+        },
+        {
+          "id": "b",
+          "text": "The second part is the loud one."
+        },
+        {
+          "id": "c",
+          "text": "You say it like “candle.”",
+          "feedback": "Say it with a loud last part."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look at the capitals.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The capitals show the loud part.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-glossary",
+      "type": "choice",
+      "skills": ["ela.vocabulary.look-it-up"],
+      "prompt": "A book about bees has a glossary. It says: “**cell:** a small room in a comb.” A dictionary also has: “a room in a prison” and “the smallest part of a living thing.” What does this sentence from the book mean? “Each cell holds one egg.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each prison room holds one egg.",
+          "feedback": "Which book are you reading?"
+        },
+        {
+          "id": "b",
+          "text": "Each living thing starts as an egg.",
+          "feedback": "Use the meaning from the glossary."
+        },
+        {
+          "id": "c",
+          "text": "Each small room in the comb holds one egg."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which meaning does this book use?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The glossary gives the meaning for this book.",
+      "difficulty": -0.4
+    },
+    {
+      "id": "check-online",
+      "type": "multi",
+      "skills": ["ela.vocabulary.look-it-up"],
+      "prompt": "What can you do in an **online** dictionary that a paper one cannot do? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hear how the word sounds"
+        },
+        {
+          "id": "b",
+          "text": "Find what a word means",
+          "feedback": "Paper dictionaries tell you that, too."
+        },
+        {
+          "id": "c",
+          "text": "Type the word and go straight to it"
+        },
+        {
+          "id": "d",
+          "text": "See how a word is spelled",
+          "feedback": "You see that on paper, too."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "What needs a computer?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An online dictionary can play the word, and you do not have to turn pages.",
+      "difficulty": -0.4
+    },
+    {
+      "id": "check-thesaurus",
+      "type": "choice",
+      "skills": ["ela.vocabulary.look-it-up"],
+      "prompt": "The thesaurus says: “**walk** — march, stroll, limp.” Which one fits? “Her foot hurt, so she ___ home.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "limped"
+        },
+        {
+          "id": "b",
+          "text": "strolled",
+          "feedback": "To stroll is to walk slowly for fun."
+        },
+        {
+          "id": "c",
+          "text": "marched",
+          "feedback": "To march is to walk with strong, even steps."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does a hurt foot do to your steps?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "To limp is to walk badly because a foot or leg hurts.",
+      "difficulty": -0.4
+    },
+    {
+      "id": "check-way",
+      "type": "match",
+      "skills": ["ela.vocabulary.look-it-up"],
+      "prompt": "Which way helps best with each new word? Match.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "They climbed a *mesa*, a hill with a flat top.",
+          "right": "the sentence tells it"
+        },
+        {
+          "id": "b",
+          "left": "The ship was *unsinkable*, or so they said.",
+          "right": "you know a part of the word"
+        },
+        {
+          "id": "c",
+          "left": "Grandma gave us a *trivet*.",
+          "right": "take a dictionary"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Does the sentence help? Does a part of the word help? If not, what is left?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "*A hill with a flat top* explains *mesa*. In *unsinkable*, you know *un-*, *sink* and *-able*. Nothing tells you what a *trivet* is.",
+      "difficulty": 0.1
     },
     {
       "id": "check-idiom",
@@ -678,6 +965,99 @@
       "difficulty": -0.1
     },
     {
+      "id": "check-place-word",
+      "type": "choice",
+      "skills": ["ela.vocabulary.signal-words"],
+      "prompt": "“The river was in front of us. The town lay ___ it, so we had to cross the bridge.” Which word fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "beneath",
+          "feedback": "Was the town under the river?"
+        },
+        {
+          "id": "b",
+          "text": "beyond"
+        },
+        {
+          "id": "c",
+          "text": "inside",
+          "feedback": "Can a town be in the river?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "They have to cross the river first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Beyond” means on the far side.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-addition",
+      "type": "choice",
+      "skills": ["ela.vocabulary.signal-words"],
+      "prompt": "“Bikes cost less than cars. ___, they keep you fit.” Which words fit best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "As a result",
+          "feedback": "Does a low price keep you fit?"
+        },
+        {
+          "id": "b",
+          "text": "On the other hand",
+          "feedback": "That would show the opposite. Is this one more good thing, or a bad one?"
+        },
+        {
+          "id": "c",
+          "text": "In addition"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Is it one more good thing?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is one more good thing about bikes.",
+      "difficulty": -0.4
+    },
+    {
+      "id": "check-subject-words",
+      "type": "choice",
+      "skills": ["ela.vocabulary.signal-words"],
+      "prompt": "“There are more than 400 ___ of sharks. Some are ___, because people catch too many.” Which two words fit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "habitats, species",
+          "feedback": "A habitat is a place. What are there 400 of?"
+        },
+        {
+          "id": "b",
+          "text": "species, endangered"
+        },
+        {
+          "id": "c",
+          "text": "endangered, habitats",
+          "feedback": "Which word means “kinds”?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which word means “kinds”?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A species is a kind of animal. An endangered animal may soon be gone.",
+      "difficulty": -0.4
+    },
+    {
       "id": "check-antonym",
       "type": "choice",
       "skills": ["ela.vocabulary.word-relations"],
@@ -737,37 +1117,6 @@
         }
       ],
       "explanation": "You turn a small key on the clock around and around.",
-      "difficulty": 0
-    },
-    {
-      "id": "check-mirror",
-      "type": "choice",
-      "skills": ["ela.vocabulary.word-relations"],
-      "prompt": "“The lake was a mirror.” What does the writer mean?",
-      "options": [
-        {
-          "id": "a",
-          "text": "The water was still and smooth."
-        },
-        {
-          "id": "b",
-          "text": "The lake was made of glass.",
-          "feedback": "Is the lake really a mirror?"
-        },
-        {
-          "id": "c",
-          "text": "The lake was very small and round.",
-          "feedback": "Does a mirror have to be small?"
-        }
-      ],
-      "answer": "a",
-      "hints": [
-        {
-          "text": "What can you see in a mirror, and when can you see it in water?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Still water shows you the sky, as a mirror does.",
       "difficulty": 0
     },
     {
@@ -836,6 +1185,68 @@
       ],
       "explanation": "“Weary” and “tired” mean nearly the same.",
       "difficulty": 0
+    },
+    {
+      "id": "check-metaphor-text",
+      "type": "choice",
+      "skills": ["ela.vocabulary.word-relations"],
+      "prompt": "“Ms. Osei never shouted. But when she came in, the class went quiet at once. *Her eyes were two lamps.* Nobody could hide a note from her.” What does the sentence about her eyes mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Her eyes were the color of a lamp.",
+          "feedback": "Why can nobody hide a note?"
+        },
+        {
+          "id": "b",
+          "text": "She saw everything in the room."
+        },
+        {
+          "id": "c",
+          "text": "She wore glasses with lights.",
+          "feedback": "It is a picture, not a fact."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do lamps do in a dark room?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Lamps light up a room, so nothing stays hidden. That is how she looks at the class.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-simile-text",
+      "type": "choice",
+      "skills": ["ela.vocabulary.word-relations"],
+      "prompt": "“My little brother held on to the last cookie *like a crab*. I pulled and pulled.” What does it mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "He walked to the side.",
+          "feedback": "Crabs do. But what is he doing here?"
+        },
+        {
+          "id": "b",
+          "text": "He was red in the face.",
+          "feedback": "Look at what the other one does: “I pulled and pulled.”"
+        },
+        {
+          "id": "c",
+          "text": "He held it very tightly."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Why does the other one have to pull?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A crab holds on with its claws. He held on just as hard.",
+      "difficulty": -0.5
     }
   ]
 }

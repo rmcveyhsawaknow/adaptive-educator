@@ -1,0 +1,232 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "do-it-for-real",
+  "title": "Do it for real",
+  "summary": "Collect data with a device, and make a report from several files.",
+  "skills": ["computing.data.data-cycle", "computing.data.file-plan", "computing.data.format-trade-offs"],
+  "modalities": ["read", "hands-on"],
+  "minutes": 60,
+  "place": {
+    "bay": "control"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-pdf",
+        "type": "choice",
+        "skills": ["computing.data.format-trade-offs"],
+        "prompt": "The report is done, and everyone should see the same page. Which format do you send?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the text file that can still be changed",
+            "feedback": "It can look different on another device."
+          },
+          {
+            "id": "b",
+            "text": "a pdf"
+          },
+          {
+            "id": "c",
+            "text": "one jpg for each word",
+            "feedback": "No one could read or search it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one looks the same everywhere?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A pdf looks the same on each device.",
+        "difficulty": 1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Your own data",
+      "body": "You planned, tested and sorted on the screen. Now use a real device, real numbers and real files."
+    },
+    {
+      "id": "show",
+      "type": "example",
+      "problem": "What does a good report look like? Here is Jada’s.",
+      "work": [
+        "*Question:* “Is it warmer in the club room at 8 or at 3?”",
+        "*Device:* a digital thermometer, always on the same shelf. She read it at 8 and at 3 on five days.",
+        "*Files:* folder *room-heat*, with *2027-05-14_room_v1.csv*, a photo of the thermometer as jpg and the chart as png.",
+        "*Finding:* “On average, it was 4 degrees warmer at 3. The shelf is near a window, so other places may differ.”"
+      ],
+      "answer": "One question, one device, one table, one chart, and one honest limit."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "jada-same-shelf",
+        "type": "choice",
+        "skills": ["computing.data.data-cycle"],
+        "prompt": "Why did Jada always read the thermometer on the same shelf?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The shelf makes it more exact.",
+            "feedback": "A shelf does not do that."
+          },
+          {
+            "id": "b",
+            "text": "So she can find it again when it is dark outside.",
+            "feedback": "That would not change the numbers."
+          },
+          {
+            "id": "c",
+            "text": "So only the time differs, not the place."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What did she want to compare?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If the place changed, too, she could not tell what made the difference.",
+        "difficulty": 0.5
+      },
+      "others": [
+        {
+          "id": "jada-unit",
+          "type": "choice",
+          "skills": ["computing.data.data-cycle"],
+          "prompt": "Omar hands in the numbers 21, 24 and 22. What is missing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the unit, and what was measured"
+            },
+            {
+              "id": "b",
+              "text": "more colors",
+              "feedback": "Colors do not say what the numbers are."
+            },
+            {
+              "id": "c",
+              "text": "a longer name for each number",
+              "feedback": "What do they stand for?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do you ask when you see “21”?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "21 what? Degrees, people or minutes?",
+          "difficulty": 0
+        },
+        {
+          "id": "jada-limit",
+          "type": "choice",
+          "skills": ["computing.data.data-cycle"],
+          "prompt": "Jada writes, “The whole school is 4 degrees warmer at 3.” What is wrong with that?",
+          "options": [
+            {
+              "id": "a",
+              "text": "She should write 5 degrees.",
+              "feedback": "The number is not the problem."
+            },
+            {
+              "id": "b",
+              "text": "She measured on one shelf only."
+            },
+            {
+              "id": "c",
+              "text": "Nothing, she worked out the average right.",
+              "feedback": "It is right for the shelf."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where did she measure?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Her data speak for one place near a window.",
+          "difficulty": 1
+        }
+      ]
+    },
+    {
+      "id": "chart",
+      "type": "text",
+      "title": "From the table to the chart",
+      "body": "How do you get from a table to a chart? It is much the same in most programs. Put a heading over each column. Mark the columns with their headings. Choose *Insert*, and then *Chart*. Take a **line** if the numbers follow each other in time, and **bars** if you compare things. Add a title, and write the unit on the axis. Then copy the chart, and paste it into your report. A photo gets in with *Insert* and *Image*."
+    },
+    {
+      "id": "report-for-real",
+      "title": "Make a report",
+      "type": "helper",
+      "skills": [
+        "computing.data.data-cycle",
+        "computing.data.file-plan",
+        "computing.data.format-trade-offs"
+      ],
+      "difficulty": 1,
+      "body": "1. Choose a question that numbers can answer.\n2. Collect at least ten numbers with a device: a thermometer, a step counter, a stopwatch or a sensor. Write down the time and the unit.\n3. Type them into a table. Make a chart. Save the table as csv, too.\n4. Put a text, a photo and the chart together in one report. Write what you found, and one limit of your data. Export it as pdf.\n5. Keep all files in one folder, with names by one rule. Make a second copy in another place.\n6. Show it to your helper, and explain why you chose this device.",
+      "minutes": 45,
+      "things": [
+        "a device that measures",
+        "a computer or tablet with a spreadsheet and a word processor",
+        "a second place for the copy",
+        "a helper"
+      ],
+      "lookFor": [
+        {
+          "id": "ten-numbers",
+          "text": "Collected at least ten numbers with a device, with time and unit, and made a chart",
+          "must": true,
+          "back": "chart"
+        },
+        {
+          "id": "csv-pdf",
+          "text": "Saved the table as csv and the report as pdf",
+          "must": true,
+          "back": "show"
+        },
+        {
+          "id": "text-photo-chart",
+          "text": "Put text, a photo and the chart in one report",
+          "must": true,
+          "back": "chart"
+        },
+        {
+          "id": "found-limit",
+          "text": "Wrote what the data show, and one limit",
+          "must": true,
+          "back": "show"
+        },
+        {
+          "id": "named-copied",
+          "text": "Named the files by one rule, and showed a second copy in another place",
+          "must": true,
+          "back": "show"
+        },
+        {
+          "id": "why-device",
+          "text": "Said why this device fits the question",
+          "must": true,
+          "back": "show"
+        }
+      ],
+      "enough": 6
+    }
+  ]
+}

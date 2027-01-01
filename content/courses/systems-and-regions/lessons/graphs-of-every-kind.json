@@ -1,0 +1,304 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "graphs-of-every-kind",
+  "title": "Graphs of every kind",
+  "summary": "Use two graphs for equations with |x|, with x at the bottom, and with logarithms.",
+  "skills": ["math.algebra.where-graphs-meet"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-between",
+        "type": "choice",
+        "skills": ["math.algebra.where-graphs-meet"],
+        "prompt": "At x = 3, f is lower than g. At x = 4, f is higher than g. Both graphs have no gaps. What do you know?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They meet exactly at x = 3.5.",
+            "feedback": "They meet somewhere in between. You can’t say where."
+          },
+          {
+            "id": "b",
+            "text": "They never meet.",
+            "feedback": "f was below g, and then it is above. How did it get there?"
+          },
+          {
+            "id": "c",
+            "text": "They meet between 3 and 4."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How does f get from below g to above g?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Without a gap, f must pass g somewhere between 3 and 4.",
+        "difficulty": 1.2
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One way for all of them",
+      "body": "Some equations look wild: $|x - 1| = \\frac{1}{2}x + 1$, or $\\frac{6}{x} = x - 1$, or $\\log_2 x = 3 - x$. Do you need a new trick for each one? No. Call the left side f(x), and the right side g(x). Then draw both graphs."
+    },
+    {
+      "id": "reason",
+      "type": "example",
+      "title": "Why the x solves it",
+      "problem": "The graphs of f and g meet at the point (a, b). Why is a a solution of $f(x) = g(x)$?",
+      "work": [
+        "The point (a, b) is on the graph of f. So f(a) = b.",
+        "The same point is on the graph of g. So g(a) = b.",
+        "Both are equal to b. So f(a) = g(a)."
+      ],
+      "answer": "With x = a, both sides of the equation have the same value. So a solves it. It works the other way, too: if f(a) = g(a), then both graphs go through the point (a, f(a)).",
+      "sources": ["im-a2-2-11"]
+    },
+    {
+      "id": "try-reason",
+      "type": "check",
+      "title": "Put the reason in order",
+      "item": {
+        "id": "meeting-reason",
+        "type": "order",
+        "skills": ["math.algebra.where-graphs-meet"],
+        "prompt": "The graphs of f and g meet at (7, 20). Put the steps in order. They show that 7 solves $f(x) = g(x)$.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "The point (7, 20) lies on both graphs."
+          },
+          {
+            "id": "b",
+            "text": "So f(7) = 20 and g(7) = 20."
+          },
+          {
+            "id": "c",
+            "text": "So f(7) and g(7) are the same number."
+          },
+          {
+            "id": "d",
+            "text": "That is what it means that 7 solves $f(x) = g(x)$."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What do you know from the picture? What does it say about f and g?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Being on a graph means: put in x, and get y. Both functions give 20 for x = 7, so both sides are equal.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "v",
+      "type": "image",
+      "title": "A V and a line",
+      "image": {
+        "src": "media/v-and-line.svg",
+        "alt": "A graph shaped like a V with its corner at (1, 0), and a dashed rising line. They meet at (0, 1) and (4, 3)."
+      },
+      "body": "|x − 1| is the distance between x and 1. It is never below 0, so its graph is a V. The dashed line is $y = \\frac{1}{2}x + 1$. They meet at (0, 1) and (4, 3). So x = 0 and x = 4 solve $|x - 1| = \\frac{1}{2}x + 1$. Test 4: |3| = 3, and 2 + 1 = 3."
+    },
+    {
+      "id": "parts",
+      "type": "image",
+      "title": "x at the bottom",
+      "image": {
+        "src": "media/two-parts-and-line.svg",
+        "alt": "A curve in two parts, one at the upper right and one at the lower left, and a dashed rising line. They meet at (3, 2) and (−2, −3)."
+      },
+      "body": "The curve is $y = \\frac{6}{x}$. It has two parts, because x can’t be 0. The dashed line is $y = x - 1$. Look at **both** parts: x = 3 and x = −2 solve $\\frac{6}{x} = x - 1$."
+    },
+    {
+      "id": "log",
+      "type": "image",
+      "title": "A logarithm",
+      "image": {
+        "src": "media/log-and-line.svg",
+        "alt": "A curve that rises steeply and then more and more slowly, and a dashed falling line. They meet at (2, 1)."
+      },
+      "body": "$\\log_2 x$ asks: 2 to which power is x? So $\\log_2 8 = 3$, because $2^3 = 8$. The curve is $y = \\log_2 x$, and the dashed line is $y = 3 - x$. They meet at (2, 1). So x = 2 solves $\\log_2 x = 3 - x$.",
+      "sources": ["im-a2-4-16"]
+    },
+    {
+      "id": "try-v",
+      "type": "check",
+      "title": "Read both meeting points",
+      "item": {
+        "id": "v-meets",
+        "type": "multi",
+        "skills": ["math.algebra.where-graphs-meet"],
+        "prompt": "The graph of $y = |x - 3|$ is a V, and $y = \\frac{1}{2}x$ is a line. Which numbers solve $|x - 3| = \\frac{1}{2}x$? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "2"
+          },
+          {
+            "id": "b",
+            "text": "3",
+            "feedback": "|3 − 3| is 0, but half of 3 is 1.5."
+          },
+          {
+            "id": "c",
+            "text": "0",
+            "feedback": "|0 − 3| is 3, but half of 0 is 0."
+          },
+          {
+            "id": "d",
+            "text": "6"
+          }
+        ],
+        "answers": ["a", "d"],
+        "hints": [
+          {
+            "text": "Put each number into both sides.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "|2 − 3| = 1, and half of 2 is 1. |6 − 3| = 3, and half of 6 is 3.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "v-level",
+          "type": "choice",
+          "skills": ["math.algebra.where-graphs-meet"],
+          "prompt": "Where does the graph of $y = |x|$ meet the level line $y = 6$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "only at x = 6",
+              "feedback": "Which other number is 6 away from 0?"
+            },
+            {
+              "id": "b",
+              "text": "at x = 6 and x = −6"
+            },
+            {
+              "id": "c",
+              "text": "nowhere",
+              "feedback": "|6| is 6."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which numbers are 6 away from 0?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "|6| = 6 and |−6| = 6.",
+          "difficulty": 1.2
+        },
+        {
+          "id": "v-count",
+          "type": "numeric",
+          "skills": ["math.algebra.where-graphs-meet"],
+          "prompt": "Solve $|x - 4| = 3x$.",
+          "answer": 1,
+          "mistakes": [
+            {
+              "answer": -2,
+              "feedback": "Put in −2: |−6| is 6, and 3 × (−2) is −6."
+            },
+            {
+              "answer": 2,
+              "feedback": "Put in 2: 2 and 6 are not equal."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Can 3x be negative here? Try small numbers from 0 on.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "For x = 1, both sides are 3. For x = −2, the left side is 6 and the right side is −6, so −2 is false.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "try-fraction",
+      "type": "check",
+      "title": "x at the bottom",
+      "item": {
+        "id": "fraction-meets",
+        "type": "numeric",
+        "skills": ["math.algebra.where-graphs-meet"],
+        "prompt": "Where do $y = \\frac{10}{x}$ and $y = x + 3$ meet? One x is −5. What is the other one?",
+        "answer": 2,
+        "mistakes": [
+          {
+            "answer": 5,
+            "feedback": "10 ÷ 5 is 2, and 5 + 3 is 8."
+          },
+          {
+            "answer": -2,
+            "feedback": "10 ÷ (−2) is −5, and −2 + 3 is 1."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Look for a small number above 0. Test it in both.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "For x = 2, both are 5. For x = −5, both are −2.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "try-log",
+      "type": "check",
+      "title": "Close in on it",
+      "item": {
+        "id": "log-table",
+        "type": "choice",
+        "skills": ["math.algebra.where-graphs-meet"],
+        "prompt": "Look for x with $\\log_2 x = 6 - x$. For x = 4, the sides are 2 and 2. What does this tell you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The graphs meet at (4, 2), so 4 is a solution."
+          },
+          {
+            "id": "b",
+            "text": "The graphs meet at (2, 4), so 2 is a solution.",
+            "feedback": "The number that you put in for x is 4."
+          },
+          {
+            "id": "c",
+            "text": "Nothing, because you must solve it with steps.",
+            "feedback": "Both sides are equal for x = 4. That is what a solution is."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does it mean that a number solves an equation?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2² = 4, so the left side is 2. The right side is 6 − 4 = 2. Both graphs go through (4, 2).",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "When one graph is a line and the other a parabola, you can find the points exactly."
+    }
+  ]
+}

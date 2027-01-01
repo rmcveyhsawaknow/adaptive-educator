@@ -1,0 +1,216 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-pile-that-works",
+  "title": "A pile that works",
+  "summary": "You read a second technical text alone, and use it to find out what has gone wrong.",
+  "skills": [
+    "ela.informational.how-ideas-connect",
+    "ela.informational.words-in-sources",
+    "ela.informational.central-ideas"
+  ],
+  "modalities": ["read", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-steps",
+        "type": "choice",
+        "skills": ["ela.informational.how-ideas-connect"],
+        "prompt": "You read a step in a technical text. Which question helps you most to understand it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Is this step written in a clear and beautiful way?",
+            "feedback": "Does a manual have to be beautiful?"
+          },
+          {
+            "id": "b",
+            "text": "Why does this step come here, and not later?"
+          },
+          {
+            "id": "c",
+            "text": "How many steps are still to come?",
+            "feedback": "Does the number help you with this one?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Think of the lower gates, which have to be closed first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The order has a reason. If you know it, you can find mistakes, too.",
+        "difficulty": 0.6
+      }
+    },
+    {
+      "id": "compost",
+      "type": "text",
+      "title": "What goes on in a compost pile",
+      "body": "**Purpose.** Composting turns leaves, peels and grass clippings into a dark, crumbly material that improves the soil. The work is done by microorganisms, so that whoever builds a pile only has to provide what they require: food, air and water.\n\n**Materials.** “Browns,” such as dry leaves, twigs and wood chips, supply carbon and allow air to circulate. “Greens,” such as vegetable scraps and fresh grass, supply nitrogen and moisture. The pile should contain two to three times as much brown as green material, measured by volume. Meat, dairy products and grease do not belong in it.\n\n**Structure.** The base is a layer of coarse browns, four to six inches deep, which absorbs liquid and lets air in from below. Greens and browns then follow in alternating layers. Food scraps are always covered with four to eight inches of browns.\n\n**Operation.** The pile should be as moist as a sponge that has been wrung out. While the microorganisms are active, they produce heat, and the center of a well-maintained pile may reach 130 to 160 °F. From time to time, the pile is turned, so that material from the outside reaches the center.\n\n**Faults.** If the pile smells bad, it is too wet or lacks air: browns are added, and it is turned. If it does not heat up, it lacks greens; if it is too dry, activity slows down, and it has to be moistened.\n\n**Completion.** A well-maintained pile is ready in three to five months; one that is left to itself may take up to a year.",
+      "sources": ["epa-compost"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "“Browns … allow air to circulate.” Which later parts of the text depend on this sentence?",
+      "work": [
+        "*Structure:* the base is made of coarse browns, and it “lets air in from below.”",
+        "*Faults:* a pile that lacks air gets **browns**.",
+        "So one sentence at the start explains two steps that come later."
+      ],
+      "answer": "The layer at the bottom and the cure for a bad smell have the same reason: microorganisms need air, and browns let it in.",
+      "sources": ["epa-compost"]
+    },
+    {
+      "id": "try-fault",
+      "type": "check",
+      "title": "Find the fault",
+      "item": {
+        "id": "compost-faults",
+        "type": "match",
+        "skills": ["ela.informational.how-ideas-connect"],
+        "prompt": "Three piles have a fault. What does the text tell each owner to do? Match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "It smells bad, and water runs out at the bottom.",
+            "right": "add browns, and turn it"
+          },
+          {
+            "id": "p2",
+            "left": "It has many leaves, is moist, and stays cold.",
+            "right": "add greens"
+          },
+          {
+            "id": "p3",
+            "left": "It is as dry as dust, and nothing happens.",
+            "right": "moisten it"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Look at “Faults.” What is missing in each pile, or too much?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each cure gives the microorganisms what they lack: air, food or water.",
+        "difficulty": 1.1,
+        "sources": ["epa-compost"]
+      }
+    },
+    {
+      "id": "try-word",
+      "type": "check",
+      "title": "A word from the trade",
+      "item": {
+        "id": "compost-volume",
+        "type": "choice",
+        "skills": ["ela.informational.words-in-sources"],
+        "prompt": "Two to three times as much brown as green, “measured **by volume**.” What do you compare?",
+        "options": [
+          {
+            "id": "a",
+            "text": "how heavy the two heaps are",
+            "feedback": "Dry leaves are light. What would the scale show?"
+          },
+          {
+            "id": "b",
+            "text": "how old the leaves and the peels are",
+            "feedback": "Does age have a volume?"
+          },
+          {
+            "id": "c",
+            "text": "how many buckets of each you put in"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does a bucket measure: weight, or space?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Volume is the space that something takes up. So for one bucket of peels you take two to three buckets of leaves.",
+        "difficulty": 1.0,
+        "sources": ["epa-compost"]
+      },
+      "others": [
+        {
+          "id": "compost-easy",
+          "type": "choice",
+          "skills": ["ela.informational.words-in-sources"],
+          "prompt": "What are “**browns**” in this text?",
+          "options": [
+            {
+              "id": "a",
+              "text": "dry leaves, twigs and wood chips"
+            },
+            {
+              "id": "b",
+              "text": "everything that has a brown color, also meat",
+              "feedback": "What does the text say about meat?"
+            },
+            {
+              "id": "c",
+              "text": "the finished compost",
+              "feedback": "Does that go into the pile at the start?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "The text names three examples right after the word.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In this text, the word stands for a group of materials that are dry and rich in carbon.",
+          "difficulty": 0.6,
+          "sources": ["epa-compost"]
+        },
+        {
+          "id": "compost-hard",
+          "type": "choice",
+          "skills": ["ela.informational.words-in-sources"],
+          "prompt": "A pile “that is **left to itself** may take up to a year.” Which part of the text tells what its owner has *not* done?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Purpose”",
+              "feedback": "Does it tell what you do with a pile?"
+            },
+            {
+              "id": "b",
+              "text": "“Operation”"
+            },
+            {
+              "id": "c",
+              "text": "“Completion”",
+              "feedback": "That says how long it takes. Where does it say what to do in that time?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What would a good owner do from week to week?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "There it says: keep it moist, and turn it from time to time.",
+          "difficulty": 1.4,
+          "sources": ["epa-compost"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Take the instructions for something at home, and read them like this. Before that, a test with four long texts."
+    }
+  ]
+}

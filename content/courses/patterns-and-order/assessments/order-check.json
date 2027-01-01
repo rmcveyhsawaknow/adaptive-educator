@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "order-check",
-  "minutes": 17,
+  "minutes": 27,
   "title": "Show what you can do",
-  "summary": "Fifteen questions about factors, prime numbers, patterns and brackets.",
+  "summary": "Twenty-four questions about factors, prime numbers, patterns, tables and brackets.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -13,13 +13,13 @@
       "id": "factors-multiples",
       "title": "Factors and primes",
       "domains": ["math.operations.factors-multiples"],
-      "floor": 0.15
+      "floor": 0.12
     },
     {
       "id": "patterns",
       "title": "Patterns",
       "domains": ["math.operations.patterns"],
-      "floor": 0.15
+      "floor": 0.09
     },
     {
       "id": "order-of-operations",
@@ -185,6 +185,62 @@
       ]
     },
     {
+      "id": "check-all-pairs",
+      "type": "numeric",
+      "skills": ["math.operations.factors-multiples"],
+      "prompt": "Find all factor pairs of 48. How many are there? 1 and 48 is one pair. Do not count a pair twice when it is turned around.",
+      "answer": 5,
+      "hints": [
+        {
+          "text": "Try 1, 2, 3 and so on. Stop when you meet a number that you already have.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1 and 48, 2 and 24, 3 and 16, 4 and 12, 6 and 8. 5 and 7 do not work. That makes 5 pairs.",
+      "difficulty": -0.2,
+      "mistakes": [
+        {
+          "answer": 10,
+          "feedback": "That is how many factors there are. Two of them make one pair."
+        },
+        {
+          "answer": 4,
+          "feedback": "One pair is still missing. Try 1, 2, 3, 4, 5 and 6 in order."
+        }
+      ]
+    },
+    {
+      "id": "check-link",
+      "type": "choice",
+      "skills": ["math.operations.factors-multiples"],
+      "prompt": "4 × 19 = 76. Which one is true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4 is a multiple of 76.",
+          "feedback": "4 is a **factor** of 76."
+        },
+        {
+          "id": "b",
+          "text": "76 is a factor of 19.",
+          "feedback": "It is the other way around: 19 is a factor of 76."
+        },
+        {
+          "id": "c",
+          "text": "76 is a multiple of 4 and of 19."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which numbers do you multiply? Which number do you get?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4 and 19 are factors of 76. A number is a multiple of each of its factors.",
+      "difficulty": -0.6
+    },
+    {
       "id": "check-next",
       "type": "numeric",
       "skills": ["math.operations.patterns"],
@@ -307,6 +363,171 @@
       ],
       "explanation": "5 times the number and 5 times the number again are two equal groups. So the total is even.",
       "difficulty": -0.1
+    },
+    {
+      "id": "check-table-out",
+      "type": "numeric",
+      "skills": ["math.operations.patterns"],
+      "prompt": "What comes out when 9 goes in?",
+      "image": {
+        "src": "media/table-test-times-7.svg",
+        "alt": "A table. 2 gives 14, 3 gives 21, 5 gives 35, and 9 gives a question mark."
+      },
+      "answer": 63,
+      "hints": [
+        {
+          "text": "Look across. What do you do with 2 to get 14?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The rule is: times 7. 9 × 7 = 63.",
+      "difficulty": -0.6,
+      "mistakes": [
+        {
+          "answer": 21,
+          "feedback": "Adding 12 works for 2. Does it work for 3, too?"
+        },
+        {
+          "answer": 42,
+          "feedback": "42 is 7 more than 35. But from 5 to 9 it is more than one step."
+        }
+      ]
+    },
+    {
+      "id": "check-table-expression",
+      "type": "choice",
+      "skills": ["math.operations.patterns"],
+      "prompt": "Let p be the place. Which expression gives the number in this table?",
+      "image": {
+        "src": "media/table-test-plus-12.svg",
+        "alt": "A table. Place 1: 13. Place 2: 14. Place 3: 15. Place 4: 16."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "p + 12"
+        },
+        {
+          "id": "b",
+          "text": "p × 13",
+          "feedback": "That works for place 1 only."
+        },
+        {
+          "id": "c",
+          "text": "p + 1",
+          "feedback": "That is the step down the table, from one number to the next. Look across."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Look across: how much more than 1 is 13? How much more than 2 is 14?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The number is always 12 more than the place: p + 12.",
+      "difficulty": -0.3
+    },
+    {
+      "id": "check-make-table",
+      "type": "match",
+      "skills": ["math.operations.patterns"],
+      "prompt": "One pack has 8 pens. The number of packs goes in, and the number of pens comes out. Match each number that goes in with the number that comes out.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "2 packs",
+          "right": "16"
+        },
+        {
+          "id": "p2",
+          "left": "5 packs",
+          "right": "40"
+        },
+        {
+          "id": "p3",
+          "left": "7 packs",
+          "right": "56"
+        },
+        {
+          "id": "p4",
+          "left": "11 packs",
+          "right": "88"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Do the same with each number.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each pack has 8 pens, so the rule is p × 8: 16, 40, 56 and 88.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-rule-place",
+      "type": "numeric",
+      "skills": ["math.operations.patterns"],
+      "prompt": "The number is always the place plus 15. Which number is at place 9?",
+      "answer": 24,
+      "hints": [
+        {
+          "text": "Put 9 in the place of p in p + 15.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "9 + 15 = 24.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-add-table",
+      "type": "choice",
+      "skills": ["math.operations.patterns"],
+      "prompt": "In an addition table, you add a number to itself: 7 + 7, 8 + 8, 9 + 9. Why is the sum **never** odd?",
+      "options": [
+        {
+          "id": "a",
+          "text": "14, 16 and 18 are even.",
+          "feedback": "That is true, but it shows only three of them."
+        },
+        {
+          "id": "b",
+          "text": "There are always two equal groups."
+        },
+        {
+          "id": "c",
+          "text": "One of the two numbers is always even.",
+          "feedback": "7 + 7 has no even number in it, and the sum is 14."
+        }
+      ],
+      "answer": "b",
+      "explanation": "A number that splits into two equal groups is even. A number plus itself always does.",
+      "difficulty": -0.2
+    },
+    {
+      "id": "check-story-rule",
+      "type": "choice",
+      "skills": ["math.operations.patterns"],
+      "prompt": "A gym costs 12 dollars for each visit. Let v be the number of visits. Which table row and expression fit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3 visits: 36 dollars. The rule is v × 12."
+        },
+        {
+          "id": "b",
+          "text": "3 visits: 15 dollars. The rule is v + 12.",
+          "feedback": "You pay 12 dollars for **each** visit, not only once."
+        },
+        {
+          "id": "c",
+          "text": "3 visits: 36 dollars. The rule is v + 12.",
+          "feedback": "The row is right. But 3 + 12 is 15, so the rule does not fit the row."
+        }
+      ],
+      "answer": "a",
+      "explanation": "Each visit costs 12 dollars. 3 visits cost 3 × 12 = 36, and v visits cost v × 12.",
+      "difficulty": -0.2
     },
     {
       "id": "check-simple-order",
@@ -461,6 +682,44 @@
       ],
       "explanation": "The first part is the same. After it, 2 is added once.",
       "difficulty": 0.5
+    },
+    {
+      "id": "check-build-expression",
+      "type": "order",
+      "skills": ["math.operations.order-of-operations"],
+      "prompt": "Build the expression: “Add 16 and 5. Then take the sum 3 times.” Start with the 3, and write the 16 before the 5. Put the parts in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "×"
+        },
+        {
+          "id": "c",
+          "text": "("
+        },
+        {
+          "id": "d",
+          "text": "16"
+        },
+        {
+          "id": "e",
+          "text": "+"
+        },
+        {
+          "id": "f",
+          "text": "5"
+        },
+        {
+          "id": "g",
+          "text": ")"
+        }
+      ],
+      "explanation": "The sum is taken 3 times as a whole, so it goes in brackets: 3 × (16 + 5).",
+      "difficulty": 0.1
     }
   ]
 }

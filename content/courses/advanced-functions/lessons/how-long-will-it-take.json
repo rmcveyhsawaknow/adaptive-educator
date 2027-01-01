@@ -5,7 +5,7 @@
   "summary": "Solve for an unknown exponent with logarithms.",
   "skills": ["math.functions.logarithms"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 14,
+  "minutes": 20,
   "steps": [
     {
       "id": "recall",
@@ -166,6 +166,113 @@
       ]
     },
     {
+      "id": "try-exact",
+      "type": "check",
+      "title": "Write the logarithm",
+      "item": {
+        "id": "log-form",
+        "type": "choice",
+        "skills": ["math.functions.logarithms"],
+        "prompt": "Which one is the exact solution of $2 \\times 3^{4t} = 50$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$t = \\frac{\\log_3 25}{4}$"
+          },
+          {
+            "id": "b",
+            "text": "$t = \\log_3 \\frac{25}{4}$",
+            "feedback": "Take the logarithm of 25 first. Then divide by 4."
+          },
+          {
+            "id": "c",
+            "text": "$t = \\frac{\\log_3 50}{8}$",
+            "feedback": "Divide by 2 before you take the logarithm."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Divide by 2. Ask “which power of 3?” Then divide by 4.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$3^{4t} = 25$, so $4t = \\log_3 25$. Divide by 4.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-ln",
+      "type": "check",
+      "title": "With the key ln",
+      "item": {
+        "id": "ln-value",
+        "type": "numeric",
+        "skills": ["math.functions.logarithms"],
+        "prompt": "An ice sheet follows $90 \\times e^{-0.25t} = 30$, with t in hours. What is t? Use $\\ln \\frac{1}{3} \\approx -1.099$. Round to one decimal place.",
+        "answer": 4.4,
+        "mistakes": [
+          {
+            "answer": 0.3,
+            "feedback": "You multiplied by 0.25. Divide instead."
+          },
+          {
+            "answer": -4.4,
+            "feedback": "Both numbers are negative. What is the quotient?"
+          },
+          {
+            "answer": 1.1,
+            "feedback": "The last step is left: divide by −0.25."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Divide by 90 first. Then take the natural logarithm.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$e^{-0.25t} = \\frac{1}{3}$, so −0.25t = −1.099, and t ≈ 4.4.",
+        "difficulty": 2.35,
+        "tolerance": 0.06,
+        "unit": "h"
+      }
+    },
+    {
+      "id": "try-calculator",
+      "type": "check",
+      "title": "With your calculator",
+      "item": {
+        "id": "log-by-calculator",
+        "type": "numeric",
+        "skills": ["math.functions.logarithms"],
+        "prompt": "Solve $3^x = 70$ with a calculator. Round to two decimal places.",
+        "answer": 3.87,
+        "mistakes": [
+          {
+            "answer": 1.37,
+            "feedback": "You took the logarithm of 70 ÷ 3. Divide the two logarithms."
+          },
+          {
+            "answer": 4.25,
+            "feedback": "That is ln 70. Divide it by ln 3."
+          },
+          {
+            "answer": 23.33,
+            "feedback": "You divided 70 by 3. Which **power** of 3 is 70?"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Divide log 70 by log 3. The keys ln work as well.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "log 70 ÷ log 3 is about 1.845 ÷ 0.477, or 3.87. Test: 3 to the power 3.87 is about 70.",
+        "difficulty": 2.3,
+        "tolerance": 0.006
+      }
+    },
+    {
       "id": "try-base",
       "type": "check",
       "title": "Any base",
@@ -271,7 +378,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "Next: “Fractions with letters”. You know all the rules already, from fractions with numbers."
+      "body": "Next: “Three curves”. How do powers, logarithms and waves look, and how do you sketch them?"
     }
   ]
 }

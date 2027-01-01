@@ -1,0 +1,337 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "triangles-check",
+  "minutes": 26,
+  "title": "Any triangle",
+  "summary": "Eleven tasks about areas, sides, angles and the proofs behind them.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "t-area",
+      "type": "numeric",
+      "skills": ["math.geometry.any-triangle"],
+      "prompt": "Two sides of a triangle are 9 and 14 long. The angle between them is 30°. What is its area?",
+      "answer": 31.5,
+      "mistakes": [
+        {
+          "answer": 63,
+          "feedback": "That is without the half, or without the sine of 30°."
+        },
+        {
+          "answer": 126,
+          "feedback": "That is only 9 × 14."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Half of both sides multiplied, times the sine of the angle between them",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "31.5.",
+      "difficulty": 1.8,
+      "tolerance": 0.01
+    },
+    {
+      "id": "t-area-proof",
+      "type": "order",
+      "skills": ["math.geometry.any-triangle"],
+      "prompt": "In a triangle, the sides p and q meet at the corner R. Show that its area is $\\frac{1}{2} p q \\sin R$. Put the steps in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Draw the height h from the far end of q to the line of side p."
+        },
+        {
+          "id": "b",
+          "text": "It makes a right triangle with the longest side q and the angle R."
+        },
+        {
+          "id": "c",
+          "text": "So sin R = h ÷ q, and h = q sin R."
+        },
+        {
+          "id": "d",
+          "text": "Put this height into ½ · p · h."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What has to be there before you can use a sine?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The height makes a right triangle, the sine gives the height, and the height gives the area.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-sines",
+      "type": "numeric",
+      "skills": ["math.geometry.any-triangle"],
+      "prompt": "In a triangle, A = 45°, B = 30° and a = 10. Use sin 45° ≈ 0.707. How long is b? Round to one decimal place.",
+      "answer": 7.1,
+      "mistakes": [
+        {
+          "answer": 14.1,
+          "feedback": "You divided the wrong way around. B is the smaller angle."
+        },
+        {
+          "answer": 6.7,
+          "feedback": "You compared the angles. Compare their sines."
+        }
+      ],
+      "hints": [
+        {
+          "text": "$\\frac{b}{\\sin 30°} = \\frac{10}{\\sin 45°}$",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "10 × 0.5 ÷ 0.707 ≈ 7.1.",
+      "difficulty": 2.3,
+      "tolerance": 0.06
+    },
+    {
+      "id": "t-sines-proof",
+      "type": "order",
+      "skills": ["math.geometry.any-triangle"],
+      "prompt": "Show that $\\frac{b}{\\sin B} = \\frac{c}{\\sin C}$. Put the steps in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Draw the height h from the corner A to the side BC."
+        },
+        {
+          "id": "b",
+          "text": "Read it in the right triangle at B: h = c sin B. Read it in the one at C: h = b sin C."
+        },
+        {
+          "id": "c",
+          "text": "Both are the same height, so c sin B = b sin C."
+        },
+        {
+          "id": "d",
+          "text": "Divide both sides by sin B and by sin C."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What do both right triangles share?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The height from A is c sin B and also b sin C. Dividing by both sines gives the law.",
+      "difficulty": 2.35
+    },
+    {
+      "id": "t-cosines",
+      "type": "numeric",
+      "skills": ["math.geometry.any-triangle"],
+      "prompt": "Two sides are 5 and 21 long, with 60° between them. How long is the third side?",
+      "answer": 19,
+      "mistakes": [
+        {
+          "answer": 361,
+          "feedback": "That is its square."
+        },
+        {
+          "answer": 21.6,
+          "feedback": "That is Pythagoras. Here the angle is 60°."
+        }
+      ],
+      "hints": [
+        {
+          "text": "You know two sides and the angle between them. Which law starts like Pythagoras?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "466 − 105 = 361, and the root is 19.",
+      "difficulty": 2.3,
+      "tolerance": 0.01
+    },
+    {
+      "id": "t-angle",
+      "type": "numeric",
+      "skills": ["math.geometry.any-triangle"],
+      "prompt": "A triangle has the sides 7, 8 and 13. How many degrees does the angle opposite 13 have?",
+      "answer": 120,
+      "mistakes": [
+        {
+          "answer": 60,
+          "feedback": "Mind the sign: 169 is more than 49 + 64."
+        },
+        {
+          "answer": -0.5,
+          "feedback": "That is the cosine. Which angle has it?"
+        }
+      ],
+      "hints": [
+        {
+          "text": "169 = 49 + 64 − 112 cos C",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "56 = −112 cos C, so cos C = −0.5. That is 120°.",
+      "difficulty": 2.8,
+      "tolerance": 0.1,
+      "unit": "°"
+    },
+    {
+      "id": "t-cosines-proof",
+      "type": "order",
+      "skills": ["math.geometry.any-triangle"],
+      "prompt": "Show that $a^2 = b^2 + c^2 - 2bc\\cos A$. Put the steps in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Put the corner A at (0, 0) and B at (c, 0)."
+        },
+        {
+          "id": "b",
+          "text": "Then C lies b away from A, at (b cos A, b sin A)."
+        },
+        {
+          "id": "c",
+          "text": "Write a² as the square of the distance from B to C."
+        },
+        {
+          "id": "d",
+          "text": "Multiply out the squares."
+        },
+        {
+          "id": "e",
+          "text": "Join the two parts with b², as cos² A + sin² A = 1."
+        }
+      ],
+      "hints": [
+        {
+          "text": "First the points, then their distance, and then the algebra.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Points, distance, multiply out, and join. This works for each side of the triangle.",
+      "difficulty": 2.35
+    },
+    {
+      "id": "t-which",
+      "type": "choice",
+      "skills": ["math.geometry.any-triangle"],
+      "prompt": "You know the sides 20 m and 35 m of a field and the angle of 50° between them. How do you find the third side in one step?",
+      "options": [
+        {
+          "id": "a",
+          "text": "with the law of sines",
+          "feedback": "You know no side together with its opposite angle."
+        },
+        {
+          "id": "b",
+          "text": "with the law of cosines"
+        },
+        {
+          "id": "c",
+          "text": "with Pythagoras",
+          "feedback": "There is no right angle."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Do you know a side and its opposite angle?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Two sides and the angle between them lead to the law of cosines.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-force",
+      "type": "numeric",
+      "skills": ["math.geometry.any-triangle"],
+      "prompt": "Two ropes pull a log with 400 and 300 newtons. There are 60° between them. How many newtons do they pull together? Round to a whole number.",
+      "answer": 608,
+      "mistakes": [
+        {
+          "answer": 361,
+          "feedback": "You used 60° inside the triangle. Put one arrow after the other: 120° are inside."
+        },
+        {
+          "answer": 700,
+          "feedback": "They do not pull in the same direction."
+        },
+        {
+          "answer": 500,
+          "feedback": "That would be for ropes with 90° between them."
+        }
+      ],
+      "hints": [
+        {
+          "text": "The angle inside the triangle is 120°, and its cosine is −0.5.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "160,000 + 90,000 + 120,000 = 370,000. The root is about 608.",
+      "difficulty": 2.8,
+      "tolerance": 0.6
+    },
+    {
+      "id": "t-right",
+      "type": "numeric",
+      "skills": ["math.geometry.any-triangle"],
+      "prompt": "A kite string is 50 meters long and makes an angle of 35° with the ground. The kite is straight above a point on the ground, so there is a right angle. Use the law of sines, with sin 35° ≈ 0.574. How many meters high is the kite? Round to a whole number.",
+      "answer": 29,
+      "mistakes": [
+        {
+          "answer": 87,
+          "feedback": "You divided by 0.574. Then the height would be longer than the string."
+        },
+        {
+          "answer": 41,
+          "feedback": "That is how far away the point on the ground is."
+        }
+      ],
+      "hints": [
+        {
+          "text": "The string lies opposite the right angle. What is sin 90°?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "h ÷ sin 35° = 50 ÷ sin 90°, and sin 90° = 1. So h ≈ 50 × 0.574 ≈ 29.",
+      "difficulty": 2.35,
+      "tolerance": 0.6,
+      "unit": "m"
+    },
+    {
+      "id": "t-right-fits",
+      "type": "choice",
+      "skills": ["math.geometry.any-triangle"],
+      "prompt": "A right triangle has the sides 9 and 12 at the right angle. Somebody uses the law of cosines for the third side. What happens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It gives a wrong answer, as the law is only for triangles without a right angle.",
+          "feedback": "It holds for every triangle. What is cos 90°?"
+        },
+        {
+          "id": "b",
+          "text": "It gives 15 only if you leave out the 12.",
+          "feedback": "Both sides are needed: 81 + 144."
+        },
+        {
+          "id": "c",
+          "text": "cos 90° is 0, so the last part falls away, and 81 + 144 gives 15."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is cos 90°?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With a right angle, the law of cosines is Pythagoras.",
+      "difficulty": 2.3
+    }
+  ]
+}

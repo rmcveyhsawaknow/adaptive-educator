@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "take-part-check",
-  "minutes": 30,
+  "minutes": 33,
   "title": "Show what you can do",
-  "summary": "Twenty-four questions about groups, rules, meetings, plans and arguments.",
+  "summary": "Twenty-five questions about groups, rules, policies, talks and ways to decide.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -13,37 +13,25 @@
       "id": "groups",
       "title": "Groups and the press",
       "domains": ["social-studies.civics.groups-and-press"],
-      "floor": 0.18
+      "floor": 0.2
     },
     {
       "id": "rules",
       "title": "What rules are for",
       "domains": ["social-studies.civics.purpose-of-laws"],
-      "floor": 0.18
+      "floor": 0.2
     },
     {
       "id": "judge",
       "title": "Does the rule work?",
       "domains": ["social-studies.civics.judge-a-policy"],
-      "floor": 0.18
+      "floor": 0.2
     },
     {
       "id": "decide",
       "title": "Talk and decide",
       "domains": ["social-studies.civics.talk-and-decide"],
-      "floor": 0.18
-    },
-    {
-      "id": "problems",
-      "title": "Problems and plans",
-      "domains": ["social-studies.inquiry.problems-and-levers"],
-      "floor": 0.18
-    },
-    {
-      "id": "speak",
-      "title": "Say it and test it",
-      "domains": ["social-studies.inquiry.speak-to-the-public"],
-      "floor": 0.18
+      "floor": 0.2
     }
   ],
   "items": [
@@ -108,6 +96,37 @@
       ],
       "explanation": "Each kind of power comes with its own duty.",
       "difficulty": 0.95
+    },
+    {
+      "id": "check-group-duty",
+      "type": "choice",
+      "skills": ["social-studies.civics.groups-and-press"],
+      "prompt": "(The group is made up.) “Parents for Quiet Streets” hands out flyers against a new store. A rival store pays for the flyers, and the group tells no one. Which duty does it break?",
+      "options": [
+        {
+          "id": "a",
+          "text": "to put up people for the town council",
+          "feedback": "That is what a party does."
+        },
+        {
+          "id": "b",
+          "text": "to be open about who stands behind it"
+        },
+        {
+          "id": "c",
+          "text": "to print what the new store has to say, on the same page",
+          "feedback": "A newspaper would ask both sides. What does an interest group owe to its readers?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What would you want to know before you believe the flyer?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An interest group may show only its own side. But people should be able to see for whom it speaks, and who pays.",
+      "difficulty": 1.05
     },
     {
       "id": "check-union-life",
@@ -202,6 +221,38 @@
       ],
       "explanation": "It holds the rules for the rules.",
       "difficulty": 0.45
+    },
+    {
+      "id": "check-new-constitution",
+      "type": "order",
+      "skills": ["social-studies.civics.purpose-of-laws"],
+      "prompt": "(The country is made up.) Rulers who were never elected have to go, and Mareno needs new basic rules. Put the steps in a sensible order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "The people elect an assembly."
+        },
+        {
+          "id": "b",
+          "text": "The assembly writes a draft."
+        },
+        {
+          "id": "c",
+          "text": "People read the draft and ask for changes."
+        },
+        {
+          "id": "d",
+          "text": "The final text is adopted, and new laws have to fit it."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who writes the text? Who should have chosen them?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An elected assembly writes a draft, and the people can say what they think. After it is adopted, each law has to fit it.",
+      "difficulty": 1.05
     },
     {
       "id": "check-bird-treaty",
@@ -396,6 +447,42 @@
       "difficulty": 0.95
     },
     {
+      "id": "check-carry-out",
+      "type": "match",
+      "skills": ["social-studies.civics.judge-a-policy"],
+      "prompt": "(The city is made up.) A city wants each child to learn to swim. Match each part of the plan with its question.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Teachers of the pool give the lessons.",
+          "right": "Who does the work?"
+        },
+        {
+          "id": "p2",
+          "left": "The state gives \\$40 for each child.",
+          "right": "Who pays?"
+        },
+        {
+          "id": "p3",
+          "left": "A nurse counts each June how many children can swim 25 yards.",
+          "right": "Who checks?"
+        },
+        {
+          "id": "p4",
+          "left": "The school board picks the grade that goes first.",
+          "right": "Who decides the details?"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which part is about work, money, counting or choosing?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A plan can work only if each of the four has a name next to it.",
+      "difficulty": 0.95
+    },
+    {
       "id": "check-right-measure",
       "type": "choice",
       "skills": ["social-studies.civics.judge-a-policy"],
@@ -489,6 +576,68 @@
       "difficulty": 0.95
     },
     {
+      "id": "check-why-honest",
+      "type": "choice",
+      "skills": ["social-studies.civics.talk-and-decide"],
+      "prompt": "(The people are made up.) In a talk about a new road, Mr. Adu is for it. But he says: “I have to tell you that my brother would build it.” How does this help the talk?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It ends the talk, because now nobody has to listen to him any more",
+          "feedback": "He may still have good reasons. What do the others know now?"
+        },
+        {
+          "id": "b",
+          "text": "The others can weigh what he says, and they can trust him more"
+        },
+        {
+          "id": "c",
+          "text": "It does not help, since it has nothing to do with the road",
+          "feedback": "His family would earn money with it."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What could happen if the others found out later?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Honesty builds trust. The others now know what he could gain, and they can still look at his reasons.",
+      "difficulty": 1.05
+    },
+    {
+      "id": "check-three-ideas",
+      "type": "match",
+      "skills": ["social-studies.civics.talk-and-decide"],
+      "prompt": "(The cases are made up.) Which idea of democracy is broken? Match.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Only people who own a house may vote.",
+          "right": "equality"
+        },
+        {
+          "id": "p2",
+          "left": "A newspaper is shut down because it made fun of the mayor.",
+          "right": "freedom"
+        },
+        {
+          "id": "p3",
+          "left": "Nine of ten vote to forbid a small group its own language at home.",
+          "right": "the rights of the few"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What is taken away, and from whom?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A vote counts the same for everyone. People may speak against leaders. And a majority may not take a basic right from a small group.",
+      "difficulty": 1.1
+    },
+    {
       "id": "check-fit-way",
       "type": "choice",
       "skills": ["social-studies.civics.talk-and-decide"],
@@ -552,257 +701,133 @@
       "sources": ["annenberg-jury", "ireland-ca"]
     },
     {
-      "id": "check-regional",
-      "type": "choice",
-      "skills": ["social-studies.inquiry.problems-and-levers"],
-      "prompt": "Smoke from forest fires makes people cough in three states. What size does this problem have?",
-      "options": [
+      "id": "check-law-steps",
+      "type": "order",
+      "skills": ["social-studies.civics.talk-and-decide"],
+      "prompt": "A member of the House wants a new law about toys. What has to happen? Put the steps in order.",
+      "entries": [
         {
           "id": "a",
-          "text": "local",
-          "feedback": "Is it only in one place?"
+          "text": "A committee studies it and changes a few lines."
         },
         {
           "id": "b",
-          "text": "regional"
+          "text": "The House votes yes."
         },
         {
           "id": "c",
-          "text": "global",
-          "feedback": "Is it all over the world?"
-        }
-      ],
-      "answer": "b",
-      "hints": [
-        {
-          "text": "How many states? How many continents?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "It is larger than one place, but it does not touch the whole world.",
-      "difficulty": 0.45
-    },
-    {
-      "id": "check-cause-choice",
-      "type": "choice",
-      "skills": ["social-studies.inquiry.problems-and-levers"],
-      "prompt": "(The place and the people are made up.) At one school, many students are late on Mondays. The bus company has fewer buses on Mondays. Which cause can be changed best?",
-      "options": [
-        {
-          "id": "a",
-          "text": "that Monday comes after Sunday",
-          "feedback": "No one can change this."
-        },
-        {
-          "id": "b",
-          "text": "that students live far away",
-          "feedback": "They would have to move."
-        },
-        {
-          "id": "c",
-          "text": "how many buses run on Mondays"
-        }
-      ],
-      "answer": "c",
-      "hints": [
-        {
-          "text": "Which one did someone decide?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "It is a decision of the company, so someone can talk with the company about it.",
-      "difficulty": 0.95
-    },
-    {
-      "id": "check-levers",
-      "type": "multi",
-      "skills": ["social-studies.inquiry.problems-and-levers"],
-      "prompt": "A class of 11-year-olds wants a safer bus stop. Which steps fit what they are able to do, and are safe? Pick every right answer.",
-      "options": [
-        {
-          "id": "a",
-          "text": "write to the town and add photos taken from the sidewalk"
-        },
-        {
-          "id": "b",
-          "text": "stop the cars on the road themselves",
-          "feedback": "That is dangerous. Who may stop traffic?"
-        },
-        {
-          "id": "c",
-          "text": "ask parents and neighbors to sign a petition"
+          "text": "The Senate votes yes to the same text."
         },
         {
           "id": "d",
-          "text": "build a new road by summer",
-          "feedback": "What would this take?"
+          "text": "The president says no with a veto."
+        },
+        {
+          "id": "e",
+          "text": "Two-thirds of both houses vote for it, so it becomes law."
         }
       ],
-      "answers": ["a", "c"],
       "hints": [
         {
-          "text": "Which ones could you begin tomorrow without danger?",
+          "text": "A veto comes only after both houses have voted.",
           "cost": 0.25
         }
       ],
-      "explanation": "Both are safe and allowed, and they reach the people who decide.",
-      "difficulty": 0.95
+      "explanation": "Here the House comes first, and the Senate has to pass the same text. The president can stop it with a veto, but two-thirds of both houses can pass it anyway.",
+      "difficulty": 1.1
     },
     {
-      "id": "check-plan-goal",
+      "id": "check-state-way",
       "type": "choice",
-      "skills": ["social-studies.inquiry.problems-and-levers"],
-      "prompt": "(The place and the people are made up.) A group plans: “We want less waste at lunch. On May 1, we will hang up posters.” In June, no one knows if it helped. What should have been part of the plan?",
+      "skills": ["social-studies.civics.talk-and-decide"],
+      "prompt": "In some states, a group of citizens collects many names, and then all voters decide on a law. How is this different from the usual way in a state?",
       "options": [
         {
           "id": "a",
-          "text": "weighing the waste before and after"
+          "text": "The voters decide themselves, and not the elected lawmakers"
         },
         {
           "id": "b",
-          "text": "more colorful posters",
-          "feedback": "Would this tell them if it helped?"
+          "text": "The governor decides alone, and the voters can only watch",
+          "feedback": "Who has the last word here?"
         },
         {
           "id": "c",
-          "text": "a later date",
-          "feedback": "Would they know more then?"
+          "text": "A jury decides, and all of its members have to agree",
+          "feedback": "A jury decides a case in court."
         }
       ],
       "answer": "a",
       "hints": [
         {
-          "text": "What would you have to know to say “It helped”?",
+          "text": "Who votes on a bill in the usual way?",
           "cost": 0.25
         }
       ],
-      "explanation": "Without a number from before, you can’t see a change.",
-      "difficulty": 1.45
+      "explanation": "Most state laws are passed by elected lawmakers, and the governor signs them. Here the voters say yes or no themselves.",
+      "difficulty": 1
     },
     {
-      "id": "check-explain",
-      "type": "order",
-      "skills": ["social-studies.inquiry.speak-to-the-public"],
-      "prompt": "Put this explanation in order: why does a road get holes in winter?",
-      "entries": [
-        {
-          "id": "crack",
-          "text": "Water runs into a thin crack in the road."
-        },
-        {
-          "id": "freeze",
-          "text": "The water freezes. Ice needs more room than water."
-        },
-        {
-          "id": "push",
-          "text": "The ice pushes the crack wider."
-        },
-        {
-          "id": "hole",
-          "text": "Cars break off the loose edges, and there is a hole."
-        }
-      ],
-      "hints": [
-        {
-          "text": "What has to be in the crack before anything can freeze?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Each step leads to the next. If one is missing or out of place, the listener can’t follow.",
-      "difficulty": 0.45
-    },
-    {
-      "id": "check-other-side",
+      "id": "check-class-way",
       "type": "choice",
-      "skills": ["social-studies.inquiry.speak-to-the-public"],
-      "prompt": "(The place and the people are made up.) You ask for a dog park. Someone says: “It will smell.” Which answer makes your argument stronger?",
+      "skills": ["social-studies.civics.talk-and-decide"],
+      "prompt": "(The case is made up.) In a class, 13 students want to water the garden before school, and 12 want to do it after school. All 25 have to take turns until summer. The 12 are angry about the vote. The class has a week to settle it. Which way fits best now?",
       "options": [
         {
           "id": "a",
-          "text": "“No, it won’t. Dogs do not smell, and I don’t know who told you that.”",
-          "feedback": "Why not? Give a reason."
+          "text": "hold a second round between the two ideas with the most votes",
+          "feedback": "There are only two ideas. What would a second round change?"
         },
         {
           "id": "b",
-          "text": "“You just hate dogs.”",
-          "feedback": "This is about the person."
+          "text": "talk until there is a plan that none of the 25 is against"
         },
         {
           "id": "c",
-          "text": "“That can happen. So we need bins, and a team that empties them.”"
-        }
-      ],
-      "answer": "c",
-      "hints": [
-        {
-          "text": "Which one solves the problem that was named?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "It takes the worry seriously and offers a way to deal with it.",
-      "difficulty": 0.95
-    },
-    {
-      "id": "check-audience",
-      "type": "choice",
-      "skills": ["social-studies.inquiry.speak-to-the-public"],
-      "prompt": "You want a bike rack at the library. The facts stay the same. Which first sentence fits the **director** of the library best?",
-      "options": [
-        {
-          "id": "a",
-          "text": "“It costs \\$300, and two parents will put it up.”"
-        },
-        {
-          "id": "b",
-          "text": "“Bikes are the best thing in the world, and I love mine very much!”",
-          "feedback": "Is this what a director needs to know?"
-        },
-        {
-          "id": "c",
-          "text": "“Everybody knows that you need one.”",
-          "feedback": "Who is “everybody”? What will the director ask first?"
-        }
-      ],
-      "answer": "a",
-      "hints": [
-        {
-          "text": "What does the director have to take care of?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "A director has to think about money and work. This sentence answers both at once.",
-      "difficulty": 0.95
-    },
-    {
-      "id": "check-two-ways",
-      "type": "choice",
-      "skills": ["social-studies.inquiry.speak-to-the-public"],
-      "prompt": "“Either we cut down the old oak, or children will get hurt.” What is the best way to test this?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Ask how old the speaker is.",
-          "feedback": "This is about the person."
-        },
-        {
-          "id": "b",
-          "text": "Ask if there is a third way, such as cutting only the dead branches."
-        },
-        {
-          "id": "c",
-          "text": "Agree and cut it down, because the safety of children always comes first.",
-          "feedback": "Safety matters. But are these the only two ways?"
+          "text": "vote again each morning, until one side has more than half",
+          "feedback": "One side has more than half already. Does this help the other 12?"
         }
       ],
       "answer": "b",
       "hints": [
         {
-          "text": "What else could be done with the tree?",
+          "text": "Has one side more than half already? Who has to live with the result, and for how long?",
           "cost": 0.25
         }
       ],
-      "explanation": "The sentence allows only two ways. Often, there are more.",
-      "difficulty": 1.45
+      "explanation": "One side has more than half already, so another vote changes little. All 25 have to do the work for months, and there is time. So it is worth it to talk until no one is against the plan.",
+      "difficulty": 1.2
+    },
+    {
+      "id": "check-run-meeting",
+      "type": "choice",
+      "skills": ["social-studies.civics.talk-and-decide"],
+      "prompt": "(The people are made up.) Nine people have to choose a day for a street party. You lead the meeting. What do you do *first*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vote at once, and look for a day with the rest later",
+          "feedback": "Would all know what they vote on, and how?"
+        },
+        {
+          "id": "b",
+          "text": "Agree on how you will decide, and see that each one gets a turn"
+        },
+        {
+          "id": "c",
+          "text": "Tell them which day is best for you, and ask who dares to be against it",
+          "feedback": "Would you speak up then?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What must be clear before anyone knows who would win?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "First the group agrees on the way to decide. Then each one can speak. After that, the decision is fair, also for those who wanted another day.",
+      "difficulty": 0.95
     }
   ]
 }

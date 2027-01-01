@@ -804,6 +804,8 @@ class Draft {
   #activitiesFor(id: string, safely = true): Offered[] {
     const finished = ({ key }: Offered) => this.#records.finished?.[key] ?? 0
     const side = ({ skill }: Offered) => Number(skill !== id)
+    // One that waits for a helper would come back every day.
+    const helper = ({ activity }: Offered) => Number(!!activity.helper)
     return (this.#bySkill.get(id) ?? [])
       .filter((offered) => {
         const { key, skill } = offered
@@ -813,7 +815,7 @@ class Draft {
         if (this.#isHeld(skill)) return false
         return this.#isOpen(this.#graph.get(skill)) && this.#above(skill) < PLAN.stretchReach
       })
-      .sort((a, b) => finished(a) - finished(b) || side(a) - side(b))
+      .sort((a, b) => helper(a) - helper(b) || finished(a) - finished(b) || side(a) - side(b))
   }
 
   // --- Stretch ---
@@ -946,7 +948,9 @@ class Draft {
       const left = course.activities
         .flatMap(({ id }) => this.#byKey.get(keyOf(course.id, id)) ?? [])
         .filter(
-          ({ key, skill }) =>
+          ({ key, skill, activity }) =>
+            // A taste of a subject needs nobody else.
+            !activity.helper &&
             !this.#records.finished?.[key] &&
             !this.#used.has(key) &&
             !this.#skipped.has(key) &&

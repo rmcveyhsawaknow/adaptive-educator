@@ -1,0 +1,262 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "rent-or-buy",
+  "title": "Rent or buy?",
+  "summary": "Compare what renting and buying cost for short and long stays, and what fits a person.",
+  "skills": ["social-studies.economics.rent-or-buy-a-home"],
+  "modalities": ["read", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "“Rent is money down the drain”",
+      "body": "Uncle Ray says so at every dinner. Priya is 23, has a new job in a new city, and \\$9,000 in savings. Should she listen to him? (The numbers are made up.)"
+    },
+    {
+      "id": "money",
+      "type": "text",
+      "title": "What the money buys",
+      "body": "*A renter* pays rent and a small insurance policy. When the heater breaks, the owner pays.\n\n*An owner* pays the loan, taxes on the property, insurance and all repairs. In addition come **closing costs** at the purchase, and fees when they sell. But with each payment, they own a larger part of the home. The part that is yours is your **equity**: the value of the home minus the loan.\n\nA home often rises in value, but it can fall, too.",
+      "sources": ["own-home"]
+    },
+    {
+      "id": "years",
+      "type": "image",
+      "title": "The answer depends on the years",
+      "image": {
+        "src": "media/rent-buy.svg",
+        "alt": "Table of the cost after all. Stay 2 years: rent 35,000 dollars, buy 52,000. Stay 5 years: rent 92,000, buy 96,000. Stay 10 years: rent 199,000, buy 162,000."
+      },
+      "body": "Here the home costs \\$240,000, with 10% paid at once. Prices, rents, taxes and repairs rise by 3% a year. “After all” means: all that was paid, minus what the owner gets at the sale after the loan is paid back. If home prices did *not* rise, buying would cost about \\$132,000 after five years. Then renting would be far better. (The numbers are made up.)"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "How the 2 years were counted",
+      "problem": "What if somebody has enough savings, buys this home, and sells it after two years?",
+      "work": [
+        "At the start: 24,000 down + 7,200 closing costs = \\$31,200.",
+        "24 months × 1,403 for the loan and its insurance = \\$33,672.",
+        "Taxes, home insurance and repairs for two years: \\$15,590.",
+        "At the sale, after fees and the loan, the seller gets back \\$28,800.",
+        "31,200 + 33,672 + 15,590 − 28,800 = \\$51,662."
+      ],
+      "answer": "That is about \\$52,000. Rent for two years would be \\$35,000. The fees of buying and selling need years to pay off."
+    },
+    {
+      "id": "try-town",
+      "type": "check",
+      "title": "Prices of your own town",
+      "item": {
+        "id": "own-town",
+        "type": "choice",
+        "skills": ["social-studies.economics.rent-or-buy-a-home"],
+        "prompt": "Use this rule of thumb: divide the price of a home by the rent of a similar home for a *year*. Below 15, buying often wins. Above 20, renting often wins. In a town, a home costs \\$330,000, or \\$1,250 a month to rent. What does the rule say?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Buying often wins there.",
+            "feedback": "330,000 ÷ 15,000 is not below 15."
+          },
+          {
+            "id": "b",
+            "text": "Renting often wins there."
+          },
+          {
+            "id": "c",
+            "text": "It can’t be used, because rents rise.",
+            "feedback": "Prices rise, too. It is only a first look."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is the rent for a year?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "12 × 1,250 = 15,000, and 330,000 ÷ 15,000 = 22. Now do it for your own town: look up a home and a similar one for rent. How long you stay counts as well.",
+        "difficulty": 2.6
+      }
+    },
+    {
+      "id": "try-break",
+      "type": "check",
+      "title": "When does it pay?",
+      "item": {
+        "id": "break-years",
+        "type": "numeric",
+        "skills": ["social-studies.economics.rent-or-buy-a-home"],
+        "prompt": "Buying and selling a home costs \\$22,000 in fees. While they live there, the owners are \\$4,000 a year better off than renters. After how many years is buying the cheaper choice?",
+        "answer": 5.5,
+        "mistakes": [
+          {
+            "answer": 18000,
+            "feedback": "Divide the fees by the yearly gain."
+          },
+          {
+            "answer": 5,
+            "feedback": "After 5 years, only 20,000 are made up."
+          }
+        ],
+        "hints": [
+          {
+            "text": "22,000 ÷ 4,000.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "22,000 ÷ 4,000 = 5.5 years.",
+        "difficulty": 2.6,
+        "unit": "years"
+      },
+      "others": [
+        {
+          "id": "equity-is",
+          "type": "choice",
+          "skills": ["social-studies.economics.rent-or-buy-a-home"],
+          "prompt": "A home is worth \\$260,000. The loan is \\$190,000. What is the equity?",
+          "options": [
+            {
+              "id": "a",
+              "text": "\\$450,000",
+              "feedback": "Take the loan off."
+            },
+            {
+              "id": "b",
+              "text": "\\$190,000",
+              "feedback": "This is what is owed."
+            },
+            {
+              "id": "c",
+              "text": "\\$70,000"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What would be left after a sale and the loan?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "260,000 − 190,000 = 70,000.",
+          "difficulty": 2.1,
+          "sources": ["own-home"]
+        },
+        {
+          "id": "rent-or-own",
+          "type": "numeric",
+          "skills": ["social-studies.economics.rent-or-buy-a-home"],
+          "prompt": "In 3 years, a renter pays \\$1,300 a month. A buyer pays \\$30,000 at the start and \\$1,800 a month, and gets \\$41,000 back at the sale. How many dollars does the renter save in all?",
+          "answer": 7000,
+          "mistakes": [
+            {
+              "answer": 53800,
+              "feedback": "This is the cost for the buyer. Compare it with the rent."
+            },
+            {
+              "answer": 46800,
+              "feedback": "This is the rent. Compare it with the buyer’s cost."
+            }
+          ],
+          "hints": [
+            {
+              "text": "36 months for each of them. The buyer gets something back.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Buyer: 30,000 + 64,800 − 41,000 = 53,800. Renter: 46,800. The gap is 7,000.",
+          "difficulty": 3.1,
+          "unit": "dollars"
+        }
+      ]
+    },
+    {
+      "id": "person",
+      "type": "text",
+      "title": "More than money",
+      "body": "Many younger adults rent, for good reasons:\n\n- They may move for a job or for love.\n- They have no money for a down payment and repairs yet.\n- Their record with credit is short.\n- They want no work with the roof and the yard.\n\nOthers want to stay for long, to paint walls and keep a dog, or to have a fixed payment. A home also shapes your day: the trip to work, friends nearby, quiet at night. A cheap apartment with two hours of travel can cost you more than money.",
+      "sources": ["own-home"]
+    },
+    {
+      "id": "try-people",
+      "type": "check",
+      "title": "Who should do what?",
+      "item": {
+        "id": "who-rents",
+        "type": "match",
+        "skills": ["social-studies.economics.rent-or-buy-a-home"],
+        "prompt": "Match each person with the advice that fits.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Priya: new job, may move next year",
+            "right": "rent for now"
+          },
+          {
+            "id": "b",
+            "left": "Two nurses: steady pay, 20% saved, want to stay 15 years",
+            "right": "think about buying"
+          },
+          {
+            "id": "c",
+            "left": "Ken: wants to buy, but has no savings for repairs",
+            "right": "save first"
+          }
+        ],
+        "hints": [
+          {
+            "text": "How long will they stay? What if the roof leaks?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Time, savings and a steady income decide more than the wish.",
+        "difficulty": 2.6,
+        "sources": ["own-home"]
+      }
+    },
+    {
+      "id": "try-uncle",
+      "type": "check",
+      "title": "Answer Uncle Ray",
+      "item": {
+        "id": "drain",
+        "type": "choice",
+        "skills": ["social-studies.economics.rent-or-buy-a-home"],
+        "prompt": "What is the best answer to “Rent is money down the drain”?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“True, because an owner never pays for nothing.”",
+            "feedback": "Interest, taxes and fees do not come back."
+          },
+          {
+            "id": "b",
+            "text": "“False, because homes always lose value.”",
+            "feedback": "They often rise."
+          },
+          {
+            "id": "c",
+            "text": "“An owner’s interest and taxes are gone, too.”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which payments of an owner do not come back?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A renter buys a place to live, and is free to leave. An owner has costs that are gone, too. Only the equity stays.",
+        "difficulty": 3.1,
+        "sources": ["own-home"]
+      }
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “The lease”. Priya has found a room. She gets nine pages to sign."
+    }
+  ]
+}

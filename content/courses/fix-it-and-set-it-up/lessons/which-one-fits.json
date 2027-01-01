@@ -1,0 +1,381 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "which-one-fits",
+  "title": "Which one fits?",
+  "summary": "Set up your own test for devices and programs, and defend your choice.",
+  "skills": ["computing.systems.fit-for-the-task"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "place": {
+    "bay": "control"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-both",
+        "type": "choice",
+        "skills": ["computing.systems.hardware-with-software"],
+        "prompt": "A new sensor is plugged in, but the program was never changed to read it. What happens?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The board finds out by itself what it is for.",
+            "feedback": "A board only follows its program."
+          },
+          {
+            "id": "b",
+            "text": "Its data go nowhere."
+          },
+          {
+            "id": "c",
+            "text": "The sensor stops measuring.",
+            "feedback": "It still gives a signal."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who asks the sensor for its data?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Hardware without fitting software does nothing useful.",
+        "difficulty": 1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The best one?",
+      "body": "“Take the laptop, it is the best computer we have,” says Jada. Best for what? It would have to stand by the tank for months, and the only plug is far away."
+    },
+    {
+      "id": "must",
+      "type": "text",
+      "title": "Musts and wishes",
+      "body": "First write down what the task needs. Split the list. A **must** is something without which it does not work: it can send data to the tablet. A *wish* makes it nicer: it has a color screen. A device that misses a must is out, however nice it is.",
+      "sources": ["sc-matrix"]
+    },
+    {
+      "id": "scores",
+      "type": "image",
+      "title": "Score them",
+      "image": {
+        "src": "media/scores.svg",
+        "alt": "Weights and ratings. Battery, 3: laptop 0, tablet 1, board 2. Easy to connect, 2: 1, 0, 2. Easy to learn, 1: 2, 2, 1. Only the total of the board is given: 11."
+      },
+      "body": "Laptop, tablet and small board can all send data, so all three stay in. Now compare them by your wishes. Give each wish a **weight** from 1 to 3: how much does it matter? Rate each device from 0 to 2. Multiply, and add. Small board: $3 \\times 2 + 2 \\times 2 + 1 \\times 1 = 11$.",
+      "sources": ["weighted-matrix"]
+    },
+    {
+      "id": "views",
+      "type": "text",
+      "title": "Look through other eyes",
+      "body": "Your list shows how *you* see it. So ask others who will use it. The gardener wears gloves. A student in a wheelchair cannot reach a high button. Someone with weak eyes needs large signs. Their points go on the list, too."
+    },
+    {
+      "id": "software",
+      "type": "text",
+      "title": "Software, too",
+      "body": "Programs get the same test. Does it run on our device? Does it do the task? What does it cost, and what data does it want from us? Can we get our own data out again?"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The club looks for a program to draw charts. *P* is free, runs on the tablet, and saves only in its own format. *Q* is free, runs on the tablet, and also saves csv files. *R* makes the finest charts and runs only on a laptop, which the club does not have.",
+      "work": [
+        "Must: it runs on the tablet. R is out.",
+        "Wish with a high weight: get the data out again. Q does, P does not."
+      ],
+      "answer": "“We take Q. R does not run on our tablet. P would lock our data in.” That is a reason others can check."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "try-total",
+        "type": "numeric",
+        "skills": ["computing.systems.fit-for-the-task"],
+        "prompt": "Work out the total of the **tablet**: weight 3, rating 1. Weight 2, rating 0. Weight 1, rating 2.",
+        "answer": 5,
+        "hints": [
+          {
+            "text": "Multiply each weight by its rating, and then add.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$3 \\times 1 + 2 \\times 0 + 1 \\times 2 = 3 + 0 + 2 = 5$.",
+        "difficulty": 1,
+        "sources": ["sc-matrix"]
+      },
+      "others": [
+        {
+          "id": "try-must",
+          "type": "choice",
+          "skills": ["computing.systems.fit-for-the-task"],
+          "prompt": "You need a camera that works under water. Which point is a **must**?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is blue.",
+              "feedback": "It works in any color."
+            },
+            {
+              "id": "b",
+              "text": "It is waterproof."
+            },
+            {
+              "id": "c",
+              "text": "It fits in a shirt pocket.",
+              "feedback": "Nice, but it works without that."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Without which one does it not work at all?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Without that, it would break on the first dive.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "try-weights",
+          "type": "choice",
+          "skills": ["computing.systems.fit-for-the-task"],
+          "prompt": "Two tablets get 12 and 13 points. Then the team finds that they forgot to ask the people who will use them. What now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Take the one with 13, a number is a number.",
+              "feedback": "The number is only as good as the list."
+            },
+            {
+              "id": "b",
+              "text": "Take the cheaper one, and stop counting the points.",
+              "feedback": "Then the work so far was for nothing."
+            },
+            {
+              "id": "c",
+              "text": "Ask them, change the list, and score again."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where do the points come from?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One point is a small lead, and an important view is missing.",
+          "difficulty": 1.5
+        }
+      ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "Say why",
+      "item": {
+        "id": "explain-choice",
+        "type": "choice",
+        "skills": ["computing.systems.fit-for-the-task"],
+        "prompt": "Which sentence explains a choice best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“We took the board because it won.”",
+            "feedback": "Won by what?"
+          },
+          {
+            "id": "b",
+            "text": "“We took the board because everybody likes it.”",
+            "feedback": "That is no reason that others can check."
+          },
+          {
+            "id": "c",
+            "text": "“We took the board. It runs all week on a battery, and the laptop does not.”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Could someone else check the reason?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It names the need, and compares.",
+        "difficulty": 1
+      }
+    },
+    {
+      "id": "views-check",
+      "type": "check",
+      "title": "Another view",
+      "item": {
+        "id": "whose-view",
+        "type": "choice",
+        "skills": ["computing.systems.fit-for-the-task"],
+        "prompt": "The club tests two alarms for the tank. Both blink red, and both get full points from the club. Then Sam, who cannot tell red from green, comes to the test. What should the club do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Keep the points, since the club has already counted.",
+            "feedback": "The list left out what Sam needs."
+          },
+          {
+            "id": "b",
+            "text": "Ask Sam to look harder.",
+            "feedback": "That does not change what Sam can see."
+          },
+          {
+            "id": "c",
+            "text": "Add “can be noticed without color” to the list, and score both again."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What did the list leave out?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A new view brought a point that no one had thought of. An alarm that also beeps may win now.",
+        "difficulty": 1
+      }
+    },
+    {
+      "id": "must-wish",
+      "type": "check",
+      "title": "Make the list yourself",
+      "item": {
+        "id": "sort-list",
+        "type": "match",
+        "skills": ["computing.systems.fit-for-the-task"],
+        "prompt": "The school paper needs a camera for reports from the soccer field. You set up the test. Sort the list yourself.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "a must",
+            "right": "It can take sharp pictures of people who run."
+          },
+          {
+            "id": "p2",
+            "left": "a wish with a high weight",
+            "right": "Its battery lasts for two games. There is a plug at the field, but it is far away."
+          },
+          {
+            "id": "p3",
+            "left": "a wish with a low weight",
+            "right": "It comes with a bag in the colors of the school."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Without which point can it not do the job at all?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Without sharp pictures, it cannot do its job. A long battery helps a lot, and the color of a bag hardly matters.",
+        "difficulty": 1
+      }
+    },
+    {
+      "id": "set-it-up",
+      "type": "check",
+      "title": "Set up a test",
+      "item": {
+        "id": "order-test",
+        "type": "order",
+        "skills": ["computing.systems.fit-for-the-task"],
+        "prompt": "Put the steps of a fair test in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Ask the people who will use it what they need."
+          },
+          {
+            "id": "b",
+            "text": "Split the list into musts and wishes, and give each wish a weight."
+          },
+          {
+            "id": "c",
+            "text": "Take out each device that misses a must."
+          },
+          {
+            "id": "d",
+            "text": "Rate the others on each wish, multiply by the weights, and add."
+          },
+          {
+            "id": "e",
+            "text": "Write down which one you take, and why."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What must be fixed before you look at the devices?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The list and the weights come before the ratings. So no favorite can bend them.",
+        "difficulty": 1,
+        "sources": ["sc-matrix", "weighted-matrix"]
+      }
+    },
+    {
+      "id": "pick-program",
+      "type": "check",
+      "title": "Choose a program",
+      "item": {
+        "id": "which-program",
+        "type": "choice",
+        "skills": ["computing.systems.fit-for-the-task"],
+        "prompt": "Mateo wants to cut the sound of the pump for a video. He has the tablet of the club, no network at the tank, and no money. Which program fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "*SoundStar*: the best sound of all, 60 dollars, only for laptops",
+            "feedback": "It costs money, and it does not run on a tablet."
+          },
+          {
+            "id": "b",
+            "text": "*CutIt*: free, for tablets, works without a network, saves wav and mp3"
+          },
+          {
+            "id": "c",
+            "text": "*WebMix*: free, for tablets, runs only online",
+            "feedback": "At the tank, there is no network."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Check each program against three points: device, network, money.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It runs on the device, does the task, costs nothing, and gets the sound out in a format that others can open.",
+        "difficulty": 1
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "List first",
+      "problem": "Why should you write the list **before** you look at the devices?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What happens when a device looks great?", "Could you bend the list to fit it?"],
+      "answer": "If you see the devices first, you may pick a favorite and then find reasons for it. A list that is written first keeps the test fair."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, something breaks, and you find out what."
+    }
+  ]
+}

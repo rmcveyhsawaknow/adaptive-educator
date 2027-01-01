@@ -1,33 +1,33 @@
 # West Virginia
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of West Virginia. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of West Virginia. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [West Virginia Department of Education](https://wvde.us/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 203 published courses. "With all courses" counts the 203 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 238 published courses. "With all courses" counts the 238 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today           | With all courses |
-| -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 19 + 49 of 75   | 19 + 49 of 75    |
-| Math           | 3-5    | 36 + 43 of 81   | 36 + 43 of 81    |
-| Math           | 6-8    | 49 + 33 of 86   | 49 + 33 of 86    |
-| Math           | 9-12   | 64 + 154 of 482 | 64 + 154 of 482  |
-| English        | K-2    | 31 + 103 of 236 | 31 + 103 of 236  |
-| English        | 3-5    | 51 + 170 of 262 | 51 + 170 of 262  |
-| English        | 6-8    | 57 + 99 of 246  | 57 + 99 of 246   |
-| English        | 9-12   | 58 + 193 of 537 | 58 + 193 of 537  |
-| Science        | K-2    | 7 + 29 of 37    | 7 + 29 of 37     |
-| Science        | 3-5    | 15 + 21 of 38   | 15 + 21 of 38    |
-| Science        | 6-8    | 20 + 37 of 59   | 20 + 37 of 59    |
-| Science        | 9-12   | 24 + 67 of 231  | 24 + 67 of 231   |
-| Social studies | K-2    | 4 + 27 of 66    | 4 + 27 of 66     |
-| Social studies | 3-5    | 1 + 37 of 71    | 1 + 37 of 71     |
-| Social studies | 6-8    | 0 + 38 of 70    | 0 + 38 of 70     |
-| Social studies | 9-12   | 0 + 64 of 275   | 0 + 64 of 275    |
+| Subject        | Grades | Today                                  | With all courses                       |
+| -------------- | ------ | -------------------------------------- | -------------------------------------- |
+| Math           | K-2    | 51 + 13 of 75, and 9 with a helper     | 51 + 13 of 75, and 9 with a helper     |
+| Math           | 3-5    | 80 + 1 of 81                           | 80 + 1 of 81                           |
+| Math           | 6-8    | 84 + 2 of 86                           | 84 + 2 of 86                           |
+| Math           | 9-12   | 294 + 95 of 482, and 3 with a helper   | 294 + 95 of 482, and 3 with a helper   |
+| English        | K-2    | 100 + 7 of 236, and 39 with a helper   | 100 + 7 of 236, and 39 with a helper   |
+| English        | 3-5    | 156 + 0 of 262, and 102 with a helper  | 156 + 0 of 262, and 102 with a helper  |
+| English        | 6-8    | 127 + 9 of 246, and 80 with a helper   | 127 + 9 of 246, and 80 with a helper   |
+| English        | 9-12   | 187 + 73 of 537, and 220 with a helper | 187 + 73 of 537, and 220 with a helper |
+| Science        | K-2    | 24 + 4 of 37, and 8 with a helper      | 24 + 4 of 37, and 8 with a helper      |
+| Science        | 3-5    | 37 + 0 of 38, and 1 with a helper      | 37 + 0 of 38, and 1 with a helper      |
+| Science        | 6-8    | 57 + 1 of 59                           | 57 + 1 of 59                           |
+| Science        | 9-12   | 74 + 61 of 231, and 8 with a helper    | 74 + 61 of 231, and 8 with a helper    |
+| Social studies | K-2    | 4 + 26 of 66, and 1 with a helper      | 4 + 26 of 66, and 1 with a helper      |
+| Social studies | 3-5    | 3 + 31 of 71                           | 3 + 31 of 71                           |
+| Social studies | 6-8    | 2 + 26 of 70                           | 2 + 26 of 70                           |
+| Social studies | 9-12   | 2 + 101 of 275                         | 2 + 101 of 275                         |
 
-Not compared: Arts, Computing and Career and technical education. No course was compared with a test of West Virginia itself.
+Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of West Virginia itself.
 
 ## Standards
 
@@ -39,6 +39,7 @@ Not compared: Arts, Computing and Career and technical education. No course was 
 | Social studies                 | [West Virginia College- and Career-Readiness Standards for Social Studies (Policy 2520.4)](https://wvde.us/academics/content-standards-policies). Kindergarten to grade 12. Adopted in 2024. Schools have used it since fall 2025. A code looks like this: SS.3.1                    | 2026-12-28 |
 | Arts                           | [West Virginia College- and Career-Readiness Standards for the Arts (Policy 2520.9)](https://wvde.us/academics/content-standards-policies). Kindergarten to grade 12. Adopted in 2025. Schools have used it since fall 2026. A code looks like this: MU.K-2.1                        | 2026-12-28 |
 | Computing                      | [West Virginia College- and Career-Readiness Standards for Technology and Computer Science (Policy 2520.14)](https://wvde.us/academics/content-standards-policies). Kindergarten to grade 12. Adopted in 2019. Schools have used it since fall 2019. A code looks like this: T.3-5.9 | 2026-12-28 |
+| Personal finance               | We looked and found no answer.                                                                                                                                                                                                                                                       | 2026-12-31 |
 | Career and technical education | [West Virginia College- and Career-Readiness Programs of Study/Standards for Career Technical Education (Policy 2520.13)](https://wvde.us/academics/content-standards-policies). Adopted in 2023. Schools have used it since fall 2024.                                              | 2026-12-28 |
 
 ## Tests

@@ -1,0 +1,298 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "every-change-is-kept",
+  "title": "Every change is kept",
+  "summary": "Use version control, a development environment and documentation, so that others can go on.",
+  "skills": ["computing.programming.team-tools"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-language",
+        "type": "choice",
+        "skills": ["computing.programming.many-platforms"],
+        "prompt": "What is the best first question when a team chooses a language?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Which one has the most fans, so that you will find help?",
+            "feedback": "That says little about your job."
+          },
+          {
+            "id": "b",
+            "text": "Which one is the newest?",
+            "feedback": "New is not the same as fitting."
+          },
+          {
+            "id": "c",
+            "text": "Where will the program run, and what is scarce there?"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What decided for the thermostat?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Memory, speed, time of the team: it depends on the job.",
+        "difficulty": 2,
+        "sources": ["illinois-languages"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Since Tuesday",
+      "body": "Tuesday evening, the siren is silent. On Monday it still worked. Two of the four have changed something since then. Whose change was it, and how do you get back to Monday?"
+    },
+    {
+      "id": "history",
+      "type": "image",
+      "title": "The history",
+      "image": {
+        "src": "media/history.svg",
+        "alt": "Table of changes. c1 Sam: First version. c2 Tasha: Add the board at the bridge. c3 Noor: Lower the limit to 75. c4 Eli: Ask for two values before the siren."
+      },
+      "body": "A **version control** system such as Git keeps every saved change, a *commit*: what was changed, by whom, when, and a message that says why. So you can compare two versions, see who last changed a line, and go back to any state. With Git, each person has a full copy, with all its history. So the work does not hang on one machine.",
+      "sources": ["git-about"]
+    },
+    {
+      "id": "commit",
+      "type": "text",
+      "title": "Good commits",
+      "body": "That works only with good habits. Make *small* commits with one purpose each. Then a mistake is easy to find and to take back. Write a message that helps you in a year: “Lower the limit to 75, since the street was wet at 78.” And not: “stuff.”"
+    },
+    {
+      "id": "ide",
+      "type": "text",
+      "title": "One window for all tools",
+      "body": "Most teams write code in an **integrated development environment**, or IDE for short. It joins the tools in one window. It *colors* the code, so you see a missing quotation mark at once. It *completes* names and shows what a function needs. Its *debugger* stops the program at a line you choose, and you can read all variables there. And it can save commits.",
+      "sources": ["carpentries-ide"]
+    },
+    {
+      "id": "docs",
+      "type": "image",
+      "title": "A note for the others",
+      "image": {
+        "src": "media/docs.svg",
+        "alt": "Code. def average(values): then a text in triple quotes: Return the mean of a list. Leave out missing values. An empty list gives None."
+      },
+      "body": "The third tool is **documentation**. In Python, a text in three quotation marks right under the name says what a function does. The first line is a short summary. Below, say what others need to know to call it. Comments inside the code say *why* something is done, and not what everyone can see.",
+      "sources": ["python-functions"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The siren is silent since Tuesday. How does Tasha find the cause in ten minutes?",
+      "work": [
+        "She reads the history. Since Monday there are two commits: c3 “Lower the limit” and c4 “Ask for two values.”",
+        "She goes back to c3 for a test: the siren works. With c4 it does not.",
+        "In the IDE, she sets a stop in the new line and reads the variables: `before` is always 0. It is never filled."
+      ],
+      "answer": "It was c4, and one line was missing. She mends it with a new commit and writes why."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "try-history",
+        "type": "choice",
+        "skills": ["computing.programming.team-tools"],
+        "prompt": "A page has been wrong since Friday. There are 12 small commits since then. What does the team do first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Write the page again from the start, and compare it with the one that is wrong now.",
+            "feedback": "That throws away work that is right."
+          },
+          {
+            "id": "b",
+            "text": "Try older versions until the page is right, and look at the commit after it."
+          },
+          {
+            "id": "c",
+            "text": "Ask who feels guilty.",
+            "feedback": "The history knows it better, and guilt mends nothing."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which commit is the first one with the mistake?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With small commits, the cause is a few lines.",
+        "difficulty": 2,
+        "sources": ["git-about"]
+      },
+      "others": [
+        {
+          "id": "try-history-easy",
+          "type": "match",
+          "skills": ["computing.programming.team-tools"],
+          "prompt": "Which tool helps?",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "version control",
+              "right": "You want back the version of last Monday."
+            },
+            {
+              "id": "p2",
+              "left": "debugger",
+              "right": "You want to stop at line 40 and see the variables."
+            },
+            {
+              "id": "p3",
+              "left": "documentation",
+              "right": "A new member asks what `average` does with an empty list."
+            }
+          ],
+          "hints": [
+            {
+              "text": "What do you want to know?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each tool answers another question.",
+          "difficulty": 1.5,
+          "sources": ["git-about", "carpentries-ide"]
+        },
+        {
+          "id": "try-history-hard",
+          "type": "choice",
+          "skills": ["computing.programming.team-tools"],
+          "prompt": "Which commit message helps most in a year?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Changed line 14, 15 and 88”",
+              "feedback": "The system shows the lines anyway. Why was it done?"
+            },
+            {
+              "id": "b",
+              "text": "“Final version, really final now!!”",
+              "feedback": "It says nothing about the change."
+            },
+            {
+              "id": "c",
+              "text": "“Wait for two high values, since one wave set off the siren”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What can no tool find out for you?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It says what changed for the user, and why.",
+          "difficulty": 2.5
+        }
+      ]
+    },
+    {
+      "id": "also",
+      "type": "check",
+      "title": "Inside an IDE",
+      "item": {
+        "id": "ide-feature",
+        "type": "match",
+        "skills": ["computing.programming.team-tools"],
+        "prompt": "An IDE brings several tools in one window. Match each one with what it does for you.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "syntax coloring",
+            "right": "The rest of the line turns green: a quotation mark is missing."
+          },
+          {
+            "id": "p2",
+            "left": "completion",
+            "right": "You type `sen`, and it offers `send_to_phones(place, text)`."
+          },
+          {
+            "id": "p3",
+            "left": "debugger",
+            "right": "The program stands still at line 9, and you read `cm = 0`."
+          },
+          {
+            "id": "p4",
+            "left": "search",
+            "right": "You see all 11 places that call `warn`."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What do you see, and what do you type?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "All in one place, so you keep your mind on the problem.",
+        "difficulty": 2,
+        "sources": ["carpentries-ide"]
+      }
+    },
+    {
+      "id": "also-doc",
+      "type": "check",
+      "title": "Which note helps?",
+      "item": {
+        "id": "which-doc",
+        "type": "choice",
+        "skills": ["computing.programming.team-tools"],
+        "prompt": "`speed(track)` gives the mean speed. It returns −1 if the track has only one point. Which note helps a teammate most?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Return the mean speed in km/h, or −1 if there are fewer than two points.”"
+          },
+          {
+            "id": "b",
+            "text": "“This function is called speed.”",
+            "feedback": "The name says so already."
+          },
+          {
+            "id": "c",
+            "text": "“I wrote this late at night and had no time to test it, so please be careful with it.”",
+            "feedback": "It does not help to use it."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What must you know to use it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It says what comes back, in which unit, and what is special.",
+        "difficulty": 2,
+        "sources": ["python-functions"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "What it would have saved",
+      "problem": "What would version control have saved you in the last year?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["a text, a drawing, a group project"],
+      "answer": "“I deleted a page of my essay and wanted it back two days later. With a history, I would have had it in a minute.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, two people change the same line."
+    }
+  ]
+}

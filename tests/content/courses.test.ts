@@ -3,10 +3,12 @@ import { AssessmentSession } from '../../src/app/assessment/session'
 import { parseNumber, scoreItem, type Response } from '../../src/app/assessment/score'
 import { LessonSession } from '../../src/app/lesson/session'
 import type { Site } from '../../src/env/equipment/site'
+import { letterOf } from '../../src/env/equipment/arranging'
 import { printedWords } from '../../src/env/equipment/row-models'
 import { TABLETOP } from '../../src/env/equipment/tabletop'
 import { PIN, ROUTE } from '../../src/env/places/layers'
 import { ProcedureSession } from '../../src/env/procedure/session'
+import { TaskSession } from '../../src/env/procedure/task'
 import { openWorld, placeFor, roomFor } from '../../src/env/registry'
 import { STUDY_MODEL } from '../../src/env/study/model'
 import { LAB_EQUIPMENT, LAB_TABLE } from '../../src/env/rooms/science-lab.world'
@@ -143,6 +145,13 @@ describe.each(courses)('course %s', (id, content) => {
       for (const option of item.options)
         expect(!!option.feedback, `${item.id} ${option.id}`).toBe(option.id !== item.answer)
     }
+  })
+
+  // A script once cut the first letter of each option, so "-a loan" became " loan" and "-The bank" became "he bank".
+  it('has no option that starts with a space, as it does when its first letter is cut', () => {
+    for (const item of itemsOf(content))
+      if (item.type === 'choice' || item.type === 'multi')
+        for (const { id, text } of item.options) expect(text, `${item.id} ${id}`).toBe(text.trim())
   })
 
   it('does not put the right answer in the same place each time', () => {
@@ -1396,18 +1405,31 @@ describe('the lab of Factors, patterns and order', () => {
 describe('the lab of Equal groups', () => {
   it('sees a button that was moved to another box afterward', async () => {
     const { session, world, upTo, attempt, act } = await startLab('equal-groups', 'pack-the-boxes')
-    upTo('jump-fives')
+    upTo('write-double')
     const button = world.things.find(({ id }) => {
       const place = world.placeOf(id)
       return place.at === 'on' && place.id === 'box-2'
     })!.id
     act(button, 'pick-up')
     act('box-3', 'place', button)
-    attempt('jump-fives')
+    attempt('write-double')
     expect(session.result).toBeFalsy()
     expect(session.isDone('pack-two')).toBe(false)
     act(button, 'pick-up')
     act('box-2', 'place', button)
+    expect(session.result).toBeTruthy()
+  })
+
+  it('sees a marker that was moved while the sums were written', async () => {
+    const { session, world, upTo, attempt } = await startLab('equal-groups', 'pack-the-boxes')
+    upTo('write-double')
+    world.pointAt('line')
+    world.set('line', 'at', 20)
+    attempt('write-double')
+    expect(session.result).toBeFalsy()
+    expect(session.isDone('jump-fives')).toBe(false)
+    attempt('jump-fives')
+    session.check()
     expect(session.result).toBeTruthy()
   })
 })
@@ -2656,18 +2678,64 @@ describe('the labs that the evaluation of grades 6 to 8 played', () => {
   })
 
   it('knows a frame with other sides from the right one', async () => {
-    const { session, world, upTo } = await startLab('move-turn-measure', 'survey-the-lake')
-    upTo('frame-draw')
+    const { session, world, upTo, attempt } = await startLab('move-turn-measure', 'survey-the-lake')
+    upTo('frame-across')
     drawCorners(world, 'frame', [
       [0, 0],
       [6, 0],
-      [2, 4],
+      [2, 3],
     ])
     session.check()
-    expect(session.isDone('frame-draw')).toBe(false)
-    drawCorners(world, 'frame', CORNERS['frame-draw']!)
+    expect(session.isDone('frame-across')).toBe(false)
+    // Each right setting counts when it is checked alone.
+    drawCorners(world, 'frame', [
+      [0, 0],
+      [6, 0],
+      [3, 3],
+    ])
     session.check()
-    expect(session.isDone('frame-draw')).toBe(true)
+    expect(session.isDone('frame-across')).toBe(true)
+    expect(session.isDone('frame-up')).toBe(false)
+    // The height is right, but the side AB is longer now.
+    drawCorners(world, 'frame', [
+      [0, 0],
+      [7, 0],
+      [3, 4],
+    ])
+    session.check()
+    expect(session.isDone('frame-up')).toBe(true)
+    attempt('frame-check')
+    expect(session.isDone('frame-check')).toBe(false)
+    drawCorners(world, 'frame', [
+      [0, 0],
+      [6, 0],
+      [3, 4],
+    ])
+    attempt('frame-check')
+    expect(session.isDone('frame-check')).toBe(true)
+  })
+
+  it('wants all other animals in the meadow at the end', async () => {
+    const { session, world, upTo, attempt } = await startLab(
+      'food-webs-and-healthy-places',
+      'model-a-meadow',
+    )
+    const mice = (value: string) =>
+      world.perform(
+        world
+          .actionsFor('web')
+          .find(({ deed }) => deed.action === 'set' && deed.property === 'mice' && deed.value === value)!
+          .id,
+      )
+    upTo('see-web')
+    world.pointAt('web')
+    mice('gone')
+    attempt('see-web')
+    expect(session.isDone('see-web')).toBe(false)
+    expect(session.feedback?.text).toMatch(/The mice should still be there/)
+    mice('there')
+    attempt('see-web')
+    expect(session.isDone('see-web')).toBe(true)
   })
 
   it('sends a message only over the right cables and to the right server', async () => {
@@ -2746,12 +2814,202 @@ describe('the labs that the evaluation of grades 6 to 8 played', () => {
   it('refuses 48 inches for the headphone hole and says why', async () => {
     const { session, world, upTo } = await startLab('design-for-people', 'a-ticket-machine-for-everyone')
     upTo('plug-height')
+    // Leaving it where it is costs nothing. Coming back to it is an answer.
+    session.check()
+    expect(session.feedback?.kind).toBe('order')
+    world.set('high', 'at', 47)
+    world.set('high', 'at', 48)
     session.check()
     expect(session.isDone('plug-height')).toBe(false)
     expect(session.feedback?.text).toMatch(/42 inches or lower/)
     world.set('high', 'at', 18)
     session.check()
     expect(session.isDone('plug-height')).toBe(true)
+  })
+
+  it('counts no miss for a Check right after a look that was right', async () => {
+    const { session, upTo } = await startLab('sun-water-and-earth', 'over-the-mountain')
+    upTo('go-up')
+    session.check()
+    expect(session.feedback).toMatchObject({
+      kind: 'order',
+      text: expect.stringMatching(/^There is nothing new to check yet\. Next: /) as string,
+    })
+    upTo('lost-rain')
+    session.check()
+    expect(session.feedback?.kind).toBe('order')
+  })
+
+  it.each([
+    // The house on the map gives a column and a row, and nobody has set them yet.
+    ['maps-that-show-why', 'a-town-and-the-world', 'home-across'],
+    ['maps-that-show-why', 'a-town-and-the-world', 'home-down'],
+    // The misses follow from the slope.
+    ['data-and-chance', 'the-fish-count', 'trend-start'],
+    ['lift-load-and-store', 'two-crates-and-a-forklift', 'strap'],
+    ['microbes-and-the-clean-lab', 'trace-the-yellow-germ', 'set-warm'],
+  ])('counts no miss in %s, %s for %s, which only moved along', async (course, lab, step) => {
+    const { session, upTo } = await startLab(course, lab)
+    upTo(step)
+    expect(session.isDone(step)).toBe(false)
+    session.check()
+    expect(session.feedback?.kind).toBe('order')
+  })
+
+  it('says so when another animal was taken out of the meadow', async () => {
+    const { session, world } = await startLab('food-webs-and-healthy-places', 'model-a-meadow')
+    world.pointAt('web')
+    const takeOut = (animal: string) =>
+      world.perform(world.actionsFor('web').find(({ deed }) => deed.property === animal)!.id)
+    takeOut('mice')
+    session.check()
+    expect(session.feedback).toMatchObject({
+      kind: 'order',
+      text: expect.stringMatching(
+        /^What you changed is not what is asked for yet\. Next: Take out/,
+      ) as string,
+    })
+    takeOut('grasshoppers')
+    session.check()
+    expect(session.isDone('no-hoppers')).toBe(true)
+  })
+
+  it('takes an empty press for work that goes on, and a letter too few for a wrong spelling', async () => {
+    const { session, world, upTo } = await startLab('find-out-and-write', 'set-the-type')
+    upTo('spell-stopping')
+    world.pointAt('word')
+    const lay = (letters: string[]) => {
+      for (const id of letters) {
+        world.perform(`pick-up:letter-${id}`)
+        world.perform('receive:word')
+      }
+    }
+    lay(['s'])
+    world.perform('pick-up:letter-s')
+    world.perform('put-back:letter-s')
+    session.check()
+    expect(session.feedback?.text).toMatch(/^Not finished yet/)
+    lay(['s', 't', 'o', 'p', 'i', 'n', 'g'])
+    session.check()
+    expect(session.feedback?.kind).toBe('miss')
+  })
+
+  it('says nothing about a finished setting that was moved and put back', async () => {
+    const { session, world, upTo } = await startLab('a-home-a-car-a-school', 'a-home-and-its-loan')
+    upTo('set-short')
+    const { target, check } = session.step!
+    if (check.type !== 'equals') throw new Error('The lab has changed')
+    const value = Number(check.value)
+    world.set(target, check.property, value)
+    session.check()
+    expect(session.isDone('set-short')).toBe(true)
+    world.set(target, check.property, value - 1)
+    world.set(target, check.property, value)
+    session.check()
+    expect(session.feedback?.text).toMatch(/^There is nothing new to check yet/)
+  })
+
+  it.each([
+    [
+      'find-out-and-write',
+      'small-marks-check',
+      'check-spell-patterns',
+      ['hopping', 'tries', 'again', 'taught'],
+    ],
+    ['read-short-words', 'read-and-spell-check', 'b-spell-train', ['shelf', 'come']],
+  ])(
+    'keeps the points of %s when an earlier word is built once more',
+    async (courseId, test, id, words) => {
+      const { course, assessments } = library.courses.get(courseId)!
+      const { items, place } = assessments.get(test)!
+      const item = items.find((one) => one.id === id)!
+      if (item.type !== 'task') throw new Error('The test has changed')
+      const { environment, ...request } = placeFor(
+        { course, place, materials: item.materials },
+        { space: 'private' },
+      )
+      const world = await openWorld(roomFor(environment).room, request)
+      const task = new TaskSession(world, { procedure: item })
+      const steps = item.stages.flatMap((stage) => stage.steps)
+      const row = steps[0]!.target
+      const placedOn = (one: string) => {
+        const at = world.placeOf(one)
+        return at.at === 'on' ? at.id : undefined
+      }
+      const on = () => world.things.filter((thing) => placedOn(thing.id) === row)
+      const clear = () => {
+        for (const { id: piece } of on()) {
+          world.pointAt(piece)
+          world.perform(`pick-up:${piece}`)
+          world.perform(`put-back:${piece}`)
+        }
+      }
+      const look = () => {
+        world.pointAt(row)
+        world.perform(`inspect:${row}`)
+      }
+      const build = (word: string) => {
+        clear()
+        for (let rest = word; rest;) {
+          const tile = world.things
+            .filter(({ id: one, equipment }) => /^letter/.test(equipment ?? '') && placedOn(one) !== row)
+            .map((one) => ({ id: one.id, text: letterOf(one.values).toLowerCase() }))
+            .sort((one, other) => other.text.length - one.text.length)
+            .find(({ text }) => rest.startsWith(text))!
+          world.pointAt(tile.id)
+          world.perform(`pick-up:${tile.id}`)
+          world.pointAt(row)
+          world.perform(`receive:${row}`)
+          rest = rest.slice(tile.text.length)
+        }
+        look()
+      }
+      for (const word of words) build(word)
+      const all = steps.map((step) => step.id)
+      expect(task.passed).toEqual(all)
+      build(words[0]!)
+      expect(task.passed).toEqual(all)
+      clear()
+      look()
+      expect(task.passed).toEqual(all)
+      // A wrong word is the last answer, until it is put right.
+      const wrong = words[0]!.slice(1)
+      for (const right of [words[0]!, words.at(-1)!]) {
+        build(wrong)
+        expect(task.passed).toEqual(all.slice(0, -1))
+        clear()
+        look()
+        expect(task.passed).toEqual(all.slice(0, -1))
+        build(right)
+        expect(task.passed).toEqual(all)
+      }
+      build(wrong)
+      expect(task.passed).toEqual(all.slice(0, -1))
+    },
+  )
+
+  it('counts a wrong thing on a train for letters', async () => {
+    const { session, world, upTo } = await startLab('sounds-and-letters', 'sort-and-build')
+    upTo('build-cat')
+    const { target } = session.step!
+    const sock = world.things.find(({ id, name }) => /sock/i.test(name) && id !== target)!
+    world.pointAt(sock.id)
+    world.perform(`pick-up:${sock.id}`)
+    world.pointAt(target)
+    world.perform(`receive:${target}`)
+    session.check()
+    expect(session.feedback?.kind).toBe('miss')
+  })
+
+  it('counts every card in a row, also one with a hyphen in its id', async () => {
+    const { session, world, upTo } = await startLab('read-short-words', 'build-words')
+    upTo('build-rainbow')
+    const { target } = session.step!
+    world.pointAt(target)
+    world.perform('pick-up:letter-p')
+    world.perform(`receive:${target}`)
+    session.check()
+    expect(session.feedback?.text).toMatch(/^Not finished yet/)
   })
 
   it('tells a learner who skipped a Check on the globe to show the climates again', async () => {
