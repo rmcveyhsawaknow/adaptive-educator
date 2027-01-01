@@ -340,7 +340,12 @@ export class TaskSession {
         this.#credited.set(right.id, this.#deeds + 1)
       }
       // Doing it once more replaces the last try. Measuring something else as well undoes nothing.
-      else if (!open.length && deed.action !== 'measure' && !passes(others.at(-1)!))
+      else if (
+        !open.length &&
+        deed.action !== 'measure' &&
+        !passes(others.at(-1)!) &&
+        !(deed.action === 'inspect' && (others.some(passes) || this.#isCleared(deed.target)))
+      )
         this.#passed.delete(others.at(-1)!.id)
     }
     if (deed.action === 'inspect') this.#look(deed.target)
@@ -361,6 +366,11 @@ export class TaskSession {
       }
     }
     this.#onChange()
+  }
+
+  /** Nothing lies in the row or on the card any more, so a look at it is no answer. */
+  #isCleared(unit: string): boolean {
+    return this.#world.value(unit, 'pieces') === 0
   }
 
   /**
