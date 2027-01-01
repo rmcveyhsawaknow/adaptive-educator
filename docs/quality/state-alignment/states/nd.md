@@ -6,20 +6,20 @@ Department of education: [North Dakota Department of Public Instruction](https:/
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 207 published courses. "With all courses" counts the 215 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 223 published courses. "With all courses" counts the 231 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                | With all courses                     |
 | ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
 | Math             | K-2                | 35 + 26 of 80, and 8 with a helper   | 35 + 26 of 80, and 8 with a helper   |
 | Math             | 3-5                | 68 + 19 of 91, and 2 with a helper   | 68 + 19 of 91, and 2 with a helper   |
-| Math             | 6-8                | 57 + 13 of 79                        | 57 + 13 of 79                        |
-| Math             | 9-12               | 146 + 43 of 197, and 3 with a helper | 146 + 43 of 197, and 3 with a helper |
-| English          | K-2                | 47 + 58 of 202, and 33 with a helper | 47 + 58 of 202, and 33 with a helper |
-| English          | 3-5                | 35 + 59 of 211, and 15 with a helper | 35 + 59 of 211, and 15 with a helper |
-| English          | 6-8                | 9 + 26 of 123, and 19 with a helper  | 9 + 26 of 123, and 19 with a helper  |
-| English          | 9-12               | 19 + 33 of 101, and 34 with a helper | 19 + 33 of 101, and 34 with a helper |
+| Math             | 6-8                | 67 + 8 of 79                         | 67 + 8 of 79                         |
+| Math             | 9-12               | 147 + 42 of 197, and 3 with a helper | 147 + 42 of 197, and 3 with a helper |
+| English          | K-2                | 51 + 62 of 202, and 34 with a helper | 51 + 62 of 202, and 34 with a helper |
+| English          | 3-5                | 67 + 92 of 211, and 42 with a helper | 67 + 92 of 211, and 42 with a helper |
+| English          | 6-8                | 42 + 28 of 123, and 47 with a helper | 42 + 28 of 123, and 47 with a helper |
+| English          | 9-12               | 20 + 35 of 101, and 34 with a helper | 20 + 35 of 101, and 34 with a helper |
 | Science          | K-2                | 23 + 3 of 33, and 6 with a helper    | 23 + 3 of 33, and 6 with a helper    |
-| Science          | 3-5                | 37 + 4 of 42                         | 37 + 4 of 42                         |
+| Science          | 3-5                | 41 + 1 of 42                         | 41 + 1 of 42                         |
 | Science          | 6-8                | 57 + 1 of 58                         | 57 + 1 of 58                         |
 | Science          | 9-12               | 44 + 15 of 69, and 7 with a helper   | 44 + 15 of 69, and 7 with a helper   |
 | Social studies   | K-2                | 2 + 2 of 19                          | 2 + 2 of 19                          |

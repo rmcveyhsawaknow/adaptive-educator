@@ -6,30 +6,30 @@ Department of education: [Alaska Department of Education & Early Development](ht
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 207 published courses. "With all courses" counts the 215 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 223 published courses. "With all courses" counts the 231 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today                                | With all courses                     |
-| -------------- | ------ | ------------------------------------ | ------------------------------------ |
-| Math           | K-2    | 56 + 21 of 94, and 8 with a helper   | 56 + 21 of 94, and 8 with a helper   |
-| Math           | 3-5    | 106 + 16 of 125                      | 106 + 16 of 125                      |
-| Math           | 6-8    | 104 + 15 of 134                      | 104 + 15 of 134                      |
-| Math           | 9-12   | 166 + 23 of 192, and 3 with a helper | 166 + 23 of 192, and 3 with a helper |
-| English        | K-2    | 88 + 15 of 224, and 29 with a helper | 88 + 15 of 224, and 29 with a helper |
-| English        | 3-5    | 51 + 28 of 262, and 21 with a helper | 51 + 28 of 262, and 21 with a helper |
-| English        | 6-8    | 24 + 15 of 273, and 20 with a helper | 24 + 15 of 273, and 20 with a helper |
-| English        | 9-12   | 60 + 25 of 228, and 53 with a helper | 60 + 25 of 228, and 53 with a helper |
-| Science        | K-2    | 22 + 3 of 33, and 7 with a helper    | 22 + 3 of 33, and 7 with a helper    |
-| Science        | 3-5    | 37 + 5 of 44, and 1 with a helper    | 37 + 5 of 44, and 1 with a helper    |
-| Science        | 6-8    | 60 + 0 of 60                         | 60 + 0 of 60                         |
-| Science        | 9-12   | 44 + 15 of 71, and 9 with a helper   | 44 + 15 of 71, and 9 with a helper   |
-| Social studies | K-2    | 104 + 62 of 227, and 7 with a helper | 104 + 62 of 227, and 7 with a helper |
-| Social studies | 3-5    | 98 + 119 of 258, and 9 with a helper | 98 + 119 of 258, and 9 with a helper |
-| Social studies | 6-8    | 20 + 101 of 205, and 1 with a helper | 20 + 101 of 205, and 1 with a helper |
-| Social studies | 9-12   | 24 + 137 of 301, and 3 with a helper | 24 + 137 of 301, and 3 with a helper |
-| Computing      | K-2    | 13 + 17 of 47                        | 29 + 4 of 47, and 13 with a helper   |
-| Computing      | 3-5    | 12 + 21 of 38                        | 19 + 18 of 38                        |
-| Computing      | 6-8    | 10 + 34 of 50                        | 17 + 33 of 50                        |
-| Computing      | 9-12   | 6 + 32 of 48                         | 6 + 33 of 48                         |
+| Subject        | Grades | Today                                  | With all courses                       |
+| -------------- | ------ | -------------------------------------- | -------------------------------------- |
+| Math           | K-2    | 56 + 21 of 94, and 8 with a helper     | 56 + 21 of 94, and 8 with a helper     |
+| Math           | 3-5    | 106 + 16 of 125                        | 106 + 16 of 125                        |
+| Math           | 6-8    | 119 + 10 of 134                        | 119 + 10 of 134                        |
+| Math           | 9-12   | 166 + 23 of 192, and 3 with a helper   | 166 + 23 of 192, and 3 with a helper   |
+| English        | K-2    | 94 + 18 of 224, and 32 with a helper   | 94 + 18 of 224, and 32 with a helper   |
+| English        | 3-5    | 134 + 38 of 262, and 84 with a helper  | 134 + 38 of 262, and 84 with a helper  |
+| English        | 6-8    | 152 + 20 of 273, and 101 with a helper | 152 + 20 of 273, and 101 with a helper |
+| English        | 9-12   | 61 + 27 of 228, and 53 with a helper   | 61 + 27 of 228, and 53 with a helper   |
+| Science        | K-2    | 22 + 3 of 33, and 7 with a helper      | 22 + 3 of 33, and 7 with a helper      |
+| Science        | 3-5    | 41 + 2 of 44, and 1 with a helper      | 41 + 2 of 44, and 1 with a helper      |
+| Science        | 6-8    | 60 + 0 of 60                           | 60 + 0 of 60                           |
+| Science        | 9-12   | 44 + 15 of 71, and 9 with a helper     | 44 + 15 of 71, and 9 with a helper     |
+| Social studies | K-2    | 104 + 62 of 227, and 7 with a helper   | 104 + 62 of 227, and 7 with a helper   |
+| Social studies | 3-5    | 103 + 118 of 258, and 9 with a helper  | 103 + 118 of 258, and 9 with a helper  |
+| Social studies | 6-8    | 21 + 108 of 205, and 4 with a helper   | 21 + 108 of 205, and 4 with a helper   |
+| Social studies | 9-12   | 24 + 137 of 301, and 3 with a helper   | 24 + 137 of 301, and 3 with a helper   |
+| Computing      | K-2    | 13 + 17 of 47                          | 29 + 4 of 47, and 13 with a helper     |
+| Computing      | 3-5    | 12 + 21 of 38                          | 19 + 18 of 38                          |
+| Computing      | 6-8    | 10 + 34 of 50                          | 17 + 33 of 50                          |
+| Computing      | 9-12   | 6 + 32 of 48                           | 6 + 33 of 48                           |
 
 Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 4 of our courses with tests or program standards of Alaska. What they found stands in the result of each course.
 

@@ -6,32 +6,32 @@ Department of education: [Louisiana Department of Education](https://doe.louisia
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 207 published courses. "With all courses" counts the 215 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 223 published courses. "With all courses" counts the 231 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades             | Today                                | With all courses                     |
-| -------------- | ------------------ | ------------------------------------ | ------------------------------------ |
-| Math           | K-2                | 66 + 12 of 87, and 9 with a helper   | 66 + 12 of 87, and 9 with a helper   |
-| Math           | 3-5                | 126 + 3 of 129                       | 126 + 3 of 129                       |
-| Math           | 6-8                | 110 + 6 of 126                       | 110 + 6 of 126                       |
-| Math           | 9-12               | 144 + 12 of 159, and 3 with a helper | 144 + 12 of 159, and 3 with a helper |
-| English        | K-2                | 95 + 3 of 225, and 35 with a helper  | 95 + 3 of 225, and 35 with a helper  |
-| English        | 3-5                | 63 + 8 of 262, and 28 with a helper  | 63 + 8 of 262, and 28 with a helper  |
-| English        | 6-8                | 25 + 12 of 272, and 19 with a helper | 25 + 12 of 272, and 19 with a helper |
-| English        | 9-12               | 67 + 21 of 228, and 47 with a helper | 67 + 21 of 228, and 47 with a helper |
-| English        | More than one band | 0 + 0 of 1                           | 0 + 0 of 1                           |
-| Science        | K-2                | 23 + 2 of 33, and 7 with a helper    | 23 + 2 of 33, and 7 with a helper    |
-| Science        | 3-5                | 39 + 4 of 44                         | 39 + 4 of 44                         |
-| Science        | 6-8                | 54 + 4 of 58                         | 54 + 4 of 58                         |
-| Science        | 9-12               | 40 + 20 of 73, and 6 with a helper   | 40 + 20 of 73, and 6 with a helper   |
-| Social studies | K-2                | 15 + 49 of 85                        | 15 + 49 of 85                        |
-| Social studies | 3-5                | 4 + 28 of 64                         | 4 + 28 of 64                         |
-| Social studies | 6-8                | 3 + 32 of 46                         | 3 + 32 of 46                         |
-| Social studies | 9-12               | 9 + 51 of 73, and 2 with a helper    | 9 + 51 of 73, and 2 with a helper    |
-| Computing      | 6-8                | 6 + 23 of 37                         | 8 + 22 of 37                         |
-| Computing      | 9-12               | 3 + 35 of 49                         | 3 + 35 of 49                         |
-| Computing      | More than one band | 4 + 17 of 34                         | 7 + 18 of 34, and 1 with a helper    |
+| Subject        | Grades             | Today                                  | With all courses                       |
+| -------------- | ------------------ | -------------------------------------- | -------------------------------------- |
+| Math           | K-2                | 66 + 12 of 87, and 9 with a helper     | 66 + 12 of 87, and 9 with a helper     |
+| Math           | 3-5                | 126 + 3 of 129                         | 126 + 3 of 129                         |
+| Math           | 6-8                | 125 + 1 of 126                         | 125 + 1 of 126                         |
+| Math           | 9-12               | 144 + 12 of 159, and 3 with a helper   | 144 + 12 of 159, and 3 with a helper   |
+| English        | K-2                | 101 + 6 of 225, and 38 with a helper   | 101 + 6 of 225, and 38 with a helper   |
+| English        | 3-5                | 149 + 15 of 262, and 92 with a helper  | 149 + 15 of 262, and 92 with a helper  |
+| English        | 6-8                | 160 + 11 of 272, and 101 with a helper | 160 + 11 of 272, and 101 with a helper |
+| English        | 9-12               | 67 + 21 of 228, and 47 with a helper   | 67 + 21 of 228, and 47 with a helper   |
+| English        | More than one band | 0 + 0 of 1                             | 0 + 0 of 1                             |
+| Science        | K-2                | 23 + 2 of 33, and 7 with a helper      | 23 + 2 of 33, and 7 with a helper      |
+| Science        | 3-5                | 43 + 1 of 44                           | 43 + 1 of 44                           |
+| Science        | 6-8                | 54 + 4 of 58                           | 54 + 4 of 58                           |
+| Science        | 9-12               | 40 + 20 of 73, and 6 with a helper     | 40 + 20 of 73, and 6 with a helper     |
+| Social studies | K-2                | 15 + 50 of 85                          | 15 + 50 of 85                          |
+| Social studies | 3-5                | 4 + 28 of 64                           | 4 + 28 of 64                           |
+| Social studies | 6-8                | 3 + 32 of 46                           | 3 + 32 of 46                           |
+| Social studies | 9-12               | 9 + 51 of 73, and 2 with a helper      | 9 + 51 of 73, and 2 with a helper      |
+| Computing      | 6-8                | 6 + 23 of 37                           | 8 + 22 of 37                           |
+| Computing      | 9-12               | 3 + 35 of 49                           | 3 + 35 of 49                           |
+| Computing      | More than one band | 4 + 17 of 34                           | 7 + 18 of 34, and 1 with a helper      |
 
-Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 96 of our courses with tests or program standards of Louisiana. What they found stands in the result of each course.
+Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 97 of our courses with tests or program standards of Louisiana. What they found stands in the result of each course.
 
 ## Standards
 
