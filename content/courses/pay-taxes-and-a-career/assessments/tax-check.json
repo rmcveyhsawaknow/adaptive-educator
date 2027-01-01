@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "tax-check",
-  "minutes": 31,
+  "minutes": 33,
   "title": "Show what you know: credits and filing",
-  "summary": "Fifteen questions and one task about credits, the W-4 and the tax return.",
+  "summary": "Sixteen questions and one task about credits, the W-4 and the tax return.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -500,6 +500,38 @@
       "explanation": "Sales tax comes with the sale, payroll tax with the pay, and property tax comes back each year.",
       "difficulty": 1.8,
       "sources": ["april", "property"]
+    },
+    {
+      "id": "u-tool",
+      "type": "choice",
+      "skills": ["social-studies.economics.income-taxes"],
+      "prompt": "Sam has two W-2s and no other income. He has a laptop, wants to file tonight, and to spend nothing. Which way fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a paid office in town, because two W-2s are hard",
+          "feedback": "Two W-2s are still a simple return."
+        },
+        {
+          "id": "b",
+          "text": "a free program online that asks him question by question"
+        },
+        {
+          "id": "c",
+          "text": "no return, because the employers have sent the W-2s",
+          "feedback": "They report his pay. They do not file for him."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Is his case simple? Does he need somebody beside him?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The program adds up both W-2s and does the sums. He still checks each number, because he signs.",
+      "difficulty": 1.8,
+      "sources": ["vita", "w2"]
     },
     {
       "id": "u-task",

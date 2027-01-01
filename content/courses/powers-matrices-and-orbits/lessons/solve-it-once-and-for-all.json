@@ -5,7 +5,7 @@
   "summary": "Solve a system with the inverse matrix, also with three unknowns and a computer.",
   "skills": ["math.numbers.inverse-matrices"],
   "modalities": ["read", "interact"],
-  "minutes": 14,
+  "minutes": 17,
   "steps": [
     {
       "id": "recall",
@@ -75,7 +75,7 @@
         "The function MMULT multiplies it by the column 20, 17, 14.",
         "x = 10 − 8.5 + 7 = 8.5, y = 20 − 14 = 6, and z = −10 + 8.5 + 7 = 5.5."
       ],
-      "answer": "x = 8.5, y = 6, z = 5.5. Test in the first line: 8.5 + 6 + 5.5 = 20. For 3 × 3 and larger, nobody works out the inverse by hand. But the test is still your job."
+      "answer": "x = 8.5, y = 6, z = 5.5. Test in the first line: 8.5 + 6 + 5.5 = 20. For 3 × 3 and larger, nobody works out the inverse by hand. But the test is still your job.\n\nIn one cell, you can write both: =MMULT(MINVERSE(A1:C3), E1:E3). A graphing calculator has keys for matrices that do the same."
     },
     {
       "id": "when",
@@ -236,6 +236,37 @@
       }
     },
     {
+      "id": "try-machine",
+      "type": "check",
+      "title": "Now with your own machine",
+      "item": {
+        "id": "machine-three",
+        "type": "numeric",
+        "skills": ["math.numbers.inverse-matrices"],
+        "prompt": "Open a spreadsheet, or a calculator that knows matrices. Solve 2x + y + 3z = 17, x − y + 2z = 7.5 and 3x + 2y − z = 12.5. What is **y**? Type a decimal.",
+        "answer": 1.5,
+        "mistakes": [
+          {
+            "answer": 4,
+            "feedback": "That is x, from the first row."
+          },
+          {
+            "answer": 2.5,
+            "feedback": "That is z, from the third row."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Nine cells for the matrix, three cells below each other for 17, 7.5 and 12.5. Then =MMULT(MINVERSE(the nine cells), the three cells).",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "x = 4, y = 1.5 and z = 2.5. Test in the first line: 8 + 1.5 + 7.5 = 17.",
+        "difficulty": 2.5,
+        "tolerance": 0.01
+      }
+    },
+    {
       "id": "try-worth",
       "type": "check",
       "title": "When is it worth it?",
@@ -283,7 +314,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "In the lab that comes next, you build an inverse and solve the theater’s problem for a new evening."
+      "body": "In the lab that comes next, you build an inverse and use it to find out what a bakery sold on two days."
     }
   ]
 }

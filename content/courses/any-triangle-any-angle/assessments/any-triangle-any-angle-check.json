@@ -1,20 +1,14 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "any-triangle-any-angle-check",
-  "minutes": 45,
+  "minutes": 40,
   "title": "Show what you can do",
-  "summary": "Twenty-four tasks about triangles, exact values, sums of angles and waves.",
+  "summary": "Twenty tasks about exact values, sums of angles, proofs and waves.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
   "parts": [
-    {
-      "id": "any-triangle",
-      "title": "Triangles",
-      "domains": ["math.geometry.any-triangle"],
-      "floor": 0.2
-    },
     {
       "id": "angle-sums",
       "title": "Exact values and sums",
@@ -29,269 +23,6 @@
     }
   ],
   "items": [
-    {
-      "id": "t-area",
-      "type": "numeric",
-      "skills": ["math.geometry.any-triangle"],
-      "prompt": "Two sides of a triangle are 9 and 14 long. The angle between them is 30°. What is its area?",
-      "answer": 31.5,
-      "mistakes": [
-        {
-          "answer": 63,
-          "feedback": "That is without the half, or without the sine of 30°."
-        },
-        {
-          "answer": 126,
-          "feedback": "That is only 9 × 14."
-        }
-      ],
-      "hints": [
-        {
-          "text": "½ × 9 × 14 × 0.5",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "31.5.",
-      "difficulty": 1.8,
-      "tolerance": 0.01
-    },
-    {
-      "id": "t-area-reason",
-      "type": "choice",
-      "skills": ["math.geometry.any-triangle"],
-      "prompt": "In the proof of the area formula, the height h from A makes a right triangle with the side b. Which step comes next?",
-      "options": [
-        {
-          "id": "a",
-          "text": "$h = a \\cdot \\sin B$, as a and B are opposite",
-          "feedback": "a does not belong to this right triangle."
-        },
-        {
-          "id": "b",
-          "text": "$h = b \\cdot \\sin C$, as h lies opposite C"
-        },
-        {
-          "id": "c",
-          "text": "$h = b \\cdot \\cos C$, as h lies next to C",
-          "feedback": "h lies opposite the corner C."
-        }
-      ],
-      "answer": "b",
-      "hints": [
-        {
-          "text": "In the right triangle, b is the longest side.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "sin C = h ÷ b, so h = b sin C. Then ½ a h gives the formula.",
-      "difficulty": 2.3,
-      "image": {
-        "src": "media/area-height.svg",
-        "alt": "A triangle with the corners A, B and C. The side a lies at the bottom, from C to B. A dashed line h goes from A straight down to it."
-      }
-    },
-    {
-      "id": "t-sines",
-      "type": "numeric",
-      "skills": ["math.geometry.any-triangle"],
-      "prompt": "In a triangle, A = 45°, B = 30° and a = 10. Use sin 45° ≈ 0.707. How long is b? Round to one decimal place.",
-      "answer": 7.1,
-      "mistakes": [
-        {
-          "answer": 14.1,
-          "feedback": "You divided the wrong way around. B is the smaller angle."
-        },
-        {
-          "answer": 6.7,
-          "feedback": "You compared the angles. Compare their sines."
-        }
-      ],
-      "hints": [
-        {
-          "text": "$\\frac{b}{\\sin 30°} = \\frac{10}{\\sin 45°}$",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "10 × 0.5 ÷ 0.707 ≈ 7.1.",
-      "difficulty": 2.3,
-      "tolerance": 0.06
-    },
-    {
-      "id": "t-sines-proof",
-      "type": "choice",
-      "skills": ["math.geometry.any-triangle"],
-      "prompt": "Which idea proves the law of sines?",
-      "options": [
-        {
-          "id": "a",
-          "text": "One height belongs to two right triangles, so it can be written in two ways."
-        },
-        {
-          "id": "b",
-          "text": "The three angles of each triangle add up to 180°, so the sines do, too.",
-          "feedback": "Sines do not add up like that."
-        },
-        {
-          "id": "c",
-          "text": "Each triangle can be cut by its height into two triangles that have equal areas.",
-          "feedback": "The two parts are mostly different."
-        }
-      ],
-      "answer": "a",
-      "hints": [
-        {
-          "text": "What do you draw first?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "The height from C is b sin A and also a sin B.",
-      "difficulty": 2.35
-    },
-    {
-      "id": "t-cosines",
-      "type": "numeric",
-      "skills": ["math.geometry.any-triangle"],
-      "prompt": "Two sides are 5 and 21 long, with 60° between them. How long is the third side?",
-      "answer": 19,
-      "mistakes": [
-        {
-          "answer": 361,
-          "feedback": "That is its square."
-        },
-        {
-          "answer": 21.6,
-          "feedback": "That is Pythagoras. Here the angle is 60°."
-        }
-      ],
-      "hints": [
-        {
-          "text": "25 + 441 − 2 × 5 × 21 × 0.5",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "466 − 105 = 361, and the root is 19.",
-      "difficulty": 2.3,
-      "tolerance": 0.01
-    },
-    {
-      "id": "t-angle",
-      "type": "numeric",
-      "skills": ["math.geometry.any-triangle"],
-      "prompt": "A triangle has the sides 7, 8 and 13. How many degrees does the angle opposite 13 have?",
-      "answer": 120,
-      "mistakes": [
-        {
-          "answer": 60,
-          "feedback": "Mind the sign: 169 is more than 49 + 64."
-        },
-        {
-          "answer": -0.5,
-          "feedback": "That is the cosine. Which angle has it?"
-        }
-      ],
-      "hints": [
-        {
-          "text": "169 = 49 + 64 − 112 cos C",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "56 = −112 cos C, so cos C = −0.5. That is 120°.",
-      "difficulty": 2.8,
-      "tolerance": 0.1,
-      "unit": "°"
-    },
-    {
-      "id": "t-cosines-proof",
-      "type": "choice",
-      "skills": ["math.geometry.any-triangle"],
-      "prompt": "In the proof of the law of cosines, C is at (0, 0) and B at (a, 0). Side b has the angle C with the axis. Where is A?",
-      "options": [
-        {
-          "id": "a",
-          "text": "(a cos C, b sin C)",
-          "feedback": "A is b away from C, not a."
-        },
-        {
-          "id": "b",
-          "text": "(b sin C, b cos C)",
-          "feedback": "The cosine tells how far across."
-        },
-        {
-          "id": "c",
-          "text": "(b cos C, b sin C)"
-        }
-      ],
-      "answer": "c",
-      "hints": [
-        {
-          "text": "A is b away from (0, 0). Across comes first.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "On a circle with the radius b, the point for the angle C is (b cos C, b sin C).",
-      "difficulty": 2.35
-    },
-    {
-      "id": "t-which",
-      "type": "choice",
-      "skills": ["math.geometry.any-triangle"],
-      "prompt": "You know the sides 20 m and 35 m of a field and the angle of 50° between them. How do you find the third side in one step?",
-      "options": [
-        {
-          "id": "a",
-          "text": "with the law of sines",
-          "feedback": "You know no side together with its opposite angle."
-        },
-        {
-          "id": "b",
-          "text": "with the law of cosines"
-        },
-        {
-          "id": "c",
-          "text": "with Pythagoras",
-          "feedback": "There is no right angle."
-        }
-      ],
-      "answer": "b",
-      "hints": [
-        {
-          "text": "Do you know a side and its opposite angle?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Two sides and the angle between them lead to the law of cosines.",
-      "difficulty": 2.3
-    },
-    {
-      "id": "t-force",
-      "type": "numeric",
-      "skills": ["math.geometry.any-triangle"],
-      "prompt": "Two ropes pull a log with 400 and 300 newtons. There are 60° between them. How many newtons do they pull together? Round to a whole number.",
-      "answer": 608,
-      "mistakes": [
-        {
-          "answer": 361,
-          "feedback": "You used 60° inside the triangle. Put one arrow after the other: 120° are inside."
-        },
-        {
-          "answer": 700,
-          "feedback": "They do not pull in the same direction."
-        },
-        {
-          "answer": 500,
-          "feedback": "That would be for ropes with 90° between them."
-        }
-      ],
-      "hints": [
-        {
-          "text": "The angle inside the triangle is 120°, and its cosine is −0.5.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "160,000 + 90,000 + 120,000 = 370,000. The root is about 608.",
-      "difficulty": 2.8,
-      "tolerance": 0.6
-    },
     {
       "id": "t-exact",
       "type": "choice",
@@ -411,6 +142,37 @@
       "difficulty": 2.6
     },
     {
+      "id": "t-tan-mirror",
+      "type": "choice",
+      "skills": ["math.functions.angle-sums"],
+      "prompt": "What is $\\tan\\frac{2\\pi}{3}$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\sqrt{3}$",
+          "feedback": "The point is on the left. So one of sine and cosine is negative."
+        },
+        {
+          "id": "b",
+          "text": "$-\\sqrt{3}$"
+        },
+        {
+          "id": "c",
+          "text": "$-\\frac{1}{\\sqrt{3}}$",
+          "feedback": "That belongs to $\\frac{5\\pi}{6}$."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "$\\frac{2\\pi}{3} = \\pi - \\frac{\\pi}{3}$",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The point for 2π/3 is as high as the one for π/3, but on the left. So the tangent changes its sign.",
+      "difficulty": 2.6
+    },
+    {
       "id": "t-even",
       "type": "choice",
       "skills": ["math.functions.angle-sums"],
@@ -442,35 +204,134 @@
       "difficulty": 2.55
     },
     {
-      "id": "t-sum-proof",
+      "id": "t-period",
       "type": "choice",
       "skills": ["math.functions.angle-sums"],
-      "prompt": "In the proof for cos(s − t), the same distance is worked out twice. What happens between the two times?",
+      "prompt": "Why is sin(x + 2π) = sin x and cos(x + 2π) = cos x for every angle x?",
       "options": [
         {
           "id": "a",
-          "text": "The circle gets a radius of s − t.",
-          "feedback": "The radius stays 1."
+          "text": "2π is about 6.28, and the sine of 6.28 is nearly 0, so adding it changes nothing.",
+          "feedback": "You can’t take a sine apart like that."
         },
         {
           "id": "b",
-          "text": "The circle is turned back by t, and this keeps the distance."
+          "text": "Sine and cosine only go from −1 to 1, so every value has to come again.",
+          "feedback": "That says that values come again, but not when, and not in the same order."
         },
         {
           "id": "c",
-          "text": "Both points are mirrored at the axis, and this keeps the cosine of each.",
-          "feedback": "No mirror is used."
+          "text": "2π is one full turn, so x and x + 2π lead to the same point of the circle."
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "hints": [
         {
-          "text": "Where is the point Q the second time?",
+          "text": "Turn by x, and then once all around. Where are you?",
           "cost": 0.25
         }
       ],
-      "explanation": "After the turn, Q is at (1, 0), and P at the angle s − t.",
+      "explanation": "The same point has the same height and lies equally far to the right. So both repeat after 2π.",
+      "difficulty": 2.55
+    },
+    {
+      "id": "t-odd",
+      "type": "choice",
+      "skills": ["math.functions.angle-sums"],
+      "prompt": "Why is tan(−x) = −tan x?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turning down instead of up changes the sign of the sine, but not of the cosine."
+        },
+        {
+          "id": "b",
+          "text": "Turning down instead of up changes the signs of both the sine and the cosine.",
+          "feedback": "Then the tangent would stay the same."
+        },
+        {
+          "id": "c",
+          "text": "The tangent is a slope, and a slope is never the same twice.",
+          "feedback": "The tangent repeats after each half turn."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "The tangent is sine over cosine. Which of the two changes for −x?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "sin(−x) ÷ cos(−x) = −sin x ÷ cos x = −tan x.",
+      "difficulty": 2.6
+    },
+    {
+      "id": "t-sum-proof",
+      "type": "order",
+      "skills": ["math.functions.angle-sums"],
+      "prompt": "Show that cos(u − v) = cos u cos v + sin u sin v. Put the steps in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Put the points for u and v on the unit circle."
+        },
+        {
+          "id": "b",
+          "text": "Work out the square of their distance. It is 2 − 2(cos u cos v + sin u sin v)."
+        },
+        {
+          "id": "c",
+          "text": "Turn the circle back by v, so that one point comes to (1, 0)."
+        },
+        {
+          "id": "d",
+          "text": "Work out the square of the distance again. It is 2 − 2 cos(u − v)."
+        },
+        {
+          "id": "e",
+          "text": "A turn keeps distances, so both results are equal."
+        }
+      ],
+      "hints": [
+        {
+          "text": "The same distance is worked out twice. What happens in between?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Measure, turn, measure again, and compare.",
       "difficulty": 2.65
+    },
+    {
+      "id": "t-tan-proof",
+      "type": "order",
+      "skills": ["math.functions.angle-sums"],
+      "prompt": "Show that $\\tan(u - v) = \\frac{\\tan u - \\tan v}{1 + \\tan u\\tan v}$. Put the steps in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Write the tangent as sin(u − v) over cos(u − v)."
+        },
+        {
+          "id": "b",
+          "text": "Put in sin u cos v − cos u sin v at the top, and cos u cos v + sin u sin v at the bottom."
+        },
+        {
+          "id": "c",
+          "text": "Divide the top and the bottom by cos u cos v."
+        },
+        {
+          "id": "d",
+          "text": "Write sin u over cos u as tan u, and sin v over cos v as tan v."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What is a tangent made of?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Begin with sine over cosine, put in both formulas, divide, and read off the tangents.",
+      "difficulty": 2.6
     },
     {
       "id": "t-cos-sum",
@@ -490,7 +351,7 @@
       ],
       "hints": [
         {
-          "text": "$0.8 \\cdot \\frac{12}{13} - 0.6 \\cdot \\frac{5}{13}$",
+          "text": "For the cosine of a sum, is the second product added or taken away?",
           "cost": 0.25
         }
       ],
@@ -547,7 +408,7 @@
       ],
       "hints": [
         {
-          "text": "$\\frac{3 - 1}{1 + 3 \\cdot 1}$",
+          "text": "For a difference, there is a minus at the top and a plus at the bottom.",
           "cost": 0.25
         }
       ],
@@ -645,6 +506,37 @@
       },
       "tolerance": 0.06,
       "unit": "s"
+    },
+    {
+      "id": "t-calc",
+      "type": "numeric",
+      "skills": ["math.functions.trig-equations"],
+      "prompt": "The water in a lock is $d = 5 + 2\\sin(30t°)$ meters deep after t hours. When is it 6.3 meters deep for the first time? Use a calculator, set to degrees. Round to one decimal place.",
+      "answer": 1.4,
+      "mistakes": [
+        {
+          "answer": 40.5,
+          "feedback": "That is the angle. One hour is 30°."
+        },
+        {
+          "answer": 4.6,
+          "feedback": "That is the second time, on the way down."
+        },
+        {
+          "answer": 0.7,
+          "feedback": "The sine must be 0.65: 6.3 − 5 = 1.3, and 1.3 ÷ 2."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Undo from the outside. Which sine is left?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "sin(30t°) = 0.65. The calculator shows about 40.5°, and 40.5 ÷ 30 ≈ 1.4.",
+      "difficulty": 2.6,
+      "tolerance": 0.06,
+      "unit": "h"
     },
     {
       "id": "t-long",

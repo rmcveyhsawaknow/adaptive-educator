@@ -1,7 +1,7 @@
 # Review of Trade, growth and development
 
 - Verdict: passed
-- Fingerprint: 793d63b067f8015e
+- Fingerprint: c05bb1debcd54962
 - Reviewed: 2027-01-01
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -35,3 +35,4 @@
 
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Only the final check changed. Each skill has a pass mark now: Gains from trade 0.12, Growth 0.15, Exchange rates and supply chains 0.27. The task with the model counts 2 points instead of 3, so it cannot reach the pass mark of its skill alone. The points of each skill were counted again, the names fit the skills, and no question or text changed. So nothing had to be played.
 - 2027-01-01, [#1557](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1557), rechecked by the Quality team, not the author. New first unit "Tools, skills and ideas", which can be taken alone: why tools, skills and ideas raise what an hour of work brings, a lab with a workshop, a test of nine tasks, and an explanation of one invention for a helper. All numbers were worked out again. Every new step was read. The new lessons, the lab and the test play to the end, in flat view and in 3D.
+- 2027-01-01, [#1557](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1557), rechecked by the Quality team, not the author. In the lab `three-steps-up`, each card has to lie on its chart at the end. Every change was read and compared with the steps around it, and every changed lesson, lab and test was played.

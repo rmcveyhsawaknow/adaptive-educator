@@ -6,7 +6,7 @@ Department of education: [New York State Education Department](https://www.nysed
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 229 published courses. "With all courses" counts the 237 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 231 published courses. "With all courses" counts the 239 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
@@ -16,8 +16,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 9-12               | 161 + 49 of 211                       | 161 + 49 of 211                       |
 | English        | K-2                | 54 + 22 of 156, and 29 with a helper  | 54 + 22 of 156, and 29 with a helper  |
 | English        | 3-5                | 80 + 18 of 184, and 79 with a helper  | 80 + 18 of 184, and 79 with a helper  |
-| English        | 6-8                | 104 + 39 of 225, and 76 with a helper | 104 + 39 of 225, and 76 with a helper |
-| English        | 9-12               | 19 + 21 of 112, and 47 with a helper  | 19 + 21 of 112, and 47 with a helper  |
+| English        | 6-8                | 105 + 39 of 225, and 75 with a helper | 105 + 39 of 225, and 75 with a helper |
+| English        | 9-12               | 19 + 21 of 112, and 49 with a helper  | 19 + 21 of 112, and 49 with a helper  |
 | Science        | K-2                | 23 + 3 of 34, and 7 with a helper     | 23 + 3 of 34, and 7 with a helper     |
 | Science        | 3-5                | 44 + 0 of 46, and 1 with a helper     | 44 + 0 of 46, and 1 with a helper     |
 | Science        | 6-8                | 59 + 1 of 62                          | 59 + 1 of 62                          |
@@ -25,7 +25,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2                | 18 + 47 of 105                        | 18 + 47 of 105                        |
 | Social studies | 3-5                | 3 + 32 of 95                          | 3 + 32 of 95                          |
 | Social studies | 6-8                | 0 + 62 of 130                         | 0 + 62 of 130                         |
-| Social studies | 9-12               | 20 + 81 of 241, and 2 with a helper   | 20 + 81 of 241, and 2 with a helper   |
+| Social studies | 9-12               | 21 + 81 of 241, and 2 with a helper   | 21 + 81 of 241, and 2 with a helper   |
 | Social studies | More than one band | 0 + 8 of 15                           | 0 + 8 of 15                           |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of New York itself.

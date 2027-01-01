@@ -6,7 +6,7 @@ Department of education: [Oregon Department of Education](https://www.oregon.gov
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 229 published courses. "With all courses" counts the 237 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 231 published courses. "With all courses" counts the 239 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
@@ -15,9 +15,9 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math             | 6-8                | 72 + 5 of 78                          | 72 + 5 of 78                          |
 | Math             | 9-12               | 29 + 19 of 55, and 1 with a helper    | 29 + 19 of 55, and 1 with a helper    |
 | English          | K-2                | 96 + 15 of 255, and 46 with a helper  | 96 + 15 of 255, and 46 with a helper  |
-| English          | 3-5                | 151 + 5 of 267, and 101 with a helper | 151 + 5 of 267, and 101 with a helper |
+| English          | 3-5                | 152 + 4 of 267, and 101 with a helper | 152 + 4 of 267, and 101 with a helper |
 | English          | 6-8                | 157 + 11 of 271, and 99 with a helper | 157 + 11 of 271, and 99 with a helper |
-| English          | 9-12               | 62 + 25 of 229, and 62 with a helper  | 62 + 25 of 229, and 62 with a helper  |
+| English          | 9-12               | 72 + 33 of 229, and 74 with a helper  | 72 + 33 of 229, and 74 with a helper  |
 | English          | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
 | Science          | K-2                | 25 + 4 of 39, and 9 with a helper     | 25 + 4 of 39, and 9 with a helper     |
 | Science          | 3-5                | 49 + 1 of 50                          | 49 + 1 of 50                          |

@@ -6,7 +6,7 @@ Department of education: [Rhode Island Department of Elementary and Secondary Ed
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 229 published courses. "With all courses" counts the 237 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 231 published courses. "With all courses" counts the 239 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                  | With all courses                       |
 | ---------------- | ------------------ | -------------------------------------- | -------------------------------------- |
@@ -17,7 +17,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | English          | K-2                | 91 + 11 of 241, and 38 with a helper   | 91 + 11 of 241, and 38 with a helper   |
 | English          | 3-5                | 139 + 20 of 279, and 102 with a helper | 139 + 20 of 279, and 102 with a helper |
 | English          | 6-8                | 141 + 36 of 285, and 105 with a helper | 141 + 36 of 285, and 105 with a helper |
-| English          | 9-12               | 66 + 26 of 254, and 65 with a helper   | 66 + 26 of 254, and 65 with a helper   |
+| English          | 9-12               | 76 + 41 of 254, and 73 with a helper   | 76 + 41 of 254, and 73 with a helper   |
 | Science          | K-2                | 23 + 2 of 33, and 7 with a helper      | 23 + 2 of 33, and 7 with a helper      |
 | Science          | 3-5                | 44 + 0 of 45, and 1 with a helper      | 44 + 0 of 45, and 1 with a helper      |
 | Science          | 6-8                | 59 + 0 of 59                           | 59 + 0 of 59                           |
@@ -26,10 +26,10 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies   | 3-5                | 0 + 28 of 62                           | 0 + 28 of 62                           |
 | Social studies   | 6-8                | 0 + 38 of 52                           | 0 + 38 of 52                           |
 | Social studies   | 9-12               | 1 + 82 of 167                          | 1 + 82 of 167                          |
-| Personal finance | 9-12               | 67 + 1 of 68                           | 67 + 1 of 68                           |
+| Personal finance | 9-12               | 68 + 0 of 68                           | 68 + 0 of 68                           |
 | Personal finance | More than one band | 58 + 2 of 67, and 7 with a helper      | 58 + 2 of 67, and 7 with a helper      |
 
-Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Rhode Island itself.
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 2 of our courses with tests or program standards of Rhode Island. What they found stands in the result of each course.
 
 ## Standards
 
