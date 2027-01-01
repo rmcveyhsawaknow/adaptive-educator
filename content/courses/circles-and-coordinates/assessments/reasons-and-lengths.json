@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "reasons-and-lengths",
-  "minutes": 31,
+  "minutes": 36,
   "title": "Reasons and lengths",
-  "summary": "Nineteen tasks: give reasons for angles, arcs and equations, and find lengths and areas.",
+  "summary": "Twenty-one tasks: give reasons for angles, arcs and equations, construct tangents, and find lengths and areas.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -585,6 +585,248 @@
       ],
       "explanation": "$\\sqrt{9 + 16} = 5$ and $\\sqrt{144 + 81} = 15$. The area is 5 × 15 = 75.",
       "difficulty": 2.0
+    },
+    {
+      "id": "t-tangents",
+      "type": "task",
+      "skills": ["math.geometry.circle-angles"],
+      "prompt": "Construct two tangents, with no hints.",
+      "explanation": "A is (−1, 7). The circle around A through (0, 0) crosses the wall at (6, 8) and (−8, 6). There, the ropes meet the radius at a right angle.",
+      "difficulty": 2.7,
+      "points": 2,
+      "goal": "On the graph “Tower”, a round tower stands around (0, 0), with the radius 10. Twelve dots lie on its wall. The dot at (−2, 14) is a hook. Two ropes run from the hook and just touch the wall. Set point A to the middle between the center and the hook. Set B to the touching point on the *right*, and C to the one on the *left*. Both are at dots on the wall. The look comes last: look closely at the graph when all three are at their places.",
+      "materials": [
+        {
+          "id": "tt-map",
+          "name": "Graph “Tower”",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": -16,
+            "x-to": 16,
+            "y-from": -16,
+            "y-to": 16,
+            "points": 3,
+            "start-x1": 5,
+            "start-y1": -12,
+            "start-x2": 12,
+            "start-y2": -12,
+            "start-x3": -13,
+            "start-y3": -9,
+            "dot-1-x": 10,
+            "dot-1-y": 0,
+            "dot-2-x": 8,
+            "dot-2-y": 6,
+            "dot-3-x": 6,
+            "dot-3-y": 8,
+            "dot-4-x": 0,
+            "dot-4-y": 10,
+            "dot-5-x": -6,
+            "dot-5-y": 8,
+            "dot-6-x": -8,
+            "dot-6-y": 6,
+            "dot-7-x": -10,
+            "dot-7-y": 0,
+            "dot-8-x": -8,
+            "dot-8-y": -6,
+            "dot-9-x": -6,
+            "dot-9-y": -8,
+            "dot-10-x": 0,
+            "dot-10-y": -10,
+            "dot-11-x": 6,
+            "dot-11-y": -8,
+            "dot-12-x": 8,
+            "dot-12-y": -6,
+            "dot-13-x": -2,
+            "dot-13-y": 14
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "tt-stage",
+          "title": "Two tangents",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "tt-a-x",
+              "instruction": "Point A is the middle between the center and the gate. Move it across to its place.",
+              "action": "set",
+              "target": "tt-map",
+              "check": {
+                "type": "equals",
+                "property": "x1",
+                "value": -1
+              },
+              "feedback": "Take half of both numbers of the gate."
+            },
+            {
+              "id": "tt-a-y",
+              "instruction": "Point A is the middle between the center and the gate. Move it up or down to its place.",
+              "action": "set",
+              "target": "tt-map",
+              "check": {
+                "type": "equals",
+                "property": "y1",
+                "value": 7
+              },
+              "feedback": "Take half of both numbers of the gate."
+            },
+            {
+              "id": "tt-b-x",
+              "instruction": "Point B is the touching point on the right. Move it across to its place.",
+              "action": "set",
+              "target": "tt-map",
+              "check": {
+                "type": "equals",
+                "property": "x2",
+                "value": 6
+              },
+              "feedback": "The path must meet the radius at a right angle. Which dots on the circle are as far from A as (0, 0) is?"
+            },
+            {
+              "id": "tt-b-y",
+              "instruction": "Point B is the touching point on the right. Move it up or down to its place.",
+              "action": "set",
+              "target": "tt-map",
+              "check": {
+                "type": "equals",
+                "property": "y2",
+                "value": 8
+              },
+              "feedback": "The path must meet the radius at a right angle. Which dots on the circle are as far from A as (0, 0) is?"
+            },
+            {
+              "id": "tt-c-x",
+              "instruction": "Point C is the touching point on the left. Move it across to its place.",
+              "action": "set",
+              "target": "tt-map",
+              "check": {
+                "type": "equals",
+                "property": "x3",
+                "value": -8
+              },
+              "feedback": "The path must meet the radius at a right angle. Which dots on the circle are as far from A as (0, 0) is?"
+            },
+            {
+              "id": "tt-c-y",
+              "instruction": "Point C is the touching point on the left. Move it up or down to its place.",
+              "action": "set",
+              "target": "tt-map",
+              "check": {
+                "type": "equals",
+                "property": "y3",
+                "value": 6
+              },
+              "feedback": "The path must meet the radius at a right angle. Which dots on the circle are as far from A as (0, 0) is?"
+            },
+            {
+              "id": "tt-look",
+              "instruction": "Look closely at the graph when A, B and C are at their places.",
+              "action": "inspect",
+              "target": "tt-map",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Look when all three points are at their places.",
+              "given": [
+                {
+                  "target": "tt-map",
+                  "check": {
+                    "type": "range",
+                    "property": "x1",
+                    "min": -1,
+                    "max": -1
+                  },
+                  "feedback": "Not every point is at its place yet. Check them, and look again."
+                },
+                {
+                  "target": "tt-map",
+                  "check": {
+                    "type": "range",
+                    "property": "y1",
+                    "min": 7,
+                    "max": 7
+                  },
+                  "feedback": "Not every point is at its place yet. Check them, and look again."
+                },
+                {
+                  "target": "tt-map",
+                  "check": {
+                    "type": "range",
+                    "property": "x2",
+                    "min": 6,
+                    "max": 6
+                  },
+                  "feedback": "Not every point is at its place yet. Check them, and look again."
+                },
+                {
+                  "target": "tt-map",
+                  "check": {
+                    "type": "range",
+                    "property": "y2",
+                    "min": 8,
+                    "max": 8
+                  },
+                  "feedback": "Not every point is at its place yet. Check them, and look again."
+                },
+                {
+                  "target": "tt-map",
+                  "check": {
+                    "type": "range",
+                    "property": "x3",
+                    "min": -8,
+                    "max": -8
+                  },
+                  "feedback": "Not every point is at its place yet. Check them, and look again."
+                },
+                {
+                  "target": "tt-map",
+                  "check": {
+                    "type": "range",
+                    "property": "y3",
+                    "min": 6,
+                    "max": 6
+                  },
+                  "feedback": "Not every point is at its place yet. Check them, and look again."
+                }
+              ],
+              "until": ["tt-map"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-tangent-why",
+      "type": "choice",
+      "skills": ["math.geometry.circle-angles"],
+      "prompt": "You construct the tangents from P to a circle around O. Why do you draw a second circle with OP as its **diameter**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because its radius is as long as that of the first circle.",
+          "feedback": "The two can have quite different sizes."
+        },
+        {
+          "id": "b",
+          "text": "Because each point on it sees OP under 90°, and a tangent makes this angle with the radius."
+        },
+        {
+          "id": "c",
+          "text": "Because it goes through the middle of the first circle, and so it halves it.",
+          "feedback": "Does it cut it in halves?"
+        },
+        {
+          "id": "d",
+          "text": "Because P then has the same distance from all points of the first circle.",
+          "feedback": "Measure two of them."
+        }
+      ],
+      "answer": "b",
+      "explanation": "The touching point has to lie on both circles: on the first one because it touches there, and on the second one because of the right angle.",
+      "difficulty": 2.6
     }
   ]
 }
