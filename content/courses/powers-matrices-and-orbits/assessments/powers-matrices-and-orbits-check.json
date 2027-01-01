@@ -82,11 +82,11 @@
         },
         {
           "id": "c",
-          "text": "See that a² and b² cancel."
+          "text": "Put like parts together: a² and b² cancel, and 2ab + 2ab stays."
         },
         {
           "id": "d",
-          "text": "Put 2ab and 2ab together."
+          "text": "Write this as 4ab, which is the right side."
         }
       ],
       "explanation": "a² + 2ab + b² − a² + 2ab − b² = 4ab.",
@@ -345,21 +345,21 @@
       "id": "t-det",
       "type": "numeric",
       "skills": ["math.numbers.inverse-matrices"],
-      "prompt": "What is the determinant of $\\begin{bmatrix} 7 & 4 \\\\ 5 & 3 \\end{bmatrix}$?",
-      "answer": 1,
+      "prompt": "What is the determinant of $\\begin{bmatrix} 6 & 5 \\\\ 3 & 4 \\end{bmatrix}$?",
+      "answer": 9,
       "mistakes": [
         {
-          "answer": 41,
+          "answer": 39,
           "feedback": "The second product is taken away."
         }
       ],
       "hints": [
         {
-          "text": "7 · 3 − 4 · 5",
+          "text": "6 · 4 − 5 · 3",
           "cost": 0.25
         }
       ],
-      "explanation": "21 − 20 = 1.",
+      "explanation": "24 − 15 = 9.",
       "difficulty": 1.9
     },
     {
@@ -397,21 +397,21 @@
       "id": "t-solve",
       "type": "numeric",
       "skills": ["math.numbers.inverse-matrices"],
-      "prompt": "The inverse of $\\begin{bmatrix} 7 & 4 \\\\ 5 & 3 \\end{bmatrix}$ is $\\begin{bmatrix} 3 & -4 \\\\ -5 & 7 \\end{bmatrix}$. Solve 7x + 4y = 26 and 5x + 3y = 19. What is y?",
-      "answer": 3,
+      "prompt": "The inverse of $\\begin{bmatrix} 3 & 2 \\\\ 4 & 3 \\end{bmatrix}$ is $\\begin{bmatrix} 3 & -2 \\\\ -4 & 3 \\end{bmatrix}$. Solve 3x + 2y = 19 and 4x + 3y = 27. What is y?",
+      "answer": 5,
       "mistakes": [
         {
-          "answer": 2,
+          "answer": 3,
           "feedback": "That is x."
         }
       ],
       "hints": [
         {
-          "text": "−5 · 26 + 7 · 19",
+          "text": "−4 · 19 + 3 · 27",
           "cost": 0.25
         }
       ],
-      "explanation": "−130 + 133 = 3. And x = 78 − 76 = 2.",
+      "explanation": "−76 + 81 = 5. And x = 57 − 54 = 3.",
       "difficulty": 2.5
     },
     {
@@ -661,10 +661,10 @@
       "type": "task",
       "skills": ["math.geometry.ellipses-hyperbolas"],
       "prompt": "Draw an ellipse from its foci.",
-      "explanation": "a = 5 and c = 4, so b = 3. The ellipse ends at ±5 and at ±3.",
+      "explanation": "a = 5 and c = 4, so b = 3. The ellipse ends at ±3 on the x-axis and at ±5 on the y-axis.",
       "difficulty": 2.7,
       "points": 2,
-      "goal": "The dots are the foci of an ellipse: (−4, 0) and (4, 0). The distances from each of its points to the foci add up to 10. Put A at its right end, B at its left end, C at its top and D at its lowest point. Look closely at the graph when all four are right.",
+      "goal": "The dots are the foci of an ellipse: (0, −4) and (0, 4). The distances from each of its points to the foci add up to 10. Put A at its right end, B at its left end, C at its top and D at its lowest point. Look closely at the graph when all four are right.",
       "materials": [
         {
           "id": "t-board",
@@ -676,17 +676,17 @@
             "y-from": -6,
             "y-to": 6,
             "points": 4,
-            "dot-1-x": -4,
-            "dot-1-y": 0,
-            "dot-2-x": 4,
-            "dot-2-y": 0,
-            "start-x1": -2,
+            "dot-1-x": 0,
+            "dot-1-y": -4,
+            "dot-2-x": 0,
+            "dot-2-y": 4,
+            "start-x1": -4,
             "start-y1": 5,
-            "start-x2": -1,
+            "start-x2": -3,
             "start-y2": 5,
-            "start-x3": 1,
-            "start-y3": 5,
-            "start-x4": 2,
+            "start-x3": 3,
+            "start-y3": 4,
+            "start-x4": 4,
             "start-y4": 5
           }
         }
@@ -705,9 +705,9 @@
               "check": {
                 "type": "equals",
                 "property": "x1",
-                "value": 5
+                "value": 3
               },
-              "feedback": "The sum is 10, so the right end is 5 from the center."
+              "feedback": "At the right end, both ways are 5 long, and the center is 4 from a focus."
             },
             {
               "id": "t-y1",
@@ -719,7 +719,7 @@
                 "property": "y1",
                 "value": 0
               },
-              "feedback": "The sum is 10, so the right end is 5 from the center."
+              "feedback": "At the right end, both ways are 5 long, and the center is 4 from a focus."
             },
             {
               "id": "t-x2",
@@ -729,9 +729,9 @@
               "check": {
                 "type": "equals",
                 "property": "x2",
-                "value": -5
+                "value": -3
               },
-              "feedback": "The left end is 5 from the center, too."
+              "feedback": "It lies as far to the left as the right end lies to the right."
             },
             {
               "id": "t-y2",
@@ -743,7 +743,7 @@
                 "property": "y2",
                 "value": 0
               },
-              "feedback": "The left end is 5 from the center, too."
+              "feedback": "It lies as far to the left as the right end lies to the right."
             },
             {
               "id": "t-x3",
@@ -755,7 +755,7 @@
                 "property": "x3",
                 "value": 0
               },
-              "feedback": "At the top, both ways are 5 long, and the center is 4 from a focus."
+              "feedback": "The foci lie above each other, so the long axis goes up. Its half is 5."
             },
             {
               "id": "t-y3",
@@ -765,9 +765,9 @@
               "check": {
                 "type": "equals",
                 "property": "y3",
-                "value": 3
+                "value": 5
               },
-              "feedback": "At the top, both ways are 5 long, and the center is 4 from a focus."
+              "feedback": "The foci lie above each other, so the long axis goes up. Its half is 5."
             },
             {
               "id": "t-x4",
@@ -789,7 +789,7 @@
               "check": {
                 "type": "equals",
                 "property": "y4",
-                "value": -3
+                "value": -5
               },
               "feedback": "It lies as far below the center as the top lies above it."
             },
@@ -808,8 +808,8 @@
                   "check": {
                     "type": "range",
                     "property": "x1",
-                    "min": 5,
-                    "max": 5
+                    "min": 3,
+                    "max": 3
                   },
                   "feedback": "A point has moved away. Put it back at its place, and look again."
                 },
@@ -828,8 +828,8 @@
                   "check": {
                     "type": "range",
                     "property": "x2",
-                    "min": -5,
-                    "max": -5
+                    "min": -3,
+                    "max": -3
                   },
                   "feedback": "A point has moved away. Put it back at its place, and look again."
                 },
@@ -858,8 +858,8 @@
                   "check": {
                     "type": "range",
                     "property": "y3",
-                    "min": 3,
-                    "max": 3
+                    "min": 5,
+                    "max": 5
                   },
                   "feedback": "A point has moved away. Put it back at its place, and look again."
                 },
@@ -878,8 +878,8 @@
                   "check": {
                     "type": "range",
                     "property": "y4",
-                    "min": -3,
-                    "max": -3
+                    "min": -5,
+                    "max": -5
                   },
                   "feedback": "A point has moved away. Put it back at its place, and look again."
                 }
