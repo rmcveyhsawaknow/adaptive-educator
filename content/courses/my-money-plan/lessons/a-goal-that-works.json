@@ -33,14 +33,121 @@
       "id": "near-far",
       "type": "text",
       "title": "Near and far",
-      "body": "A *short* goal takes days or weeks: “I learn to tie a knot by Friday.” A *long* goal takes a year or more: “I save \\$150 for camp next summer.” Break a long goal into small steps. Goals can be about sport, school, friends or money."
+      "body": "A *short* goal takes days or weeks: “I learn to tie a knot by Friday.” A *long* goal takes a year or more: “I save \\$300 for a computer in two years.” Break a long goal into small steps. Goals can be about sport, school, friends or money."
+    },
+    {
+      "id": "try-near-far",
+      "type": "check",
+      "title": "Short or long?",
+      "item": {
+        "id": "short-long",
+        "type": "match",
+        "skills": ["social-studies.economics.choose-and-save"],
+        "prompt": "Is it a short goal or a long goal?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "“I clean my room by Friday.”",
+            "right": "short goal"
+          },
+          {
+            "id": "b",
+            "left": "“I save \\$500 for a trip in three years.”",
+            "right": "long goal"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Days, or years?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A long goal needs small steps on the way.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "try-sport",
+      "type": "check",
+      "title": "A plan without money",
+      "item": {
+        "id": "sport-goal",
+        "type": "order",
+        "skills": ["social-studies.economics.choose-and-save"],
+        "prompt": "Rio’s goal: “By June 1, I jump rope 50 times without a stop.” Now it is 10. Put the plan in order, from the first week on.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Jump 15 times without a stop."
+          },
+          {
+            "id": "b",
+            "text": "Jump 25 times without a stop."
+          },
+          {
+            "id": "c",
+            "text": "Jump 35 times without a stop."
+          },
+          {
+            "id": "d",
+            "text": "Jump 50 times. Done!"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Start with what is only a bit more than now.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Small steps work for sport and school, too, and not just for money.",
+        "difficulty": -0.1
+      }
     },
     {
       "id": "first",
       "type": "text",
       "title": "Pay yourself first",
-      "body": "You get \\$10. Put \\$3 in the jar *before* you spend any. This is called to **pay yourself first**. If you wait until the end, the jar stays empty. To find more to save, look at prices in two shops, or skip a snack.",
+      "body": "You get \\$10. Put \\$3 in the jar *before* you spend any. This is called to **pay yourself first**. If you wait until the end, the jar stays empty. To find more to save, spend less. Look at the price in two shops. Skip a snack. Borrow a book from the library.",
       "sources": ["first"]
+    },
+    {
+      "id": "try-less",
+      "type": "check",
+      "title": "Spend less, save more",
+      "item": {
+        "id": "spend-less",
+        "type": "multi",
+        "skills": ["social-studies.economics.choose-and-save"],
+        "prompt": "Pat wants to save \\$3 more each week. What can help? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "look for the same juice in a shop where it costs less"
+          },
+          {
+            "id": "b",
+            "text": "take a drink from home"
+          },
+          {
+            "id": "c",
+            "text": "buy two, because the second one is half price",
+            "feedback": "Then you spend more."
+          },
+          {
+            "id": "d",
+            "text": "borrow the comic from the library"
+          }
+        ],
+        "answers": ["a", "b", "d"],
+        "hints": [
+          {
+            "text": "After which one is more money left?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Small things add up: \\$3 a week is \\$156 in a year.",
+        "difficulty": -0.6
+      }
     },
     {
       "id": "worked",

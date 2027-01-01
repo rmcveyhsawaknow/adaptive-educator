@@ -5,7 +5,7 @@
   "summary": "Show what a surprise can do to a family’s money, and name four ways to deal with a risk.",
   "skills": ["social-studies.economics.risk-and-cover"],
   "modalities": ["read", "interact"],
-  "minutes": 13,
+  "minutes": 15,
   "steps": [
     {
       "id": "hook",
@@ -18,6 +18,37 @@
       "type": "text",
       "title": "What can be lost",
       "body": "A **risk** is the chance that something bad happens. Bad luck can hit:\n\n- *things*: a home, a car, a phone\n- *health*: doctors cost money\n- *income*: who is ill may not get paid\n- *plans*: the money for school pays for the roof\n\nPlan ahead, and it hurts less. Save some money for bad days. Keep a list and photos of what you own. Know whom to call."
+    },
+    {
+      "id": "try-hits",
+      "type": "check",
+      "title": "What does it hit?",
+      "item": {
+        "id": "loss-all",
+        "type": "numeric",
+        "skills": ["social-studies.economics.risk-and-cover"],
+        "prompt": "Mom slips and can’t work for 4 weeks. She loses \\$700 a week. The doctor costs \\$500. The family has \\$2,000 in savings. How many dollars are missing?",
+        "answer": 1300,
+        "mistakes": [
+          {
+            "answer": 3300,
+            "feedback": "Take off the savings."
+          },
+          {
+            "answer": 2800,
+            "feedback": "Add the doctor, and take off the savings."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Add up the losses. Then use the savings.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2,800 + 500 − 2,000 = 1,300. The doctor is the small part. The lost pay is the large one.",
+        "difficulty": 1.35,
+        "unit": "dollars"
+      }
     },
     {
       "id": "ways",
@@ -148,6 +179,47 @@
       "type": "text",
       "title": "And without insurance?",
       "body": "Some people can’t pay for insurance. Some don’t want it. Then the whole loss is theirs. A fire can take all that a family has. A hospital bill can put them into debt for years. Some lose their home, or wait too long to see a doctor.\n\nFor some things, the law asks for insurance. In almost all states, a car needs it, because a crash can hurt *others*."
+    },
+    {
+      "id": "try-without",
+      "type": "check",
+      "title": "No insurance",
+      "item": {
+        "id": "without-ins",
+        "type": "match",
+        "skills": ["social-studies.economics.risk-and-cover"],
+        "prompt": "Nobody here has insurance. Match each event with what follows.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "A fire takes the home of the Lees.",
+            "right": "they lose all that they own, and pay for it alone"
+          },
+          {
+            "id": "b",
+            "left": "Sam needs \\$30,000 of care.",
+            "right": "debt for years"
+          },
+          {
+            "id": "c",
+            "left": "Pat’s \\$20 lamp breaks.",
+            "right": "a small loss that Pat can carry"
+          },
+          {
+            "id": "d",
+            "left": "Kay hits another car.",
+            "right": "she owes the other driver, and broke the law in most states"
+          }
+        ],
+        "hints": [
+          {
+            "text": "How large is the loss? Who is hurt by it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Going without can be fine for a lamp. For a home, health and a car, it can ruin a family.",
+        "difficulty": 1.35
+      }
     },
     {
       "id": "try-phone",

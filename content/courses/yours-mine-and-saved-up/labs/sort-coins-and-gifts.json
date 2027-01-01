@@ -7,7 +7,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["social-studies.economics.coins-and-jobs", "social-studies.economics.needs-and-giving"],
   "difficulty": -3.1,
-  "goal": "Coins lie on the tray “Coins”, and bills on the tray “Bills”. The dime lies on the blue mat. Needs stand at the house, and wants at the playground. The coats and the potatoes are in the box to give.",
+  "goal": "First, find the dime. It goes on the blue mat. All other coins go on the tray “Coins”. Bills go on the tray “Bills”. Next, fill the box to give. The small coats and the garden potatoes go in it. The bread is for your lunch, so it stays. So does the library book. Then put needs at the house. Put wants at the playground.",
   "materials": [
     {
       "id": "coins",
@@ -126,6 +126,28 @@
   ],
   "stages": [
     {
+      "id": "find-dime",
+      "title": "Find the dime",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "find-c10",
+          "instruction": "Which coin is the dime? Put it on the blue mat.",
+          "action": "place",
+          "target": "c10",
+          "to": "mat",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "What color is a dime? Is it big or small?",
+          "hint": "The dime is the smallest coin.",
+          "find": true
+        }
+      ]
+    },
+    {
       "id": "sort-money",
       "title": "Coin or bill?",
       "ordered": false,
@@ -203,23 +225,38 @@
       ]
     },
     {
-      "id": "find-dime",
-      "title": "Find the dime",
+      "id": "give",
+      "title": "What can you give?",
       "ordered": true,
       "steps": [
         {
-          "id": "find-c10",
-          "instruction": "Which coin is the dime? Put it on the blue mat.",
+          "id": "put-coats",
+          "instruction": "Which clothes to keep warm can you give away? Put them in the box.",
           "action": "place",
-          "target": "c10",
-          "to": "mat",
+          "target": "coats",
+          "to": "box",
           "check": {
             "type": "equals",
             "property": "placed",
             "value": 1
           },
-          "feedback": "What color is a dime? Is it big or small?",
-          "hint": "The dime is the smallest coin.",
+          "feedback": "Is it yours? Will it keep a child warm?",
+          "hint": "They are warm, but too small for you.",
+          "find": true
+        },
+        {
+          "id": "put-potatoes",
+          "instruction": "The bread is for your lunch. Which food can you give away? Put it in the box, too.",
+          "action": "place",
+          "target": "potatoes",
+          "to": "box",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "feedback": "The bread is for your lunch. Which food is left?",
+          "hint": "It comes from your garden.",
           "find": true
         }
       ]
@@ -270,43 +307,6 @@
           },
           "hint": "Can you live without it?",
           "feedback": "Each person must eat."
-        }
-      ]
-    },
-    {
-      "id": "give",
-      "title": "What can you give?",
-      "ordered": true,
-      "steps": [
-        {
-          "id": "put-coats",
-          "instruction": "Which clothes to keep warm can you give away? Put them in the box.",
-          "action": "place",
-          "target": "coats",
-          "to": "box",
-          "check": {
-            "type": "equals",
-            "property": "placed",
-            "value": 1
-          },
-          "feedback": "Is it yours? Is it still good?",
-          "hint": "They are warm, but too small for you.",
-          "find": true
-        },
-        {
-          "id": "put-potatoes",
-          "instruction": "Which food can you give away? Put it in the box, too.",
-          "action": "place",
-          "target": "potatoes",
-          "to": "box",
-          "check": {
-            "type": "equals",
-            "property": "placed",
-            "value": 1
-          },
-          "feedback": "Can people eat it? Is it yours?",
-          "hint": "It comes from your garden.",
-          "find": true
         }
       ]
     }

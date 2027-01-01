@@ -1,311 +1,14 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "spend-and-bank-check",
-  "minutes": 25,
-  "title": "Show what you know: spend and save",
-  "summary": "Fifteen questions about budgets, prices, ads, ways to pay and accounts.",
+  "minutes": 14,
+  "title": "Show what you know: your account",
+  "summary": "Nine questions about banks, accounts and passwords.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
   "items": [
-    {
-      "id": "t-budget",
-      "type": "numeric",
-      "skills": ["social-studies.economics.spend-with-care"],
-      "prompt": "Uma gets \\$100 a month. She saves \\$35, and the bus costs \\$22. How many dollars are left?",
-      "answer": 43,
-      "mistakes": [
-        {
-          "answer": 65,
-          "feedback": "Take off the bus, too."
-        },
-        {
-          "answer": 78,
-          "feedback": "Take off the saving, too."
-        }
-      ],
-      "hints": [
-        {
-          "text": "100 − 35 − 22.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "100 − 57 = 43.",
-      "difficulty": 0.5,
-      "unit": "dollars"
-    },
-    {
-      "id": "t-same-pay",
-      "type": "choice",
-      "skills": ["social-studies.economics.spend-with-care"],
-      "prompt": "Two nurses earn the same. One saves \\$50 a month, and one \\$500. What is the best thing to say?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Their goals may differ."
-        },
-        {
-          "id": "b",
-          "text": "One of them is bad with money.",
-          "feedback": "You can’t know this."
-        },
-        {
-          "id": "c",
-          "text": "One of them must earn more.",
-          "feedback": "They earn the same."
-        }
-      ],
-      "answer": "a",
-      "hints": [
-        {
-          "text": "What could be different at home?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Children, rent, debt and goals change a plan.",
-      "difficulty": 0.95
-    },
-    {
-      "id": "t-traps",
-      "type": "match",
-      "skills": ["social-studies.economics.spend-with-care"],
-      "prompt": "Match each thought with its trap.",
-      "pairs": [
-        {
-          "id": "a",
-          "left": "“It was \\$90, now only \\$60!”",
-          "right": "first number"
-        },
-        {
-          "id": "b",
-          "left": "“All of my team has one.”",
-          "right": "follow the crowd"
-        },
-        {
-          "id": "c",
-          "left": "“I already paid for the ticket.”",
-          "right": "I paid for it already"
-        }
-      ],
-      "hints": [
-        {
-          "text": "Number, others or past?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "A trap loses its power when you can name it.",
-      "difficulty": 0.95
-    },
-    {
-      "id": "t-feeling",
-      "type": "choice",
-      "skills": ["social-studies.economics.spend-with-care"],
-      "prompt": "Which feeling is most likely when a bill comes and the account is empty?",
-      "options": [
-        {
-          "id": "a",
-          "text": "worry"
-        },
-        {
-          "id": "b",
-          "text": "pride",
-          "feedback": "Most people feel something else."
-        },
-        {
-          "id": "c",
-          "text": "joy",
-          "feedback": "Most people feel something else."
-        }
-      ],
-      "answer": "a",
-      "hints": [
-        {
-          "text": "How would you feel?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "And worry can make people hide the bill. It is better to talk about it.",
-      "difficulty": 0.5
-    },
-    {
-      "id": "t-unit",
-      "type": "numeric",
-      "skills": ["social-studies.economics.spend-with-care"],
-      "prompt": "Nuts: 5 ounces for \\$2.75, or 12 ounces for \\$6.00. How many cents an ounce do you save with the big bag?",
-      "answer": 5,
-      "mistakes": [
-        {
-          "answer": 55,
-          "feedback": "This is the small bag."
-        },
-        {
-          "answer": 50,
-          "feedback": "This is the big bag."
-        }
-      ],
-      "hints": [
-        {
-          "text": "Divide both, then compare.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "55 − 50 = 5.",
-      "difficulty": 0.95,
-      "unit": "cents"
-    },
-    {
-      "id": "t-coupon",
-      "type": "numeric",
-      "skills": ["social-studies.economics.spend-with-care"],
-      "prompt": "Soap: brand X costs \\$5.00 for 4 bars, with a 20% coupon. Brand Y costs \\$6.60 for 6 bars. How many cents does one bar of the cheaper brand cost?",
-      "answer": 100,
-      "mistakes": [
-        {
-          "answer": 110,
-          "feedback": "This is brand Y."
-        },
-        {
-          "answer": 125,
-          "feedback": "Use the coupon."
-        }
-      ],
-      "hints": [
-        {
-          "text": "First the coupon, then divide.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "X: 4.00 ÷ 4 = 1.00. Y: 6.60 ÷ 6 = 1.10.",
-      "difficulty": 1.45,
-      "unit": "cents"
-    },
-    {
-      "id": "t-source",
-      "type": "choice",
-      "skills": ["social-studies.economics.spend-with-care"],
-      "prompt": "Which source has the *least* reason to hide faults of a skateboard?",
-      "options": [
-        {
-          "id": "a",
-          "text": "the shop that sells it",
-          "feedback": "It wants to sell."
-        },
-        {
-          "id": "b",
-          "text": "a rider who gets free boards",
-          "feedback": "The rider wants more of them."
-        },
-        {
-          "id": "c",
-          "text": "a test by a library magazine"
-        }
-      ],
-      "answer": "c",
-      "hints": [
-        {
-          "text": "Who gains nothing from a sale?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Think of the incentive first, then read.",
-      "difficulty": 0.95
-    },
-    {
-      "id": "t-claim",
-      "type": "choice",
-      "skills": ["social-studies.economics.spend-with-care"],
-      "prompt": "“Removes up to 99% of stains!” Which question gets to the point?",
-      "options": [
-        {
-          "id": "a",
-          "text": "How many on average?"
-        },
-        {
-          "id": "b",
-          "text": "Which color does the bottle have?",
-          "feedback": "This does not matter."
-        },
-        {
-          "id": "c",
-          "text": "Is the bottle on sale this week?",
-          "feedback": "This is about the price."
-        }
-      ],
-      "answer": "a",
-      "hints": [
-        {
-          "text": "What does “up to” hide?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "“Up to” is true if it worked *once*.",
-      "difficulty": 1.45
-    },
-    {
-      "id": "t-pay",
-      "type": "match",
-      "skills": ["social-studies.economics.spend-with-care"],
-      "prompt": "Match each way to pay with its largest risk.",
-      "pairs": [
-        {
-          "id": "a",
-          "left": "credit card",
-          "right": "interest if you pay late"
-        },
-        {
-          "id": "b",
-          "left": "cash",
-          "right": "gone if you lose it"
-        },
-        {
-          "id": "c",
-          "left": "money app",
-          "right": "sent to the wrong person"
-        }
-      ],
-      "hints": [
-        {
-          "text": "What can go wrong?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Choose by what you buy and from whom.",
-      "difficulty": 0.95,
-      "sources": ["stolen-credit"]
-    },
-    {
-      "id": "t-choose-pay",
-      "type": "choice",
-      "skills": ["social-studies.economics.spend-with-care"],
-      "prompt": "Dad buys a \\$600 bed from a web shop that nobody knows. Why does he use a credit card, and not a debit card?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Because the bed is then free for a year.",
-          "feedback": "He has to pay."
-        },
-        {
-          "id": "b",
-          "text": "Because he is better protected."
-        },
-        {
-          "id": "c",
-          "text": "Because a web shop can’t take debit cards.",
-          "feedback": "Many do."
-        }
-      ],
-      "answer": "b",
-      "hints": [
-        {
-          "text": "What if the bed never comes?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "With credit, his own money is still in his account while he and the bank sort it out.",
-      "difficulty": 1.45,
-      "sources": ["stolen-credit"]
-    },
     {
       "id": "t-provider",
       "type": "choice",
@@ -462,20 +165,137 @@
       "explanation": "The second step asks for something that you *have*.",
       "difficulty": 1.45,
       "sources": ["passwords"]
-    }
-  ],
-  "parts": [
-    {
-      "id": "spend",
-      "title": "Spend with care",
-      "domains": ["social-studies.economics.spend-with-care"],
-      "floor": 0.5
     },
     {
-      "id": "bank",
-      "title": "A safe place for money",
-      "domains": ["social-studies.economics.first-account"],
-      "floor": 0.5
+      "id": "t-provider-fit",
+      "type": "choice",
+      "skills": ["social-studies.economics.first-account"],
+      "prompt": "Kim is 15, gets \\$40 a month by cash, and saves for a trip next year. Which one fits her best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a savings account at a credit union near school, no fee"
+        },
+        {
+          "id": "b",
+          "text": "a checking account with a \\$6 fee, 200 miles away",
+          "feedback": "The fee takes 15% of her money, and she has cash."
+        },
+        {
+          "id": "c",
+          "text": "an app that is not insured, with games",
+          "feedback": "Her money may not be safe."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Cash, a goal in a year, and small sums: what does she need?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "She needs a place close by for her cash, no fee, and some interest.",
+      "difficulty": 1.45,
+      "sources": ["bank-on-it"]
+    },
+    {
+      "id": "t-open-order",
+      "type": "order",
+      "skills": ["social-studies.economics.first-account"],
+      "prompt": "Put the steps to open an account in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Choose a bank, and get the papers ready."
+        },
+        {
+          "id": "b",
+          "text": "Fill in the form with an adult."
+        },
+        {
+          "id": "c",
+          "text": "Read it, and sign."
+        },
+        {
+          "id": "d",
+          "text": "Pay in the first money."
+        }
+      ],
+      "hints": [
+        {
+          "text": "When can you pay in?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The account starts when the form is signed and the first money is in.",
+      "difficulty": 0.95,
+      "sources": ["know-you"]
+    },
+    {
+      "id": "t-many",
+      "type": "choice",
+      "skills": ["social-studies.economics.first-account"],
+      "prompt": "What is the best way to handle 30 passwords?",
+      "options": [
+        {
+          "id": "a",
+          "text": "one very long password for all of them",
+          "feedback": "One breach opens them all."
+        },
+        {
+          "id": "b",
+          "text": "a photo of the list in your phone",
+          "feedback": "Whoever has the phone has them all."
+        },
+        {
+          "id": "c",
+          "text": "a password manager, with a second lock"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What if one site is broken into?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each site gets its own password, and you keep only one in your head.",
+      "difficulty": 0.95,
+      "sources": ["passwords"]
+    },
+    {
+      "id": "t-motive",
+      "type": "multi",
+      "skills": ["social-studies.economics.first-account"],
+      "prompt": "Thieves took names, birthdays and passwords from a pet shop’s site. Why? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "to sell the list"
+        },
+        {
+          "id": "b",
+          "text": "to try the passwords on banks"
+        },
+        {
+          "id": "c",
+          "text": "to learn what dogs eat",
+          "feedback": "For this, they need no passwords."
+        },
+        {
+          "id": "d",
+          "text": "to open cards in other names"
+        }
+      ],
+      "answers": ["a", "b", "d"],
+      "hints": [
+        {
+          "text": "What is such a list worth?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The pet shop has no money for them. The names are worth it.",
+      "difficulty": 1.45
     }
   ]
 }

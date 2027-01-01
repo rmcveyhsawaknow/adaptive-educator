@@ -1,0 +1,178 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "my-own-month",
+  "title": "My own month",
+  "summary": "Make a budget, check a product and build a passphrase, and show them to a helper.",
+  "skills": ["social-studies.economics.spend-with-care", "social-studies.economics.first-account"],
+  "modalities": ["read", "hands-on"],
+  "minutes": 45,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "From Ada and Ben to you",
+      "body": "You have looked at the plans of others. Now make your own. You need paper and a helper: a parent, a teacher or an older friend. If you have no money of your own, plan with \\$100 a month."
+    },
+    {
+      "id": "own-goals",
+      "type": "text",
+      "title": "Two goals",
+      "body": "Write one goal for *saving* and one for *spending*. Each needs a number and a time: “\\$60 by May 1”, “at most \\$8 a week for snacks”."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Lena’s month",
+      "problem": "Lena gets \\$100. Saving \\$25, bus \\$30, snacks \\$20, fun \\$15, gifts \\$5. Does it work?",
+      "work": ["25 + 30 + 20 + 15 + 5 = 95.", "\\$5 are not planned.", "She adds them to saving: \\$30."],
+      "answer": "Now all lines make \\$100, and her goal of \\$90 comes after 3 months."
+    },
+    {
+      "id": "try-fix",
+      "type": "check",
+      "title": "Mend a budget",
+      "item": {
+        "id": "mend-plan",
+        "type": "numeric",
+        "skills": ["social-studies.economics.spend-with-care"],
+        "prompt": "Income: \\$80. Saving 20, bus 24, snacks 25, fun 21. It does not add up. By how many dollars must you cut?",
+        "answer": 10,
+        "mistakes": [
+          {
+            "answer": 90,
+            "feedback": "This is the sum of all lines."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Add all lines, and compare with 80.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "20 + 24 + 25 + 21 = 90, so 10 must go. The bus is a need. Snacks and fun can shrink.",
+        "difficulty": 0.95,
+        "unit": "dollars"
+      },
+      "others": [
+        {
+          "id": "mend-first",
+          "type": "choice",
+          "skills": ["social-studies.economics.spend-with-care"],
+          "prompt": "Which line should you cut *last*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "snacks",
+              "feedback": "This is a want."
+            },
+            {
+              "id": "b",
+              "text": "the bus to school"
+            },
+            {
+              "id": "c",
+              "text": "fun",
+              "feedback": "This is a want."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What do you need?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Needs come first. Wants can shrink.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "mend-two",
+          "type": "numeric",
+          "skills": ["social-studies.economics.spend-with-care"],
+          "prompt": "Income: \\$115. Bus \\$30, phone \\$25. The rest goes to saving and fun, and saving gets twice as much as fun. How many dollars go to saving?",
+          "answer": 40,
+          "mistakes": [
+            {
+              "answer": 60,
+              "feedback": "This is the rest. Share it in three parts."
+            },
+            {
+              "answer": 20,
+              "feedback": "This is fun."
+            }
+          ],
+          "hints": [
+            {
+              "text": "What is left? Share it in three equal parts.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "115 − 55 = 60. Three parts of 20: two for saving, one for fun.",
+          "difficulty": 1.45,
+          "unit": "dollars"
+        }
+      ]
+    },
+    {
+      "id": "own-check",
+      "type": "text",
+      "title": "Check one product",
+      "body": "Choose a thing that you would like to buy. Find its unit price or its price in two shops. Write down one claim of the maker. Then look for two sources that gain nothing. Do they agree with the claim?",
+      "sources": ["handbook"]
+    },
+    {
+      "id": "own-key",
+      "type": "text",
+      "title": "Your own passphrase",
+      "body": "Cut thirty small cards and write an odd word on each. Pull four. This is how you make a passphrase. Make one *for practice* and show the cards. Keep the real ones to yourself.",
+      "sources": ["passwords"]
+    },
+    {
+      "id": "show-month",
+      "title": "Show your month",
+      "type": "helper",
+      "skills": ["social-studies.economics.spend-with-care", "social-studies.economics.first-account"],
+      "difficulty": 0.95,
+      "body": "Show your helper your two goals, your budget, your product check, and how you pull a passphrase. Your helper then says: “A surprise costs you \\$15 this month.” Change the budget.",
+      "minutes": 20,
+      "things": ["paper and a pen", "thirty small cards or bits of paper"],
+      "lookFor": [
+        {
+          "id": "goals-num",
+          "text": "Wrote a goal for saving and a goal for spending, each with a number and a time",
+          "must": true,
+          "back": "own-goals"
+        },
+        {
+          "id": "budget-sum",
+          "text": "Wrote a budget with at least four lines that add up to the income",
+          "must": true,
+          "back": "worked"
+        },
+        {
+          "id": "budget-new",
+          "text": "Changed the budget for the surprise, and it still adds up",
+          "must": true,
+          "back": "try-fix"
+        },
+        {
+          "id": "claim-two",
+          "text": "Named a claim, and two sources that do not sell the product",
+          "must": true,
+          "back": "own-check"
+        },
+        {
+          "id": "claim-end",
+          "text": "Said what you would buy, with a reason from price *and* quality",
+          "back": "own-check"
+        },
+        {
+          "id": "pass-cards",
+          "text": "Made a passphrase of four words by chance",
+          "must": true,
+          "back": "own-key"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "my-own-plan",
+  "title": "My own plan",
+  "summary": "Make your own list, goal and deal, and show them to a helper.",
+  "skills": [
+    "social-studies.economics.choose-and-save",
+    "social-studies.economics.earn-and-share-costs",
+    "social-studies.economics.lend-and-borrow"
+  ],
+  "modalities": ["read", "hands-on"],
+  "minutes": 30,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Now it is about you",
+      "body": "You have planned for Tia, Leo and Mo. Now plan for yourself. You need paper, a pen and a helper: an adult or an older child."
+    },
+    {
+      "id": "own-list",
+      "type": "text",
+      "title": "Your list and your spending",
+      "body": "Write five things that you would like to have or do. Put the most important one on top.\n\nThen write down what you or your family bought for you in the last week. Write *need* or *want* next to each thing."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Gia’s list",
+      "problem": "Gia writes: 1. a gift for Dad, 2. new paint, 3. a cap. Last week: lunch, a comic, socks. What does she find?",
+      "work": [
+        "Lunch: need. Socks: need.",
+        "Comic: want.",
+        "The gift is on top, because Dad’s birthday is soon."
+      ],
+      "answer": "She has two needs and one want. If she skips the comic, the gift comes sooner."
+    },
+    {
+      "id": "own-goal",
+      "type": "text",
+      "title": "Your goal",
+      "body": "Take one thing from your list, or a goal for sport or school. Answer the five questions: *What? How much? Can I do it? Why? By when?* Then write two or three small steps.",
+      "sources": ["words"]
+    },
+    {
+      "id": "try-goal",
+      "type": "check",
+      "title": "A good goal?",
+      "item": {
+        "id": "gia-goal",
+        "type": "choice",
+        "skills": ["social-studies.economics.choose-and-save"],
+        "prompt": "Gia writes: “I save \\$2 a week, and have \\$12 for Dad’s gift by May 5.” Today is March 24, six weeks before. Is it a good goal?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes: 6 × 2 = 12, and it has a day."
+          },
+          {
+            "id": "b",
+            "text": "No: she can never save \\$12.",
+            "feedback": "Six weeks with \\$2 each make \\$12."
+          },
+          {
+            "id": "c",
+            "text": "No: there is no “by when”.",
+            "feedback": "May 5 is the day."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How many weeks? How much each week?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It says how much and by when, and the numbers fit.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "gia-easy",
+          "type": "choice",
+          "skills": ["social-studies.economics.choose-and-save"],
+          "prompt": "Which part of the goal is “by May 5”?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Why?",
+              "feedback": "This is the reason."
+            },
+            {
+              "id": "b",
+              "text": "By when?"
+            },
+            {
+              "id": "c",
+              "text": "How much?",
+              "feedback": "This is the number."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Is it a number, a reason or a day?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A day tells you when to look back.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "gia-hard",
+          "type": "numeric",
+          "skills": ["social-studies.economics.choose-and-save"],
+          "prompt": "Gia lost two weeks, and still needs \\$12 in 4 weeks. How many dollars must she save each week?",
+          "answer": 3,
+          "mistakes": [
+            {
+              "answer": 2,
+              "feedback": "This was the plan for 6 weeks."
+            }
+          ],
+          "hints": [
+            {
+              "text": "12 ÷ 4.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "12 ÷ 4 = 3.",
+          "difficulty": -0.1,
+          "unit": "dollars"
+        }
+      ]
+    },
+    {
+      "id": "own-deal",
+      "type": "text",
+      "title": "Your deal",
+      "body": "Think of a thing that you could lend to a friend. Write a short deal:\n\n- Who lends what?\n- Until when?\n- How do you take care of it?\n- What if it breaks?\n\nLeave two lines for the names."
+    },
+    {
+      "id": "own-shops",
+      "type": "text",
+      "title": "Your shops and your banks",
+      "body": "Write down three businesses that you would like to own, and one reason for each. Then look at a map with your helper. Find two places near you where people can keep money."
+    },
+    {
+      "id": "show-plan",
+      "title": "Show your plan",
+      "type": "helper",
+      "skills": ["social-studies.economics.choose-and-save"],
+      "difficulty": -0.6,
+      "body": "Show your helper your list, your goal, your deal, your three businesses and the two banks. Talk about each one. Change what does not work yet.",
+      "minutes": 15,
+      "things": ["paper and a pen", "a map, on paper or on a screen"],
+      "lookFor": [
+        {
+          "id": "list-ranked",
+          "text": "Put at least three wishes in order, and gave a reason for the first one",
+          "must": true,
+          "back": "own-list"
+        },
+        {
+          "id": "spend-sorted",
+          "text": "Wrote need or want next to at least three things from the last week",
+          "must": true,
+          "back": "own-list"
+        },
+        {
+          "id": "goal-five",
+          "text": "Wrote a goal with a number and a day",
+          "must": true,
+          "back": "own-goal"
+        },
+        {
+          "id": "goal-steps",
+          "text": "Wrote at least two steps to the goal",
+          "must": true,
+          "back": "own-goal"
+        },
+        {
+          "id": "deal-whole",
+          "text": "Wrote a deal with a day, a rule for care, and a rule if it goes wrong",
+          "must": true,
+          "back": "own-deal"
+        },
+        {
+          "id": "shops-banks",
+          "text": "Named three businesses with a reason, and found two places to keep money",
+          "back": "own-shops"
+        }
+      ]
+    }
+  ]
+}

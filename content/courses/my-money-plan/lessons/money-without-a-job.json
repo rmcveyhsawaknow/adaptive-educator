@@ -21,10 +21,81 @@
       "sources": ["pay-kinds"]
     },
     {
+      "id": "try-kinds-all",
+      "type": "check",
+      "title": "Rent, interest or pay?",
+      "item": {
+        "id": "own-things",
+        "type": "match",
+        "skills": ["social-studies.economics.earn-and-share-costs"],
+        "prompt": "How does each person get the money?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Ms. Fox lets a man live in her spare room.",
+            "right": "rent for a room"
+          },
+          {
+            "id": "b",
+            "left": "Ty lends his cousin \\$40, and gets \\$42 back.",
+            "right": "interest on a loan"
+          },
+          {
+            "id": "c",
+            "left": "A farmer lets others use his truck for a day.",
+            "right": "rent for a car"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Does somebody use a thing, or money?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A home, a car and a tool can all earn rent. Money that you lend can earn interest.",
+        "difficulty": -0.6
+      }
+    },
+    {
       "id": "gift",
       "type": "text",
       "title": "Gifts and allowance",
       "body": "Some money comes for no work at all. Grandma sends \\$20 for your birthday. She wants to make you happy, or to help. Some children get an **allowance**: a bit of money each week."
+    },
+    {
+      "id": "try-gift",
+      "type": "check",
+      "title": "Why a gift?",
+      "item": {
+        "id": "gift-why",
+        "type": "multi",
+        "skills": ["social-studies.economics.earn-and-share-costs"],
+        "prompt": "Why do people give money as a gift? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "to make somebody happy on a big day"
+          },
+          {
+            "id": "b",
+            "text": "to help in a hard time"
+          },
+          {
+            "id": "c",
+            "text": "to get it back with interest",
+            "feedback": "Then it is a loan."
+          }
+        ],
+        "answers": ["a", "b"],
+        "hints": [
+          {
+            "text": "Does the person want it back?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A gift is for free. A loan must go back.",
+        "difficulty": -0.6
+      }
     },
     {
       "id": "both-sides",

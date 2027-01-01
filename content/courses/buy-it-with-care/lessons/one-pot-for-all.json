@@ -5,7 +5,7 @@
   "summary": "Show how a pool shares risk, why some pay more, and work out who pays what.",
   "skills": ["social-studies.economics.risk-and-cover"],
   "modalities": ["read", "interact"],
-  "minutes": 14,
+  "minutes": 15,
   "steps": [
     {
       "id": "hook",
@@ -36,6 +36,38 @@
       "title": "Four words that cost you money",
       "body": "- *Premium*: what you pay each month\n- **Deductible**: the first part of a loss, which you pay\n- **Copayment**: a fixed sum for each visit, such as \\$20\n- **Coinsurance**: your percent of the rest, such as 10%\n\nWith a high deductible, the premium is lower. You carry more of the risk.",
       "sources": ["health-words", "glossary"]
+    },
+    {
+      "id": "try-copay",
+      "type": "check",
+      "title": "At the doctor",
+      "item": {
+        "id": "copay-all",
+        "type": "numeric",
+        "skills": ["social-studies.economics.risk-and-cover"],
+        "prompt": "Your plan costs \\$55 a month. Each visit has a copayment of \\$25. You see the doctor 3 times this year. How many dollars do you pay in the whole year?",
+        "answer": 735,
+        "mistakes": [
+          {
+            "answer": 75,
+            "feedback": "Add the premium of 12 months."
+          },
+          {
+            "answer": 130,
+            "feedback": "The premium comes each month."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Twelve premiums and three copayments.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "660 + 75 = 735. The copayment is small and always the same. The premium comes even if you are never ill.",
+        "difficulty": 1.35,
+        "unit": "dollars",
+        "sources": ["health-words"]
+      }
     },
     {
       "id": "worked",
@@ -155,6 +187,54 @@
       "type": "text",
       "title": "How much cover is enough?",
       "body": "You can also have *too much* insurance. Ask four things:\n\n1. How large could the loss be?\n2. How much could I pay from savings?\n3. Who depends on me?\n4. What can I pay each month?\n\nCover the part that you can’t carry, up to the largest likely loss. Don’t pay for cover above the value of the thing."
+    },
+    {
+      "id": "amount",
+      "type": "example",
+      "title": "How much for Lia?",
+      "problem": "Lia rents a room. Her things would cost \\$6,000 to replace. She has \\$1,000 in savings. Policies for \\$5,000, \\$10,000 or \\$50,000 cost \\$9, \\$12 or \\$25 a month.",
+      "work": [
+        "The largest likely loss: \\$6,000.",
+        "She can carry \\$1,000 herself: that can be the deductible.",
+        "\\$5,000 is a bit too little. \\$50,000 is far above the value."
+      ],
+      "answer": "\\$10,000 for \\$12 a month, with a \\$1,000 deductible. It covers all she has, and she does not pay for more."
+    },
+    {
+      "id": "try-amount",
+      "type": "check",
+      "title": "How much for Raj?",
+      "item": {
+        "id": "amount-all",
+        "type": "choice",
+        "skills": ["social-studies.economics.risk-and-cover"],
+        "prompt": "Raj’s bike is worth \\$900, and he has \\$150 in savings. He needs it for work. Which cover fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "\\$900, with a \\$100 deductible"
+          },
+          {
+            "id": "b",
+            "text": "\\$5,000, with no deductible",
+            "feedback": "No company pays more than the bike is worth."
+          },
+          {
+            "id": "c",
+            "text": "none, because bikes are seldom stolen",
+            "feedback": "He could not replace it."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How large is the loss? What can he carry?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Cover the value, and keep the part that your savings can pay.",
+        "difficulty": 1.35
+      }
     },
     {
       "id": "try-enough",

@@ -5,7 +5,7 @@
   "summary": "Collect what you need, and follow the steps at a bank or a brokerage.",
   "skills": ["social-studies.economics.first-account"],
   "modalities": ["read", "interact"],
-  "minutes": 11,
+  "minutes": 12,
   "steps": [
     {
       "id": "hook",
@@ -19,6 +19,46 @@
       "title": "What they must ask",
       "body": "By law, a bank must know who you are. This makes it harder to hide stolen money. It asks for:\n\n- your *name*\n- your *date of birth*\n- your *address*\n- a *number*: your Social Security number or another tax number, or the number of a passport\n\nIt also wants to see a paper with a photo, such as a passport or a state ID. For a child, a parent’s papers and a birth certificate may do. Rules differ, so call first.",
       "sources": ["know-you"]
+    },
+    {
+      "id": "try-info",
+      "type": "check",
+      "title": "What is needed?",
+      "item": {
+        "id": "info-all",
+        "type": "multi",
+        "skills": ["social-studies.economics.first-account"],
+        "prompt": "Rosa, 14, wants to open an account with her mom. What will the bank need? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Rosa’s full name and date of birth"
+          },
+          {
+            "id": "b",
+            "text": "their address"
+          },
+          {
+            "id": "c",
+            "text": "the name of her best friend",
+            "feedback": "It does not need this."
+          },
+          {
+            "id": "d",
+            "text": "a number that belongs to her, such as a Social Security number"
+          }
+        ],
+        "answers": ["a", "b", "d"],
+        "hints": [
+          {
+            "text": "What tells the bank who she is?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "By law, a bank has to know its customers. Her mom shows her papers, too.",
+        "difficulty": 0.95,
+        "sources": ["know-you"]
+      }
     },
     {
       "id": "minor",
@@ -55,22 +95,18 @@
         "entries": [
           {
             "id": "a",
-            "text": "choose a bank and an account"
+            "text": "choose a bank, and get the papers ready"
           },
           {
             "id": "b",
-            "text": "collect the papers"
-          },
-          {
-            "id": "c",
             "text": "fill in the form"
           },
           {
-            "id": "d",
+            "id": "c",
             "text": "read it once more, and sign"
           },
           {
-            "id": "e",
+            "id": "d",
             "text": "pay in the first money"
           }
         ],
@@ -80,7 +116,7 @@
             "cost": 0.25
           }
         ],
-        "explanation": "If you look for the papers first, you go only once.",
+        "explanation": "You can look for the papers before or after you choose the bank. But at the desk, you need both.",
         "difficulty": 0.95,
         "sources": ["bank-on-it"]
       },
@@ -149,8 +185,7 @@
             }
           ],
           "explanation": "Savings in a bank are insured. Stocks are not. So the firm should know what he can bear.",
-          "difficulty": 1.45,
-          "sources": ["broker-id"]
+          "difficulty": 1.45
         }
       ]
     },
