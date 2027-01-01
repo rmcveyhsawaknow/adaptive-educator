@@ -1,7 +1,7 @@
 # Review of Whole texts, alone
 
 - Verdict: passed
-- Fingerprint: ecc92b226ce5a1e7
+- Fingerprint: 8c761c7bcc811bc7
 - Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -36,3 +36,4 @@
 - No teacher has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
 - 2027-01-01, [#1822](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1822), rechecked by the Quality team, not the author. A match question and an order question had a second right answer. The manual on maps named the wrong direction for the correction. The lab now refuses wrong drives on the new computer. A quote and two explanations are exact. The third evaluation found these mistakes. Every change was read and worked out again, and the changed parts were played.
+- 2027-01-01, [#1822](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1822), rechecked by the Quality team, not the author. Smaller points of the fourth evaluation. The story of the empty copies now fits the plan (a daily copy on six evenings), and one matching question asks for a real reason, another for answers that are not so close. A first round found a question that still quoted the old sentence. It now quotes the new one word for word. Every change was read and checked, and the changed lessons were played.
