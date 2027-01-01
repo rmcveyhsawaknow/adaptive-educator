@@ -6,7 +6,7 @@ Department of education: [Vermont Agency of Education](https://education.vermont
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 233 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                  | With all courses                       |
 | -------------- | ------------------ | -------------------------------------- | -------------------------------------- |
@@ -26,7 +26,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2                | 47 + 5 of 75, and 3 with a helper      | 47 + 5 of 75, and 3 with a helper      |
 | Social studies | 3-5                | 66 + 0 of 75, and 6 with a helper      | 66 + 0 of 75, and 6 with a helper      |
 | Social studies | 6-8                | 68 + 0 of 75, and 2 with a helper      | 68 + 0 of 75, and 2 with a helper      |
-| Social studies | 9-12               | 66 + 2 of 75, and 7 with a helper      | 66 + 2 of 75, and 7 with a helper      |
+| Social studies | 9-12               | 56 + 3 of 75, and 2 with a helper      | 56 + 3 of 75, and 2 with a helper      |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Vermont itself.
 

@@ -6,7 +6,7 @@ Department of education: [Georgia Department of Education](https://gadoe.org/), 
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 233 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                  | With all courses                       |
 | -------------- | ------ | -------------------------------------- | -------------------------------------- |
@@ -25,7 +25,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2    | 6 + 14 of 80                           | 6 + 14 of 80                           |
 | Social studies | 3-5    | 8 + 45 of 113                          | 8 + 45 of 113                          |
 | Social studies | 6-8    | 19 + 83 of 299, and 7 with a helper    | 19 + 83 of 299, and 7 with a helper    |
-| Social studies | 9-12   | 28 + 159 of 719, and 12 with a helper  | 28 + 159 of 719, and 12 with a helper  |
+| Social studies | 9-12   | 28 + 147 of 719, and 12 with a helper  | 28 + 147 of 719, and 12 with a helper  |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. The reviewers compared 7 of our courses with tests or program standards of Georgia. What they found stands in the result of each course.
 

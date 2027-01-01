@@ -6,7 +6,7 @@ Department of education: [Alaska Department of Education & Early Development](ht
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 233 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                  | With all courses                       |
 | -------------- | ------ | -------------------------------------- | -------------------------------------- |
@@ -25,11 +25,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2    | 104 + 62 of 227, and 7 with a helper   | 104 + 62 of 227, and 7 with a helper   |
 | Social studies | 3-5    | 103 + 118 of 258, and 9 with a helper  | 103 + 118 of 258, and 9 with a helper  |
 | Social studies | 6-8    | 21 + 108 of 205, and 4 with a helper   | 21 + 108 of 205, and 4 with a helper   |
-| Social studies | 9-12   | 30 + 136 of 301, and 5 with a helper   | 30 + 136 of 301, and 5 with a helper   |
+| Social studies | 9-12   | 24 + 128 of 301, and 2 with a helper   | 24 + 128 of 301, and 2 with a helper   |
 | Computing      | K-2    | 13 + 17 of 47                          | 29 + 4 of 47, and 13 with a helper     |
 | Computing      | 3-5    | 12 + 21 of 38                          | 21 + 16 of 38                          |
 | Computing      | 6-8    | 10 + 34 of 50                          | 19 + 31 of 50                          |
-| Computing      | 9-12   | 6 + 32 of 48                           | 6 + 33 of 48                           |
+| Computing      | 9-12   | 6 + 32 of 48                           | 11 + 31 of 48, and 2 with a helper     |
 
 Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 4 of our courses with tests or program standards of Alaska. What they found stands in the result of each course.
 

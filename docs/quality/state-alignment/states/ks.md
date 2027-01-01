@@ -6,7 +6,7 @@ Department of education: [Kansas State Department of Education](https://www.ksde
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 233 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
@@ -25,10 +25,10 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies   | K-2                | 1 + 9 of 15                           | 1 + 9 of 15                           |
 | Social studies   | 3-5                | 1 + 15 of 35                          | 1 + 15 of 35                          |
 | Social studies   | 6-8                | 4 + 44 of 100                         | 4 + 44 of 100                         |
-| Social studies   | 9-12               | 35 + 71 of 175                        | 35 + 71 of 175                        |
+| Social studies   | 9-12               | 35 + 63 of 175                        | 35 + 63 of 175                        |
 | Computing        | K-2                | 11 + 27 of 72                         | 32 + 24 of 72, and 14 with a helper   |
 | Computing        | 3-5                | 12 + 51 of 75                         | 23 + 43 of 75, and 5 with a helper    |
-| Computing        | 9-12               | 9 + 43 of 76                          | 9 + 43 of 76                          |
+| Computing        | 9-12               | 9 + 43 of 76                          | 17 + 42 of 76, and 6 with a helper    |
 | Personal finance | 9-12               | 68 + 0 of 68                          | 68 + 0 of 68                          |
 | Personal finance | More than one band | 58 + 2 of 67, and 7 with a helper     | 58 + 2 of 67, and 7 with a helper     |
 

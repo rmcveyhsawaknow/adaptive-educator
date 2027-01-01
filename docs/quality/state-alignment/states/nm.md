@@ -6,7 +6,7 @@ Department of education: [New Mexico Public Education Department](https://web.pe
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 233 published courses. "With all courses" counts the 243 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                  | With all courses                       |
 | -------------- | ------------------ | -------------------------------------- | -------------------------------------- |
@@ -26,7 +26,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2                | 12 + 40 of 81, and 3 with a helper     | 12 + 40 of 81, and 3 with a helper     |
 | Social studies | 3-5                | 19 + 29 of 91, and 6 with a helper     | 19 + 29 of 91, and 6 with a helper     |
 | Social studies | 6-8                | 15 + 82 of 238, and 7 with a helper    | 15 + 82 of 238, and 7 with a helper    |
-| Social studies | 9-12               | 76 + 164 of 379, and 26 with a helper  | 76 + 164 of 379, and 26 with a helper  |
+| Social studies | 9-12               | 63 + 169 of 379, and 3 with a helper   | 63 + 169 of 379, and 3 with a helper   |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. The reviewers compared 12 of our courses with tests or program standards of New Mexico. What they found stands in the result of each course.
 
