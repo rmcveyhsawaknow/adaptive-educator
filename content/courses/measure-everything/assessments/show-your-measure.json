@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "show-your-measure",
-  "minutes": 11,
+  "minutes": 12,
   "title": "Show what you can do",
-  "summary": "Eleven questions on lengths, weights, liquids and estimates.",
+  "summary": "Twelve questions on lengths, weights, liquids and estimates.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -150,6 +150,37 @@
           "feedback": "You counted 4 steps after 500 g. But each step is 100 g."
         }
       ]
+    },
+    {
+      "id": "check-jug-more",
+      "type": "numeric",
+      "skills": ["math.measurement.liquid-mass"],
+      "prompt": "The picture shows how much water is in the jug now. Omar pours in 150 mL more. How many milliliters are in the jug then?",
+      "image": {
+        "src": "media/jug-350.svg",
+        "alt": "A jug with marks. Three are labeled: 200 mL, 400 mL and 600 mL. There are 4 equal steps from one label to the next. The water is at the third mark above 200 mL."
+      },
+      "answer": 500,
+      "mistakes": [
+        {
+          "answer": 350,
+          "feedback": "That is what is in the jug now. Omar pours in more."
+        },
+        {
+          "answer": 200,
+          "feedback": "That is 350 − 150. Omar pours water in, so there is more."
+        },
+        {
+          "answer": 380,
+          "feedback": "Read the jug again. From 200 to 400 there are 4 steps. How much is each step?"
+        },
+        {
+          "answer": 450,
+          "feedback": "Read the jug again. How many steps above 200 is the water?"
+        }
+      ],
+      "explanation": "From 200 to 400 there are 4 steps, so each step is 50 mL. The water is 3 steps above 200, at 350 mL. 350 + 150 = 500 mL.",
+      "difficulty": -0.8
     },
     {
       "id": "which-is-longer",

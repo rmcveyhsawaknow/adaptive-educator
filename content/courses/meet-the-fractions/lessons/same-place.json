@@ -5,7 +5,7 @@
   "summary": "Find fractions that look different and are the same amount.",
   "skills": ["math.fractions.equivalence", "math.fractions.number-line"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 14,
+  "minutes": 16,
   "steps": [
     {
       "id": "hook",
@@ -197,6 +197,77 @@
         ],
         "explanation": "Cut each third in two. One third turns into two sixths. Nothing is added, and nothing is taken away.",
         "difficulty": -1
+      }
+    },
+    {
+      "id": "try-whole-names",
+      "type": "check",
+      "title": "Names for whole numbers",
+      "item": {
+        "id": "whole-names",
+        "type": "match",
+        "skills": ["math.fractions.equivalence"],
+        "prompt": "Each whole number has names that are fractions. Match them.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "3",
+            "right": "$\\frac{3}{1}$"
+          },
+          {
+            "id": "b",
+            "left": "1",
+            "right": "$\\frac{6}{6}$"
+          },
+          {
+            "id": "c",
+            "left": "2",
+            "right": "$\\frac{8}{4}$"
+          }
+        ],
+        "hints": [
+          {
+            "text": "How many of these parts fill one whole?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$\\frac{3}{1}$ is 3 parts, and each part is one whole. 6 sixths fill one whole. 4 fourths fill one whole, so 8 fourths fill 2.",
+        "sources": ["ccss-3-nf"],
+        "difficulty": -1
+      }
+    },
+    {
+      "id": "try-write-whole",
+      "type": "check",
+      "title": "Write it yourself",
+      "item": {
+        "id": "two-in-fourths",
+        "type": "numeric",
+        "skills": ["math.fractions.equivalence"],
+        "prompt": "Write 2 as a fraction with a 4 below: 2 = $\\frac{?}{4}$. Which number goes on top?",
+        "answer": 8,
+        "mistakes": [
+          {
+            "answer": 2,
+            "feedback": "$\\frac{2}{4}$ is only half of one whole. How many fourths fill 2 wholes?"
+          },
+          {
+            "answer": 4,
+            "feedback": "$\\frac{4}{4}$ is 1. You need 2 wholes."
+          },
+          {
+            "answer": 6,
+            "feedback": "$\\frac{6}{4}$ is one whole and 2 fourths more. You need 2 wholes."
+          }
+        ],
+        "hints": [
+          {
+            "text": "How many fourths fill 1 whole? And 2 wholes?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4 fourths fill one whole. So 2 wholes are 4 + 4 = 8 fourths: 2 = $\\frac{8}{4}$.",
+        "difficulty": -0.8
       }
     },
     {

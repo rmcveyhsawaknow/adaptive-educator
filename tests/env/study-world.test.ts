@@ -225,7 +225,7 @@ it('does not call a model closed when the learner made it transparent and has to
   // Watching it move is a way of looking, also when a later step asks for it.
   expect(world.perform('switch.running:engine').done).toBe(true)
   session.check()
-  expect(session.feedback!.text).toBe('The engine is still closed.')
+  expect(session.feedback!.text).toBe('There is nothing new to check yet. Next: Set the view to cut open.')
   world.perform('choose.view.transparent:engine')
   session.check()
   expect(session.feedback!.text).toBe(

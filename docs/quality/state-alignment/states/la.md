@@ -1,37 +1,37 @@
 # Louisiana
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Louisiana. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Louisiana. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Louisiana Department of Education](https://doe.louisiana.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 181 published courses. "With all courses" counts the 191 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 220 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
-| Math           | K-2                | 10 + 23 of 87                         | 10 + 23 of 87                         |
-| Math           | 3-5                | 118 + 11 of 129                       | 118 + 11 of 129                       |
-| Math           | 6-8                | 125 + 1 of 126                        | 125 + 1 of 126                        |
-| Math           | 9-12               | 130 + 13 of 159, and 3 with a helper  | 130 + 13 of 159, and 3 with a helper  |
-| English        | K-2                | 31 + 9 of 225, and 6 with a helper    | 31 + 9 of 225, and 6 with a helper    |
-| English        | 3-5                | 139 + 10 of 262, and 78 with a helper | 139 + 10 of 262, and 78 with a helper |
-| English        | 6-8                | 125 + 16 of 272, and 37 with a helper | 125 + 16 of 272, and 37 with a helper |
+| Math           | K-2                | 65 + 13 of 87, and 9 with a helper    | 65 + 13 of 87, and 9 with a helper    |
+| Math           | 3-5                | 125 + 4 of 129                        | 125 + 4 of 129                        |
+| Math           | 6-8                | 122 + 4 of 126                        | 122 + 4 of 126                        |
+| Math           | 9-12               | 135 + 8 of 159, and 3 with a helper   | 135 + 8 of 159, and 3 with a helper   |
+| English        | K-2                | 101 + 6 of 225, and 37 with a helper  | 101 + 6 of 225, and 37 with a helper  |
+| English        | 3-5                | 145 + 3 of 262, and 79 with a helper  | 145 + 3 of 262, and 79 with a helper  |
+| English        | 6-8                | 126 + 15 of 272, and 37 with a helper | 126 + 15 of 272, and 37 with a helper |
 | English        | 9-12               | 62 + 36 of 228, and 36 with a helper  | 62 + 36 of 228, and 36 with a helper  |
 | English        | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
-| Science        | K-2                | 2 + 4 of 33                           | 2 + 4 of 33                           |
-| Science        | 3-5                | 26 + 9 of 44, and 1 with a helper     | 26 + 9 of 44, and 1 with a helper     |
-| Science        | 6-8                | 49 + 9 of 58                          | 49 + 9 of 58                          |
+| Science        | K-2                | 23 + 2 of 33, and 7 with a helper     | 23 + 2 of 33, and 7 with a helper     |
+| Science        | 3-5                | 41 + 3 of 44                          | 41 + 3 of 44                          |
+| Science        | 6-8                | 53 + 5 of 58                          | 53 + 5 of 58                          |
 | Science        | 9-12               | 29 + 37 of 73                         | 29 + 37 of 73                         |
-| Social studies | K-2                | 8 + 32 of 85                          | 8 + 32 of 85                          |
+| Social studies | K-2                | 15 + 50 of 85                         | 15 + 50 of 85                         |
 | Social studies | 3-5                | 4 + 28 of 64                          | 4 + 28 of 64                          |
 | Social studies | 6-8                | 3 + 32 of 46                          | 3 + 32 of 46                          |
 | Social studies | 9-12               | 7 + 55 of 73                          | 7 + 55 of 73                          |
 | Computing      | 6-8                | 6 + 23 of 37                          | 6 + 23 of 37                          |
 | Computing      | 9-12               | 3 + 35 of 49                          | 3 + 35 of 49                          |
-| Computing      | More than one band | 4 + 17 of 34                          | 4 + 20 of 34, and 2 with a helper     |
+| Computing      | More than one band | 4 + 17 of 34                          | 6 + 19 of 34, and 1 with a helper     |
 
-Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 91 of our courses with tests or program standards of Louisiana. What they found stands in the result of each course.
+Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 93 of our courses with tests or program standards of Louisiana. What they found stands in the result of each course.
 
 ## Standards
 

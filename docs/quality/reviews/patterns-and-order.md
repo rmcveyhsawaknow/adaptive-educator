@@ -1,7 +1,7 @@
 # Review of Factors, patterns and order
 
 - Verdict: passed
-- Fingerprint: e45fc11c4421f1f8
+- Fingerprint: d8f7b447190162fb
 - Reviewed: 2026-12-31
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -41,3 +41,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-31, [#1636](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1636), second round, rechecked by the Quality team, not the author. New: two questions in “In and out”, and two in the test. The changed lessons and the test were played in flat view with the keyboard on a desktop. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
 - 2026-12-31, [#1537](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1537), rechecked by the Quality team, not the author. New: a table for adding and the reason behind its patterns, expressions that are compared without working them out, and a story with a rule, in the lessons and the test. The review found a question that asked “How much more?” but answered “6 times as much”. It asks “How many times as much?” now. The new and changed lessons and the tests were played with the keyboard, in 3D and in flat view on a desktop. Can wait: the right option of “why-odd-beside” is the longest one. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
 - 2026-12-31, [#1537](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1537), rechecked by the Quality team, not the author. New: two questions with square brackets and braces. The goal of the lab “Tiles and towers” names the order of the towers. The lesson and the lab were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
+- 2026-12-31, [#1537](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1537), rechecked by the Quality team, not the author. Corrected: the question that builds an expression says which number comes first, so only one order is right. The test was played with the keyboard, in 3D and in flat view on a desktop. Nothing else changed. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.

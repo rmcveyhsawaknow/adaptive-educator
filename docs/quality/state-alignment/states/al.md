@@ -1,36 +1,36 @@
 # Alabama
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Alabama. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Alabama. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Alabama State Department of Education](https://www.alabamaachieves.org/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 181 published courses. "With all courses" counts the 191 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 220 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades | Today                                  | With all courses                       |
 | ---------------- | ------ | -------------------------------------- | -------------------------------------- |
-| Math             | K-2    | 9 + 36 of 123                          | 9 + 36 of 123                          |
-| Math             | 3-5    | 120 + 17 of 139                        | 120 + 17 of 139                        |
-| Math             | 6-8    | 262 + 43 of 314                        | 262 + 43 of 314                        |
-| Math             | 9-12   | 140 + 100 of 352                       | 140 + 100 of 352                       |
-| English          | K-2    | 33 + 46 of 356, and 3 with a helper    | 33 + 46 of 356, and 3 with a helper    |
-| English          | 3-5    | 101 + 106 of 279, and 32 with a helper | 101 + 106 of 279, and 32 with a helper |
-| English          | 6-8    | 13 + 71 of 148, and 15 with a helper   | 13 + 71 of 148, and 15 with a helper   |
+| Math             | K-2    | 82 + 22 of 123, and 15 with a helper   | 82 + 22 of 123, and 15 with a helper   |
+| Math             | 3-5    | 130 + 8 of 139                         | 130 + 8 of 139                         |
+| Math             | 6-8    | 259 + 46 of 314                        | 259 + 46 of 314                        |
+| Math             | 9-12   | 152 + 88 of 352                        | 152 + 88 of 352                        |
+| English          | K-2    | 100 + 131 of 356, and 30 with a helper | 100 + 131 of 356, and 30 with a helper |
+| English          | 3-5    | 114 + 90 of 279, and 35 with a helper  | 114 + 90 of 279, and 35 with a helper  |
+| English          | 6-8    | 16 + 68 of 148, and 15 with a helper   | 16 + 68 of 148, and 15 with a helper   |
 | English          | 9-12   | 9 + 93 of 161, and 25 with a helper    | 9 + 93 of 161, and 25 with a helper    |
-| Science          | K-2    | 1 + 5 of 31                            | 1 + 5 of 31                            |
-| Science          | 3-5    | 20 + 15 of 47                          | 20 + 15 of 47                          |
-| Science          | 6-8    | 31 + 38 of 78                          | 31 + 38 of 78                          |
+| Science          | K-2    | 20 + 4 of 31, and 5 with a helper      | 20 + 4 of 31, and 5 with a helper      |
+| Science          | 3-5    | 34 + 9 of 47                           | 34 + 9 of 47                           |
+| Science          | 6-8    | 33 + 36 of 78                          | 33 + 36 of 78                          |
 | Science          | 9-12   | 23 + 136 of 242                        | 23 + 136 of 242                        |
-| Social studies   | K-2    | 5 + 19 of 67                           | 5 + 19 of 67                           |
+| Social studies   | K-2    | 8 + 28 of 67, and 1 with a helper      | 8 + 28 of 67, and 1 with a helper      |
 | Social studies   | 3-5    | 1 + 37 of 129                          | 1 + 37 of 129                          |
 | Social studies   | 6-8    | 3 + 70 of 202                          | 3 + 70 of 202                          |
 | Social studies   | 9-12   | 6 + 156 of 611                         | 6 + 156 of 611                         |
-| Computing        | K-2    | 1 + 11 of 35                           | 5 + 11 of 35, and 5 with a helper      |
-| Computing        | 3-5    | 13 + 26 of 67                          | 15 + 30 of 67                          |
+| Computing        | K-2    | 1 + 13 of 35                           | 9 + 9 of 35, and 5 with a helper       |
+| Computing        | 3-5    | 13 + 26 of 67                          | 20 + 35 of 67                          |
 | Computing        | 6-8    | 11 + 55 of 97, and 1 with a helper     | 11 + 55 of 97, and 1 with a helper     |
 | Computing        | 9-12   | 4 + 30 of 45                           | 4 + 30 of 45                           |
-| Personal finance | 9-12   | 0 + 18 of 32                           | 0 + 28 of 32                           |
+| Personal finance | 9-12   | 0 + 18 of 32                           | 0 + 29 of 32                           |
 
 Not compared: Arts and Career and technical education. The reviewers compared 20 of our courses with tests or program standards of Alabama. What they found stands in the result of each course.
 

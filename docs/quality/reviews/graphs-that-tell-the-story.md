@@ -1,7 +1,7 @@
 # Review of Graphs that tell the story
 
 - Verdict: passed
-- Fingerprint: cb65e0e55a6ae437
+- Fingerprint: 8c6edb2c8518c7f3
 - Reviewed: 2026-12-31
 - Reviewer: [a Claude session](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), not a person. Not the author
 - Owner sign-off: not needed, because the course has no hazard and no safety advice that a learner could copy
@@ -39,3 +39,4 @@ Nothing had to be fixed before release.
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. All ten typed questions of the test explain likely wrong answers. Each was compared with its graph. Every change was read. The changed lessons and tests were played in 3D and in flat view with the keyboard on a desktop, and the pictures of the new steps were looked at.
 - 2026-12-31, [#1537](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1537), rechecked by the Quality team, not the author. New: the labs “Make a picture graph” and “Make a line plot”, drawing and measuring to the nearest quarter inch, and two tasks and three questions in the tests. The review found that both labs ended with a full score when a row had a counter or an X too many. Now the lab says where there is too much, and does not end. This was tried in code with one piece too many on every place. The lessons, labs and tests were played with the keyboard, in 3D and in flat view on a desktop. Can wait: a strip in the test ends so close to 3 3/4 inches that it looks as if it ends on it. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
 - 2026-12-31, [#1549](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1549), rechecked by the Quality team, not the author. Corrected: in the lab “Graphs on the table”, the four steps for the chart “Street” now say the count. At the levels “guided” and “hinted” the page shows only the step, and not the goal. The lab was played with the keyboard, in 3D and in flat view on a desktop. Nothing else changed. Every changed step, hint and reply was read and compared with the goal and with the value that the lab checks.
+- 2026-12-31, [#1549](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1549), rechecked by the Quality team, not the author. New: a task where learners set a bar graph with lines that jump by 10. Rows and marks in the two other tasks take only the right kind of card. The test was played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and every answer and reply to a wrong answer was checked.

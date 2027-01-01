@@ -1,35 +1,35 @@
 # South Dakota
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of South Dakota. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of South Dakota. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [South Dakota Department of Education](https://doe.sd.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 181 published courses. "With all courses" counts the 191 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 220 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades | Today                                 | With all courses                      |
 | ---------------- | ------ | ------------------------------------- | ------------------------------------- |
-| Math             | K-2    | 11 + 24 of 92                         | 11 + 24 of 92                         |
-| Math             | 3-5    | 121 + 11 of 132                       | 121 + 11 of 132                       |
-| Math             | 6-8    | 129 + 0 of 129                        | 129 + 0 of 129                        |
-| Math             | 9-12   | 148 + 39 of 227, and 3 with a helper  | 148 + 39 of 227, and 3 with a helper  |
-| English          | K-2    | 31 + 16 of 305, and 8 with a helper   | 31 + 16 of 305, and 8 with a helper   |
-| English          | 3-5    | 126 + 43 of 309, and 77 with a helper | 126 + 43 of 309, and 77 with a helper |
-| English          | 6-8    | 147 + 49 of 369, and 41 with a helper | 147 + 49 of 369, and 41 with a helper |
+| Math             | K-2    | 69 + 14 of 92, and 9 with a helper    | 69 + 14 of 92, and 9 with a helper    |
+| Math             | 3-5    | 130 + 2 of 132                        | 130 + 2 of 132                        |
+| Math             | 6-8    | 126 + 3 of 129                        | 126 + 3 of 129                        |
+| Math             | 9-12   | 160 + 27 of 227, and 3 with a helper  | 160 + 27 of 227, and 3 with a helper  |
+| English          | K-2    | 91 + 38 of 305, and 62 with a helper  | 91 + 38 of 305, and 62 with a helper  |
+| English          | 3-5    | 137 + 32 of 309, and 78 with a helper | 137 + 32 of 309, and 78 with a helper |
+| English          | 6-8    | 150 + 46 of 369, and 41 with a helper | 150 + 46 of 369, and 41 with a helper |
 | English          | 9-12   | 67 + 76 of 280, and 43 with a helper  | 67 + 76 of 280, and 43 with a helper  |
-| Science          | K-2    | 2 + 4 of 33                           | 2 + 4 of 33                           |
-| Science          | 3-5    | 25 + 10 of 45, and 2 with a helper    | 25 + 10 of 45, and 2 with a helper    |
-| Science          | 6-8    | 52 + 5 of 57                          | 52 + 5 of 57                          |
+| Science          | K-2    | 19 + 6 of 33, and 7 with a helper     | 19 + 6 of 33, and 7 with a helper     |
+| Science          | 3-5    | 41 + 3 of 45, and 1 with a helper     | 41 + 3 of 45, and 1 with a helper     |
+| Science          | 6-8    | 55 + 2 of 57                          | 55 + 2 of 57                          |
 | Science          | 9-12   | 31 + 35 of 69                         | 31 + 35 of 69                         |
-| Social studies   | K-2    | 1 + 15 of 183                         | 1 + 15 of 183                         |
+| Social studies   | K-2    | 3 + 24 of 183, and 1 with a helper    | 3 + 24 of 183, and 1 with a helper    |
 | Social studies   | 3-5    | 3 + 46 of 229                         | 3 + 46 of 229                         |
 | Social studies   | 6-8    | 4 + 64 of 304                         | 4 + 64 of 304                         |
 | Social studies   | 9-12   | 3 + 147 of 653                        | 3 + 147 of 653                        |
-| Computing        | K-2    | 1 + 6 of 11                           | 2 + 9 of 11                           |
+| Computing        | K-2    | 1 + 6 of 11                           | 5 + 5 of 11, and 1 with a helper      |
 | Computing        | 3-5    | 6 + 13 of 19                          | 6 + 13 of 19                          |
 | Computing        | 6-8    | 10 + 9 of 23                          | 10 + 9 of 23                          |
-| Personal finance | 9-12   | 0 + 3 of 11                           | 0 + 5 of 11                           |
+| Personal finance | 9-12   | 0 + 3 of 11                           | 1 + 4 of 11                           |
 
 Not compared: Arts and Career and technical education. No course was compared with a test of South Dakota itself.
 

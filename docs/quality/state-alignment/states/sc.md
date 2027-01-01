@@ -1,34 +1,34 @@
 # South Carolina
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of South Carolina. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of South Carolina. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [South Carolina Department of Education](https://ed.sc.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 181 published courses. "With all courses" counts the 191 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 220 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
-| Math             | K-2                | 4 + 24 of 90                          | 4 + 24 of 90                          |
-| Math             | 3-5                | 53 + 33 of 104, and 4 with a helper   | 53 + 33 of 104, and 4 with a helper   |
-| Math             | 6-8                | 84 + 26 of 131                        | 84 + 26 of 131                        |
-| Math             | 9-12               | 58 + 74 of 279                        | 58 + 74 of 279                        |
-| Math             | More than one band | 16 + 18 of 41                         | 16 + 18 of 41                         |
-| English          | K-2                | 17 + 39 of 358, and 8 with a helper   | 17 + 39 of 358, and 8 with a helper   |
-| English          | 3-5                | 71 + 105 of 366, and 81 with a helper | 71 + 105 of 366, and 81 with a helper |
-| English          | 6-8                | 60 + 99 of 287, and 52 with a helper  | 60 + 99 of 287, and 52 with a helper  |
+| Math             | K-2                | 30 + 32 of 90, and 6 with a helper    | 30 + 32 of 90, and 6 with a helper    |
+| Math             | 3-5                | 56 + 31 of 104, and 3 with a helper   | 56 + 31 of 104, and 3 with a helper   |
+| Math             | 6-8                | 80 + 30 of 131                        | 80 + 30 of 131                        |
+| Math             | 9-12               | 68 + 64 of 279                        | 68 + 64 of 279                        |
+| Math             | More than one band | 17 + 17 of 41                         | 17 + 17 of 41                         |
+| English          | K-2                | 59 + 74 of 358, and 57 with a helper  | 59 + 74 of 358, and 57 with a helper  |
+| English          | 3-5                | 74 + 99 of 366, and 84 with a helper  | 74 + 99 of 366, and 84 with a helper  |
+| English          | 6-8                | 61 + 98 of 287, and 52 with a helper  | 61 + 98 of 287, and 52 with a helper  |
 | English          | 9-12               | 42 + 190 of 371, and 76 with a helper | 42 + 190 of 371, and 76 with a helper |
-| Science          | K-2                | 3 + 11 of 115                         | 3 + 11 of 115                         |
-| Science          | 3-5                | 43 + 46 of 157, and 11 with a helper  | 43 + 46 of 157, and 11 with a helper  |
-| Science          | 6-8                | 109 + 66 of 201                       | 109 + 66 of 201                       |
+| Science          | K-2                | 48 + 23 of 115, and 21 with a helper  | 48 + 23 of 115, and 21 with a helper  |
+| Science          | 3-5                | 81 + 37 of 157, and 1 with a helper   | 81 + 37 of 157, and 1 with a helper   |
+| Science          | 6-8                | 113 + 62 of 201                       | 113 + 62 of 201                       |
 | Science          | 9-12               | 59 + 184 of 335                       | 59 + 184 of 335                       |
-| Social studies   | K-2                | 0 + 16 of 44                          | 0 + 16 of 44                          |
-| Social studies   | 3-5                | 0 + 29 of 76                          | 0 + 29 of 76                          |
+| Social studies   | K-2                | 1 + 26 of 44, and 1 with a helper     | 1 + 26 of 44, and 1 with a helper     |
+| Social studies   | 3-5                | 0 + 30 of 76                          | 0 + 30 of 76                          |
 | Social studies   | 6-8                | 0 + 59 of 96                          | 0 + 59 of 96                          |
 | Social studies   | 9-12               | 1 + 73 of 151                         | 1 + 73 of 151                         |
-| Computing        | K-2                | 4 + 28 of 75                          | 15 + 38 of 75, and 8 with a helper    |
-| Computing        | 3-5                | 15 + 44 of 108                        | 22 + 40 of 108, and 1 with a helper   |
+| Computing        | K-2                | 4 + 29 of 75                          | 28 + 19 of 75, and 15 with a helper   |
+| Computing        | 3-5                | 15 + 44 of 108                        | 31 + 53 of 108, and 4 with a helper   |
 | Computing        | 6-8                | 22 + 47 of 119                        | 22 + 47 of 119                        |
 | Computing        | 9-12               | 6 + 73 of 121                         | 6 + 73 of 121                         |
 | Personal finance | 9-12               | 0 + 18 of 50                          | 1 + 35 of 50                          |

@@ -1,26 +1,26 @@
 # Arizona
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Arizona. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Arizona. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Arizona Department of Education](https://www.azed.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 181 published courses. "With all courses" counts the 191 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 220 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
-| Math           | K-2    | 10 + 20 of 79                         | 10 + 20 of 79                         |
-| Math           | 3-5    | 112 + 10 of 122                       | 112 + 10 of 122                       |
-| Math           | 6-8    | 127 + 1 of 129                        | 127 + 1 of 129                        |
-| Math           | 9-12   | 156 + 56 of 282, and 3 with a helper  | 156 + 56 of 282, and 3 with a helper  |
-| English        | K-2    | 30 + 21 of 292, and 6 with a helper   | 30 + 21 of 292, and 6 with a helper   |
-| English        | 3-5    | 141 + 21 of 286, and 79 with a helper | 141 + 21 of 286, and 79 with a helper |
-| English        | 6-8    | 108 + 17 of 232, and 38 with a helper | 108 + 17 of 232, and 38 with a helper |
+| Math           | K-2    | 57 + 14 of 79, and 8 with a helper    | 57 + 14 of 79, and 8 with a helper    |
+| Math           | 3-5    | 118 + 4 of 122                        | 118 + 4 of 122                        |
+| Math           | 6-8    | 124 + 4 of 129                        | 124 + 4 of 129                        |
+| Math           | 9-12   | 169 + 43 of 282, and 3 with a helper  | 169 + 43 of 282, and 3 with a helper  |
+| English        | K-2    | 123 + 38 of 292, and 40 with a helper | 123 + 38 of 292, and 40 with a helper |
+| English        | 3-5    | 152 + 9 of 286, and 80 with a helper  | 152 + 9 of 286, and 80 with a helper  |
+| English        | 6-8    | 109 + 16 of 232, and 38 with a helper | 109 + 16 of 232, and 38 with a helper |
 | English        | 9-12   | 39 + 29 of 149, and 36 with a helper  | 39 + 29 of 149, and 36 with a helper  |
-| Social studies | K-2    | 15 + 25 of 87                         | 15 + 25 of 87                         |
-| Social studies | 3-5    | 36 + 34 of 87, and 5 with a helper    | 36 + 34 of 87, and 5 with a helper    |
-| Social studies | 6-8    | 64 + 59 of 159                        | 64 + 59 of 159                        |
+| Social studies | K-2    | 35 + 29 of 87, and 3 with a helper    | 35 + 29 of 87, and 3 with a helper    |
+| Social studies | 3-5    | 38 + 32 of 87, and 5 with a helper    | 38 + 32 of 87, and 5 with a helper    |
+| Social studies | 6-8    | 76 + 45 of 159, and 2 with a helper   | 76 + 45 of 159, and 2 with a helper   |
 | Social studies | 9-12   | 17 + 47 of 94                         | 17 + 47 of 94                         |
 
 Not compared: Science, Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Arizona itself.

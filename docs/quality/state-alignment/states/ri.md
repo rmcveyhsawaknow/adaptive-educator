@@ -1,33 +1,33 @@
 # Rhode Island
 
-How the courses of Adaptive Educator fit the standards, tests and diploma rules of Rhode Island. Part of [the report on all states](../report.md), written on 2026-12-31 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Rhode Island. Part of [the report on all states](../report.md), written on 2027-01-01 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
 
 Department of education: [Rhode Island Department of Elementary and Secondary Education](https://ride.ri.gov/), checked 2026-12-28.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 181 published courses. "With all courses" counts the 191 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 220 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
-| Math             | K-2                | 10 + 20 of 79                         | 10 + 20 of 79                         |
-| Math             | 3-5                | 107 + 8 of 115                        | 107 + 8 of 115                        |
-| Math             | 6-8                | 132 + 1 of 135                        | 132 + 1 of 135                        |
-| Math             | 9-12               | 137 + 29 of 200, and 3 with a helper  | 137 + 29 of 200, and 3 with a helper  |
-| English          | K-2                | 27 + 11 of 241, and 6 with a helper   | 27 + 11 of 241, and 6 with a helper   |
-| English          | 3-5                | 123 + 25 of 279, and 76 with a helper | 123 + 25 of 279, and 76 with a helper |
+| Math             | K-2                | 58 + 11 of 79, and 9 with a helper    | 58 + 11 of 79, and 9 with a helper    |
+| Math             | 3-5                | 113 + 2 of 115                        | 113 + 2 of 115                        |
+| Math             | 6-8                | 129 + 4 of 135                        | 129 + 4 of 135                        |
+| Math             | 9-12               | 151 + 15 of 200, and 3 with a helper  | 151 + 15 of 200, and 3 with a helper  |
+| English          | K-2                | 91 + 9 of 241, and 36 with a helper   | 91 + 9 of 241, and 36 with a helper   |
+| English          | 3-5                | 131 + 16 of 279, and 77 with a helper | 131 + 16 of 279, and 77 with a helper |
 | English          | 6-8                | 104 + 35 of 285, and 39 with a helper | 104 + 35 of 285, and 39 with a helper |
 | English          | 9-12               | 61 + 57 of 254, and 37 with a helper  | 61 + 57 of 254, and 37 with a helper  |
-| Science          | K-2                | 2 + 4 of 33                           | 2 + 4 of 33                           |
-| Science          | 3-5                | 26 + 9 of 45, and 2 with a helper     | 26 + 9 of 45, and 2 with a helper     |
-| Science          | 6-8                | 54 + 5 of 59                          | 54 + 5 of 59                          |
+| Science          | K-2                | 23 + 2 of 33, and 7 with a helper     | 23 + 2 of 33, and 7 with a helper     |
+| Science          | 3-5                | 42 + 2 of 45, and 1 with a helper     | 42 + 2 of 45, and 1 with a helper     |
+| Science          | 6-8                | 58 + 1 of 59                          | 58 + 1 of 59                          |
 | Science          | 9-12               | 33 + 35 of 71                         | 33 + 35 of 71                         |
-| Social studies   | K-2                | 0 + 15 of 46                          | 0 + 15 of 46                          |
+| Social studies   | K-2                | 2 + 28 of 46                          | 2 + 28 of 46                          |
 | Social studies   | 3-5                | 0 + 28 of 62                          | 0 + 28 of 62                          |
 | Social studies   | 6-8                | 0 + 38 of 52                          | 0 + 38 of 52                          |
 | Social studies   | 9-12               | 1 + 82 of 167                         | 1 + 82 of 167                         |
 | Personal finance | 9-12               | 0 + 19 of 68                          | 7 + 61 of 68                          |
-| Personal finance | More than one band | 1 + 46 of 67                          | 1 + 46 of 67                          |
+| Personal finance | More than one band | 1 + 46 of 67                          | 6 + 61 of 67                          |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Rhode Island itself.
 

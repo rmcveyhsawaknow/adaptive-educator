@@ -5,7 +5,7 @@
   "summary": "Read a scale and a jug, and pick the right unit.",
   "skills": ["math.measurement.liquid-mass"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 15,
+  "minutes": 16,
   "steps": [
     {
       "id": "hook",
@@ -159,6 +159,40 @@
           ]
         }
       ]
+    },
+    {
+      "id": "try-add-liquids",
+      "type": "check",
+      "title": "Pour in more",
+      "item": {
+        "id": "soup-and-more",
+        "type": "numeric",
+        "skills": ["math.measurement.liquid-mass"],
+        "prompt": "A pot holds 450 mL of soup. Ana pours in 200 mL of milk, and then 50 mL more. How many milliliters are in the pot now?",
+        "answer": 700,
+        "mistakes": [
+          {
+            "answer": 650,
+            "feedback": "You left out the last 50 mL."
+          },
+          {
+            "answer": 250,
+            "feedback": "That is only what Ana poured in. The soup is in the pot, too."
+          },
+          {
+            "answer": 200,
+            "feedback": "Nothing was taken out. Add all three amounts."
+          }
+        ],
+        "hints": [
+          {
+            "text": "All three amounts are in milliliters. Do you add or subtract?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "450 + 200 = 650, and 650 + 50 = 700 milliliters.",
+        "difficulty": -1
+      }
     },
     {
       "id": "try-guess",
