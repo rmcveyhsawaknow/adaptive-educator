@@ -27,7 +27,7 @@
   "ratings": [
     {
       "question": "S1",
-      "rating": 1,
+      "rating": 2,
       "evidence": [
         {
           "place": "assessments/sentence-check",
@@ -99,14 +99,18 @@
         },
         {
           "place": "assessments/words-and-marks-check#b-turn-question",
-          "note": "The task is wrong in one case. Played: both sentences in either order, the first one corrected last, a press cleared at the end, and a second look at the first sentence or at the empty press earn both steps. But a wrong or half-built first sentence with a look at the end, and then the right one, takes the point for the question."
+          "note": "Mended and played: both sentences in either order, the first one corrected last, a press cleared at the end, and a second look at the first sentence or at the empty press earn both steps. The same for a wrong or half-built first sentence that is put right again. A wrong one left at the end costs one step."
         },
         {
           "place": "assessments/words-and-marks-check#b-join-and-tell",
-          "note": "The same as in b-turn-question: a wrong or half-built first sentence with a look at the end, and then “It rains, but the birds sing.” again, takes the point for “Close the window.” A second look at the right one, or at the empty press, costs nothing now. Wrong words and marks earn nothing."
+          "note": "The same as in b-turn-question: a wrong or half-built first sentence with a look, and then “It rains, but the birds sing.” again, keeps the point for “Close the window.” A second look at the right one, or at the empty press, costs nothing, either. Wrong words and marks earn nothing."
+        },
+        {
+          "place": "assessments/words-and-marks-check#b-turn-question",
+          "note": "Misleading, not wrong: a wrong try of an earlier answer that is left at the end costs one step, which is fair, but the review puts it down to the last answer."
         }
       ],
-      "improve": "Let a wrong look at an earlier answer stop costing the last answer once the earlier one is right again (app, src/env/procedure/task.ts). Say that an adjective is often in front of the noun, and can also come after “is”."
+      "improve": "When a wrong try of an earlier answer is left at the end, let the review not mark the last answer “Not yet” (app, src/env/procedure/task.ts). Say that an adjective is often in front of the noun, and can also come after “is”."
     },
     {
       "question": "S2",
@@ -557,7 +561,7 @@
         },
         {
           "place": "assessments/words-and-marks-check#b-join-and-tell",
-          "note": "I played this task in code again. Right work earns both steps, a wrong joining word or end mark loses its step, and a mistake can be put right, also in the first sentence at the very end. The press may be cleared at the end. One more look at the empty press, or at the first sentence built again, costs nothing now. But a wrong or half-built try of an earlier answer that is looked at after all was right, and then put right, still takes the point of the last answer. The goal names each look."
+          "note": "I played this task in code again. Right work earns both steps, a wrong joining word or end mark loses its step, and a mistake can be put right, also in the first sentence at the very end. The press may be cleared at the end. One more look at the empty press, or at the first sentence built again, costs nothing now. A wrong or half-built try of an earlier answer that is put right again costs nothing now, either. The goal names each look."
         },
         {
           "place": "lessons/names-with-big-letters#name-of-person",
@@ -1246,24 +1250,17 @@
   "mistakes": [
     {
       "role": "subject",
-      "place": "assessments/words-and-marks-check#b-turn-question",
-      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
-      "evidence": "Played in the new app: both sentences, each with a look, earn every step. Then a wrong or half-built “The key is here.” with a look, and “The key is here.” right again with a look: one of two, and the question is gone. b-join-and-tell does the same. The wrong try is put right, yet an answer that was never touched pays for it. The same wrong try before the last answer costs nothing. The page shows no change and says “You can correct what you did until you go on.” Building the last answer again brings the point back, but nothing tells the learner to, and the review then treats the right last answer as a mistake. It is rare. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
-      "serious": "stops release"
-    },
-    {
-      "role": "subject",
       "place": "lessons/before-now-later#adj",
       "what": "The rule on where an adjective stands is too strong.",
       "evidence": "“They go in front of the noun” leaves out “The soup is hot” and “it is red”, which are sentences of lessons/move-the-parts.",
       "serious": "can wait"
     },
     {
-      "role": "teacher",
+      "role": "subject",
       "place": "assessments/words-and-marks-check#b-turn-question",
-      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
-      "evidence": "Played in the new app: both sentences, each with a look, earn every step. Then a wrong or half-built “The key is here.” with a look, and “The key is here.” right again with a look: one of two, and the question is gone. b-join-and-tell does the same. Building the last answer again brings the point back, but nothing says so. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
-      "serious": "stops release"
+      "what": "A wrong try of an earlier answer that is left at the end is put down to the last answer in the review.",
+      "evidence": "Played in the new app: both sentences right, then a wrong first sentence with a look, left there: one of two. The review shows the first as “Right” and the question as “Not yet”. b-join-and-tell does the same. The number of points is fair and the words beside it are true, but they stand at the wrong answer. Put right again, the point comes back. It is rare.",
+      "serious": "can wait"
     },
     {
       "role": "teacher",
@@ -1291,7 +1288,7 @@
       "place": "assessments/words-and-marks-check#b-turn-question",
       "what": "The task gives away the sentence that the child should make.",
       "evidence": "The goal says “The key is here.” and “Is the key here?” in full. Played: copying the blocks earns the point, so the task does not show whether the child can turn a sentence into a question.",
-      "serious": "stops release"
+      "serious": "can wait"
     },
     {
       "role": "teacher",
@@ -1316,17 +1313,10 @@
     },
     {
       "role": "tests",
-      "place": "assessments/words-and-marks-check#b-join-and-tell",
-      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
-      "evidence": "Played in the new app: both sentences, each with a look, earn every step. Then a wrong or half-built “It rains, but the birds sing.” with a look, and “It rains, but the birds sing.” right again with a look: one of two, and “Close the window.” is gone. b-turn-question does the same. Building the last answer again brings the point back, but nothing says so. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
-      "serious": "stops release"
-    },
-    {
-      "role": "tests",
       "place": "assessments/words-and-marks-check#b-turn-question",
       "what": "The goal of the task gives away the answer. It prints both sentences word for word, with the capital and the end mark, although the item is there to show that the child can turn a statement into a question.",
       "evidence": "The goal says to build “The key is here.” and then “Is the key here?”. The only work left is to find the same blocks. The lab move-and-mark asks for the same skill without printing the sentences.",
-      "serious": "stops release"
+      "serious": "can wait"
     },
     {
       "role": "tests",

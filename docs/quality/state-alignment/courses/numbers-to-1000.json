@@ -27,7 +27,7 @@
   "ratings": [
     {
       "question": "S1",
-      "rating": 1,
+      "rating": 2,
       "evidence": [
         {
           "place": "labs/write-big-numbers#lay-ones",
@@ -47,7 +47,7 @@
         },
         {
           "place": "assessments/know-why-check#b-write-803",
-          "note": "The key is right, but the task takes a point from right work. Played: 830 and then 800 + 30 earn 2 of 2, in either order, and clearing the row, a look at the emptied row, or 830 built once more cost nothing now. But a wrong or half-built 830 with a look at the end, and then the right one, still takes the point of the sum. The cause is in the app."
+          "note": "Mended, and the key is right. Played: 830 and then 800 + 30 earn 2 of 2, in either order, and clearing the row, a look at the emptied row, or 830 built once more cost nothing now. The same for a wrong or half-built 830 that is put right again. A wrong 830 left at the end earns 1 of 2."
         },
         {
           "place": "assessments/know-why-check#b-words-412",
@@ -72,9 +72,13 @@
         {
           "place": "labs/write-big-numbers#write-108",
           "note": "Played again with Check after each card: a row that is not full gets “Not finished yet” and no miss. The old point about this is gone."
+        },
+        {
+          "place": "assessments/know-why-check#b-write-803",
+          "note": "Misleading, not wrong: a wrong try of an earlier answer that is left at the end costs one step, which is fair, but the review puts it down to the last answer."
         }
       ],
-      "improve": "In b-write-803, give each number its own row, or let a wrong look at 830 stop costing the sum once 830 is right again (app, src/env/procedure/task.ts). Let the blocks of 108 count in any order, as in make-a-trade."
+      "improve": "When a wrong try of an earlier answer is left at the end, let the review not mark the last answer “Not yet” (app, src/env/procedure/task.ts). Let the blocks of 108 count in any order, as in make-a-trade."
     },
     {
       "question": "S2",
@@ -285,7 +289,7 @@
         },
         {
           "place": "assessments/know-why-check#b-write-803",
-          "note": "Played: a wrong 830 that is put right at the end, and the sum written before the digits, both count now. The same for a row that is cleared at the end. A second look at the emptied row, or at 830 built once more, costs nothing now. Only a wrong or half-built 830 that is looked at after both were right, and then put right, still takes the point of the sum."
+          "note": "Played: a wrong 830 that is put right at the end, and the sum written before the digits, both count now. The same for a row that is cleared at the end. A second look at the emptied row, or at 830 built once more, costs nothing now. The same for a wrong or half-built 830 that is looked at after both were right, and then put right."
         }
       ],
       "improve": "Where feedback only says “That is one too many”, add what to try. Let the review say so when a row was never looked at."
@@ -497,7 +501,7 @@
       "evidence": [
         {
           "place": "assessments/know-why-check#b-write-803",
-          "note": "The goals of the three writing tasks ask for the look at the row, here after each number. Played in code again after the change: right work earns everything, in any order of the two answers, and a wrong first number can now be put right after the sum without losing the sum."
+          "note": "The goals of the three writing tasks ask for the look at the row, here after each number. Played in code again after the change: right work earns everything, in any order of the two answers, and a wrong first number can now be put right after the sum without losing the sum, also when both were right before."
         },
         {
           "place": "assessments/know-why-check",
@@ -518,10 +522,6 @@
         {
           "place": "assessments/know-why-check",
           "note": "The two checks follow each other with 39 questions and 28 minutes in all. That is long for ages 6 to 8 without a lesson or lab in between."
-        },
-        {
-          "place": "assessments/know-why-check#b-write-803",
-          "note": "Gap left in the app: when both answers are right and the child then looks at a wrong or half-laid first number before putting it right again, the sum loses its half point. A look at the emptied row or at the right number costs nothing now. That is half of 1 point of 21, so it hardly ever decides the check."
         }
       ],
       "improve": "Use a floor of about 0.4 for the skill with four pair items, because pairs are easy to guess. Move one of the two checks forward, so that a lesson or lab stands between them. Set the floor of Count and compare in thousand-check to 0.15."
@@ -1025,9 +1025,9 @@
     {
       "role": "subject",
       "place": "assessments/know-why-check#b-write-803",
-      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
-      "evidence": "Played in the new app: 830 and 800 + 30, each with a look, earn every step. Then a wrong or half-built 830 with a look, and 830 right again with a look: one of two, and the sum is gone. The wrong try is put right, yet an answer that was never touched pays for it. The same wrong try before the last answer costs nothing. The page shows no change and says “You can correct what you did until you go on.” Building the last answer again brings the point back, but nothing tells the learner to, and the review then treats the right last answer as a mistake. It is rare. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
-      "serious": "stops release"
+      "what": "A wrong try of an earlier answer that is left at the end is put down to the last answer in the review.",
+      "evidence": "Played in the new app: 830 and the sum right, then a wrong 830 with a look, left there: one of two. The review shows 830 as “Right” and the sum as “Not yet”. The number of points is fair and the words beside it are true, but they stand at the wrong answer. Put right again, the point comes back. It is rare.",
+      "serious": "can wait"
     },
     {
       "role": "teacher",
@@ -1035,20 +1035,6 @@
       "what": "The 8 small blocks may not be laid before the flat block, although 108 is the same in either order.",
       "evidence": "Played in code, guided and hinted: with an empty mat, each small block is refused with “That comes later. First: …” and the step for the flat block. No wrong try, and the lab is passed with 0.97. The goal says “100 beads and 8 more” and names no order. make-a-trade lets any order through.",
       "serious": "can wait"
-    },
-    {
-      "role": "teacher",
-      "place": "assessments/know-why-check#b-write-803",
-      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
-      "evidence": "Played in the new app: 830 and 800 + 30, each with a look, earn every step. Then a wrong or half-built 830 with a look, and 830 right again with a look: one of two, and the sum is gone. Building the last answer again brings the point back, but nothing says so. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
-      "serious": "stops release"
-    },
-    {
-      "role": "tests",
-      "place": "assessments/know-why-check#b-write-803",
-      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
-      "evidence": "Played in the new app: 830 and 800 + 30, each with a look, earn every step. Then a wrong or half-built 830 with a look, and 830 right again with a look: one of two, and the sum is gone. Building the last answer again brings the point back, but nothing says so. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
-      "serious": "stops release"
     }
   ],
   "disagreements": [

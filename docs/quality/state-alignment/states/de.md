@@ -6,31 +6,31 @@ Department of education: [Delaware Department of Education](https://education.de
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 210 published courses. "With all courses" counts the 218 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 192 published courses. "With all courses" counts the 200 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
 | Math             | K-2                | 59 + 9 of 77, and 9 with a helper     | 59 + 9 of 77, and 9 with a helper     |
-| Math             | 3-5                | 98 + 5 of 114                         | 98 + 5 of 114                         |
+| Math             | 3-5                | 114 + 0 of 114                        | 114 + 0 of 114                        |
 | Math             | 6-8                | 125 + 1 of 126                        | 125 + 1 of 126                        |
 | Math             | 9-12               | 153 + 10 of 192, and 3 with a helper  | 153 + 10 of 192, and 3 with a helper  |
 | English          | K-2                | 100 + 4 of 224, and 38 with a helper  | 100 + 4 of 224, and 38 with a helper  |
 | English          | 3-5                | 146 + 2 of 262, and 79 with a helper  | 146 + 2 of 262, and 79 with a helper  |
-| English          | 6-8                | 153 + 11 of 273, and 38 with a helper | 153 + 11 of 273, and 38 with a helper |
-| English          | 9-12               | 70 + 15 of 228, and 49 with a helper  | 70 + 15 of 228, and 49 with a helper  |
+| English          | 6-8                | 153 + 11 of 273, and 35 with a helper | 153 + 11 of 273, and 35 with a helper |
+| English          | 9-12               | 44 + 15 of 228, and 27 with a helper  | 44 + 15 of 228, and 27 with a helper  |
 | English          | More than one band | 0 + 0 of 1                            | 0 + 0 of 1                            |
 | Science          | K-2                | 23 + 2 of 33, and 7 with a helper     | 23 + 2 of 33, and 7 with a helper     |
-| Science          | 3-5                | 42 + 2 of 45, and 1 with a helper     | 42 + 2 of 45, and 1 with a helper     |
-| Science          | 6-8                | 59 + 0 of 59                          | 59 + 0 of 59                          |
-| Science          | 9-12               | 33 + 35 of 71                         | 33 + 35 of 71                         |
+| Science          | 3-5                | 44 + 0 of 45, and 1 with a helper     | 44 + 0 of 45, and 1 with a helper     |
+| Science          | 6-8                | 58 + 1 of 59                          | 58 + 1 of 59                          |
+| Science          | 9-12               | 2 + 24 of 71                          | 2 + 24 of 71                          |
 | Social studies   | 3-5                | 4 + 13 of 22, and 1 with a helper     | 4 + 13 of 22, and 1 with a helper     |
 | Social studies   | 6-8                | 4 + 12 of 23                          | 4 + 12 of 23                          |
-| Social studies   | 9-12               | 2 + 11 of 21                          | 2 + 11 of 21                          |
+| Social studies   | 9-12               | 0 + 10 of 21                          | 0 + 10 of 21                          |
 | Social studies   | More than one band | 5 + 12 of 19, and 1 with a helper     | 5 + 12 of 19, and 1 with a helper     |
-| Personal finance | 3-5                | 0 + 3 of 4                            | 0 + 3 of 4                            |
-| Personal finance | 6-8                | 0 + 3 of 4                            | 0 + 3 of 4                            |
-| Personal finance | 9-12               | 2 + 3 of 7                            | 2 + 3 of 7                            |
-| Personal finance | More than one band | 0 + 4 of 5                            | 0 + 4 of 5                            |
+| Personal finance | 3-5                | 0 + 4 of 4                            | 0 + 4 of 4                            |
+| Personal finance | 6-8                | 3 + 1 of 4                            | 3 + 1 of 4                            |
+| Personal finance | 9-12               | 3 + 3 of 7                            | 3 + 3 of 7                            |
+| Personal finance | More than one band | 1 + 3 of 5                            | 1 + 3 of 5                            |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 2 of our courses with tests or program standards of Delaware. What they found stands in the result of each course.
 
