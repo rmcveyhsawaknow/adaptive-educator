@@ -5,7 +5,7 @@ Written on 2027-01-01 for the 50 states and Washington, D.C. ([#356](https://git
 ## In short
 
 - **Evaluated:** 237 courses, each by four separate reviewers: a subject expert, a teacher, a reviewer of standards and a test specialist. 229 of them are published.
-- **Mistakes:** 7 courses have a mistake that has to be fixed before the next release. In 16 at least one statement, answer or lab is still wrong. Most of these are in a lab.
+- **Mistakes:** 6 courses have a mistake that has to be fixed before the next release. In 15 at least one statement, answer or lab is still wrong. Most of these are in a lab.
 - **Checks:** In 236 courses the final check shows who has learned each skill. In 1 it does not: somebody could pass without one skill, or fail although they have it.
 - **Standards:** Of 2430 standards and parts that the courses name, 2249 are taught, practiced and tested in full. Most others are covered in part: a course teaches, practices and tests some of what the standard asks, but not all of it.
 - **States:** In the middle state the published courses cover 85 percent of the codes for Math in full, 2 percent with a helper and 8 percent in part; 47 percent of the codes for English in full, 33 percent with a helper and 9 percent in part; 83 percent of the codes for Science in full, 8 percent with a helper and 7 percent in part; 9 percent of the codes for Social studies in full, 1 percent with a helper and 39 percent in part. A code that is covered in part still needs other teaching.
@@ -24,7 +24,7 @@ Washington, D.C. counts as a state here.
 
 | Group                             | Courses | Published | A mistake stops release | Something is wrong | Check with a gap | Codes in full |
 | --------------------------------- | ------- | --------- | ----------------------- | ------------------ | ---------------- | ------------- |
-| [Kindergarten to grade 2](k-2.md) | 31      | 27        | 1                       | 3                  | 0                | 310 of 319    |
+| [Kindergarten to grade 2](k-2.md) | 31      | 27        | 0                       | 2                  | 0                | 310 of 319    |
 | [Grades 3 to 5](3-5.md)           | 50      | 48        | 1                       | 1                  | 1                | 603 of 640    |
 | [Grades 6 to 8](6-8.md)           | 59      | 57        | 1                       | 2                  | 0                | 618 of 702    |
 | [Grades 9 to 12](9-12.md)         | 66      | 66        | 4                       | 6                  | 0                | 708 of 726    |
@@ -32,11 +32,13 @@ Washington, D.C. counts as a state here.
 
 The pages of the groups say what was found and which issues hold the work. For the trades, most states have no academic test, so 41 career programs of four states were compared instead.
 
+These courses were changed after their result, so they are not counted for any state: `cut-and-choose-metals`.
+
 ## Every state
 
 The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. All grades together. **Do not rank states by these numbers.** States cut their standards into pieces of different size, and some list every elective.
 
-### With all 243 evaluated courses
+### With all 242 evaluated courses
 
 | State                                | Math                                    | English                                   | Science                                | Social studies                          |
 | ------------------------------------ | --------------------------------------- | ----------------------------------------- | -------------------------------------- | --------------------------------------- |
@@ -92,7 +94,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | [Wisconsin](states/wi.md)            | 358 + 13 of 384, and 12 with a helper   | 273 + 139 of 668, and 168 with a helper   | 86 + 137 of 337, and 10 with a helper  | 52 + 132 of 254, and 8 with a helper    |
 | [Wyoming](states/wy.md)              | 315 + 25 of 358, and 17 with a helper   | 528 + 21 of 988, and 354 with a helper    | 71 + 6 of 87, and 9 with a helper      | 7 + 64 of 125, and 2 with a helper      |
 
-### Today, with the 235 published courses
+### Today, with the 234 published courses
 
 | State                                | Math                                    | English                                   | Science                                | Social studies                          |
 | ------------------------------------ | --------------------------------------- | ----------------------------------------- | -------------------------------------- | --------------------------------------- |
@@ -159,7 +161,7 @@ Computing ([#1639](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1
 | [California](states/ca.md)     | 42 + 63 of 127, and 4 with a helper    | 27 + 69 of 127                       |
 | [Connecticut](states/ct.md)    | 43 + 38 of 92, and 5 with a helper     | 29 + 45 of 92                        |
 | [Hawaii](states/hi.md)         | 46 + 53 of 120, and 5 with a helper    | 32 + 60 of 120                       |
-| [Idaho](states/id.md)          | 23 + 94 of 159, and 5 with a helper    | 14 + 88 of 159, and 1 with a helper  |
+| [Idaho](states/id.md)          | 22 + 95 of 159, and 5 with a helper    | 14 + 88 of 159, and 1 with a helper  |
 | [Illinois](states/il.md)       | 45 + 66 of 149, and 5 with a helper    | 31 + 71 of 149                       |
 | [Indiana](states/in.md)        | 30 + 19 of 56, and 6 with a helper     | 19 + 25 of 56                        |
 | [Iowa](states/ia.md)           | 46 + 53 of 120, and 5 with a helper    | 32 + 60 of 120                       |
@@ -171,13 +173,13 @@ Computing ([#1639](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1
 | [Montana](states/mt.md)        | 64 + 65 of 156, and 9 with a helper    | 37 + 85 of 156                       |
 | [Nebraska](states/ne.md)       | 4 + 18 of 31, and 2 with a helper      | 2 + 18 of 31, and 2 with a helper    |
 | [New Jersey](states/nj.md)     | 36 + 78 of 163, and 2 with a helper    | 23 + 81 of 163                       |
-| [North Dakota](states/nd.md)   | 91 + 109 of 290, and 6 with a helper   | 34 + 128 of 290                      |
-| [Ohio](states/oh.md)           | 107 + 180 of 424, and 13 with a helper | 56 + 196 of 424                      |
+| [North Dakota](states/nd.md)   | 85 + 115 of 290, and 6 with a helper   | 34 + 128 of 290                      |
+| [Ohio](states/oh.md)           | 110 + 177 of 424, and 13 with a helper | 56 + 196 of 424                      |
 | [Oklahoma](states/ok.md)       | 90 + 121 of 243, and 17 with a helper  | 48 + 136 of 243                      |
 | [Pennsylvania](states/pa.md)   | 46 + 53 of 120, and 5 with a helper    | 32 + 60 of 120                       |
 | [South Carolina](states/sc.md) | 110 + 183 of 423, and 23 with a helper | 47 + 196 of 423, and 2 with a helper |
 | [South Dakota](states/sd.md)   | 25 + 27 of 53, and 1 with a helper     | 17 + 28 of 53                        |
-| [Texas](states/tx.md)          | 65 + 132 of 259, and 16 with a helper  | 16 + 125 of 259                      |
+| [Texas](states/tx.md)          | 67 + 130 of 259, and 16 with a helper  | 16 + 125 of 259                      |
 | [Utah](states/ut.md)           | 42 + 63 of 119, and 5 with a helper    | 27 + 69 of 119                       |
 | [Washington](states/wa.md)     | 46 + 53 of 120, and 5 with a helper    | 32 + 60 of 120                       |
 | [Wisconsin](states/wi.md)      | 27 + 139 of 244, and 1 with a helper   | 19 + 133 of 244                      |
