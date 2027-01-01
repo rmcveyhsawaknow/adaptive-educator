@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "investigator-check",
-  "minutes": 46,
+  "minutes": 49,
   "title": "Show what you can do",
-  "summary": "Forty questions about new cases: a pond, some bees, a ship in the ice, and more.",
+  "summary": "Forty-three questions about new cases: a pond, some bees, a ship in the ice, and more.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -1150,6 +1150,76 @@
       "difficulty": 0.95
     },
     {
+      "id": "check-chart-and-note",
+      "type": "choice",
+      "skills": ["ela.informational.words-and-pictures"],
+      "prompt": "The chart shows how many trips a made-up ferry made in each month. A note in the log says: “Low water from the first week of July to the end of August. The large boat could not land.” Put the **chart and the note together**. What do you find out?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fewer people wanted to travel in the summer.",
+          "feedback": "Neither the chart nor the note tells what people wanted."
+        },
+        {
+          "id": "b",
+          "text": "The ferry made the most trips when the water was low.",
+          "feedback": "Compare the bars for July and August with the others."
+        },
+        {
+          "id": "c",
+          "text": "In the two months with few trips, the boat could not land."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "In which months are the bars short? What does the note say about these months?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The chart shows *when* there were few trips: in July and August. The note gives the *reason*. You need both.",
+      "difficulty": 0.95,
+      "image": {
+        "src": "media/test-ferry-chart.svg",
+        "alt": "Bars for five months. May 40, June 42, July 12, August 14, September 45."
+      }
+    },
+    {
+      "id": "check-map-and-news",
+      "type": "choice",
+      "skills": ["ela.informational.words-and-pictures"],
+      "prompt": "The town, the map and the text are made up. A newspaper writes: “On Monday, water stood in every cellar of Mill Street. Long Street and Hill Street stayed dry. The mayor says that old pipes broke.” Put the **map and the text together**. Which question should you ask?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Did the river rise? The wet street is the one beside it."
+        },
+        {
+          "id": "b",
+          "text": "Why is Hill Street the longest street in the town?",
+          "feedback": "Look at the map: are the streets of different length? And what does the text tell about?"
+        },
+        {
+          "id": "c",
+          "text": "Who baked the bread in Long Street on that Monday?",
+          "feedback": "Where does the map show the bakery? And does it help with the water?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Find the three streets on the map. What is special about the wet one?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The text says which street was wet. Only the map shows that this street lies beside the river. Together they make you doubt that old pipes were the cause.",
+      "difficulty": 1.0,
+      "image": {
+        "src": "media/test-street-map.svg",
+        "alt": "Three streets. Hill Street at the top, Long Street in the middle, Mill Street at the bottom beside a river. A bakery stands on Mill Street."
+      }
+    },
+    {
       "id": "check-best-form",
       "type": "choice",
       "skills": ["ela.informational.words-and-pictures"],
@@ -1338,6 +1408,37 @@
       ],
       "explanation": "It takes the point seriously, and changes the plan so that it still works.",
       "difficulty": 1.45
+    },
+    {
+      "id": "check-make-counter",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.claims-and-limits"],
+      "prompt": "Claim: “Our library should stay open until ten at night, since many people work late.” Which sentence is a **counterclaim** that the other side could make?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“The library has a red door and a large roof.”",
+          "feedback": "Does this speak against the claim?"
+        },
+        {
+          "id": "b",
+          "text": "“Two evenings a week could be enough, and would cost far less.”"
+        },
+        {
+          "id": "c",
+          "text": "“People who work late have no other time to read.”",
+          "feedback": "This is one more reason for the claim."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who could be against it, and why?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The other side looks at the cost, and offers another way. That is a counterclaim which you would have to answer.",
+      "difficulty": 0.95
     }
   ]
 }
