@@ -6,7 +6,7 @@ Department of education: [Louisiana Department of Education](https://doe.louisia
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 229 published courses. "With all courses" counts the 237 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 231 published courses. "With all courses" counts the 239 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                  | With all courses                       |
 | -------------- | ------------------ | -------------------------------------- | -------------------------------------- |
@@ -15,9 +15,9 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 6-8                | 125 + 1 of 126                         | 125 + 1 of 126                         |
 | Math           | 9-12               | 144 + 12 of 159, and 3 with a helper   | 144 + 12 of 159, and 3 with a helper   |
 | English        | K-2                | 101 + 7 of 225, and 38 with a helper   | 101 + 7 of 225, and 38 with a helper   |
-| English        | 3-5                | 154 + 5 of 262, and 103 with a helper  | 154 + 5 of 262, and 103 with a helper  |
+| English        | 3-5                | 155 + 4 of 262, and 103 with a helper  | 155 + 4 of 262, and 103 with a helper  |
 | English        | 6-8                | 160 + 11 of 272, and 101 with a helper | 160 + 11 of 272, and 101 with a helper |
-| English        | 9-12               | 67 + 21 of 228, and 47 with a helper   | 67 + 21 of 228, and 47 with a helper   |
+| English        | 9-12               | 77 + 36 of 228, and 58 with a helper   | 77 + 36 of 228, and 58 with a helper   |
 | English        | More than one band | 0 + 0 of 1                             | 0 + 0 of 1                             |
 | Science        | K-2                | 23 + 2 of 33, and 7 with a helper      | 23 + 2 of 33, and 7 with a helper      |
 | Science        | 3-5                | 43 + 1 of 44                           | 43 + 1 of 44                           |

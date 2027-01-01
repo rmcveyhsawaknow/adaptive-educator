@@ -6,7 +6,7 @@ Department of education: [Wisconsin Department of Public Instruction](https://dp
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 229 published courses. "With all courses" counts the 237 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 231 published courses. "With all courses" counts the 239 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                 | With all courses                      |
 | ---------------- | ------------------ | ------------------------------------- | ------------------------------------- |
@@ -34,7 +34,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Personal finance | 6-8                | 13 + 25 of 43, and 3 with a helper    | 13 + 25 of 43, and 3 with a helper    |
 | Personal finance | 9-12               | 9 + 23 of 43                          | 9 + 23 of 43                          |
 
-Not compared: Arts and Career and technical education. The reviewers compared 29 of our courses with tests or program standards of Wisconsin. What they found stands in the result of each course.
+Not compared: Arts and Career and technical education. The reviewers compared 31 of our courses with tests or program standards of Wisconsin. What they found stands in the result of each course.
 
 ## Standards
 

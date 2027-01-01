@@ -6,7 +6,7 @@ Department of education: [Colorado Department of Education](https://ed.cde.state
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 229 published courses. "With all courses" counts the 237 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 231 published courses. "With all courses" counts the 239 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                  | With all courses                       |
 | -------------- | ------------------ | -------------------------------------- | -------------------------------------- |
@@ -15,9 +15,9 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 6-8                | 126 + 0 of 126                         | 126 + 0 of 126                         |
 | Math           | 9-12               | 172 + 18 of 193, and 3 with a helper   | 172 + 18 of 193, and 3 with a helper   |
 | English        | K-2                | 111 + 45 of 347, and 75 with a helper  | 111 + 45 of 347, and 75 with a helper  |
-| English        | 3-5                | 189 + 35 of 352, and 126 with a helper | 189 + 35 of 352, and 126 with a helper |
+| English        | 3-5                | 192 + 32 of 352, and 126 with a helper | 192 + 32 of 352, and 126 with a helper |
 | English        | 6-8                | 170 + 20 of 290, and 100 with a helper | 170 + 20 of 290, and 100 with a helper |
-| English        | 9-12               | 50 + 29 of 198, and 57 with a helper   | 50 + 29 of 198, and 57 with a helper   |
+| English        | 9-12               | 50 + 32 of 198, and 63 with a helper   | 50 + 32 of 198, and 63 with a helper   |
 | Science        | K-2                | 29 + 32 of 73, and 11 with a helper    | 29 + 32 of 73, and 11 with a helper    |
 | Science        | 3-5                | 63 + 19 of 86, and 2 with a helper     | 63 + 19 of 86, and 2 with a helper     |
 | Science        | 6-8                | 90 + 15 of 105                         | 90 + 15 of 105                         |
