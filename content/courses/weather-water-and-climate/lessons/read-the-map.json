@@ -5,7 +5,7 @@
   "summary": "Use pressure, fronts and data to say what weather is likely.",
   "skills": ["science.earth.weather-fronts"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 13,
+  "minutes": 14,
   "steps": [
     {
       "id": "recall",
@@ -62,6 +62,47 @@
       "title": "Lows and highs",
       "body": "In a *low*, air flows in from all sides. It can only go up. So it cools, and clouds form. In a *high*, air sinks and flows out. Sinking air gets warmer and dries, so the sky is mostly clear. That is why falling pressure is a warning of clouds and rain.",
       "sources": ["ucar-pressure", "nesdis-map"]
+    },
+    {
+      "id": "try-flow",
+      "type": "check",
+      "title": "From where to where?",
+      "item": {
+        "id": "high-low-flow",
+        "type": "choice",
+        "skills": ["science.earth.weather-fronts"],
+        "prompt": "(Made up.) A strong high lies over the west of a state. A low lies over the east. Which way does the air near the ground flow, and what sky does the *east* get?",
+        "options": [
+          {
+            "id": "a",
+            "text": "mainly from east to west, and the east gets a clear sky",
+            "feedback": "Air flows from high pressure to low pressure. Where is the high?"
+          },
+          {
+            "id": "b",
+            "text": "mainly from west to east, and the east gets clouds"
+          },
+          {
+            "id": "c",
+            "text": "mainly from west to east, and the east gets a clear sky",
+            "feedback": "The direction is right. But what does air do when it gets into a low?"
+          },
+          {
+            "id": "d",
+            "text": "mainly from east to west, and the east gets clouds",
+            "feedback": "The clouds are right. But air flows from high pressure to low pressure."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where is the pressure high, and where is it low? What does air do in a low?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Air flows from the high in the west to the low in the east. There it can only go up. It cools, and clouds form. Because Earth turns, the wind does not take the straight way, but curves.",
+        "difficulty": 1
+      }
     },
     {
       "id": "map",

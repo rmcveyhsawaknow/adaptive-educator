@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "what-makes-a-place-check",
-  "minutes": 28,
+  "minutes": 33,
   "title": "Show what you can do",
-  "summary": "Questions about maps, graphs, places, far-off effects, shared rivers and land. Once, you work with the cut-open house.",
+  "summary": "Questions about maps, graphs, places, far-off effects, shared rivers and land. Twice, you work with your hands: on the cut-open house and on a graph.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -176,6 +176,116 @@
       ],
       "explanation": "The total is equal, but the pattern over the year is not. In Q, nine months have no rain.",
       "difficulty": 1.45
+    },
+    {
+      "id": "check-make-graph",
+      "type": "task",
+      "skills": ["geography.maps.find-patterns"],
+      "prompt": "Make a graph that shows a pattern.",
+      "goal": "(Made up.) Nine villages lie at these heights above the sea: 40 m, 90 m, 20 m, 60 m, 350 m, 80 m, 410 m, 70 m and 900 m. On the bar chart “Number of villages”, bar 1 is 0 to 100 m, bar 2 is 101 to 500 m, and bar 3 is more than 500 m. Set each bar. Then lay the card with the pattern that your graph shows on “Words about the pattern”. Two cards stay on the table.",
+      "materials": [
+        {
+          "id": "count",
+          "name": "Number of villages",
+          "equipment": "bar-chart",
+          "values": {
+            "bars": 3,
+            "most": 9,
+            "step": 1
+          }
+        },
+        {
+          "id": "words",
+          "name": "Words about the pattern",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "w-high",
+          "name": "Most villages lie high up.",
+          "equipment": "card"
+        },
+        {
+          "id": "w-low",
+          "name": "Most villages lie low, near the level of the sea.",
+          "equipment": "card"
+        },
+        {
+          "id": "w-even",
+          "name": "The villages are spread evenly over all heights.",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "graph",
+          "title": "Make the graph",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-low",
+              "instruction": "Set bar 1: villages from 0 to 100 m.",
+              "action": "set",
+              "target": "count",
+              "check": {
+                "type": "equals",
+                "property": "bar-1",
+                "value": 6
+              },
+              "hint": "Go through the nine numbers.",
+              "feedback": "40, 90, 20, 60, 80 and 70 belong here.",
+              "stays": true
+            },
+            {
+              "id": "t-mid",
+              "instruction": "Set bar 2: villages from 101 to 500 m.",
+              "action": "set",
+              "target": "count",
+              "check": {
+                "type": "equals",
+                "property": "bar-2",
+                "value": 2
+              },
+              "hint": "Go through the nine numbers.",
+              "feedback": "350 and 410 belong here.",
+              "stays": true
+            },
+            {
+              "id": "t-high",
+              "instruction": "Set bar 3: villages above 500 m.",
+              "action": "set",
+              "target": "count",
+              "check": {
+                "type": "equals",
+                "property": "bar-3",
+                "value": 1
+              },
+              "hint": "Go through the nine numbers.",
+              "feedback": "Only 900 belongs here.",
+              "stays": true
+            },
+            {
+              "id": "t-words",
+              "instruction": "Lay the card with the pattern.",
+              "action": "place",
+              "target": "w-low",
+              "to": "words",
+              "find": true,
+              "stays": true,
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "hint": "Which bar is the longest?",
+              "feedback": "The longest bar is the one for 0 to 100 m."
+            }
+          ]
+        }
+      ],
+      "hazards": [],
+      "explanation": "Six villages lie between 0 and 100 m, two between 101 and 500 m, and one above 500 m. So most of them lie low.",
+      "difficulty": 0.9
     },
     {
       "id": "check-place-both",
@@ -562,6 +672,41 @@
       "difficulty": 0.95
     },
     {
+      "id": "check-where-conflict",
+      "type": "choice",
+      "skills": ["geography.environment.shared-water"],
+      "prompt": "The map shows two made-up countries, two rivers and a lake. Both countries have little rain. Where are Nor and Sul most likely to argue about water, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "at place 1, because the river there runs only through Nor",
+          "feedback": "Look at where this river runs. Does any of its water get to Sul?"
+        },
+        {
+          "id": "b",
+          "text": "at place 2, because a lake holds more water than any river",
+          "feedback": "Look at where the lake lies. Does Nor touch it?"
+        },
+        {
+          "id": "c",
+          "text": "at place 3, because what one side takes is missing on the other"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where do two countries use the same water?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Only the river at place 3 leaves one country and enters the other. The lake belongs to Sul alone, and the river at place 1 to Nor alone.",
+      "difficulty": 1.1,
+      "image": {
+        "src": "media/check-disputes.svg",
+        "alt": "A map of two countries, Nor and Sul. Place 1 is on a river inside Nor. Place 2 is on a lake inside Sul. Place 3 is where another river crosses the border."
+      }
+    },
+    {
       "id": "check-coop",
       "type": "choice",
       "skills": ["geography.environment.shared-water"],
@@ -746,6 +891,37 @@
       ],
       "explanation": "A move changes land at both ends.",
       "difficulty": 1.45
+    },
+    {
+      "id": "check-world-cities",
+      "type": "choice",
+      "skills": ["geography.movement.land-use"],
+      "prompt": "In 1950, 20 of every 100 people on Earth lived in cities. In 2025, it is 45. What does this mean for the use of land?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cities spread out, and some far villages lose people."
+        },
+        {
+          "id": "b",
+          "text": "People now spread out more evenly over all the land.",
+          "feedback": "Do people in cities live close together or far apart?"
+        },
+        {
+          "id": "c",
+          "text": "The use of land is the same, since the Earth has not grown.",
+          "feedback": "What happens at the edge of a growing city?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Think of both ends: where people arrive, and where they leave.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "People gather on a small part of the land. It is built up, while other places lose people.",
+      "difficulty": 0.9
     }
   ]
 }

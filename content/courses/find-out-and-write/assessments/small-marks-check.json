@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "small-marks-check",
-  "minutes": 19,
+  "minutes": 29,
   "title": "Small marks: a second check",
-  "summary": "Nineteen questions about commas, marks, capitals, spelling, and repairs.",
+  "summary": "Nineteen questions and three tasks about commas, marks, capitals, spelling, and repairs.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -276,6 +276,110 @@
       ],
       "explanation": "More than one girl has it. So the apostrophe comes after the s.",
       "difficulty": -0.1
+    },
+    {
+      "id": "check-set-owner",
+      "type": "task",
+      "skills": ["ela.language.quotes-and-capitals"],
+      "prompt": "Print two signs that tell who owns something.",
+      "explanation": "The boys’ kite: three boys, so the apostrophe comes after the s. The women’s team: *women* has no s at the end, so it gets ’s.",
+      "difficulty": 0,
+      "points": 1,
+      "goal": "Print two signs in the press “Owner,” one after the other.\n\n1. Three boys share one kite. Build the words that tell whose kite it is. Look closely at the press.\n2. Clear the press. Some women have a team. Build the words that tell whose team it is. Look closely at the press again.",
+      "materials": [
+        {
+          "id": "t-owner",
+          "name": "Press “Owner”",
+          "equipment": "row",
+          "values": {
+            "press": 1
+          }
+        },
+        {
+          "id": "kite",
+          "name": "Word “kite”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "boy",
+          "name": "Word “boy”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "ends",
+          "name": "Ending “s”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "women",
+          "name": "Word “women”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "apo",
+          "name": "Apostrophe “’”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        },
+        {
+          "id": "team",
+          "name": "Word “team”",
+          "equipment": "word-card",
+          "values": {
+            "block": 1
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-own-stage",
+          "title": "Print two signs",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-boys",
+              "instruction": "Three boys share one kite. Tell whose kite it is. Then look closely at the press.",
+              "action": "inspect",
+              "target": "t-owner",
+              "check": {
+                "type": "equals",
+                "property": "order",
+                "value": "boy-ends-apo-kite"
+              },
+              "feedback": "First make the plural: *boys*. Then comes the apostrophe."
+            },
+            {
+              "id": "t-women",
+              "instruction": "Clear the press. Some women have a team. Tell whose team it is. Then look closely at the press.",
+              "action": "inspect",
+              "target": "t-owner",
+              "check": {
+                "type": "equals",
+                "property": "order",
+                "value": "women-apo-ends-team"
+              },
+              "feedback": "*Women* is a plural without an s. So the apostrophe comes first, and then an s.",
+              "until": ["kite", "boy", "ends", "women", "apo", "team"],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "check-title",
@@ -610,6 +714,405 @@
       "answers": ["a", "b"],
       "explanation": "It is *finally*: *final* + *ly*. And it is *piece*, with *ie*, because there is no *c* before that sound.",
       "difficulty": 0.1
+    },
+    {
+      "id": "check-spell-patterns",
+      "type": "task",
+      "skills": ["ela.language.spell-and-repair"],
+      "prompt": "Spell four words that no one shows you.",
+      "explanation": "*Hopping*: the consonant is doubled. *Tries*: y turns into i. *Again*: the end is written as in *rain*. *Taught*: it is written like *caught*.",
+      "difficulty": 0,
+      "points": 1,
+      "goal": "Spell four words in the press “Word,” one after the other. No one shows you the words. Look closely at the press after each one. Then clear it for the next word.\n\n1. “The rabbit is ___ across the grass on its long back legs.” The word comes from *hop*.\n2. “I try hard. My brother ___ hard, too.”\n3. “That was fun! Can we do it one more time?” The words *one more time* mean the same as one word that begins with *a*.\n4. “Mr. Lee can teach anyone to swim. Last summer, he ___ me.”",
+      "materials": [
+        {
+          "id": "t-word",
+          "name": "Press “Word”",
+          "equipment": "row",
+          "values": {
+            "press": 1
+          }
+        },
+        {
+          "id": "letter-a",
+          "name": "Letter a",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 1
+          }
+        },
+        {
+          "id": "letter-g",
+          "name": "Letter g",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 7
+          }
+        },
+        {
+          "id": "letter-n",
+          "name": "Letter n",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 14
+          }
+        },
+        {
+          "id": "letter-p-2",
+          "name": "One more letter p",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 16
+          }
+        },
+        {
+          "id": "letter-t",
+          "name": "Letter t",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 20
+          }
+        },
+        {
+          "id": "letter-a-2",
+          "name": "One more letter a",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 1
+          }
+        },
+        {
+          "id": "letter-h",
+          "name": "Letter h",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 8
+          }
+        },
+        {
+          "id": "letter-o",
+          "name": "Letter o",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 15
+          }
+        },
+        {
+          "id": "letter-r",
+          "name": "Letter r",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 18
+          }
+        },
+        {
+          "id": "letter-t-2",
+          "name": "One more letter t",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 20
+          }
+        },
+        {
+          "id": "letter-e",
+          "name": "Letter e",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 5
+          }
+        },
+        {
+          "id": "letter-i",
+          "name": "Letter i",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 9
+          }
+        },
+        {
+          "id": "letter-p",
+          "name": "Letter p",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 16
+          }
+        },
+        {
+          "id": "letter-s",
+          "name": "Letter s",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 19
+          }
+        },
+        {
+          "id": "letter-u",
+          "name": "Letter u",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 21
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "check-spell-patterns-stage",
+          "title": "Spell",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-hopping",
+              "instruction": "“The rabbit is ___ across the grass on its long back legs.” The word comes from *hop*. Spell the word. Then look closely at the press.",
+              "action": "inspect",
+              "target": "t-word",
+              "check": {
+                "type": "equals",
+                "property": "spells",
+                "value": "hopping"
+              },
+              "feedback": "*Hop* is a short word, so the p is doubled."
+            },
+            {
+              "id": "t-tries",
+              "instruction": "Clear the press. “I try hard. My brother ___ hard, too.” Spell the word. Then look closely at the press.",
+              "action": "inspect",
+              "target": "t-word",
+              "check": {
+                "type": "equals",
+                "property": "spells",
+                "value": "tries"
+              },
+              "feedback": "The y after a consonant turns into i before *-es*."
+            },
+            {
+              "id": "t-again",
+              "instruction": "Clear the press. “That was fun! Can we do it one more time?” The words *one more time* mean the same as one word that begins with *a*. Spell the word. Then look closely at the press.",
+              "action": "inspect",
+              "target": "t-word",
+              "check": {
+                "type": "equals",
+                "property": "spells",
+                "value": "again"
+              },
+              "feedback": "It ends as *rain* does."
+            },
+            {
+              "id": "t-taught",
+              "instruction": "Clear the press. “Mr. Lee can teach anyone to swim. Last summer, he ___ me.” Spell the word. Then look closely at the press.",
+              "action": "inspect",
+              "target": "t-word",
+              "check": {
+                "type": "equals",
+                "property": "spells",
+                "value": "taught"
+              },
+              "feedback": "It belongs to the family of *caught*.",
+              "until": [
+                "letter-a",
+                "letter-g",
+                "letter-n",
+                "letter-p-2",
+                "letter-t",
+                "letter-a-2",
+                "letter-h",
+                "letter-o",
+                "letter-r",
+                "letter-t-2",
+                "letter-e",
+                "letter-i",
+                "letter-p",
+                "letter-s",
+                "letter-u"
+              ],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-spell-long",
+      "type": "task",
+      "skills": ["ela.language.spell-and-repair"],
+      "prompt": "Spell two harder words that no one shows you.",
+      "explanation": "*Neighbor* has *eigh* inside, as in *eight*. *Necessary* has one c and two s.",
+      "difficulty": 0.3,
+      "points": 1,
+      "goal": "Spell two words in the press “Word,” one after the other. No one shows you the words. Look closely at the press after each one. Then clear it for the next word.\n\n1. “Mrs. Diaz lives in the house next to ours. She is our ___.”\n2. “No plant can live without water. Water is ___.” The word begins with *n* and ends with *y*. It means that you cannot do without it.",
+      "materials": [
+        {
+          "id": "t-word",
+          "name": "Press “Word”",
+          "equipment": "row",
+          "values": {
+            "press": 1
+          }
+        },
+        {
+          "id": "letter-a",
+          "name": "Letter a",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 1
+          }
+        },
+        {
+          "id": "letter-e",
+          "name": "Letter e",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 5
+          }
+        },
+        {
+          "id": "letter-h",
+          "name": "Letter h",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 8
+          }
+        },
+        {
+          "id": "letter-o",
+          "name": "Letter o",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 15
+          }
+        },
+        {
+          "id": "letter-s-2",
+          "name": "One more letter s",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 19
+          }
+        },
+        {
+          "id": "letter-b",
+          "name": "Letter b",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 2
+          }
+        },
+        {
+          "id": "letter-e-2",
+          "name": "One more letter e",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 5
+          }
+        },
+        {
+          "id": "letter-i",
+          "name": "Letter i",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 9
+          }
+        },
+        {
+          "id": "letter-r",
+          "name": "Letter r",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 18
+          }
+        },
+        {
+          "id": "letter-y",
+          "name": "Letter y",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 25
+          }
+        },
+        {
+          "id": "letter-c",
+          "name": "Letter c",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 3
+          }
+        },
+        {
+          "id": "letter-g",
+          "name": "Letter g",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 7
+          }
+        },
+        {
+          "id": "letter-n",
+          "name": "Letter n",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 14
+          }
+        },
+        {
+          "id": "letter-s",
+          "name": "Letter s",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 19
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "check-spell-long-stage",
+          "title": "Spell",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-neighbor",
+              "instruction": "“Mrs. Diaz lives in the house next to ours. She is our ___.” Spell the word. Then look closely at the press.",
+              "action": "inspect",
+              "target": "t-word",
+              "check": {
+                "type": "equals",
+                "property": "spells",
+                "value": "neighbor"
+              },
+              "feedback": "It has *eigh* inside, just as the number 8 does."
+            },
+            {
+              "id": "t-necessary",
+              "instruction": "Clear the press. “No plant can live without water. Water is ___.” The word begins with *n* and ends with *y*. It means that you cannot do without it. Spell the word. Then look closely at the press.",
+              "action": "inspect",
+              "target": "t-word",
+              "check": {
+                "type": "equals",
+                "property": "spells",
+                "value": "necessary"
+              },
+              "feedback": "It has one c and two s.",
+              "until": [
+                "letter-a",
+                "letter-e",
+                "letter-h",
+                "letter-o",
+                "letter-s-2",
+                "letter-b",
+                "letter-e-2",
+                "letter-i",
+                "letter-r",
+                "letter-y",
+                "letter-c",
+                "letter-g",
+                "letter-n",
+                "letter-s"
+              ],
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
     }
   ]
 }

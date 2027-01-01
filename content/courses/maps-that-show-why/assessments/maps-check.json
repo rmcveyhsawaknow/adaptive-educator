@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "maps-check",
-  "minutes": 30,
+  "minutes": 31,
   "title": "Show what you can do",
-  "summary": "Nineteen questions and a task about maps, photos from above, and why places change.",
+  "summary": "Twenty questions and a task about maps, photos from above, and why places change.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -446,6 +446,48 @@
       "image": {
         "src": "media/port-from-above.svg",
         "alt": "A gray town by the sea, from above. Three long gray lines reach out into the water. Ships lie beside them."
+      }
+    },
+    {
+      "id": "check-green-patch",
+      "type": "choice",
+      "skills": ["geography.maps.read-from-above"],
+      "prompt": "In this satellite photo, a river runs through the green strip on the right. To the left of it, there is a green patch in the desert. A thin green line joins the two. Why is the patch most likely green?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It rains only there, and nowhere else.",
+          "feedback": "What does the thin green line tell you?"
+        },
+        {
+          "id": "b",
+          "text": "A city has painted its roofs green.",
+          "feedback": "Do cities look like this from above?"
+        },
+        {
+          "id": "c",
+          "text": "Water from the river gets there."
+        },
+        {
+          "id": "d",
+          "text": "It is a part of the sea.",
+          "feedback": "What color was the sea in the photo?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where is there water in this photo? How could it get to the patch?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Plants need water. The land all around is dry, so the water has to come from the river. The thin green line shows the way that it takes.",
+      "difficulty": 0.1,
+      "image": {
+        "src": "media/green-patch.webp",
+        "alt": "A satellite photo of tan desert. On the right is a long green strip. On the left is a green patch. A thin green line joins the two.",
+        "caption": "Photo from a satellite: NASA, 2003",
+        "source": "nasa-nile-day"
       }
     },
     {
