@@ -1,8 +1,8 @@
 # Review of Multiply and divide
 
 - Verdict: passed
-- Fingerprint: 3f6b697bab2b4ad4
-- Reviewed: 2026-12-31
+- Fingerprint: 1479d1838935b1a1
+- Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -42,3 +42,4 @@
 - 2026-12-31, [#1537](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1537), rechecked by the Quality team, not the author. New: the lessons “Facts you just know” and “Facts by heart”, the second one with a task that a helper checks, a box for the missing number, and questions in the test. After the review the facts no longer break in the middle on the page of the helper. The new and changed lessons and the tests were played with the keyboard, in 3D and in flat view on a desktop. Everything the helper ticks is asked of the learner. Can wait: no person has tried the task with the helper, and the right option of “why-six-row” is the longest one. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
 - 2026-12-31, [#1537](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1537), rechecked by the Quality team, not the author. New: four rounds in which the learner types the facts from memory, mixed with dividing, and the test “Facts from memory”. All 117 facts, every wrong answer and every reply were checked with a script. The rounds hold each of the 36 products from 2 × 2 to 9 × 9. There is no clock, and a hint shows only when the learner asks. The lessons and the test were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
 - 2026-12-31, [#1537](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1537), rechecked by the Quality team, not the author. New: the rules for times 1 and times 0, and two questions for them in the test of facts from memory. The lesson and the test were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, every new number, answer and reply to a wrong answer was worked out again, and the new pictures were looked at.
+- 2027-01-01, [#1541](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1541), rechecked by the Quality team, not the author. New: one equation for two steps, a check with easy numbers, two questions in the lesson and two in the test. All numbers were worked out again. The lesson and the test were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and every answer and reply to a wrong answer was checked.

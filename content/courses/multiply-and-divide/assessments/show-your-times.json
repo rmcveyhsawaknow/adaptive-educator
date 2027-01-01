@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "show-your-times",
-  "minutes": 23,
+  "minutes": 26,
   "title": "Show what you can do",
-  "summary": "Twenty-two questions on equal groups, times tables, stories and “times as many”.",
+  "summary": "Twenty-four questions on equal groups, times tables, stories and “times as many”.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -499,6 +499,68 @@
           "feedback": "Multiply 5 × 6 first. The 8 people come only once."
         }
       ]
+    },
+    {
+      "id": "check-equation",
+      "type": "choice",
+      "skills": ["math.operations.multiply-stories"],
+      "prompt": "A farmer picks 48 melons. She puts the same number into each of 6 boxes. Then she eats 1 melon from one box. The letter m stands for the melons that are left in **that** box. Which equation fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "48 − 1 ÷ 6 = m",
+          "feedback": "She shares all 48 first. What does she take away at the end?"
+        },
+        {
+          "id": "b",
+          "text": "6 × 48 − 1 = m",
+          "feedback": "Does each box get 48 melons?"
+        },
+        {
+          "id": "c",
+          "text": "48 ÷ 6 − 1 = m"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What happens first? What happens then?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "First she shares: 48 ÷ 6 = 8 in each box. Then she takes 1 from one box. 48 ÷ 6 − 1 = m, and m is 7.",
+      "difficulty": 0.1
+    },
+    {
+      "id": "check-sense",
+      "type": "choice",
+      "skills": ["math.operations.multiply-stories"],
+      "prompt": "Leo buys 3 books for 19 dollars each. He pays with 100 dollars. He works out that he gets **83 dollars** back. Use easy numbers to check. What is true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It can’t be right: the books cost about 60 dollars."
+        },
+        {
+          "id": "b",
+          "text": "It is right, because 100 − 17 is 83.",
+          "feedback": "Where does 17 come from? What do 3 books cost?"
+        },
+        {
+          "id": "c",
+          "text": "It can’t be right, because he gets nothing back.",
+          "feedback": "What is 3 × 20? Is that more than 100?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "19 is close to 20. What is 3 × 20?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "19 is almost 20, and 3 × 20 = 60. So he gets a little more than 40 dollars back, and not 83.",
+      "difficulty": 0.2
     },
     {
       "id": "longer-rope",
