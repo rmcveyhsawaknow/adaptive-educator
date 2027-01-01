@@ -6,29 +6,29 @@ Department of education: [Texas Education Agency](https://tea.texas.gov/), check
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 216 published courses. "With all courses" counts the 224 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 192 published courses. "With all courses" counts the 200 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today                                  | With all courses                       |
-| -------------- | ------ | -------------------------------------- | -------------------------------------- |
-| Math           | K-2    | 30 + 60 of 134, and 7 with a helper    | 30 + 60 of 134, and 7 with a helper    |
-| Math           | 3-5    | 104 + 23 of 150, and 6 with a helper   | 104 + 23 of 150, and 6 with a helper   |
-| Math           | 6-8    | 178 + 88 of 353                        | 178 + 88 of 353                        |
-| Math           | 9-12   | 113 + 134 of 444, and 1 with a helper  | 113 + 134 of 444, and 1 with a helper  |
-| English        | K-2    | 55 + 93 of 274, and 26 with a helper   | 55 + 93 of 274, and 26 with a helper   |
-| English        | 3-5    | 72 + 132 of 279, and 26 with a helper  | 72 + 132 of 279, and 26 with a helper  |
-| English        | 6-8    | 50 + 132 of 325, and 25 with a helper  | 50 + 132 of 325, and 25 with a helper  |
-| English        | 9-12   | 78 + 261 of 811, and 108 with a helper | 78 + 261 of 811, and 108 with a helper |
-| Science        | K-2    | 19 + 51 of 166, and 8 with a helper    | 19 + 51 of 166, and 8 with a helper    |
-| Science        | 3-5    | 14 + 80 of 169, and 1 with a helper    | 14 + 80 of 169, and 1 with a helper    |
-| Science        | 6-8    | 30 + 61 of 193                         | 30 + 61 of 193                         |
-| Science        | 9-12   | 16 + 190 of 568                        | 16 + 190 of 568                        |
-| Social studies | K-2    | 21 + 44 of 133, and 6 with a helper    | 21 + 44 of 133, and 6 with a helper    |
-| Social studies | 3-5    | 19 + 74 of 198, and 8 with a helper    | 19 + 74 of 198, and 8 with a helper    |
-| Social studies | 6-8    | 18 + 113 of 240, and 1 with a helper   | 18 + 113 of 240, and 1 with a helper   |
-| Social studies | 9-12   | 7 + 193 of 957, and 7 with a helper    | 7 + 193 of 957, and 7 with a helper    |
-| Computing      | K-2    | 4 + 26 of 61                           | 26 + 23 of 61, and 7 with a helper     |
-| Computing      | 3-5    | 3 + 48 of 88                           | 29 + 38 of 88, and 8 with a helper     |
-| Computing      | 6-8    | 9 + 48 of 110                          | 10 + 69 of 110, and 1 with a helper    |
+| Subject        | Grades | Today                                 | With all courses                      |
+| -------------- | ------ | ------------------------------------- | ------------------------------------- |
+| Math           | K-2    | 31 + 59 of 134, and 7 with a helper   | 31 + 59 of 134, and 7 with a helper   |
+| Math           | 3-5    | 106 + 21 of 150, and 6 with a helper  | 106 + 21 of 150, and 6 with a helper  |
+| Math           | 6-8    | 178 + 88 of 353                       | 178 + 88 of 353                       |
+| Math           | 9-12   | 113 + 134 of 444, and 1 with a helper | 113 + 134 of 444, and 1 with a helper |
+| English        | K-2    | 55 + 93 of 274, and 26 with a helper  | 55 + 93 of 274, and 26 with a helper  |
+| English        | 3-5    | 72 + 132 of 279, and 26 with a helper | 72 + 132 of 279, and 26 with a helper |
+| English        | 6-8    | 50 + 132 of 325, and 14 with a helper | 50 + 132 of 325, and 14 with a helper |
+| English        | 9-12   | 78 + 205 of 811, and 27 with a helper | 78 + 205 of 811, and 27 with a helper |
+| Science        | K-2    | 19 + 51 of 166, and 8 with a helper   | 19 + 51 of 166, and 8 with a helper   |
+| Science        | 3-5    | 15 + 79 of 169, and 1 with a helper   | 15 + 79 of 169, and 1 with a helper   |
+| Science        | 6-8    | 28 + 59 of 193                        | 28 + 59 of 193                        |
+| Science        | 9-12   | 2 + 111 of 568                        | 2 + 111 of 568                        |
+| Social studies | K-2    | 21 + 44 of 133, and 6 with a helper   | 21 + 44 of 133, and 6 with a helper   |
+| Social studies | 3-5    | 19 + 74 of 198, and 8 with a helper   | 19 + 74 of 198, and 8 with a helper   |
+| Social studies | 6-8    | 18 + 113 of 240, and 1 with a helper  | 18 + 113 of 240, and 1 with a helper  |
+| Social studies | 9-12   | 4 + 111 of 957                        | 4 + 111 of 957                        |
+| Computing      | K-2    | 4 + 26 of 61                          | 26 + 23 of 61, and 7 with a helper    |
+| Computing      | 3-5    | 3 + 48 of 88                          | 29 + 38 of 88, and 8 with a helper    |
+| Computing      | 6-8    | 9 + 48 of 110                         | 10 + 69 of 110, and 1 with a helper   |
 
 Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 123 of our courses with tests or program standards of Texas. What they found stands in the result of each course.
 

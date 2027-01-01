@@ -6,30 +6,30 @@ Department of education: [New Jersey Department of Education](https://www.nj.gov
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 216 published courses. "With all courses" counts the 224 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 192 published courses. "With all courses" counts the 200 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades | Today                                 | With all courses                      |
 | ---------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math             | K-2    | 59 + 11 of 82, and 9 with a helper    | 59 + 11 of 82, and 9 with a helper    |
-| Math             | 3-5    | 113 + 2 of 124                        | 113 + 2 of 124                        |
+| Math             | 3-5    | 114 + 1 of 124                        | 114 + 1 of 124                        |
 | Math             | 6-8    | 128 + 1 of 129                        | 128 + 1 of 129                        |
 | Math             | 9-12   | 154 + 10 of 193, and 3 with a helper  | 154 + 10 of 193, and 3 with a helper  |
 | English          | K-2    | 95 + 64 of 287, and 58 with a helper  | 95 + 64 of 287, and 58 with a helper  |
 | English          | 3-5    | 112 + 54 of 253, and 71 with a helper | 112 + 54 of 253, and 71 with a helper |
-| English          | 6-8    | 114 + 46 of 211, and 25 with a helper | 114 + 46 of 211, and 25 with a helper |
-| English          | 9-12   | 45 + 24 of 135, and 44 with a helper  | 45 + 24 of 135, and 44 with a helper  |
+| English          | 6-8    | 114 + 45 of 211, and 22 with a helper | 114 + 45 of 211, and 22 with a helper |
+| English          | 9-12   | 39 + 20 of 135, and 28 with a helper  | 39 + 20 of 135, and 28 with a helper  |
 | Science          | K-2    | 23 + 2 of 33, and 7 with a helper     | 23 + 2 of 33, and 7 with a helper     |
-| Science          | 3-5    | 42 + 2 of 45, and 1 with a helper     | 42 + 2 of 45, and 1 with a helper     |
-| Science          | 6-8    | 59 + 0 of 59                          | 59 + 0 of 59                          |
-| Science          | 9-12   | 33 + 35 of 71                         | 33 + 35 of 71                         |
+| Science          | 3-5    | 44 + 0 of 45, and 1 with a helper     | 44 + 0 of 45, and 1 with a helper     |
+| Science          | 6-8    | 58 + 1 of 59                          | 58 + 1 of 59                          |
+| Science          | 9-12   | 2 + 24 of 71                          | 2 + 24 of 71                          |
 | Social studies   | K-2    | 18 + 22 of 54, and 1 with a helper    | 18 + 22 of 54, and 1 with a helper    |
 | Social studies   | 3-5    | 15 + 48 of 100                        | 15 + 48 of 100                        |
 | Social studies   | 6-8    | 1 + 59 of 109                         | 1 + 59 of 109                         |
-| Social studies   | 9-12   | 3 + 194 of 266                        | 3 + 194 of 266                        |
+| Social studies   | 9-12   | 1 + 100 of 266                        | 1 + 100 of 266                        |
 | Computing        | K-2    | 3 + 15 of 34                          | 13 + 9 of 34, and 2 with a helper     |
 | Computing        | 3-5    | 8 + 17 of 38                          | 9 + 17 of 38                          |
 | Computing        | 6-8    | 8 + 23 of 47                          | 10 + 26 of 47                         |
-| Computing        | 9-12   | 3 + 27 of 44                          | 3 + 27 of 44                          |
+| Computing        | 9-12   | 3 + 26 of 44                          | 3 + 26 of 44                          |
 | Personal finance | K-2    | 5 + 3 of 9                            | 5 + 3 of 9                            |
 | Personal finance | 3-5    | 5 + 7 of 17                           | 5 + 7 of 17                           |
 | Personal finance | 6-8    | 6 + 31 of 44                          | 6 + 31 of 44                          |

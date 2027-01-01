@@ -6,29 +6,29 @@ Department of education: [Alabama State Department of Education](https://www.ala
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 216 published courses. "With all courses" counts the 224 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 192 published courses. "With all courses" counts the 200 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades | Today                                  | With all courses                       |
 | ---------------- | ------ | -------------------------------------- | -------------------------------------- |
 | Math             | K-2    | 83 + 21 of 123, and 15 with a helper   | 83 + 21 of 123, and 15 with a helper   |
-| Math             | 3-5    | 130 + 8 of 139                         | 130 + 8 of 139                         |
+| Math             | 3-5    | 132 + 6 of 139                         | 132 + 6 of 139                         |
 | Math             | 6-8    | 262 + 43 of 314                        | 262 + 43 of 314                        |
 | Math             | 9-12   | 154 + 90 of 352                        | 154 + 90 of 352                        |
 | English          | K-2    | 100 + 131 of 356, and 30 with a helper | 100 + 131 of 356, and 30 with a helper |
 | English          | 3-5    | 114 + 90 of 279, and 35 with a helper  | 114 + 90 of 279, and 35 with a helper  |
-| English          | 6-8    | 24 + 70 of 148, and 15 with a helper   | 24 + 70 of 148, and 15 with a helper   |
-| English          | 9-12   | 9 + 82 of 161, and 38 with a helper    | 9 + 82 of 161, and 38 with a helper    |
+| English          | 6-8    | 24 + 70 of 148, and 12 with a helper   | 24 + 70 of 148, and 12 with a helper   |
+| English          | 9-12   | 9 + 60 of 161, and 8 with a helper     | 9 + 60 of 161, and 8 with a helper     |
 | Science          | K-2    | 20 + 4 of 31, and 5 with a helper      | 20 + 4 of 31, and 5 with a helper      |
-| Science          | 3-5    | 34 + 9 of 47                           | 34 + 9 of 47                           |
-| Science          | 6-8    | 35 + 34 of 78                          | 35 + 34 of 78                          |
-| Science          | 9-12   | 23 + 136 of 242                        | 23 + 136 of 242                        |
+| Science          | 3-5    | 36 + 7 of 47                           | 36 + 7 of 47                           |
+| Science          | 6-8    | 32 + 35 of 78                          | 32 + 35 of 78                          |
+| Science          | 9-12   | 6 + 102 of 242                         | 6 + 102 of 242                         |
 | Social studies   | K-2    | 8 + 28 of 67, and 1 with a helper      | 8 + 28 of 67, and 1 with a helper      |
 | Social studies   | 3-5    | 1 + 37 of 129                          | 1 + 37 of 129                          |
 | Social studies   | 6-8    | 4 + 69 of 202                          | 4 + 69 of 202                          |
-| Social studies   | 9-12   | 8 + 154 of 611                         | 8 + 154 of 611                         |
+| Social studies   | 9-12   | 4 + 70 of 611                          | 4 + 70 of 611                          |
 | Computing        | K-2    | 1 + 13 of 35                           | 11 + 7 of 35, and 5 with a helper      |
 | Computing        | 3-5    | 13 + 26 of 67                          | 26 + 28 of 67, and 2 with a helper     |
-| Computing        | 6-8    | 11 + 55 of 97, and 1 with a helper     | 14 + 58 of 97, and 1 with a helper     |
+| Computing        | 6-8    | 11 + 56 of 97                          | 14 + 59 of 97                          |
 | Computing        | 9-12   | 4 + 30 of 45                           | 4 + 31 of 45                           |
 | Personal finance | 9-12   | 4 + 25 of 32                           | 4 + 25 of 32                           |
 
