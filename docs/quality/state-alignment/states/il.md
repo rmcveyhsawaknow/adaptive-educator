@@ -6,29 +6,29 @@ Department of education: [Illinois State Board of Education](https://www.isbe.ne
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 220 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 217 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
-| Math           | K-2    | 58 + 10 of 77, and 9 with a helper    | 58 + 10 of 77, and 9 with a helper    |
-| Math           | 3-5    | 114 + 0 of 114                        | 114 + 0 of 114                        |
-| Math           | 6-8    | 123 + 3 of 126                        | 123 + 3 of 126                        |
-| Math           | 9-12   | 150 + 10 of 192, and 3 with a helper  | 150 + 10 of 192, and 3 with a helper  |
+| Math           | K-2    | 59 + 9 of 77, and 9 with a helper     | 59 + 9 of 77, and 9 with a helper     |
+| Math           | 3-5    | 98 + 5 of 114                         | 98 + 5 of 114                         |
+| Math           | 6-8    | 125 + 1 of 126                        | 125 + 1 of 126                        |
+| Math           | 9-12   | 153 + 10 of 192, and 3 with a helper  | 153 + 10 of 192, and 3 with a helper  |
 | English        | K-2    | 100 + 4 of 224, and 38 with a helper  | 100 + 4 of 224, and 38 with a helper  |
 | English        | 3-5    | 146 + 2 of 262, and 79 with a helper  | 146 + 2 of 262, and 79 with a helper  |
-| English        | 6-8    | 126 + 15 of 273, and 38 with a helper | 126 + 15 of 273, and 38 with a helper |
-| English        | 9-12   | 65 + 32 of 228, and 36 with a helper  | 65 + 32 of 228, and 36 with a helper  |
+| English        | 6-8    | 153 + 11 of 273, and 38 with a helper | 153 + 11 of 273, and 38 with a helper |
+| English        | 9-12   | 70 + 15 of 228, and 49 with a helper  | 70 + 15 of 228, and 49 with a helper  |
 | Science        | K-2    | 52 + 26 of 118, and 14 with a helper  | 52 + 26 of 118, and 14 with a helper  |
-| Science        | 3-5    | 91 + 40 of 161, and 1 with a helper   | 91 + 40 of 161, and 1 with a helper   |
-| Science        | 6-8    | 139 + 41 of 226                       | 139 + 41 of 226                       |
-| Science        | 9-12   | 65 + 129 of 249                       | 65 + 129 of 249                       |
-| Social studies | K-2    | 17 + 15 of 37, and 2 with a helper    | 17 + 15 of 37, and 2 with a helper    |
+| Science        | 3-5    | 86 + 45 of 161, and 1 with a helper   | 86 + 45 of 161, and 1 with a helper   |
+| Science        | 6-8    | 143 + 37 of 226                       | 143 + 37 of 226                       |
+| Science        | 9-12   | 66 + 128 of 249                       | 66 + 128 of 249                       |
+| Social studies | K-2    | 18 + 14 of 37, and 2 with a helper    | 18 + 14 of 37, and 2 with a helper    |
 | Social studies | 3-5    | 27 + 17 of 51, and 3 with a helper    | 27 + 17 of 51, and 3 with a helper    |
-| Social studies | 6-8    | 30 + 30 of 71, and 1 with a helper    | 30 + 30 of 71, and 1 with a helper    |
-| Social studies | 9-12   | 12 + 48 of 106                        | 12 + 48 of 106                        |
+| Social studies | 6-8    | 35 + 24 of 71, and 2 with a helper    | 35 + 24 of 71, and 2 with a helper    |
+| Social studies | 9-12   | 18 + 41 of 106, and 1 with a helper   | 18 + 41 of 106, and 1 with a helper   |
 | Computing      | K-2    | 4 + 6 of 23                           | 13 + 2 of 23, and 5 with a helper     |
-| Computing      | 3-5    | 8 + 16 of 26                          | 9 + 15 of 26                          |
-| Computing      | 6-8    | 10 + 12 of 29                         | 10 + 12 of 29                         |
+| Computing      | 3-5    | 8 + 16 of 26                          | 10 + 14 of 26                         |
+| Computing      | 6-8    | 10 + 12 of 29                         | 13 + 13 of 29                         |
 | Computing      | 9-12   | 9 + 37 of 71                          | 9 + 37 of 71                          |
 
 Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 5 of our courses with tests or program standards of Illinois. What they found stands in the result of each course.

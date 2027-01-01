@@ -5,7 +5,7 @@
   "summary": "Compare two jobs by training, tasks and pay, and match them with what you like and do well.",
   "skills": ["social-studies.economics.work-and-take-home"],
   "modalities": ["read", "interact"],
-  "minutes": 14,
+  "minutes": 15,
   "steps": [
     {
       "id": "hook",
@@ -24,6 +24,82 @@
       "type": "text",
       "title": "Stay or change?",
       "body": "Staying in one field has good sides: you get better, people know you, and pay often goes up. It has bad sides, too. You may get bored. And if the field shrinks, your skill is worth less.\n\nPeople make such choices all their lives: which class, which training, which town, stay or go. Each one changes what they can earn and do later."
+    },
+    {
+      "id": "try-stay",
+      "type": "check",
+      "title": "Forty years in one field",
+      "item": {
+        "id": "stay-all",
+        "type": "multi",
+        "skills": ["social-studies.economics.work-and-take-home"],
+        "prompt": "June has cut hair for 20 years, always in one town. Which are *good* sides of staying in one field? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Her customers know her and come back."
+          },
+          {
+            "id": "b",
+            "text": "She is fast, so she can ask for more."
+          },
+          {
+            "id": "c",
+            "text": "She knows how every other job feels.",
+            "feedback": "She has seen only one field."
+          },
+          {
+            "id": "d",
+            "text": "She can train others, and lead a shop."
+          }
+        ],
+        "answers": ["a", "b", "d"],
+        "hints": [
+          {
+            "text": "What grows with the years?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The other side: her back hurts, and if the field shrinks, she has only one skill. Some change jobs for this reason.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "try-decide",
+      "type": "check",
+      "title": "One choice, many years",
+      "item": {
+        "id": "decide-later",
+        "type": "match",
+        "skills": ["social-studies.economics.work-and-take-home"],
+        "prompt": "Each person makes a choice today. Match it with what can follow.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Ana, 14, takes algebra and stays with it.",
+            "right": "engineering schools stay open to her"
+          },
+          {
+            "id": "b",
+            "left": "Ben, 17, quits school for a job.",
+            "right": "money now, but less pay for many years"
+          },
+          {
+            "id": "c",
+            "left": "Cleo, 30, learns to weld at night.",
+            "right": "a new field, with better pay"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What door opens or shuts?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "No choice is final. But some doors are much easier to keep open than to open again.",
+        "difficulty": 0.95,
+        "sources": ["bls-pays"]
+      }
     },
     {
       "id": "two",
@@ -47,6 +123,42 @@
         "Later: she can train as a nurse. Many start that way."
       ],
       "answer": "Start as an assistant, and look at the next step in a year or two. The nurse’s program has some math, so she should try it first."
+    },
+    {
+      "id": "try-two-jobs",
+      "type": "check",
+      "title": "Two jobs for a student",
+      "item": {
+        "id": "student-jobs",
+        "type": "match",
+        "skills": ["social-studies.economics.work-and-take-home"],
+        "prompt": "Dog sitter: no training, you walk and feed, \\$9 an hour. Swim helper: 10 hours of training, you teach small children, \\$14 an hour. Match each student with what fits. (The pay is made up.)",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Mo needs money this week, and loves animals.",
+            "right": "dog sitter"
+          },
+          {
+            "id": "b",
+            "left": "Liv has time for a course, and is patient with children.",
+            "right": "swim helper"
+          },
+          {
+            "id": "c",
+            "left": "Kit can’t swim, and wants more than \\$12.",
+            "right": "none of the two"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Compare training, tasks and pay for each person.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The better paid job asks for more: training, and work with children. Look at all three, and at yourself.",
+        "difficulty": 0.95
+      }
     },
     {
       "id": "try-gap",

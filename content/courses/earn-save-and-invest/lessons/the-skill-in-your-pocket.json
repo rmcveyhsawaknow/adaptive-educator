@@ -5,7 +5,7 @@
   "summary": "See how training raises pay, and count what it costs in time, effort and money.",
   "skills": ["social-studies.economics.work-and-take-home"],
   "modalities": ["read", "interact"],
-  "minutes": 14,
+  "minutes": 15,
   "steps": [
     {
       "id": "hook",
@@ -43,6 +43,37 @@
       "problem": "The course costs \\$200 and takes 20 hours. Nia would earn \\$10 an hour in that time. As a lifeguard, she gets \\$4 more an hour.",
       "work": ["Fee: \\$200.", "Lost pay: 20 × 10 = \\$200.", "Full cost: \\$400.", "400 ÷ 4 = 100 hours."],
       "answer": "After 100 hours at the pool, she is ahead. In one summer, she can work 300 hours. Yes, it is worth it."
+    },
+    {
+      "id": "try-program",
+      "type": "check",
+      "title": "Is the program worth it?",
+      "item": {
+        "id": "program-gain",
+        "type": "numeric",
+        "skills": ["social-studies.economics.work-and-take-home"],
+        "prompt": "A one-year program costs \\$9,000. In that year, Rob gives up \\$21,000 of pay. After it, he earns \\$6,000 more each year. After how many years of work has he gained back the full cost?",
+        "answer": 5,
+        "mistakes": [
+          {
+            "answer": 1.5,
+            "feedback": "Add the pay that he gives up."
+          },
+          {
+            "answer": 3.5,
+            "feedback": "Add the \\$9,000, too."
+          }
+        ],
+        "hints": [
+          {
+            "text": "The full cost has two parts.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "9,000 + 21,000 = 30,000, and 30,000 ÷ 6,000 = 5. If he works 40 more years, he is far ahead.",
+        "difficulty": 1.45,
+        "unit": "years"
+      }
     },
     {
       "id": "try-cost",
@@ -174,6 +205,45 @@
       "type": "text",
       "title": "Why a family may help pay",
       "body": "Some families pay for a course or for college, if they can. Why? They want the child to have more choices. A child who earns well can later help the others. And some parents just never had the chance.\n\nOther families can’t pay, and this is no lack of love. There are grants, paid training and low-cost colleges."
+    },
+    {
+      "id": "try-family",
+      "type": "check",
+      "title": "Why do they pay?",
+      "item": {
+        "id": "family-help",
+        "type": "multi",
+        "skills": ["social-studies.economics.work-and-take-home"],
+        "prompt": "Why might a family help to pay for training? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "The child will have more jobs to choose from."
+          },
+          {
+            "id": "b",
+            "text": "The child will need less help later."
+          },
+          {
+            "id": "c",
+            "text": "The law says that parents must pay for college.",
+            "feedback": "No such law holds for all parents."
+          },
+          {
+            "id": "d",
+            "text": "It avoids a large loan."
+          }
+        ],
+        "answers": ["a", "b", "d"],
+        "hints": [
+          {
+            "text": "What does the family gain? What does the child gain?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "And if a family can’t pay, there are grants and paid training.",
+        "difficulty": 0.95
+      }
     },
     {
       "id": "try-pays-you",

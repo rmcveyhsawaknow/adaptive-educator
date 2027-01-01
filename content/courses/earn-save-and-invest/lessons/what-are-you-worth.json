@@ -5,7 +5,7 @@
   "summary": "List what a person owns and owes, work out net worth, and find ways to raise it.",
   "skills": ["social-studies.economics.worth-and-values"],
   "modalities": ["read", "interact"],
-  "minutes": 13,
+  "minutes": 14,
   "steps": [
     {
       "id": "hook",
@@ -35,6 +35,42 @@
       "type": "text",
       "title": "Not the same as income",
       "body": "*Income* is what flows in each month. *Net worth* is what has stayed. It is like water: income is the tap, and net worth is the water in the tub. With a hole in the tub, a large tap does not help.\n\nA net worth below zero is common for young people with school loans. It tells nothing about who they are."
+    },
+    {
+      "id": "try-flow",
+      "type": "check",
+      "title": "Tap or tub?",
+      "item": {
+        "id": "flow-all",
+        "type": "match",
+        "skills": ["social-studies.economics.worth-and-values"],
+        "prompt": "Match each fact with what it tells.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Rae gets \\$4,800 a month.",
+            "right": "income"
+          },
+          {
+            "id": "b",
+            "left": "Sol owns \\$70,000 and owes \\$20,000.",
+            "right": "net worth: \\$50,000"
+          },
+          {
+            "id": "c",
+            "left": "Tom owns \\$9,000 and owes \\$12,000.",
+            "right": "net worth: below zero"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Does it flow in each month, or is it what has stayed?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Rae’s net worth is not known. She may have saved a lot, or nothing.",
+        "difficulty": 0.95
+      }
     },
     {
       "id": "worked",
@@ -145,11 +181,11 @@
         "options": [
           {
             "id": "a",
-            "text": "paying off a loan"
+            "text": "paying \\$100 of this month’s pay on a loan"
           },
           {
             "id": "b",
-            "text": "saving a part of a gift"
+            "text": "saving \\$50 of this month’s pay"
           },
           {
             "id": "c",

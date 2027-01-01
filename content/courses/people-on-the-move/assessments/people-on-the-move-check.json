@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "people-on-the-move-check",
-  "minutes": 34,
+  "minutes": 36,
   "title": "Show what you can do",
-  "summary": "Twenty-six questions about maps, culture, migration, trade and cities, and one hands-on task with a ship.",
+  "summary": "Twenty-seven questions about maps, culture, migration, trade and cities, and one hands-on task with a ship.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -74,6 +74,41 @@
       ],
       "explanation": "East has 10 of every 100, Hills 50, and West 90.",
       "difficulty": 0.45
+    },
+    {
+      "id": "check-snow-map",
+      "type": "match",
+      "skills": ["geography.maps.make-maps"],
+      "prompt": "Finish this map of a made-up land. The numbers are days with snow in a year. Light is 0 to 20 days, medium is 21 to 60, and dark is more than 60. Which shade goes **where**? Match.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "the two regions on the left, and the one at the top in the middle",
+          "right": "light"
+        },
+        {
+          "id": "p2",
+          "left": "the region at the top right",
+          "right": "medium"
+        },
+        {
+          "id": "p3",
+          "left": "the two regions at the bottom, in the middle and on the right",
+          "right": "dark"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Read the number in each region. Into which group does it fall?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5, 15 and 10 days are light, 45 days are medium, and 70 and 120 days are dark.",
+      "difficulty": 0.95,
+      "image": {
+        "src": "media/test-snow-blank.svg",
+        "alt": "A map with six white regions and numbers. Left: 5 above, 15 below. Middle: 10 above, 70 below. Right: 45 above, 120 below."
+      }
     },
     {
       "id": "check-explain-map",

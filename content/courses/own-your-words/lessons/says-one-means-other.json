@@ -1,0 +1,272 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "says-one-means-other",
+  "title": "Lovely weather, he wrote",
+  "summary": "Irony says one thing and means another. A pun means two things at once.",
+  "skills": ["ela.vocabulary.said-and-meant"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From last time",
+      "item": {
+        "id": "recall-person",
+        "type": "choice",
+        "skills": ["ela.vocabulary.said-and-meant"],
+        "prompt": "In which sentence does a thing act like a person?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The waves were more than three meters high.",
+            "feedback": "This gives a height."
+          },
+          {
+            "id": "b",
+            "text": "The waves were like gray walls, one behind the other.",
+            "feedback": "This compares them with walls, and a wall is no person."
+          },
+          {
+            "id": "c",
+            "text": "The waves argued with the rocks all night."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What can only a person do?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Waves cannot argue. Here they act like people who do not agree.",
+        "difficulty": 1.35
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Lovely weather",
+      "body": "The log says: “The storm took half of the roof. The sea came in under the door, and my bed floated to the window. *Lovely weather*, I said to the cat.” Was it lovely?"
+    },
+    {
+      "id": "irony",
+      "type": "text",
+      "title": "Say the opposite",
+      "body": "The keeper says one thing, and he means the opposite. This is **verbal irony**. How can you tell? What he **says** does not fit what **happens**.\n\nWhy does he do it? “Terrible weather” would be true, but flat. With *lovely*, he shows that he can still laugh. And he counts on you to understand him.\n\nIrony that is meant to hurt is called **sarcasm**.",
+      "sources": ["mw-irony"]
+    },
+    {
+      "id": "not-irony",
+      "type": "text",
+      "title": "Not each wrong word is irony",
+      "body": "- A **lie** wants you to believe it. Irony wants you to see through it.\n\n- A **mistake** is not irony either. The speaker believes it.\n\nSo ask: does the speaker know better, and do they want me to notice?"
+    },
+    {
+      "id": "pun",
+      "type": "text",
+      "title": "Two meanings at once",
+      "body": "A **pun** plays with a word that has two meanings, or with two words that sound alike.\n\n“Why did the crab never share its lunch? It was a little *shellfish*.” You hear *shellfish*, an animal with a shell. You also hear *selfish*, someone who does not share. Both fit at the same time. That is the joke.\n\nTo explain a pun, name **both** meanings.",
+      "sources": ["mw-pun"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Tomas has dropped a box of 200 old nails. Nadia says: “Well done. Now we can find them so easily.” Is it a pun, irony or a mistake?",
+      "work": [
+        "What happened: 200 nails lie all over the floor.",
+        "What she says does not fit: this is not well done, and nails on the floor are hard to find.",
+        "She sees the floor, so she knows better. She wants Tomas to notice."
+      ],
+      "answer": "It is irony. She means: now we have a lot of work."
+    },
+    {
+      "id": "try-irony",
+      "type": "check",
+      "title": "What is meant?",
+      "item": {
+        "id": "irony-soup",
+        "type": "choice",
+        "skills": ["ela.vocabulary.said-and-meant"],
+        "prompt": "The keeper writes: “The boat has not come for three weeks. Today we had beans, after the beans of yesterday. *I can hardly wait for tomorrow*.” What does the last sentence mean?",
+        "options": [
+          {
+            "id": "a",
+            "text": "He looks forward to more beans.",
+            "feedback": "He has had beans day after day. Does his sentence fit that?"
+          },
+          {
+            "id": "b",
+            "text": "He is tired of eating beans."
+          },
+          {
+            "id": "c",
+            "text": "He thinks that the boat will come tomorrow.",
+            "feedback": "He says nothing about the boat of tomorrow. What will he eat?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Does what he says fit what happens?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "He will have beans again, and he is tired of them. He says the opposite of what he feels.",
+        "difficulty": 1.35
+      },
+      "others": [
+        {
+          "id": "irony-find",
+          "type": "choice",
+          "skills": ["ela.vocabulary.said-and-meant"],
+          "prompt": "It has rained on the school trip from morning to night. Which sentence is **ironic**?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“I am wet to the bone.”",
+              "feedback": "This says just what happened."
+            },
+            {
+              "id": "b",
+              "text": "“Next time, I will bring a coat.”",
+              "feedback": "This is a plan, and it is meant."
+            },
+            {
+              "id": "c",
+              "text": "“What a wonderful day for a picnic.”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one says the opposite of what is true?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "After a day of rain, nobody means that it was wonderful for a picnic.",
+          "difficulty": 0.85
+        },
+        {
+          "id": "irony-or-lie",
+          "type": "choice",
+          "skills": ["ela.vocabulary.said-and-meant"],
+          "prompt": "Ben has broken a cup. **A:** He tells his aunt: “It was the cat.” **B:** He looks at the pieces and says to his aunt: “I am clearly the right person to carry the good plates.” Which one is irony, and why?",
+          "options": [
+            {
+              "id": "a",
+              "text": "B, because he wants her to see that he means the opposite"
+            },
+            {
+              "id": "b",
+              "text": "A, because it is not true",
+              "feedback": "A lie is not true either. But he wants her to believe it."
+            },
+            {
+              "id": "c",
+              "text": "both, because both are not true",
+              "feedback": "Irony wants to be noticed. Which one does?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which sentence does he want his aunt to see through?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With B, both see the broken cup, and he makes fun of himself. A is a lie: he wants her to believe it.",
+          "difficulty": 1.85
+        }
+      ]
+    },
+    {
+      "id": "try-pun",
+      "type": "check",
+      "title": "Both meanings",
+      "item": {
+        "id": "pun-weak",
+        "type": "multi",
+        "skills": ["ela.vocabulary.said-and-meant"],
+        "prompt": "A sign in a fish shop says: “Seven days without fish make one *weak*.” Which **two** meanings play together here?",
+        "options": [
+          {
+            "id": "a",
+            "text": "One is not strong."
+          },
+          {
+            "id": "b",
+            "text": "One is far away.",
+            "feedback": "No word here sounds like that."
+          },
+          {
+            "id": "c",
+            "text": "Seven days are one *week*."
+          },
+          {
+            "id": "d",
+            "text": "One is hungry for bread.",
+            "feedback": "The sign speaks only of fish."
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "Say *weak* aloud. Which other word sounds the same?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "*Weak* and *week* sound the same. Seven days are one week, and without fish you become weak, says the shop.",
+        "difficulty": 1.35
+      }
+    },
+    {
+      "id": "try-kinds",
+      "type": "check",
+      "title": "Irony or pun?",
+      "item": {
+        "id": "irony-pun",
+        "type": "match",
+        "skills": ["ela.vocabulary.said-and-meant"],
+        "prompt": "What is it? Match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "After a goal for the other team: “Oh, great. Just what we needed.”",
+            "right": "irony"
+          },
+          {
+            "id": "p2",
+            "left": "“The baker is tired of his work. He *kneads* a holiday.”",
+            "right": "a pun"
+          },
+          {
+            "id": "p3",
+            "left": "“The door complained when I opened it.”",
+            "right": "a thing that acts like a person"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which one says the opposite? Which one plays with a sound?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The first one means the opposite. *Kneads* sounds like *needs*, and bakers knead dough. A door cannot complain.",
+        "difficulty": 1.35
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Irony is easy to miss in a text message. Why? What is missing there?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, three writers see the same keeper, and each one chooses another word."
+    }
+  ]
+}

@@ -5,7 +5,7 @@
   "summary": "Round decimals to the nearest whole, tenth or hundredth.",
   "skills": ["math.place-value.round-decimals"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 11,
+  "minutes": 13,
   "place": {
     "bay": "desk"
   },
@@ -119,6 +119,12 @@
       "answer": "14.953 rounds to 15.0. The 0 shows that you rounded to a tenth."
     },
     {
+      "id": "to-a-whole",
+      "type": "text",
+      "title": "To a whole number",
+      "body": "Sometimes you need no part of a whole at all. Then look only at the **tenths**.\n\n38.47 lies between 38 and 39. The tenths digit is 4, so it rounds to 38. The 7 after it does not matter.\n\n19.52 has 5 tenths. So it goes up, to 20."
+    },
+    {
       "id": "try-round",
       "type": "check",
       "title": "Your turn",
@@ -217,6 +223,40 @@
           ]
         }
       ]
+    },
+    {
+      "id": "try-whole",
+      "type": "check",
+      "title": "To a whole number",
+      "item": {
+        "id": "round-to-whole",
+        "type": "numeric",
+        "skills": ["math.place-value.round-decimals"],
+        "prompt": "A fence is 26.384 meters long. Round it to the nearest whole number of meters.",
+        "answer": 26,
+        "mistakes": [
+          {
+            "answer": 27,
+            "feedback": "The 8 is in the hundredths. Look only at the tenths digit, 3."
+          },
+          {
+            "answer": 26.4,
+            "feedback": "That is the nearest tenth. You need a whole number."
+          },
+          {
+            "answer": 26.38,
+            "feedback": "That is the nearest hundredth. You need a whole number."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which digit comes right after the point?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The tenths digit is 3. So 26.384 is closer to 26 than to 27.",
+        "difficulty": -0.3
+      }
     },
     {
       "id": "why",

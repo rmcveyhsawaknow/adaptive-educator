@@ -5,7 +5,7 @@
   "summary": "See how banks earn, compare them, and find out which money is insured.",
   "skills": ["social-studies.economics.save-and-grow"],
   "modalities": ["read", "interact"],
-  "minutes": 13,
+  "minutes": 15,
   "steps": [
     {
       "id": "hook",
@@ -31,6 +31,47 @@
       "sources": ["first"]
     },
     {
+      "id": "try-kinds",
+      "type": "check",
+      "title": "Where do you go?",
+      "item": {
+        "id": "kinds-all",
+        "type": "match",
+        "skills": ["social-studies.economics.save-and-grow"],
+        "prompt": "Match each need with the place.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "buy ten shares of a train company",
+            "right": "brokerage firm"
+          },
+          {
+            "id": "b",
+            "left": "join a group that belongs to its savers",
+            "right": "credit union"
+          },
+          {
+            "id": "c",
+            "left": "an account at a firm whose owners want a profit",
+            "right": "bank"
+          },
+          {
+            "id": "d",
+            "left": "turn a check into cash today, for a fee, with no account",
+            "right": "check-cashing shop"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who owns it? What does it sell?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A bank or credit union mostly cashes your check for free, if you have an account there.",
+        "difficulty": 0.95
+      }
+    },
+    {
       "id": "worked",
       "type": "example",
       "title": "What is the gap?",
@@ -41,6 +82,43 @@
         "Gap: 160 − 60 = \\$100."
       ],
       "answer": "Your \\$60 come out of the member’s \\$160."
+    },
+    {
+      "id": "try-source",
+      "type": "check",
+      "title": "Follow the money",
+      "item": {
+        "id": "interest-path",
+        "type": "order",
+        "skills": ["social-studies.economics.save-and-grow"],
+        "prompt": "Where does your interest come from? Put the steps in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "You bring 500 dollars to the bank."
+          },
+          {
+            "id": "b",
+            "text": "The bank lends it to Pia for a car."
+          },
+          {
+            "id": "c",
+            "text": "Pia pays the bank 9% interest."
+          },
+          {
+            "id": "d",
+            "text": "The bank gives you 2% of it as your part."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who has the money first?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The bank keeps the rest for its costs, its losses and its profit.",
+        "difficulty": 0.95
+      }
     },
     {
       "id": "try-gap",
@@ -136,8 +214,45 @@
       "id": "fdic",
       "type": "text",
       "title": "If the bank fails",
-      "body": "A bank can fail. In the US, a sign tells you that your account is insured.\n\n- *FDIC*: banks, up to \\$250,000 for each person in one bank\n- *NCUA*: credit unions, up to \\$250,000, too\n\nThis holds for checking, savings and CDs. It does **not** hold for stocks, bonds, funds or crypto, even if you bought them in a bank. Why is this good for all? Nobody has to run to the bank in a panic.",
+      "body": "A bank can fail. In the US, a sign tells you that your account is insured.\n\n- *FDIC*: banks, up to \\$250,000 for each person in one bank\n- *NCUA*: credit unions, up to \\$250,000, too\n\nThis holds for checking, savings and *CDs*, which are savings that you leave alone for a set time. It does **not** hold for things that you buy: stocks, bonds, funds or crypto. (A *stock* is a part of a firm. A *bond* is a loan to a firm or a state. A *fund* is a basket of both. *Crypto* is digital money.) They are not insured, even if you bought them in a bank. Why is this good for all? Nobody has to run to the bank in a panic.",
       "sources": ["insured", "cu-insured", "smart"]
+    },
+    {
+      "id": "try-why-insured",
+      "type": "check",
+      "title": "Why does it matter?",
+      "item": {
+        "id": "why-insured",
+        "type": "choice",
+        "skills": ["social-studies.economics.save-and-grow"],
+        "prompt": "People hear that a bank is in trouble. All accounts are insured. What is the good effect?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The bank can now never fail again.",
+            "feedback": "It can still fail."
+          },
+          {
+            "id": "b",
+            "text": "They stay calm, and leave it there."
+          },
+          {
+            "id": "c",
+            "text": "They get more interest from the bank.",
+            "feedback": "Insurance does not change the rate."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What would people do without it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If all savers run to the bank at once, even a healthy bank can fail. The insurance stops the panic.",
+        "difficulty": 0.95,
+        "sources": ["insured"]
+      }
     },
     {
       "id": "try-insured",

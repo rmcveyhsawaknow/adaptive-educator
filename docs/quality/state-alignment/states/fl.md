@@ -6,27 +6,27 @@ Department of education: [Florida Department of Education](https://www.fldoe.org
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 220 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 217 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                | With all courses                     |
 | -------------- | ------------------ | ------------------------------------ | ------------------------------------ |
-| Math           | K-2                | 31 + 36 of 75, and 6 with a helper   | 31 + 36 of 75, and 6 with a helper   |
-| Math           | 3-5                | 57 + 48 of 109                       | 57 + 48 of 109                       |
-| Math           | 6-8                | 79 + 29 of 114                       | 79 + 29 of 114                       |
-| Math           | 9-12               | 103 + 94 of 337, and 4 with a helper | 103 + 94 of 337, and 4 with a helper |
+| Math           | K-2                | 32 + 35 of 75, and 6 with a helper   | 32 + 35 of 75, and 6 with a helper   |
+| Math           | 3-5                | 47 + 53 of 109                       | 47 + 53 of 109                       |
+| Math           | 6-8                | 83 + 25 of 114                       | 83 + 25 of 114                       |
+| Math           | 9-12               | 104 + 93 of 337, and 4 with a helper | 104 + 93 of 337, and 4 with a helper |
 | English        | K-2                | 12 + 17 of 79, and 19 with a helper  | 12 + 17 of 79, and 19 with a helper  |
 | English        | 3-5                | 25 + 23 of 78, and 19 with a helper  | 25 + 23 of 78, and 19 with a helper  |
-| English        | 6-8                | 13 + 29 of 72, and 9 with a helper   | 13 + 29 of 72, and 9 with a helper   |
-| English        | 9-12               | 13 + 60 of 96, and 8 with a helper   | 13 + 60 of 96, and 8 with a helper   |
+| English        | 6-8                | 20 + 30 of 72, and 9 with a helper   | 20 + 30 of 72, and 9 with a helper   |
+| English        | 9-12               | 13 + 55 of 96, and 13 with a helper  | 13 + 55 of 96, and 13 with a helper  |
 | English        | More than one band | 0 + 1 of 4, and 2 with a helper      | 0 + 1 of 4, and 2 with a helper      |
 | Science        | K-2                | 12 + 19 of 68, and 1 with a helper   | 12 + 19 of 68, and 1 with a helper   |
 | Science        | 3-5                | 12 + 47 of 111                       | 12 + 47 of 111                       |
-| Science        | 6-8                | 14 + 43 of 109                       | 14 + 43 of 109                       |
+| Science        | 6-8                | 15 + 42 of 109                       | 15 + 42 of 109                       |
 | Science        | 9-12               | 16 + 80 of 210                       | 16 + 80 of 210                       |
-| Social studies | K-2                | 19 + 23 of 90, and 1 with a helper   | 19 + 23 of 90, and 1 with a helper   |
+| Social studies | K-2                | 21 + 21 of 90, and 1 with a helper   | 21 + 21 of 90, and 1 with a helper   |
 | Social studies | 3-5                | 9 + 52 of 175, and 1 with a helper   | 9 + 52 of 175, and 1 with a helper   |
 | Social studies | 6-8                | 7 + 83 of 293                        | 7 + 83 of 293                        |
-| Social studies | 9-12               | 6 + 168 of 874                       | 6 + 168 of 874                       |
+| Social studies | 9-12               | 7 + 167 of 874                       | 7 + 167 of 874                       |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Florida itself.
 

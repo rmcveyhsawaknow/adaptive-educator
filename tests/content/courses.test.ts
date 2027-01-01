@@ -3,10 +3,12 @@ import { AssessmentSession } from '../../src/app/assessment/session'
 import { parseNumber, scoreItem, type Response } from '../../src/app/assessment/score'
 import { LessonSession } from '../../src/app/lesson/session'
 import type { Site } from '../../src/env/equipment/site'
+import { letterOf } from '../../src/env/equipment/arranging'
 import { printedWords } from '../../src/env/equipment/row-models'
 import { TABLETOP } from '../../src/env/equipment/tabletop'
 import { PIN, ROUTE } from '../../src/env/places/layers'
 import { ProcedureSession } from '../../src/env/procedure/session'
+import { TaskSession } from '../../src/env/procedure/task'
 import { openWorld, placeFor, roomFor } from '../../src/env/registry'
 import { STUDY_MODEL } from '../../src/env/study/model'
 import { LAB_EQUIPMENT, LAB_TABLE } from '../../src/env/rooms/science-lab.world'
@@ -2906,6 +2908,75 @@ describe('the labs that the evaluation of grades 6 to 8 played', () => {
     session.check()
     expect(session.feedback?.text).toMatch(/^There is nothing new to check yet/)
   })
+
+  it.each([
+    [
+      'find-out-and-write',
+      'small-marks-check',
+      'check-spell-patterns',
+      ['hopping', 'tries', 'again', 'taught'],
+    ],
+    ['read-short-words', 'read-and-spell-check', 'b-spell-train', ['shelf', 'come']],
+  ])(
+    'keeps the points of %s when an earlier word is built once more',
+    async (courseId, test, id, words) => {
+      const { course, assessments } = library.courses.get(courseId)!
+      const { items, place } = assessments.get(test)!
+      const item = items.find((one) => one.id === id)!
+      if (item.type !== 'task') throw new Error('The test has changed')
+      const { environment, ...request } = placeFor(
+        { course, place, materials: item.materials },
+        { space: 'private' },
+      )
+      const world = await openWorld(roomFor(environment).room, request)
+      const task = new TaskSession(world, { procedure: item })
+      const steps = item.stages.flatMap((stage) => stage.steps)
+      const row = steps[0]!.target
+      const placedOn = (one: string) => {
+        const at = world.placeOf(one)
+        return at.at === 'on' ? at.id : undefined
+      }
+      const on = () => world.things.filter((thing) => placedOn(thing.id) === row)
+      const clear = () => {
+        for (const { id: piece } of on()) {
+          world.pointAt(piece)
+          world.perform(`pick-up:${piece}`)
+          world.perform(`put-back:${piece}`)
+        }
+      }
+      const look = () => {
+        world.pointAt(row)
+        world.perform(`inspect:${row}`)
+      }
+      const build = (word: string) => {
+        clear()
+        for (let rest = word; rest;) {
+          const tile = world.things
+            .filter(({ id: one, equipment }) => /^letter/.test(equipment ?? '') && placedOn(one) !== row)
+            .map((one) => ({ id: one.id, text: letterOf(one.values).toLowerCase() }))
+            .sort((one, other) => other.text.length - one.text.length)
+            .find(({ text }) => rest.startsWith(text))!
+          world.pointAt(tile.id)
+          world.perform(`pick-up:${tile.id}`)
+          world.pointAt(row)
+          world.perform(`receive:${row}`)
+          rest = rest.slice(tile.text.length)
+        }
+        look()
+      }
+      for (const word of words) build(word)
+      const all = steps.map((step) => step.id)
+      expect(task.passed).toEqual(all)
+      build(words[0]!)
+      expect(task.passed).toEqual(all)
+      clear()
+      look()
+      expect(task.passed).toEqual(all)
+      // A wrong word at the end is the last answer.
+      build(words[0]!.slice(1))
+      expect(task.passed).toEqual(all.slice(0, -1))
+    },
+  )
 
   it('counts a wrong thing on a train for letters', async () => {
     const { session, world, upTo } = await startLab('sounds-and-letters', 'sort-and-build')
