@@ -1,6 +1,6 @@
 {
   "course": "circles-and-coordinates",
-  "fingerprint": "d4ac6e881ca45a3b",
+  "fingerprint": "c9b150e75bfa6378",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -27,15 +27,15 @@
   "ratings": [
     {
       "question": "S1",
-      "rating": 1,
+      "rating": 3,
       "evidence": [
         {
           "place": "labs/a-round-plaza#bed-arc",
-          "note": "The lab is wrong, not the text. Asked for the arc, a learner who shows 10, the whole way around, reads “Done.” The lab counts it as the area, which it then never asks for. Played guided, hinted and independent."
+          "note": "Fixed: the flower bed is now a part of its own with an order, and the goal says “First, the arc”. Played at all three levels: 10 for the arc is no longer taken as the area. The lab says that another value comes first, without a miss, and then asks for both: 4 and 10. Slips such as 2, 5, 20 and 25 get the right hint, and an area changed later opens its step again."
         },
         {
           "place": "labs/a-round-plaza#stop-up",
-          "note": "Fixed: the height 3 counts before the way across. Everything else in the lab was played again. Wrong points, cards and lengths get true hints, and a graph point spoiled before the end is noticed."
+          "note": "Up before across still counts at the bus stop. A bus stop or a graph point spoiled before the end is noticed, wrong points, cards and lengths get true hints, and the lab ends after the repair."
         },
         {
           "place": "assessments/reasons-and-lengths",
@@ -74,7 +74,7 @@
           "note": "New and right: (x − 5)² + (y + 1)² = 25. The new rectangles have true right angles and the areas 150 and 75."
         }
       ],
-      "improve": "Give the flower bed a stage of its own with \"ordered\": true, and leave the bus stop without an order. Or show the arc and the area on two number lines."
+      "improve": "Small idea: when somebody shows 10 for the arc, say that this is the whole way around, or the area, and not only that it comes later."
     },
     {
       "question": "S2",
@@ -260,7 +260,7 @@
     },
     {
       "question": "T4",
-      "rating": 1,
+      "rating": 2,
       "evidence": [
         {
           "place": "labs/a-round-plaza#center-up",
@@ -284,10 +284,14 @@
         },
         {
           "place": "labs/a-round-plaza#bed-arc",
-          "note": "Played in code at independent: bus stop set to (6, 3) with one Check, 4 on the number line with Check, 10 with Check. All three answer \"Done.\", but the garden card is then refused with \"Something else has to be done before that.\" One more Check is a miss with words about the arc, which was right."
+          "note": "Now fixed, played at guided and independent: with one Check for the whole bus stop, then 4 with Check and 10 with Check, the garden card is accepted and the lab passes without a miss. One Check for each direction works as well."
+        },
+        {
+          "place": "labs/a-round-plaza#bed-area",
+          "note": "Played: 10 shown before 4 gets “That fits later on. Another value of the number line comes first.” and costs no try. After 4 the learner shows 10 again, and the lab ends. Settings spoiled before the garden card open their steps again."
         }
       ],
-      "improve": "Put the flower bed into a stage of its own after the bus stop. Then the app names the number line instead of taking its Check for the bus stop. Draw the plaza, or its center and shops, on the graph of the street."
+      "improve": "Draw the plaza, or its center and shops, on the graph of the street, so that the learner sees the street touch it. Show the flower bed as a sector whose angle or arc can be set, in place of two numbers on a line."
     },
     {
       "question": "T5",
@@ -868,24 +872,17 @@
   ],
   "mistakes": [
     {
-      "role": "subject",
-      "place": "labs/a-round-plaza#bed-arc",
-      "what": "When the lab asks for the arc of the flower bed, the wrong answer 10 gets “Done.” and is counted as the area.",
-      "evidence": "New, because the stage has no order any more and both answers use one number line. Played at all three levels: after the bus stop, 10 and Check gives “Done.”, while the step still asks for the arc. 10 is the likely slip of taking the whole way around, 10π. The area is never asked for then. After the right arc, 4, and the right garden card, the lab says that the number line is not right any more. Someone who rightly shows the area first and the arc second reads the same.",
-      "serious": "fix first"
-    },
-    {
       "role": "teacher",
-      "place": "labs/a-round-plaza#bed-arc",
-      "what": "Right work is refused without a reason, and then counted as a miss, when the learner presses Check once for the whole bus stop.",
-      "evidence": "Played in code at independent: x1 = 6 and y1 = 3 on “Road”, one Check; number line 4, Check; number line 10, Check. Each says \"Done.\". The Check at 4 is taken for the height of the bus stop, so the arc stays open. The card “Slopes ½, −2, ½, −2” is refused with \"Something else has to be done before that.\", and Check then gives a wrong try, \"Take two fifths of the whole way around\". The goal says \"Set the point\" and Check after each thing, not after each direction. It came with \"ordered\": false for bus stop and flower bed in one stage. With steps shown, the refusal names the arc.",
-      "serious": "fix first"
+      "place": "labs/a-round-plaza#radius",
+      "what": "A wrong radius can get “Done.” when the learner has pressed Check only once for the center.",
+      "evidence": "Played at independent: the center set to (5, 5) with one Check, then 4 on the number line with Check gives “Done.”, because the press is taken for the height of the center. The equation card is then refused with “Use Pythagoras from the center to one of the shops.”, so the slip is found at the next move. The cause is in the app (#1742).",
+      "serious": "can wait"
     },
     {
       "role": "teacher",
       "place": "labs/a-round-plaza#bed-area",
-      "what": "When m is shown before n, the lab does not end and does not say which number has to stay.",
-      "evidence": "Played in code: 10 with Check and then 4 with Check are both \"Done.\", but at the end the lab says \"The number line is not right any more. Look at it again.\" The goal never says that m has to stay on the line. No try is lost, and 10 with Check ends the lab.",
+      "what": "A second press of Check after the right arc counts as a miss for the area.",
+      "evidence": "Played: 4 with Check is “Done.”, and one more press gives “Take two fifths of the whole area”, a miss. Both numbers share one number line. The cause is in the app (#1742).",
       "serious": "can wait"
     },
     {
