@@ -1,0 +1,281 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "choose-with-numbers",
+  "minutes": 15,
+  "title": "Choose with numbers",
+  "summary": "Compare three plans by their costs, and make a draw fair.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["math.data.expected-value", "math.data.fair-decisions"],
+  "difficulty": 2.6,
+  "goal": "A bike shop (made up) asks you for help. Do the parts in order. Inside a part, the order is up to you. Press Check each time you have set something.\n\n1. **Which cover?** The shop rents out a cargo bike worth 1,000 dollars. In a year, it is stolen with the chance 0.1. Plan 1: no cover. Plan 2: premium 60 dollars, and the shop pays the first 200 dollars after a theft. Plan 3: premium 90 dollars, and the shop pays nothing. On the bar chart “Cost of each plan”, set bar 1, 2 and 3 to the expected cost of the three plans, all together. Then bring one card to the chart “Lowest cost on average”.\n2. **The brake test.** Of 1,000 brakes, 50 are bad. A machine finds 80% of the bad ones. It is also red for 10% of the good ones. On the bar chart “Red lights”, set bar 1 to the bad brakes that are red, and bar 2 to the good ones that are red. Then bring one card to the chart “Next step for a red brake”. A new brake costs 40 dollars, and a second look by hand 2 dollars.\n3. **A fair draw.** Four helpers want the one free bike on Sunday. The shop has one die with six sides. On the bar chart “Numbers of the die”, set for each of the four how many numbers of the die belong to them, and with bar 5 how many numbers mean “throw again”.",
+  "materials": [
+    {
+      "id": "plans",
+      "name": "Bar chart “Cost of each plan”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 150,
+        "step": 5
+      }
+    },
+    {
+      "id": "best",
+      "name": "Chart “Lowest cost on average”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "p1",
+      "name": "Card: plan 1",
+      "equipment": "card"
+    },
+    {
+      "id": "p2",
+      "name": "Card: plan 2",
+      "equipment": "card"
+    },
+    {
+      "id": "p3",
+      "name": "Card: plan 3",
+      "equipment": "card"
+    },
+    {
+      "id": "red",
+      "name": "Bar chart “Red lights”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 2,
+        "most": 100,
+        "step": 5
+      }
+    },
+    {
+      "id": "step",
+      "name": "Chart “Next step for a red brake”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "away",
+      "name": "Card: throw it away at once",
+      "equipment": "card"
+    },
+    {
+      "id": "hand",
+      "name": "Card: look at it by hand",
+      "equipment": "card"
+    },
+    {
+      "id": "keep",
+      "name": "Card: sell it, as most are good",
+      "equipment": "card"
+    },
+    {
+      "id": "die",
+      "name": "Bar chart “Numbers of the die”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 5,
+        "most": 6,
+        "step": 1
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "cover",
+      "title": "Which cover?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "no-cover",
+          "instruction": "Set bar 1: the expected cost of plan 1.",
+          "action": "set",
+          "target": "plans",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 100
+          },
+          "hint": "1,000 dollars with the chance 0.1",
+          "feedback": "Without a cover, the shop loses 1,000 dollars with the chance 0.1."
+        },
+        {
+          "id": "some-cover",
+          "instruction": "Set bar 2: the expected cost of plan 2, all together.",
+          "action": "set",
+          "target": "plans",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 80
+          },
+          "hint": "60 for sure, and 200 with the chance 0.1",
+          "feedback": "Add the premium and a tenth of 200 dollars."
+        },
+        {
+          "id": "full-cover",
+          "instruction": "Set bar 3: the expected cost of plan 3.",
+          "action": "set",
+          "target": "plans",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 90
+          },
+          "hint": "After a theft, the shop pays nothing.",
+          "feedback": "Only the premium is left. The shop pays it each year."
+        },
+        {
+          "id": "best-plan",
+          "instruction": "Which plan costs least on average? Bring its card to the chart “Lowest cost on average”.",
+          "action": "place",
+          "target": "p2",
+          "to": "best",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Compare the three bars.",
+          "feedback": "Look for the lowest of the three bars."
+        }
+      ]
+    },
+    {
+      "id": "brakes",
+      "title": "The brake test",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "red-bad",
+          "instruction": "Set bar 1: how many bad brakes get a red light?",
+          "action": "set",
+          "target": "red",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 40
+          },
+          "hint": "80% of 50",
+          "feedback": "The machine finds 80% of the 50 bad brakes."
+        },
+        {
+          "id": "red-good",
+          "instruction": "Set bar 2: how many good brakes get a red light?",
+          "action": "set",
+          "target": "red",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 95
+          },
+          "hint": "10% of 950",
+          "feedback": "950 brakes are good, and 10% of them are red by mistake."
+        },
+        {
+          "id": "next-step",
+          "instruction": "What should the shop do with a red brake? Bring one card to the chart “Next step for a red brake”.",
+          "action": "place",
+          "target": "hand",
+          "to": "step",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Most red brakes are good. But a bad brake is dangerous.",
+          "feedback": "A look costs 2 dollars. To throw away a good brake costs 40, and a bad brake on a bike can hurt somebody."
+        }
+      ]
+    },
+    {
+      "id": "draw",
+      "title": "A fair draw",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "die-1",
+          "instruction": "Set bar 1: how many numbers of the die belong to helper 1?",
+          "action": "set",
+          "target": "die",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 1
+          },
+          "hint": "Six numbers can’t be shared equally by four. How many can each one get?",
+          "feedback": "Each of the four needs the same number of outcomes, and all four together at most 6."
+        },
+        {
+          "id": "die-2",
+          "instruction": "Set bar 2: how many numbers of the die belong to helper 2?",
+          "action": "set",
+          "target": "die",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 1
+          },
+          "hint": "Six numbers can’t be shared equally by four. How many can each one get?",
+          "feedback": "Each of the four needs the same number of outcomes, and all four together at most 6."
+        },
+        {
+          "id": "die-3",
+          "instruction": "Set bar 3: how many numbers of the die belong to helper 3?",
+          "action": "set",
+          "target": "die",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 1
+          },
+          "hint": "Six numbers can’t be shared equally by four. How many can each one get?",
+          "feedback": "Each of the four needs the same number of outcomes, and all four together at most 6."
+        },
+        {
+          "id": "die-4",
+          "instruction": "Set bar 4: how many numbers of the die belong to helper 4?",
+          "action": "set",
+          "target": "die",
+          "check": {
+            "type": "equals",
+            "property": "bar-4",
+            "value": 1
+          },
+          "hint": "Six numbers can’t be shared equally by four. How many can each one get?",
+          "feedback": "Each of the four needs the same number of outcomes, and all four together at most 6."
+        },
+        {
+          "id": "again",
+          "instruction": "Set bar 5: how many numbers mean “throw again”?",
+          "action": "set",
+          "target": "die",
+          "check": {
+            "type": "equals",
+            "property": "bar-5",
+            "value": 2
+          },
+          "hint": "How many of the six numbers are left?",
+          "feedback": "Four of the six numbers belong to the helpers."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 15,
+    "passScore": 0.7
+  },
+  "place": {
+    "bay": "desk"
+  },
+  "sources": ["mit-ev"]
+}

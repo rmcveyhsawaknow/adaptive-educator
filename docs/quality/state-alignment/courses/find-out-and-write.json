@@ -27,7 +27,7 @@
   "ratings": [
     {
       "question": "S1",
-      "rating": 1,
+      "rating": 2,
       "evidence": [
         {
           "place": "lessons/from-start-to-end#try-events",
@@ -35,7 +35,7 @@
         },
         {
           "place": "assessments/small-marks-check#check-set-owner",
-          "note": "Mended for the usual cases and played: the first sign corrected last, the other order and a cleared press all earn two of two. A finished sign built again, or a look at the cleared press, costs nothing now. But a wrong look on the way to the first sign again still costs the second one."
+          "note": "Mended for the usual cases and played: the first sign corrected last, the other order and a cleared press all earn two of two. A finished sign built again, or a look at the cleared press, costs nothing now. The same for a wrong look at the first sign that is put right again."
         },
         {
           "place": "labs/a-report-about-hail#lay-report",
@@ -75,11 +75,11 @@
         },
         {
           "place": "assessments/small-marks-check#check-spell-patterns",
-          "note": "The task holds the rating at 1. Four right words in any order, a cleared press, and a second look at a right word or at the empty press now earn four of four. But a learner who doubts a right word, looks at another spelling and goes back to the right one still loses “taught,” which was right."
+          "note": "Mended and played: four right words in any order, a cleared press, and a second look at a right word or at the empty press now earn four of four. A learner who doubts a right word, looks at another spelling and goes back to the right one keeps all four, too. A wrong word left at the end earns three."
         },
         {
           "place": "assessments/small-marks-check#check-spell-long",
-          "note": "Played: right work in either order and a cleared press earn two of two. Looking at “neighbor” once more, or at the cleared press, costs nothing now. But a wrong or half-built “neighbor” with a look, and then the right one, still costs “necessary.”"
+          "note": "Played: right work in either order and a cleared press earn two of two. Looking at “neighbor” once more, or at the cleared press, costs nothing now. The same for a wrong or half-built “neighbor” that is put right again."
         },
         {
           "place": "labs/set-the-type",
@@ -96,9 +96,13 @@
         {
           "place": "labs/set-the-type#spell-stopping",
           "note": "Mended: Check on a cleared press says “Not finished yet” and counts no miss, and no reply spells the word any more. All nine new replies are true."
+        },
+        {
+          "place": "assessments/small-marks-check#check-spell-patterns",
+          "note": "Misleading, not wrong: a wrong try of an earlier answer that is left at the end costs one step, which is fair, but the review puts it down to the last answer."
         }
       ],
-      "improve": "Let a wrong look at an earlier answer stop costing the last answer once the earlier one is right again (app, src/env/procedure/task.ts). In the lab, say that the third sign stays in the press."
+      "improve": "When a wrong try of an earlier answer is left at the end, let the review not mark the last answer “Not yet” (app, src/env/procedure/task.ts). In the lab, say that the third sign stays in the press."
     },
     {
       "question": "S2",
@@ -380,7 +384,7 @@
         },
         {
           "place": "assessments/small-marks-check#check-spell-patterns",
-          "note": "Mended in part, and played: clearing the press at the end, spelling the last word first and correcting a wrong early word last keep every point, also in check-spell-long and check-set-owner. Building an early right word once more costs nothing now, either. But a wrong or half-built try of an earlier answer that is looked at after all was right, and then put right, still takes the point of the last answer."
+          "note": "Mended and played: clearing the press at the end, spelling the last word first and correcting a wrong early word last keep every point, also in check-spell-long and check-set-owner. Building an early right word once more costs nothing now, either. A wrong or half-built try of an earlier answer that is put right again costs nothing now, either."
         },
         {
           "place": "labs/a-report-about-hail#put-source",
@@ -581,14 +585,14 @@
         },
         {
           "place": "assessments/small-marks-check#check-spell-long",
-          "note": "Played in code: each word counts by itself. Words in any order, a first word that is corrected last, and a press that is cleared at the end now earn the full point. To build an earlier right word once more costs nothing now. But a wrong or half-built try of an earlier answer that is looked at after all was right, and then put right, still takes the point of the last answer. See the mistakes."
+          "note": "Played in code: each word counts by itself. Words in any order, a first word that is corrected last, and a press that is cleared at the end now earn the full point. To build an earlier right word once more costs nothing now. A wrong or half-built try of an earlier answer that is put right again costs nothing now, either."
         },
         {
           "place": "assessments/small-marks-check#check-spell-patterns",
           "note": "A learner who gets both spelling tasks wrong and all else right still passes, with 91 percent. The result then does not show that the learner cannot spell without seeing the word."
         }
       ],
-      "improve": "Let a wrong look at an earlier word stop costing the last word once the earlier one is right again. Ask for two right answers of four on research and on notes, with one or two more questions on each."
+      "improve": "Ask for two right answers of four on research and on notes, with one or two more questions on each."
     }
   ],
   "coverage": [
@@ -1929,13 +1933,6 @@
   "mistakes": [
     {
       "role": "subject",
-      "place": "assessments/small-marks-check#check-spell-patterns",
-      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
-      "evidence": "Played in the new app: hopping, tries, again and taught, each with a look, earn every step. Then a wrong or half-built “hopping” with a look, and “hopping” right again with a look: three of four, and “taught” is gone. “tries” and “again” do the same. check-spell-long and check-set-owner do the same and leave one of two. The wrong try is put right, yet an answer that was never touched pays for it. The same wrong try before the last answer costs nothing. The page shows no change and says “You can correct what you did until you go on.” Building the last answer again brings the point back, but nothing tells the learner to, and the review then treats the right last answer as a mistake. It is rare. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
-      "serious": "stops release"
-    },
-    {
-      "role": "subject",
       "place": "labs/set-the-type#own-three",
       "what": "The goal never says that the third sign has to stay in the press “Owner.”",
       "evidence": "Played guided and independent: the press “Owner” is cleared after the third sign, and all six words are spelled. Then the lab stays open with “Look at Press “Owner” again. Something there is not right any more.” It does not say which of the three signs is meant, and building the first sign again is a counted miss. Building the third sign again ends the lab.",
@@ -1953,6 +1950,13 @@
       "place": "lessons/spell-and-repair#next",
       "what": "The heading of the last step names the wrong activity.",
       "evidence": "It says “Next, the lab,” but the lesson on long words comes next, as the text below the heading says. The new lab comes only after that lesson.",
+      "serious": "can wait"
+    },
+    {
+      "role": "subject",
+      "place": "assessments/small-marks-check#check-spell-patterns",
+      "what": "A wrong try of an earlier answer that is left at the end is put down to the last answer in the review.",
+      "evidence": "Played in the new app: all four words right, then a wrong “hopping” with a look, left there: three of four. The review shows “hopping” as “Right” and “taught” as “Not yet”. check-spell-long and check-set-owner do the same. The number of points is fair and the words beside it are true, but they stand at the wrong answer. Put right again, the point comes back. It is rare.",
       "serious": "can wait"
     },
     {
@@ -1977,27 +1981,6 @@
       "serious": "can wait"
     },
     {
-      "role": "teacher",
-      "place": "assessments/small-marks-check#check-spell-patterns",
-      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
-      "evidence": "Played in the new app: hopping, tries, again and taught, each with a look, earn every step. Then a wrong or half-built “hopping” with a look, and “hopping” right again with a look: three of four, and “taught” is gone. “tries” and “again” do the same. Building the last answer again brings the point back, but nothing says so. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
-      "serious": "stops release"
-    },
-    {
-      "role": "teacher",
-      "place": "assessments/small-marks-check#check-spell-long",
-      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
-      "evidence": "Played in the new app: neighbor and necessary, each with a look, earn every step. Then a wrong or half-built “neighbor” with a look, and “neighbor” right again with a look: one of two, and “necessary” is gone. Building the last answer again brings the point back, but nothing says so. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
-      "serious": "fix first"
-    },
-    {
-      "role": "teacher",
-      "place": "assessments/small-marks-check#check-set-owner",
-      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
-      "evidence": "Played in the new app: both signs, each with a look, earn every step. Then a wrong or half-built sign for the boys with a look, and sign for the boys right again with a look: one of two, and the sign for the women is gone. Building the last answer again brings the point back, but nothing says so. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
-      "serious": "fix first"
-    },
-    {
       "role": "standards",
       "place": "lessons/spell-and-repair#next",
       "what": "The last step of the lesson has the title “Next, the lab”, but no lab comes next.",
@@ -2010,13 +1993,6 @@
       "what": "The title of the last step names the wrong next activity.",
       "evidence": "The title says “Next, the lab,” but the text below it says that long words come next. The next activity in the course is the lesson on long words. The new lab comes after that lesson.",
       "serious": "can wait"
-    },
-    {
-      "role": "tests",
-      "place": "assessments/small-marks-check#check-spell-patterns",
-      "what": "A learner who has every answer right, tries an earlier one again and looks at it while it is wrong or half built, loses the point of the last answer, also after the earlier one is right again.",
-      "evidence": "Played in the new app: hopping, tries, again and taught, each with a look, earn every step. Then a wrong or half-built “hopping” with a look, and “hopping” right again with a look: three of four, and “taught” is gone. “tries” and “again” do the same. check-spell-long and check-set-owner do the same and leave one of two. Building the last answer again brings the point back, but nothing says so. Mended and played: looking at the earlier right answer built again, or at the emptied row, costs nothing now. The cause is src/env/procedure/task.ts: when every step is right, a look that fits no answer takes the last step away, and putting the earlier answer right does not bring it back.",
-      "serious": "stops release"
     }
   ],
   "disagreements": [

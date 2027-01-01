@@ -1,0 +1,266 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "undo-it",
+  "title": "Undo it",
+  "summary": "Find the inverse of a function, test it, and read it from a graph or table.",
+  "skills": ["math.functions.undo-functions"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-inside",
+        "type": "numeric",
+        "skills": ["math.functions.put-together"],
+        "prompt": "f(x) = 4x and g(x) = x − 7. What is g(f(3))?",
+        "answer": 5,
+        "mistakes": [
+          {
+            "answer": -16,
+            "feedback": "That is f(g(3)). Begin with the inside, f."
+          }
+        ],
+        "hints": [
+          {
+            "text": "First f(3).",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "f(3) = 12, and 12 − 7 = 5.",
+        "difficulty": 1.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The question backward",
+      "body": "A taxi asks C(m) = 3 + 2m dollars for m miles. You have 17 dollars. How far can you go? Here you know the *output*, and look for the *input*. If you ask this often, you want a rule for it."
+    },
+    {
+      "id": "find",
+      "type": "text",
+      "title": "Find the rule",
+      "body": "Solve C = 3 + 2m for m: C − 3 = 2m, so $m = \\frac{C - 3}{2}$.\n\nThis is the **inverse function**. Dollars go in, and miles come out. People write $C^{-1}$. Mind: this is no power! It does not mean 1 ÷ C.\n\n17 dollars: (17 − 3) ÷ 2 = 7 miles.",
+      "sources": ["im-inverse"]
+    },
+    {
+      "id": "cube",
+      "type": "example",
+      "title": "With a power and a fraction",
+      "problem": "Find the inverse of $f(x) = 2x^3 - 5$ and of $g(x) = \\frac{x + 1}{x - 2}$.",
+      "work": [
+        "f: $y + 5 = 2x^3$, so $x = \\sqrt[3]{\\frac{y + 5}{2}}$.",
+        "g: multiply by x − 2: y(x − 2) = x + 1.",
+        "Bring all x to one side: yx − x = 2y + 1, so x(y − 1) = 2y + 1.",
+        "$x = \\frac{2y + 1}{y - 1}$"
+      ],
+      "answer": "$f^{-1}(y) = \\sqrt[3]{\\frac{y + 5}{2}}$ and $g^{-1}(y) = \\frac{2y + 1}{y - 1}$. At the end, you may call the letter x again.",
+      "sources": ["mit-strang-4"]
+    },
+    {
+      "id": "verify",
+      "type": "example",
+      "title": "Prove it with a composition",
+      "problem": "Are f(x) = 3x − 6 and $g(x) = \\frac{x}{3} + 2$ inverse to each other?",
+      "work": ["f(g(x)) = 3(x/3 + 2) − 6 = x + 6 − 6 = x.", "g(f(x)) = (3x − 6)/3 + 2 = x − 2 + 2 = x."],
+      "answer": "Yes. Both orders bring back x. One number that works would not be enough: f and g have to undo each other for **every** x.",
+      "sources": ["mit-strang-4"]
+    },
+    {
+      "id": "mirror",
+      "type": "image",
+      "title": "Read it from a graph or a table",
+      "image": {
+        "src": "media/mirror.svg",
+        "alt": "A line of four points (1, 2), (2, 3), (3, 6), (4, 8), and its mirror at the slanted dashed line: (2, 1), (3, 2), (6, 3), (8, 4)."
+      },
+      "body": "When f(3) = 6, then $f^{-1}(6) = 3$. So each point (a, b) becomes (b, a). In a **table**, look for the 6 in the row of outputs, and read the input. In a **graph**, start at the height 6, go to the curve, and then down.\n\nDraw all swapped points, and you get the mirror at the dashed line y = x. In the picture, f is the **upper** line, and the lower one is its inverse.",
+      "sources": ["mit-strang-4"]
+    },
+    {
+      "id": "try-solve",
+      "type": "check",
+      "title": "Find an inverse",
+      "item": {
+        "id": "inverse-rule",
+        "type": "choice",
+        "skills": ["math.functions.undo-functions"],
+        "prompt": "Which rule is the inverse of $f(x) = \\frac{x - 4}{5}$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "5x + 4"
+          },
+          {
+            "id": "b",
+            "text": "5x − 4",
+            "feedback": "f takes 4 away, so the inverse has to add 4."
+          },
+          {
+            "id": "c",
+            "text": "5(x + 4)",
+            "feedback": "Undo the last step first: times 5, and then plus 4."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "f: first −4, then ÷ 5. Undo it from the end.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "y = (x − 4)/5, so 5y = x − 4, and x = 5y + 4.",
+        "difficulty": 2.2
+      },
+      "others": [
+        {
+          "id": "inverse-easy",
+          "type": "numeric",
+          "skills": ["math.functions.undo-functions"],
+          "prompt": "f(x) = x + 9. What is $f^{-1}(20)$?",
+          "answer": 11,
+          "mistakes": [
+            {
+              "answer": 29,
+              "feedback": "That is f(20). Go backward."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Which x gives 20?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "x + 9 = 20, so x = 11.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "inverse-hard",
+          "type": "numeric",
+          "skills": ["math.functions.undo-functions"],
+          "prompt": "$f(x) = \\frac{3x}{x + 2}$. What is $f^{-1}(2)$?",
+          "answer": 4,
+          "mistakes": [
+            {
+              "answer": 1.5,
+              "feedback": "That is f(2). Solve 3x ÷ (x + 2) = 2."
+            }
+          ],
+          "hints": [
+            {
+              "text": "3x = 2(x + 2)",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3x = 2x + 4, so x = 4.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "try-table",
+      "type": "check",
+      "title": "From a table",
+      "item": {
+        "id": "inverse-table",
+        "type": "numeric",
+        "skills": ["math.functions.undo-functions"],
+        "prompt": "A table shows f: f(1) = 4, f(2) = 7, f(4) = 9 and f(7) = 12. What is $f^{-1}(7)$?",
+        "answer": 2,
+        "mistakes": [
+          {
+            "answer": 12,
+            "feedback": "That is f(7). Look for 7 among the **outputs**."
+          }
+        ],
+        "hints": [
+          {
+            "text": "For which input is the output 7?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "f(2) = 7, so f⁻¹(7) = 2.",
+        "difficulty": 2.1
+      }
+    },
+    {
+      "id": "try-graph",
+      "type": "check",
+      "title": "From a graph",
+      "item": {
+        "id": "inverse-graph",
+        "type": "numeric",
+        "skills": ["math.functions.undo-functions"],
+        "prompt": "In the picture “Read it from a graph”, the **upper** line belongs to f. What is $f^{-1}(8)$?",
+        "answer": 4,
+        "mistakes": [
+          {
+            "answer": 3,
+            "feedback": "That belongs to the height 6. Go from the height 8 to the upper line, and then down."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which point of the upper line has the height 8?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "(4, 8) lies on f. So f⁻¹(8) = 4.",
+        "difficulty": 2.2
+      }
+    },
+    {
+      "id": "try-verify",
+      "type": "check",
+      "title": "Test a pair",
+      "item": {
+        "id": "verify-pair",
+        "type": "choice",
+        "skills": ["math.functions.undo-functions"],
+        "prompt": "Somebody claims that g(x) = x² + 1 undoes $f(x) = \\sqrt{x - 1}$ for x ≥ 1. Which work shows it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "f(5) = 2 and g(2) = 5, so it is true for all x.",
+            "feedback": "One number shows nothing about the others."
+          },
+          {
+            "id": "b",
+            "text": "$g(f(x)) = (\\sqrt{x - 1})^2 + 1 = x$"
+          },
+          {
+            "id": "c",
+            "text": "$g(x) \\cdot f(x) = 1$, as they are inverse.",
+            "feedback": "Inverse functions undo each other. They do not multiply to 1."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Put f into g. What must come out?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "(√(x − 1))² = x − 1, and plus 1 gives x. So g brings back every x ≥ 1.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "On some calculators, $x^{-1}$ means 1 ÷ x. But $f^{-1}(x)$ is not 1 ÷ f(x).\n\nFind a number that shows it, with f(x) = x + 9.",
+      "work": ["What is the inverse at 10? And 1 ÷ f(10)?"],
+      "answer": "f⁻¹(10) = 1, but 1 ÷ f(10) = 1/19. The same small sign means two things. With a function, it means “undo”."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “When undoing fails”. What does your calculator do with a square?"
+    }
+  ]
+}

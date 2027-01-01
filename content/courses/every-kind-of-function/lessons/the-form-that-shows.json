@@ -1,0 +1,288 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-form-that-shows",
+  "title": "The form that shows it",
+  "summary": "Factor or complete the square, and read the answer.",
+  "skills": ["math.functions.form-that-shows"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-level",
+        "type": "choice",
+        "skills": ["math.functions.graph-kinds"],
+        "prompt": "Far out, $y = \\frac{9x}{3x + 1}$ comes close to …",
+        "options": [
+          {
+            "id": "a",
+            "text": "0",
+            "feedback": "That would need a larger power at the bottom."
+          },
+          {
+            "id": "b",
+            "text": "3"
+          },
+          {
+            "id": "c",
+            "text": "9",
+            "feedback": "Divide by the 3 at the bottom."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Divide the numbers before x.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "9 ÷ 3 = 3.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One function, three coats",
+      "body": "A ball is thrown from a wall. Its height after t seconds is $h = -5t^2 + 20t + 25$ meters. Here are two more rules: $h = -5(t + 1)(t - 5)$ and $h = -5(t - 2)^2 + 45$. All three give the same height at each time. Why would anybody want three?"
+    },
+    {
+      "id": "three",
+      "type": "text",
+      "title": "Each form shows something else",
+      "body": "- $-5t^2 + 20t + 25$ shows the **start**: for t = 0, h = 25.\n- $-5(t + 1)(t - 5)$ shows the **zeros**: −1 and 5. The ball lands after 5 seconds. The −1 is before the throw, so it means nothing here.\n- $-5(t - 2)^2 + 45$ shows the **turning point** and the **symmetry**: 45 meters after 2 seconds. One second before and one second after that, the ball is equally high.\n\nSo ask first what you want to know. Then choose the form.",
+      "sources": ["im-vertex", "im-factored"]
+    },
+    {
+      "id": "factor",
+      "type": "example",
+      "title": "Get the zeros",
+      "problem": "Turn $-5t^2 + 20t + 25$ into factors.",
+      "work": [
+        "Take out −5: $-5(t^2 - 4t - 5)$.",
+        "Find two numbers with the product −5 and the sum −4: −5 and 1.",
+        "$-5(t - 5)(t + 1)$"
+      ],
+      "answer": "A product is 0 only when one of its factors is 0. So the zeros are 5 and −1."
+    },
+    {
+      "id": "square",
+      "type": "example",
+      "title": "Get the turning point",
+      "problem": "Complete the square in $-5t^2 + 20t + 25$.",
+      "work": [
+        "Take −5 out of the first two parts: $-5(t^2 - 4t) + 25$.",
+        "Half of −4 is −2, and its square is 4. Add 4 and take it away again: $-5(t^2 - 4t + 4 - 4) + 25$.",
+        "$-5((t - 2)^2 - 4) + 25 = -5(t - 2)^2 + 20 + 25$"
+      ],
+      "answer": "$-5(t - 2)^2 + 45$. The square is never negative. So h is at most 45, and that is when t = 2.",
+      "sources": ["im-vertex"]
+    },
+    {
+      "id": "try-which",
+      "type": "check",
+      "title": "Which form?",
+      "item": {
+        "id": "which-form",
+        "type": "match",
+        "skills": ["math.functions.form-that-shows"],
+        "prompt": "What does each form of a function show at once? Match.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "y = 3(x − 2)(x + 8)",
+            "right": "the zeros"
+          },
+          {
+            "id": "b",
+            "left": "y = 3(x + 3)² − 75",
+            "right": "the lowest point"
+          },
+          {
+            "id": "c",
+            "left": "y = 3x² + 18x − 48",
+            "right": "the height at x = 0"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Put x = 0 into the last one.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Factors give zeros, a square gives the turning point, and the number alone gives the start.",
+        "difficulty": 2.2
+      }
+    },
+    {
+      "id": "try-factor",
+      "type": "check",
+      "title": "Factor it",
+      "item": {
+        "id": "profit-zero",
+        "type": "numeric",
+        "skills": ["math.functions.form-that-shows"],
+        "prompt": "A stand’s profit at a price of p dollars is $-2p^2 + 24p - 40$ dollars (made up). Factor it. What is the **larger** price at which the profit is 0?",
+        "answer": 10,
+        "mistakes": [
+          {
+            "answer": 2,
+            "feedback": "That is the smaller one."
+          },
+          {
+            "answer": 20,
+            "feedback": "Take out −2 first: p² − 12p + 20."
+          }
+        ],
+        "hints": [
+          {
+            "text": "−2(p² − 12p + 20). Two numbers with the product 20 and the sum 12?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "−2(p − 2)(p − 10), so the zeros are 2 and 10. Between them the stand earns money.",
+        "difficulty": 2.2,
+        "unit": "$"
+      },
+      "others": [
+        {
+          "id": "factor-easy",
+          "type": "numeric",
+          "skills": ["math.functions.form-that-shows"],
+          "prompt": "What is the larger zero of x² − 9x + 14?",
+          "answer": 7,
+          "mistakes": [
+            {
+              "answer": 2,
+              "feedback": "That is the smaller one."
+            },
+            {
+              "answer": -7,
+              "feedback": "(x − 7) is 0 at 7."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Product 14 and sum 9",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "(x − 2)(x − 7), so 2 and 7.",
+          "difficulty": 1.7
+        },
+        {
+          "id": "factor-hard",
+          "type": "numeric",
+          "skills": ["math.functions.form-that-shows"],
+          "prompt": "A garden has a fence of 60 meters on three sides, and a wall on the fourth. With x meters for each side at the wall, the area is $60x - 2x^2$. What is the largest area, in square meters?",
+          "answer": 450,
+          "mistakes": [
+            {
+              "answer": 15,
+              "feedback": "That is the x of the largest area. Put it in."
+            },
+            {
+              "answer": 30,
+              "feedback": "That is a zero."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Zeros: 0 and 30. The turning point lies halfway.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2x(30 − x) has the zeros 0 and 30. At 15, it is 900 − 450 = 450.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "try-square",
+      "type": "check",
+      "title": "Complete the square",
+      "item": {
+        "id": "best-price",
+        "type": "numeric",
+        "skills": ["math.functions.form-that-shows"],
+        "prompt": "The same profit is $-2(p - 6)^2 + k$ dollars. What is k, the largest profit?",
+        "answer": 32,
+        "mistakes": [
+          {
+            "answer": -40,
+            "feedback": "That is the profit at a price of 0."
+          },
+          {
+            "answer": -112,
+            "feedback": "Mind the signs: −2 · (−36) = +72."
+          },
+          {
+            "answer": -4,
+            "feedback": "−2 · (−36) is 72, and not 36."
+          }
+        ],
+        "hints": [
+          {
+            "text": "−2(p² − 12p + 36 − 36) − 40",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "−2(p − 6)² + 72 − 40, so k = 32. At 6 dollars, the stand earns most.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-meaning",
+      "type": "check",
+      "title": "Say what it means",
+      "item": {
+        "id": "read-symmetry",
+        "type": "choice",
+        "skills": ["math.functions.form-that-shows"],
+        "prompt": "The profit is $-2(p - 6)^2 + 32$. What does this form tell you without any more work?",
+        "options": [
+          {
+            "id": "a",
+            "text": "5 dollars and 7 dollars bring the same profit."
+          },
+          {
+            "id": "b",
+            "text": "At a price of 0 dollars, the profit is 32 dollars.",
+            "feedback": "At p = 0, the square is 36."
+          },
+          {
+            "id": "c",
+            "text": "The profit is 0 at 6 dollars.",
+            "feedback": "At 6 dollars it is largest."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does (p − 6)² do for 5 and for 7?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "(−1)² = 1². So both lie equally far from the best price. This is the symmetry.",
+        "difficulty": 2.2
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A computer finds zeros and turning points for you.\n\nWhy is it still worth seeing them in the form?",
+      "work": ["What can you say about *all* prices, and not only about one?"],
+      "answer": "The form also says **why**. A square is never negative, so nothing can beat 32. And when the 32 changes, you see at once that the best price stays 6."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A rate in another coat”. You do the same with powers."
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "lines-and-parabolas",
+  "title": "Lines and parabolas",
+  "summary": "Draw both from a few points that matter.",
+  "skills": ["math.functions.graph-kinds"],
+  "modalities": ["read", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Which points matter?",
+      "body": "You could work out a hundred points to draw a graph. A computer does just that. But people ask other questions: where does it start? When is it zero? Where is it highest? A few points answer them all, and they are also the quickest way to draw it. Each kind of function has its own."
+    },
+    {
+      "id": "two-kinds",
+      "type": "image",
+      "title": "A line and a parabola",
+      "image": {
+        "src": "media/line-parabola.svg",
+        "alt": "A rising line through (0, −4) and (2, 0), and a parabola that opens down with zeros at −1 and 3 and its top at (1, 4)."
+      },
+      "body": "**A line**, such as y = 2x − 4: mark where it crosses both axes. For x = 0, y = −4. For y = 0, x = 2. These are its **intercepts**. Draw through both.\n\n**A parabola**, such as y = −(x + 1)(x − 3): mark its zeros, −1 and 3. The turning point lies halfway, at x = 1, with y = −(2)(−2) = 4. The minus in front opens it down, so this is the **maximum**. For x = 0, y = 3.",
+      "sources": ["im-factored"]
+    },
+    {
+      "id": "draw",
+      "type": "example",
+      "title": "Draw one yourself",
+      "problem": "Sketch y = x² − 6x + 5.",
+      "work": [
+        "Zeros: x² − 6x + 5 = (x − 1)(x − 5), so 1 and 5.",
+        "The turning point lies halfway, at x = 3: 9 − 18 + 5 = −4.",
+        "It opens up, so (3, −4) is the minimum. For x = 0, y = 5.",
+        "Mirror: (6, 5) lies as far from the middle as (0, 5)."
+      ],
+      "answer": "Five points and a smooth curve. Nobody needs a hundred.",
+      "sources": ["im-factored"]
+    },
+    {
+      "id": "try-line",
+      "type": "check",
+      "title": "Mark a line",
+      "item": {
+        "id": "line-zero",
+        "type": "numeric",
+        "skills": ["math.functions.graph-kinds"],
+        "prompt": "Where does the line y = 12 − 3x cross the x-axis?",
+        "answer": 4,
+        "mistakes": [
+          {
+            "answer": 12,
+            "feedback": "That is where it crosses the y-axis."
+          },
+          {
+            "answer": -4,
+            "feedback": "12 − 3x = 0, so 3x = 12."
+          }
+        ],
+        "hints": [
+          {
+            "text": "On the x-axis, y is 0.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0 = 12 − 3x, so x = 4.",
+        "difficulty": 1.8
+      }
+    },
+    {
+      "id": "try-turn",
+      "type": "check",
+      "title": "Find the turning point",
+      "item": {
+        "id": "turn-x",
+        "type": "numeric",
+        "skills": ["math.functions.graph-kinds"],
+        "prompt": "The parabola y = (x + 2)(x − 8) has its lowest point halfway between its zeros. How high does it lie there?",
+        "answer": -25,
+        "mistakes": [
+          {
+            "answer": 3,
+            "feedback": "That is how far it lies across. Put 3 into the rule."
+          },
+          {
+            "answer": 5,
+            "feedback": "That is half of the way between the zeros."
+          },
+          {
+            "answer": -16,
+            "feedback": "That is the height for x = 0."
+          }
+        ],
+        "hints": [
+          {
+            "text": "The zeros are −2 and 8. What lies halfway?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "x = 3, and (5)(−5) = −25.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "turn-easy",
+          "type": "choice",
+          "skills": ["math.functions.graph-kinds"],
+          "prompt": "A parabola has the zeros 2 and 6. Where does its turning point lie?",
+          "options": [
+            {
+              "id": "a",
+              "text": "at x = 0",
+              "feedback": "That is where it crosses the y-axis."
+            },
+            {
+              "id": "b",
+              "text": "at x = 4"
+            },
+            {
+              "id": "c",
+              "text": "at x = 8",
+              "feedback": "You added them. Take half."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Halfway between both",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "(2 + 6) ÷ 2 = 4.",
+          "difficulty": 1.5
+        },
+        {
+          "id": "turn-hard",
+          "type": "numeric",
+          "skills": ["math.functions.graph-kinds"],
+          "prompt": "The parabola y = a(x − 1)(x − 7) has its highest point at a height of 18. What is a?",
+          "answer": -2,
+          "mistakes": [
+            {
+              "answer": 2,
+              "feedback": "At x = 4, (3)(−3) is negative. Which a makes it 18?"
+            },
+            {
+              "answer": 18,
+              "feedback": "That is the height."
+            }
+          ],
+          "hints": [
+            {
+              "text": "The turning point lies at x = 4. Put it in.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "a × 3 × (−3) = 18, so a = −2.",
+          "difficulty": 2.6
+        }
+      ]
+    },
+    {
+      "id": "try-max",
+      "type": "check",
+      "title": "High or low?",
+      "item": {
+        "id": "max-or-min",
+        "type": "choice",
+        "skills": ["math.functions.graph-kinds"],
+        "prompt": "Which parabola has a **maximum**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "y = 3(x − 2)² − 7, as it lies below 0",
+            "feedback": "It opens up, so it has a lowest point."
+          },
+          {
+            "id": "b",
+            "text": "y = (x + 4)(x + 9), as all its numbers are positive",
+            "feedback": "Look only at the number before x²."
+          },
+          {
+            "id": "c",
+            "text": "y = 5 − 2x², as it opens down"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one opens down?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The number before x² is −2. So it opens down, and 5 is its greatest value.",
+        "difficulty": 1.8
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A parabola has its turning point at (2, 3) and opens up.\n\nHow many zeros does it have?",
+      "work": ["Draw it. Does it reach the x-axis?"],
+      "answer": "None. Its lowest point lies above the axis. So you can’t always start with the zeros. Then use the turning point and the y-intercept."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Corners, jumps and roots”. Not every graph is smooth."
+    }
+  ]
+}

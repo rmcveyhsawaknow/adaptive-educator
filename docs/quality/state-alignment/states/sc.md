@@ -6,34 +6,34 @@ Department of education: [South Carolina Department of Education](https://ed.sc.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 210 published courses. "With all courses" counts the 218 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 217 published courses. "With all courses" counts the 225 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                  | With all courses                       |
 | ---------------- | ------------------ | -------------------------------------- | -------------------------------------- |
 | Math             | K-2                | 31 + 31 of 90, and 6 with a helper     | 31 + 31 of 90, and 6 with a helper     |
-| Math             | 3-5                | 46 + 35 of 104, and 3 with a helper    | 46 + 35 of 104, and 3 with a helper    |
+| Math             | 3-5                | 56 + 30 of 104, and 4 with a helper    | 56 + 30 of 104, and 4 with a helper    |
 | Math             | 6-8                | 81 + 29 of 131                         | 81 + 29 of 131                         |
 | Math             | 9-12               | 68 + 65 of 279                         | 68 + 65 of 279                         |
 | Math             | More than one band | 18 + 18 of 41                          | 18 + 18 of 41                          |
 | English          | K-2                | 59 + 74 of 358, and 57 with a helper   | 59 + 74 of 358, and 57 with a helper   |
-| English          | 3-5                | 76 + 97 of 366, and 84 with a helper   | 76 + 97 of 366, and 84 with a helper   |
-| English          | 6-8                | 84 + 96 of 287, and 54 with a helper   | 84 + 96 of 287, and 54 with a helper   |
-| English          | 9-12               | 46 + 140 of 371, and 123 with a helper | 46 + 140 of 371, and 123 with a helper |
+| English          | 3-5                | 76 + 97 of 366, and 85 with a helper   | 76 + 97 of 366, and 85 with a helper   |
+| English          | 6-8                | 85 + 119 of 287, and 68 with a helper  | 85 + 119 of 287, and 68 with a helper  |
+| English          | 9-12               | 46 + 140 of 371, and 125 with a helper | 46 + 140 of 371, and 125 with a helper |
 | Science          | K-2                | 48 + 23 of 115, and 21 with a helper   | 48 + 23 of 115, and 21 with a helper   |
-| Science          | 3-5                | 79 + 39 of 157, and 1 with a helper    | 79 + 39 of 157, and 1 with a helper    |
-| Science          | 6-8                | 114 + 61 of 201                        | 114 + 61 of 201                        |
-| Science          | 9-12               | 61 + 182 of 335                        | 61 + 182 of 335                        |
+| Science          | 3-5                | 84 + 34 of 157, and 1 with a helper    | 84 + 34 of 157, and 1 with a helper    |
+| Science          | 6-8                | 114 + 66 of 201                        | 114 + 66 of 201                        |
+| Science          | 9-12               | 85 + 144 of 335, and 14 with a helper  | 85 + 144 of 335, and 14 with a helper  |
 | Social studies   | K-2                | 2 + 25 of 44, and 1 with a helper      | 2 + 25 of 44, and 1 with a helper      |
 | Social studies   | 3-5                | 0 + 30 of 76                           | 0 + 30 of 76                           |
 | Social studies   | 6-8                | 0 + 59 of 96                           | 0 + 59 of 96                           |
 | Social studies   | 9-12               | 5 + 69 of 151                          | 5 + 69 of 151                          |
 | Computing        | K-2                | 4 + 29 of 75                           | 28 + 19 of 75, and 15 with a helper    |
 | Computing        | 3-5                | 15 + 44 of 108                         | 45 + 38 of 108, and 6 with a helper    |
-| Computing        | 6-8                | 22 + 47 of 119                         | 31 + 50 of 119                         |
+| Computing        | 6-8                | 22 + 49 of 119                         | 31 + 51 of 119                         |
 | Computing        | 9-12               | 6 + 73 of 121                          | 6 + 75 of 121                          |
-| Personal finance | 9-12               | 14 + 22 of 50                          | 14 + 22 of 50                          |
+| Personal finance | 9-12               | 15 + 21 of 50                          | 15 + 21 of 50                          |
 
-Not compared: Arts and Career and technical education. The reviewers compared 31 of our courses with tests or program standards of South Carolina. What they found stands in the result of each course.
+Not compared: Arts and Career and technical education. The reviewers compared 32 of our courses with tests or program standards of South Carolina. What they found stands in the result of each course.
 
 ## Standards
 
