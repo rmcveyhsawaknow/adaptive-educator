@@ -6,7 +6,7 @@ Department of education: [Virginia Department of Education](https://www.doe.virg
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 210 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 210 published courses. "With all courses" counts the 218 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
@@ -14,12 +14,12 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 3-5    | 106 + 137 of 310, and 5 with a helper | 106 + 137 of 310, and 5 with a helper |
 | Math           | 6-8    | 127 + 100 of 265                      | 127 + 100 of 265                      |
 | Math           | 9-12   | 192 + 305 of 868                      | 192 + 305 of 868                      |
-| English        | K-2    | 69 + 54 of 234, and 31 with a helper  | 69 + 54 of 234, and 31 with a helper  |
-| English        | 3-5    | 62 + 103 of 257, and 58 with a helper | 62 + 103 of 257, and 58 with a helper |
+| English        | K-2    | 69 + 57 of 234, and 31 with a helper  | 69 + 57 of 234, and 31 with a helper  |
+| English        | 3-5    | 66 + 97 of 257, and 63 with a helper  | 66 + 97 of 257, and 63 with a helper  |
 | English        | 6-8    | 55 + 121 of 244, and 50 with a helper | 55 + 121 of 244, and 50 with a helper |
 | English        | 9-12   | 50 + 122 of 347, and 35 with a helper | 50 + 122 of 347, and 35 with a helper |
 | Science        | K-2    | 35 + 31 of 130, and 17 with a helper  | 35 + 31 of 130, and 17 with a helper  |
-| Science        | 3-5    | 24 + 51 of 150, and 1 with a helper   | 24 + 51 of 150, and 1 with a helper   |
+| Science        | 3-5    | 24 + 54 of 150, and 1 with a helper   | 24 + 54 of 150, and 1 with a helper   |
 | Science        | 6-8    | 24 + 58 of 175, and 3 with a helper   | 24 + 58 of 175, and 3 with a helper   |
 | Science        | 9-12   | 8 + 67 of 261                         | 8 + 67 of 261                         |
 | Social studies | K-2    | 9 + 41 of 154                         | 9 + 41 of 154                         |

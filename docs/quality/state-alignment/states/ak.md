@@ -6,7 +6,7 @@ Department of education: [Alaska Department of Education & Early Development](ht
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 210 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 210 published courses. "With all courses" counts the 218 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                  | With all courses                       |
 | -------------- | ------ | -------------------------------------- | -------------------------------------- |
@@ -14,8 +14,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 3-5    | 106 + 16 of 125                        | 106 + 16 of 125                        |
 | Math           | 6-8    | 119 + 10 of 134                        | 119 + 10 of 134                        |
 | Math           | 9-12   | 166 + 23 of 192, and 3 with a helper   | 166 + 23 of 192, and 3 with a helper   |
-| English        | K-2    | 94 + 18 of 224, and 32 with a helper   | 94 + 18 of 224, and 32 with a helper   |
-| English        | 3-5    | 134 + 38 of 262, and 84 with a helper  | 134 + 38 of 262, and 84 with a helper  |
+| English        | K-2    | 94 + 19 of 224, and 32 with a helper   | 94 + 19 of 224, and 32 with a helper   |
+| English        | 3-5    | 138 + 29 of 262, and 95 with a helper  | 138 + 29 of 262, and 95 with a helper  |
 | English        | 6-8    | 152 + 20 of 273, and 101 with a helper | 152 + 20 of 273, and 101 with a helper |
 | English        | 9-12   | 61 + 26 of 228, and 41 with a helper   | 61 + 26 of 228, and 41 with a helper   |
 | Science        | K-2    | 22 + 3 of 33, and 7 with a helper      | 22 + 3 of 33, and 7 with a helper      |

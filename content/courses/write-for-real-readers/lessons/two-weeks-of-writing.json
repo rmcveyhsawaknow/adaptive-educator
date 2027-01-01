@@ -2,10 +2,10 @@
   "$schema": "../../../../src/schema/json/lesson.schema.json",
   "id": "two-weeks-of-writing",
   "title": "Two weeks of writing",
-  "summary": "For two weeks, you wrote often, alone and together, by hand and on a screen.",
-  "skills": ["ela.writing.short-and-long", "ela.writing.share-a-screen"],
+  "summary": "For two weeks, you wrote often: short and long, for different readers and subjects.",
+  "skills": ["ela.writing.short-and-long"],
   "modalities": ["read", "hands-on"],
-  "minutes": 45,
+  "minutes": 40,
   "steps": [
     {
       "id": "hook",
@@ -17,14 +17,13 @@
       "id": "log",
       "type": "text",
       "title": "Keep a list",
-      "body": "Make a list with four columns: day, text, reader, minutes. Most days take 10 to 20 minutes. Plan at least **five** texts, for different readers:\n\n- three **short** ones of ten minutes, on different days: a note, what you saw in an experiment, or how you solved a problem in math\n\n- one **long** one over several days, with a plan, a first draft and a second look\n\n- one that you write **together**"
+      "body": "Make a list with four columns: day, text, reader, minutes. Most days take 10 to 20 minutes. Plan at least **five** texts:\n\n- at least three **short** ones of ten minutes, on different days\n\n- one **long** one over several days, with a plan, a first draft and a second look\n\n- texts for at least **two readers** who are different\n\n- at least one text for **another school subject**: what you saw in an experiment, how you solved a problem in math, or what happened long ago"
     },
     {
-      "id": "screen",
+      "id": "find-out",
       "type": "text",
-      "title": "On a screen, with a grown-up near",
-      "body": "Type your long text, or copy it from your paper. Type it in one sitting: **half a page** in grade 3, **one page** in grade 4, **two pages** in grade 5. Look up one thing for it online with a grown-up, and say in your text where you found it.\n\nWrite the text for two with someone you know: in one file, or side by side at one screen. Each one has a part, and each one gives the other a helpful comment.",
-      "sources": ["ccss-w4"]
+      "title": "Find something out",
+      "body": "For your long text, find out something that you do not know yet. Look in a book, ask someone in your family, or go online with a grown-up. Plan one day for this. Say in your text where you found it."
     },
     {
       "id": "worked",
@@ -37,7 +36,7 @@
         "Friday to Wednesday: a report on crabs, for my class, 20 minutes each day",
         "Saturday: a page on our trip, together with my cousin, 30 minutes"
       ],
-      "answer": "Five texts for five readers. Three are short, one is long, and one is for two."
+      "answer": "Five texts for five readers. Three are short, one is long, and one is for two. The beans and the crabs are for science. For the crabs, one day was for looking things up in a book."
     },
     {
       "id": "check-ready",
@@ -140,12 +139,48 @@
       ]
     },
     {
+      "id": "check-subject",
+      "type": "check",
+      "title": "For another subject",
+      "item": {
+        "id": "ready-subject",
+        "type": "choice",
+        "skills": ["ela.writing.short-and-long"],
+        "prompt": "You let three balls drop and measured how high each one bounced. Which text is writing for **science**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Once there was a ball that wanted to fly.”",
+            "feedback": "This is a story. What did you measure?"
+          },
+          {
+            "id": "b",
+            "text": "“The rubber ball bounced highest: 30 inches. The clay ball did not bounce.”"
+          },
+          {
+            "id": "c",
+            "text": "“Please buy new balls for our class.”",
+            "feedback": "This is a wish with no reason yet. What did you find out?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one tells what you saw?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It tells what was done and what was found, with a number.",
+        "difficulty": 0.1
+      }
+    },
+    {
       "id": "show-two-weeks",
       "title": "Show your list and your texts",
       "type": "helper",
-      "skills": ["ela.writing.short-and-long", "ela.writing.share-a-screen"],
+      "skills": ["ela.writing.short-and-long"],
       "difficulty": -0.3,
-      "body": "1. Write for two weeks, and keep your list.\n\n2. Lay out the list and all the texts.\n\n3. Show the first draft and the last version of your **long** text. Say what you changed.\n\n4. Show what you typed, and the place where you say where you looked something up.\n\n5. Show the text that you wrote with someone else. Tell who wrote which part, and read out one comment.",
+      "body": "1. Write for two weeks, and keep your list.\n\n2. Lay out the list and all the texts.\n\n3. Show the first draft and the last version of your **long** text. Say what you changed.\n\n4. Show two texts for different readers. Say how they are different.\n\n5. Show the text for another school subject.\n\n6. Point to what you found out, and to the place where you say where it is from.",
       "minutes": 25,
       "things": ["your list", "all your texts"],
       "lookFor": [
@@ -163,25 +198,20 @@
         },
         {
           "id": "readers",
-          "text": "Wrote for at least two readers or subjects that are different",
+          "text": "Wrote for at least two readers who are different",
           "back": "log",
           "must": true
         },
         {
-          "id": "typed",
-          "text": "Typed in one sitting: half a page in grade 3, one page in grade 4, two pages in grade 5",
-          "back": "screen",
+          "id": "subject",
+          "text": "Wrote at least one text for another school subject, such as science, math or history",
+          "back": "log",
           "must": true
         },
         {
           "id": "looked-up",
-          "text": "Looked something up online, and said where it is from",
-          "back": "screen"
-        },
-        {
-          "id": "together",
-          "text": "Wrote one text on a screen with someone else, and gave a helpful comment",
-          "back": "screen",
+          "text": "Found out something for the long text, and said where it is from",
+          "back": "find-out",
           "must": true
         }
       ],

@@ -6,7 +6,7 @@ Department of education: [Nebraska Department of Education](https://www.educatio
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 210 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 210 published courses. "With all courses" counts the 218 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                | With all courses                     |
 | -------------- | ------ | ------------------------------------ | ------------------------------------ |
@@ -14,8 +14,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 3-5    | 93 + 18 of 115                       | 93 + 18 of 115                       |
 | Math           | 6-8    | 96 + 26 of 126                       | 96 + 26 of 126                       |
 | Math           | 9-12   | 50 + 73 of 141                       | 50 + 73 of 141                       |
-| English        | K-2    | 58 + 64 of 264, and 52 with a helper | 58 + 64 of 264, and 52 with a helper |
-| English        | 3-5    | 71 + 63 of 233, and 75 with a helper | 71 + 63 of 233, and 75 with a helper |
+| English        | K-2    | 58 + 66 of 264, and 52 with a helper | 58 + 66 of 264, and 52 with a helper |
+| English        | 3-5    | 72 + 63 of 233, and 82 with a helper | 72 + 63 of 233, and 82 with a helper |
 | English        | 6-8    | 89 + 53 of 215, and 61 with a helper | 89 + 53 of 215, and 61 with a helper |
 | English        | 9-12   | 29 + 40 of 139, and 23 with a helper | 29 + 40 of 139, and 23 with a helper |
 | Science        | K-2    | 26 + 5 of 42, and 10 with a helper   | 26 + 5 of 42, and 10 with a helper   |

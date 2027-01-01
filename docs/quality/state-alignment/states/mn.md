@@ -6,7 +6,7 @@ Department of education: [Minnesota Department of Education](https://education.m
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 210 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 210 published courses. "With all courses" counts the 218 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
@@ -14,8 +14,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 3-5    | 37 + 48 of 109                        | 37 + 48 of 109                        |
 | Math           | 6-8    | 60 + 36 of 107                        | 60 + 36 of 107                        |
 | Math           | 9-12   | 46 + 25 of 78                         | 46 + 25 of 78                         |
-| English        | K-2    | 24 + 50 of 224, and 19 with a helper  | 24 + 50 of 224, and 19 with a helper  |
-| English        | 3-5    | 30 + 123 of 208, and 26 with a helper | 30 + 123 of 208, and 26 with a helper |
+| English        | K-2    | 24 + 51 of 224, and 19 with a helper  | 24 + 51 of 224, and 19 with a helper  |
+| English        | 3-5    | 30 + 125 of 208, and 35 with a helper | 30 + 125 of 208, and 35 with a helper |
 | English        | 6-8    | 37 + 113 of 189, and 27 with a helper | 37 + 113 of 189, and 27 with a helper |
 | English        | 9-12   | 25 + 69 of 191, and 9 with a helper   | 25 + 69 of 191, and 9 with a helper   |
 | Science        | K-2    | 15 + 15 of 45, and 7 with a helper    | 15 + 15 of 45, and 7 with a helper    |

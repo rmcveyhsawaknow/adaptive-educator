@@ -6,7 +6,7 @@ Department of education: [North Carolina Department of Public Instruction](https
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 210 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 210 published courses. "With all courses" counts the 218 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
@@ -14,8 +14,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 3-5    | 131 + 21 of 174                       | 131 + 21 of 174                       |
 | Math           | 6-8    | 192 + 17 of 234                       | 192 + 17 of 234                       |
 | Math           | 9-12   | 207 + 87 of 379                       | 207 + 87 of 379                       |
-| English        | K-2    | 66 + 8 of 186, and 48 with a helper   | 66 + 8 of 186, and 48 with a helper   |
-| English        | 3-5    | 96 + 18 of 215, and 92 with a helper  | 96 + 18 of 215, and 92 with a helper  |
+| English        | K-2    | 66 + 9 of 186, and 48 with a helper   | 66 + 9 of 186, and 48 with a helper   |
+| English        | 3-5    | 99 + 12 of 215, and 101 with a helper | 99 + 12 of 215, and 101 with a helper |
 | English        | 6-8    | 123 + 9 of 196, and 64 with a helper  | 123 + 9 of 196, and 64 with a helper  |
 | English        | 9-12   | 35 + 10 of 131, and 43 with a helper  | 35 + 10 of 131, and 43 with a helper  |
 | Science        | K-2    | 14 + 21 of 49, and 4 with a helper    | 14 + 21 of 49, and 4 with a helper    |

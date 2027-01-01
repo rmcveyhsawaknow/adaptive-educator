@@ -6,7 +6,7 @@ Department of education: [New York State Education Department](https://www.nysed
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 210 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 210 published courses. "With all courses" counts the 218 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
@@ -14,8 +14,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 3-5                | 123 + 4 of 128, and 1 with a helper   | 123 + 4 of 128, and 1 with a helper   |
 | Math           | 6-8                | 122 + 4 of 127                        | 122 + 4 of 127                        |
 | Math           | 9-12               | 161 + 49 of 211                       | 161 + 49 of 211                       |
-| English        | K-2                | 54 + 21 of 156, and 29 with a helper  | 54 + 21 of 156, and 29 with a helper  |
-| English        | 3-5                | 77 + 24 of 184, and 76 with a helper  | 77 + 24 of 184, and 76 with a helper  |
+| English        | K-2                | 54 + 22 of 156, and 29 with a helper  | 54 + 22 of 156, and 29 with a helper  |
+| English        | 3-5                | 80 + 18 of 184, and 79 with a helper  | 80 + 18 of 184, and 79 with a helper  |
 | English        | 6-8                | 104 + 40 of 225, and 75 with a helper | 104 + 40 of 225, and 75 with a helper |
 | English        | 9-12               | 19 + 20 of 112, and 31 with a helper  | 19 + 20 of 112, and 31 with a helper  |
 | Science        | K-2                | 23 + 3 of 34, and 7 with a helper     | 23 + 3 of 34, and 7 with a helper     |

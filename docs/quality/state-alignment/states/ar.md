@@ -6,7 +6,7 @@ Department of education: [Arkansas Department of Education, Division of Elementa
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 202 published courses. "With all courses" counts the 210 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 210 published courses. "With all courses" counts the 218 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades             | Today                                 | With all courses                      |
 | -------------- | ------------------ | ------------------------------------- | ------------------------------------- |
@@ -15,8 +15,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Math           | 6-8                | 98 + 15 of 116                        | 98 + 15 of 116                        |
 | Math           | 9-12               | 125 + 75 of 264                       | 125 + 75 of 264                       |
 | Math           | More than one band | 67 + 32 of 101, and 1 with a helper   | 67 + 32 of 101, and 1 with a helper   |
-| English        | K-2                | 91 + 34 of 221, and 33 with a helper  | 91 + 34 of 221, and 33 with a helper  |
-| English        | 3-5                | 120 + 40 of 206, and 34 with a helper | 120 + 40 of 206, and 34 with a helper |
+| English        | K-2                | 91 + 36 of 221, and 33 with a helper  | 91 + 36 of 221, and 33 with a helper  |
+| English        | 3-5                | 122 + 35 of 206, and 38 with a helper | 122 + 35 of 206, and 38 with a helper |
 | English        | 6-8                | 143 + 43 of 279, and 74 with a helper | 143 + 43 of 279, and 74 with a helper |
 | English        | 9-12               | 89 + 80 of 331, and 71 with a helper  | 89 + 80 of 331, and 71 with a helper  |
 | Science        | K-2                | 24 + 3 of 36, and 8 with a helper     | 24 + 3 of 36, and 8 with a helper     |
