@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "later-check",
-  "minutes": 26,
+  "minutes": 27,
   "title": "Show what you know: money for later",
-  "summary": "Twelve questions and one task about plans at work, Social Security and old age.",
+  "summary": "Thirteen questions and one task about plans at work, Social Security and old age.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -382,6 +382,38 @@
       "explanation": "About \\$2,000 a month is less than many people need. So other sources matter.",
       "difficulty": 2.1,
       "sources": ["average"]
+    },
+    {
+      "id": "u-zero",
+      "type": "choice",
+      "skills": ["social-studies.economics.retirement-income"],
+      "prompt": "Lin worked for 28 years. How are the missing 7 years counted for her Social Security?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They are left out, and the average is of 28 years.",
+          "feedback": "The average is still of 35."
+        },
+        {
+          "id": "b",
+          "text": "They are counted with her best pay.",
+          "feedback": "There was no pay."
+        },
+        {
+          "id": "c",
+          "text": "as years with zero pay"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How many years go into the average?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The average is made of 35 years. Each zero pulls it down, so a few more years of work help twice.",
+      "difficulty": 2.1,
+      "sources": ["best-years"]
     },
     {
       "id": "u-task",
