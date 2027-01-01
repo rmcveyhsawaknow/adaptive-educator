@@ -21,15 +21,101 @@
       "sources": ["handbook"]
     },
     {
+      "id": "try-young-pay",
+      "type": "check",
+      "title": "Too young for this?",
+      "item": {
+        "id": "young-disability",
+        "type": "choice",
+        "skills": ["social-studies.economics.insurance-cover"],
+        "prompt": "Nia, 22, has started as an electrician. She has savings for one month. Her job offers disability cover for \\$18 a month. What speaks *for* it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Forty years of pay lie ahead of her, and an injury could end them."
+          },
+          {
+            "id": "b",
+            "text": "Young people get this cover for free later on.",
+            "feedback": "Nobody gets it for free, and it costs more later."
+          },
+          {
+            "id": "c",
+            "text": "It pays her doctor and the hospital if she has an accident at work.",
+            "feedback": "Health insurance does this."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What is the most valuable thing that she has?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "At \\$40,000 a year, forty years of work are \\$1.6 million. With one month of savings, she could not carry a long break.",
+        "difficulty": 2.3,
+        "sources": ["handbook"]
+      }
+    },
+    {
       "id": "programs",
       "type": "image",
       "title": "Who pays when?",
       "image": {
         "src": "media/who-pays.svg",
-        "alt": "Table. Workers’ comp: hurt at work. Plan from the job: ill, some months. State program: some states. Social Security: a year or more. Unemployment: laid off."
+        "alt": "Workers’ comp: hurt at work. Job plan: ill, some months. State plan: some states. Own policy: by contract. Social Security: a year. Unemployment: laid off."
       },
       "body": "**Workers’ compensation** pays doctors and a part of the wage after an injury *at work*, whoever was at fault. *Social Security* pays only if a person can’t do any real work for at least a year. Some states, such as California, have their own program for shorter times.",
       "sources": ["at-work", "disabled", "no-job"]
+    },
+    {
+      "id": "own-or-work",
+      "type": "text",
+      "title": "From the job, or your own?",
+      "body": "A plan *from the job* is cheap, and you mostly need no checkup. But it often ends when you leave.\n\nYour *own* policy costs more and may ask about your health. But it goes with you from job to job, and you choose how much it pays and for how long.\n\nA *state program* exists only in some states, such as California. It pays a part of the wage for a time that is limited.",
+      "sources": ["handbook"]
+    },
+    {
+      "id": "try-own",
+      "type": "check",
+      "title": "Which one goes with her?",
+      "item": {
+        "id": "own-or-work-q",
+        "type": "match",
+        "skills": ["social-studies.economics.insurance-cover"],
+        "prompt": "Match each fact with the kind of disability cover.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "It ends when Pam leaves the firm.",
+            "right": "plan from the job"
+          },
+          {
+            "id": "b",
+            "left": "It stays when Pam starts her own firm.",
+            "right": "her own policy"
+          },
+          {
+            "id": "c",
+            "left": "It pays only if she lives in a certain state.",
+            "right": "state program"
+          },
+          {
+            "id": "d",
+            "left": "It pays only if she can’t do any real work for a year.",
+            "right": "Social Security"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who runs it, and for whom?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Look at what you have already: job, state, savings. Then see if a gap is left for a policy of your own.",
+        "difficulty": 2.3,
+        "sources": ["disabled", "handbook"]
+      }
     },
     {
       "id": "try-program",
@@ -184,8 +270,82 @@
       "id": "public",
       "type": "text",
       "title": "Help from public programs",
-      "body": "**Unemployment insurance** is run by each state. Employers pay for it through a tax. It pays a part of the wage for some months to people who lost a job through no fault of their own. In a recession or a pandemic, millions lose work at once. The payments keep rent and food paid, and shops keep their customers.\n\n**Medicare** is federal health insurance for people from 65, and for some younger people with disabilities. Income does not matter. It is paid mostly from payroll taxes, premiums and general taxes.\n\n**Medicaid** is health cover for people with *low incomes*. Federal and state governments pay for it together, and each state sets rules.",
-      "sources": ["no-job", "medicare", "medicaid", "handbook"]
+      "body": "**Unemployment insurance** is run by each state. Employers pay for it through a tax. It pays a part of the wage for some months to people who lost a job through no fault of their own. In a recession or a pandemic, millions lose work at once. The payments keep rent and food paid, and shops keep their customers.\n\n**Medicare** is federal health insurance for people from 65, and for some younger people with disabilities. Income does not matter. It is paid mostly from payroll taxes, premiums and general taxes.\n\n**Medicaid** is health cover for people with *low incomes*. Federal and state governments pay for it together, from taxes, and each state sets rules. From 2027 on, many adults without small children must also show 80 hours of work, study or service a month. Being in school at least half-time counts.",
+      "sources": ["no-job", "medicare", "medicaid", "handbook", "medicaid-work"]
+    },
+    {
+      "id": "try-who-pays",
+      "type": "check",
+      "title": "Who pays for it?",
+      "item": {
+        "id": "program-money",
+        "type": "match",
+        "skills": ["social-studies.economics.insurance-cover"],
+        "prompt": "Where does the money come from? Match.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Medicare",
+            "right": "payroll taxes, premiums and general taxes"
+          },
+          {
+            "id": "b",
+            "left": "Medicaid",
+            "right": "taxes of the country and the state together"
+          },
+          {
+            "id": "c",
+            "left": "unemployment insurance",
+            "right": "a tax that employers pay"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which program is run by both governments together?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "All of us pay for these programs in some way, and most of us use one of them some day.",
+        "difficulty": 2.3,
+        "sources": ["medicare", "medicaid", "no-job"]
+      }
+    },
+    {
+      "id": "try-recession",
+      "type": "check",
+      "title": "When a factory closes",
+      "item": {
+        "id": "recession",
+        "type": "choice",
+        "skills": ["social-studies.economics.insurance-cover"],
+        "prompt": "A factory in a town closes, and 600 people lose their jobs. They get unemployment payments. How does this help the *baker* in town?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The state pays the baker for each lost customer.",
+            "feedback": "The money goes to the workers."
+          },
+          {
+            "id": "b",
+            "text": "It does not, because he has not lost a job.",
+            "feedback": "Who buys his bread?"
+          },
+          {
+            "id": "c",
+            "text": "The families can still buy bread, so he keeps his workers."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Where do the families spend the payments?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The payments keep some money moving. So one closed factory does not pull down all the shops around it.",
+        "difficulty": 2.75,
+        "sources": ["no-job"]
+      }
     },
     {
       "id": "try-medi",

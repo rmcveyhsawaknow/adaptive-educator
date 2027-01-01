@@ -1,0 +1,645 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "invest-check",
+  "minutes": 34,
+  "title": "Show what you know: invest",
+  "summary": "Twenty-one questions about stocks, bonds, funds, time and bets.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "t-asset-kinds",
+      "type": "match",
+      "skills": ["social-studies.economics.first-investments"],
+      "prompt": "Match each asset with what it can pay.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "house for rent",
+          "right": "rent"
+        },
+        {
+          "id": "b",
+          "left": "stock",
+          "right": "dividends"
+        },
+        {
+          "id": "c",
+          "left": "bond",
+          "right": "interest"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What does each owner get?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each of them can also change its price.",
+      "difficulty": 0.9,
+      "sources": ["smart"]
+    },
+    {
+      "id": "t-gain",
+      "type": "numeric",
+      "skills": ["social-studies.economics.first-investments"],
+      "prompt": "You buy 5 shares for \\$20 each. Each pays \\$1. You sell them for \\$26 each. How many dollars do you gain in all?",
+      "answer": 35,
+      "mistakes": [
+        {
+          "answer": 30,
+          "feedback": "Count the payments."
+        },
+        {
+          "answer": 5,
+          "feedback": "Count the change in price."
+        }
+      ],
+      "hints": [
+        {
+          "text": "A share can gain in two ways. Count both.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "30 + 5 = 35.",
+      "difficulty": 1.35,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-sell",
+      "type": "choice",
+      "skills": ["social-studies.economics.first-investments"],
+      "prompt": "Which of these takes the longest to turn into cash?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a house"
+        },
+        {
+          "id": "b",
+          "text": "shares of a large firm",
+          "feedback": "They sell in seconds."
+        },
+        {
+          "id": "c",
+          "text": "money in a savings account",
+          "feedback": "You can have it at once."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one needs a buyer and papers?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It can take months, and at a bad time, the price is low.",
+      "difficulty": 0.9
+    },
+    {
+      "id": "t-price-where",
+      "type": "choice",
+      "skills": ["social-studies.economics.first-investments"],
+      "prompt": "How do you find the price of a stock today?",
+      "options": [
+        {
+          "id": "a",
+          "text": "You ask the firm’s shop.",
+          "feedback": "The shop sells goods."
+        },
+        {
+          "id": "b",
+          "text": "You look up its ticker."
+        },
+        {
+          "id": "c",
+          "text": "You read what it cost last year.",
+          "feedback": "Prices change each second."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which short name does it have?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Exchanges, newspapers and money apps show the last price. Funds and bonds have pages, too.",
+      "difficulty": 1.35
+    },
+    {
+      "id": "t-coupon",
+      "type": "numeric",
+      "skills": ["social-studies.economics.first-investments"],
+      "prompt": "A firm sells a bond with a coupon of 4%. You buy it for \\$5,000. How many dollars of interest do you get in 3 years?",
+      "answer": 600,
+      "mistakes": [
+        {
+          "answer": 200,
+          "feedback": "This is for one year."
+        },
+        {
+          "answer": 5600,
+          "feedback": "This is with the loan."
+        }
+      ],
+      "hints": [
+        {
+          "text": "First find the interest of one year.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "200 × 3 = 600.",
+      "difficulty": 1.35,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-bond-kinds",
+      "type": "choice",
+      "skills": ["social-studies.economics.first-investments"],
+      "prompt": "Why does a bond of a firm mostly pay more than one of the US government?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Firms are nicer to lenders.",
+          "feedback": "They would like to pay less."
+        },
+        {
+          "id": "b",
+          "text": "The law says so.",
+          "feedback": "There is no such law."
+        },
+        {
+          "id": "c",
+          "text": "A firm can go broke."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do you want for more risk?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Nobody would take the risk without higher interest.",
+      "difficulty": 1.85,
+      "sources": ["bond"]
+    },
+    {
+      "id": "t-stock-year",
+      "type": "numeric",
+      "skills": ["social-studies.economics.first-investments"],
+      "prompt": "A stock starts the year at \\$25 and ends at \\$24. It paid \\$2 in dividends. How many dollars did one share bring, all together?",
+      "answer": 1,
+      "mistakes": [
+        {
+          "answer": 3,
+          "feedback": "The price fell."
+        },
+        {
+          "answer": 2,
+          "feedback": "Count the change in price, too."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Did the price rise or fall? What came in?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It lost \\$1 and paid \\$2: a gain of \\$1.",
+      "difficulty": 1.35,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-fund",
+      "type": "multi",
+      "skills": ["social-studies.economics.first-investments"],
+      "prompt": "What is good about a fund, compared with one stock? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "One bad firm can’t ruin you."
+        },
+        {
+          "id": "b",
+          "text": "You need little money to own many firms."
+        },
+        {
+          "id": "c",
+          "text": "It can never lose.",
+          "feedback": "In a bad year, it falls, too."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "What does the basket do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The price for it: a yearly cost, and never only the best stock.",
+      "difficulty": 1.35,
+      "sources": ["fund"]
+    },
+    {
+      "id": "t-calm",
+      "type": "choice",
+      "skills": ["social-studies.economics.first-investments"],
+      "prompt": "Who should *not* put all savings into a stock fund?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a man who needs the money in June"
+        },
+        {
+          "id": "b",
+          "text": "a woman of 25 who saves for old age",
+          "feedback": "She can wait."
+        },
+        {
+          "id": "c",
+          "text": "a girl who has 40 years of time",
+          "feedback": "She can wait."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who can’t wait after a loss?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "For near goals and for people who can’t bear a loss, savings and CDs fit better.",
+      "difficulty": 0.9
+    },
+    {
+      "id": "t-risk-order",
+      "type": "order",
+      "skills": ["social-studies.economics.first-investments"],
+      "prompt": "Put these in order from the lowest risk to the highest.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "CD at an insured bank"
+        },
+        {
+          "id": "b",
+          "text": "fund of government bonds"
+        },
+        {
+          "id": "c",
+          "text": "fund of 1,000 stocks"
+        },
+        {
+          "id": "d",
+          "text": "one stock of a small firm"
+        }
+      ],
+      "hints": [
+        {
+          "text": "How far can each one fall?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The possible gain goes up in the same order.",
+      "difficulty": 1.85,
+      "sources": ["smart"]
+    },
+    {
+      "id": "t-lump",
+      "type": "numeric",
+      "skills": ["social-studies.economics.first-investments"],
+      "prompt": "\\$600 grows by 8% a year. Use the Rule of 72. About how many dollars is it after 18 years?",
+      "answer": 2400,
+      "mistakes": [
+        {
+          "answer": 1200,
+          "feedback": "It doubles twice."
+        },
+        {
+          "answer": 1464,
+          "feedback": "This is simple interest."
+        }
+      ],
+      "hints": [
+        {
+          "text": "How often does it double in 18 years?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Two doublings: 1,200, and then 2,400.",
+      "difficulty": 1.35,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-series",
+      "type": "numeric",
+      "skills": ["social-studies.economics.first-investments"],
+      "prompt": "You put in \\$1,000 at the end of each year, at 10%. How many dollars do you have after the third payment?",
+      "answer": 3310,
+      "mistakes": [
+        {
+          "answer": 3000,
+          "feedback": "The first two payments earned."
+        },
+        {
+          "answer": 3300,
+          "feedback": "Gains bring gains, too."
+        }
+      ],
+      "hints": [
+        {
+          "text": "1,000, then 2,100. And then?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2,100 + 210 + 1,000 = 3,310.",
+      "difficulty": 1.85,
+      "unit": "dollars"
+    },
+    {
+      "id": "t-30-40",
+      "type": "choice",
+      "skills": ["social-studies.economics.first-investments"],
+      "prompt": "Two people save the same each year. One starts at 30, and one at 40. Why has the first one *much* more at 65?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Banks pay young people more.",
+          "feedback": "The rate is the same."
+        },
+        {
+          "id": "b",
+          "text": "The gains had ten more years."
+        },
+        {
+          "id": "c",
+          "text": "The first one put in twice as much.",
+          "feedback": "It was not twice as much."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What works for you while you wait?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Money in the early years has the most time to grow.",
+      "difficulty": 0.9
+    },
+    {
+      "id": "t-bet",
+      "type": "choice",
+      "skills": ["social-studies.economics.first-investments"],
+      "prompt": "Why is a lottery ticket no investment?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It costs too little.",
+          "feedback": "An investment can be small, too."
+        },
+        {
+          "id": "b",
+          "text": "Nobody ever wins.",
+          "feedback": "Somebody does."
+        },
+        {
+          "id": "c",
+          "text": "On average, you lose."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What happens to 1,000 people who play?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "And after the draw, you own nothing.",
+      "difficulty": 1.35,
+      "sources": ["teens"]
+    },
+    {
+      "id": "t-growth",
+      "type": "choice",
+      "skills": ["social-studies.economics.first-investments"],
+      "prompt": "Two stocks cost \\$50. One pays \\$3 a year, and its price hardly moves. The other pays nothing, but its firm grows fast. Who may like the *second* one?",
+      "options": [
+        {
+          "id": "a",
+          "text": "somebody who pays the rent from it each month",
+          "feedback": "It pays nothing each month."
+        },
+        {
+          "id": "b",
+          "text": "somebody who will not need the money for 20 years"
+        },
+        {
+          "id": "c",
+          "text": "somebody who wants no risk at all",
+          "feedback": "Its price can fall a lot."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "When does the person need money from it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Payments come now. Growth may come later, or not at all.",
+      "difficulty": 1.85
+    },
+    {
+      "id": "t-price-other",
+      "type": "match",
+      "skills": ["social-studies.economics.first-investments"],
+      "prompt": "Where do you find what it is worth today? Match.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "a stock",
+          "right": "its ticker on the site of an exchange"
+        },
+        {
+          "id": "b",
+          "left": "a mutual fund",
+          "right": "the page of the fund, once a day"
+        },
+        {
+          "id": "c",
+          "left": "a bond",
+          "right": "a bond page, as a price for each \\$100"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which one changes each second?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A fund’s price is worked out after the exchange closes.",
+      "difficulty": 1.35,
+      "sources": ["fund"]
+    },
+    {
+      "id": "t-stock-sides",
+      "type": "choice",
+      "skills": ["social-studies.economics.first-investments"],
+      "prompt": "Which sentence is right about owning one stock?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The firm has to pay you a dividend each year.",
+          "feedback": "It may, but it does not have to."
+        },
+        {
+          "id": "b",
+          "text": "You can’t lose more than half.",
+          "feedback": "You can lose all."
+        },
+        {
+          "id": "c",
+          "text": "Its price can rise a lot, and you can lose all that you paid."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What can an owner gain, and what can he lose?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An owner is paid last. This is why he hopes for more than a lender.",
+      "difficulty": 1.35,
+      "sources": ["stock"]
+    },
+    {
+      "id": "t-mix",
+      "type": "choice",
+      "skills": ["social-studies.economics.first-investments"],
+      "prompt": "Which person has spread the risk best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ann: ten stocks of ten oil firms",
+          "feedback": "If oil falls, all ten fall."
+        },
+        {
+          "id": "b",
+          "text": "Bo: a stock fund, a bond fund, and savings"
+        },
+        {
+          "id": "c",
+          "text": "Cy: one house and a loan for it",
+          "feedback": "It is one thing in one place."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look for different *kinds* of assets.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Stocks of one field move together. Different kinds often do not.",
+      "difficulty": 1.85
+    },
+    {
+      "id": "t-fund-bad",
+      "type": "multi",
+      "skills": ["social-studies.economics.first-investments"],
+      "prompt": "What are the bad sides of a fund? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "It has a yearly cost."
+        },
+        {
+          "id": "b",
+          "text": "You can’t choose the firms."
+        },
+        {
+          "id": "c",
+          "text": "It is only for rich people.",
+          "feedback": "Many funds take small sums."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "What do you give up?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You also never have only the best stock. For most people, the good sides count more.",
+      "difficulty": 1.35
+    },
+    {
+      "id": "t-returns",
+      "type": "choice",
+      "skills": ["social-studies.economics.first-investments"],
+      "prompt": "Good and bad year: P gains 4% or loses 1%. Q gains 12% or loses 15%. R gains 70% or loses 90%. Eva hates to lose, but wants a bit more than savings pay. What fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "P"
+        },
+        {
+          "id": "b",
+          "text": "Q",
+          "feedback": "It can lose 15%."
+        },
+        {
+          "id": "c",
+          "text": "R",
+          "feedback": "It can lose nearly all."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Look at the bad year first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "P gains less than Q in a good year. That is the price of calm.",
+      "difficulty": 1.85
+    },
+    {
+      "id": "t-rank",
+      "type": "match",
+      "skills": ["social-studies.economics.first-investments"],
+      "prompt": "Dana’s rule: “The sooner I need it, the safer it must be.” Match each goal with the place.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "rent for next month",
+          "right": "checking account"
+        },
+        {
+          "id": "b",
+          "left": "a car in two years",
+          "right": "CD"
+        },
+        {
+          "id": "c",
+          "left": "old age, in 45 years",
+          "right": "stock fund"
+        }
+      ],
+      "hints": [
+        {
+          "text": "How many years are left?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Rank your goals first by time. Then choose the asset, and not the other way around.",
+      "difficulty": 1.35
+    }
+  ]
+}

@@ -27,6 +27,48 @@
       "body": "Because we want something! Rob wants a great film. A climber wants the view. A baker who opens a shop wants to earn. So ask: is it worth it?"
     },
     {
+      "id": "try-risk-why",
+      "type": "check",
+      "title": "Is it worth it?",
+      "item": {
+        "id": "risk-why",
+        "type": "match",
+        "skills": ["social-studies.economics.keep-it-safe"],
+        "prompt": "Why does each person take the risk?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Fay opens a shop with her savings.",
+            "right": "She may earn more."
+          },
+          {
+            "id": "b",
+            "left": "Gus tries out for the play.",
+            "right": "He may get the part."
+          },
+          {
+            "id": "c",
+            "left": "Hal rides his bike to a friend.",
+            "right": "He gets there fast."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What could each one gain?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "We take risks to gain something. So ask: how bad could it get, and is it worth it?",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "people-too",
+      "type": "text",
+      "title": "When a person gets hurt",
+      "body": "A phone has a price. A person has none. But getting hurt costs money, too: the doctor, the medicine, and the days when Mom can’t go to work."
+    },
+    {
       "id": "smaller",
       "type": "text",
       "title": "Make it smaller",
@@ -39,6 +81,68 @@
       "problem": "The phone falls. A new screen is \\$95.",
       "work": ["Money: \\$95.", "Time: a week without a phone.", "A strap would cost \\$4."],
       "answer": "For \\$4, Rob could have saved \\$91."
+    },
+    {
+      "id": "try-hurt",
+      "type": "check",
+      "title": "What does a fall cost?",
+      "item": {
+        "id": "hurt-cost",
+        "type": "numeric",
+        "skills": ["social-studies.economics.keep-it-safe"],
+        "prompt": "Ira breaks an arm. His family pays \\$150 to the doctor and \\$20 for medicine. Mom stays home for 2 days and loses \\$110 a day. How many dollars does it cost them?",
+        "answer": 390,
+        "mistakes": [
+          {
+            "answer": 170,
+            "feedback": "Count the days without pay, too."
+          },
+          {
+            "answer": 280,
+            "feedback": "Mom stays home for 2 days."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Doctor, medicine, and 2 × 110.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "150 + 20 + 220 = 390. And it hurts, which no money can count.",
+        "difficulty": -0.6,
+        "unit": "dollars"
+      }
+    },
+    {
+      "id": "try-stop",
+      "type": "check",
+      "title": "Can you stop it?",
+      "item": {
+        "id": "stop-all",
+        "type": "match",
+        "skills": ["social-studies.economics.keep-it-safe"],
+        "prompt": "Can you stop it, or can you only get ready?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "Your lunch money falls out of an open bag.",
+            "right": "I can stop it."
+          },
+          {
+            "id": "b",
+            "left": "It hails in the night.",
+            "right": "I can only get ready."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is it up to you?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Close the bag. But nobody can close the sky.",
+        "difficulty": -0.6
+      }
     },
     {
       "id": "try-cost",
@@ -164,12 +268,12 @@
     {
       "id": "try-lost",
       "type": "check",
-      "title": "How do things get lost?",
+      "title": "Lost, stolen or broken?",
       "item": {
         "id": "things-lost",
         "type": "multi",
         "skills": ["social-studies.economics.keep-it-safe"],
-        "prompt": "How could you lose a good jacket? Choose all that fit.",
+        "prompt": "What can go wrong with a good jacket? Choose all that fit.",
         "options": [
           {
             "id": "a",
@@ -181,7 +285,7 @@
           },
           {
             "id": "c",
-            "text": "You write your name in it.",
+            "text": "You write your name in it, so that all know it is yours.",
             "feedback": "This helps to get it back."
           },
           {
