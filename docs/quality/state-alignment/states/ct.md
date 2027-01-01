@@ -6,7 +6,7 @@ Department of education: [Connecticut State Department of Education](https://por
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 239 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                  | With all courses                       |
 | ---------------- | ------------------ | -------------------------------------- | -------------------------------------- |
@@ -28,7 +28,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies   | 3-5                | 57 + 41 of 123, and 10 with a helper   | 57 + 41 of 123, and 10 with a helper   |
 | Social studies   | 6-8                | 67 + 39 of 126, and 4 with a helper    | 67 + 39 of 126, and 4 with a helper    |
 | Social studies   | 9-12               | 26 + 89 of 169, and 9 with a helper    | 26 + 89 of 169, and 9 with a helper    |
-| Computing        | K-2                | 4 + 6 of 18                            | 13 + 0 of 18, and 5 with a helper      |
+| Computing        | K-2                | 12 + 0 of 18, and 6 with a helper      | 13 + 0 of 18, and 5 with a helper      |
 | Computing        | 3-5                | 9 + 12 of 21                           | 11 + 9 of 21, and 1 with a helper      |
 | Computing        | 6-8                | 10 + 9 of 23                           | 13 + 9 of 23, and 1 with a helper      |
 | Computing        | 9-12               | 6 + 18 of 30                           | 8 + 18 of 30, and 2 with a helper      |

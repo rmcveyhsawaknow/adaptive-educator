@@ -20,63 +20,63 @@ Every standard of every state in math, English, science and social studies has o
 
 Computing ([#1639](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1639)) and personal finance ([#1640](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1640)) joined on December 31, 2026. They are not in the sums above, so the four first subjects keep their numbers. The states without a list are named in [the table of each subject](#every-state).
 
-| Status        | What it means                                          | Computing | Share    | Personal finance | Share |
-| ------------- | ------------------------------------------------------ | --------- | -------- | ---------------- | ----- |
-| `full`        | Covered in the app alone                               | 790       | 16%      | 1,065            | 52%   |
-| `full-helper` | Covered with a task that a helper checks               | 10        | under 1% | 82               | 4%    |
-| `deepen`      | A course covers a part of it. Deepen the course        | 1,983     | 41%      | 149              | 7%    |
-| `state-adds`  | The course is complete, but this state asks for more   | 194       | 4%       | 375              | 18%   |
-| `both`        | The course covers a part, and this state asks for more | 317       | 6%       | 45               | 2%    |
-| `no-course`   | Linked, but no published course teaches it             | 979       | 20%      | 175              | 9%    |
-| `state-only`  | Read, and only this state asks for it                  | 614       | 13%      | 160              | 8%    |
-| All           |                                                        | 4,887     | 100%     | 2,051            | 100%  |
+| Status        | What it means                                          | Computing | Share | Personal finance | Share |
+| ------------- | ------------------------------------------------------ | --------- | ----- | ---------------- | ----- |
+| `full`        | Covered in the app alone                               | 1,116     | 23%   | 1,065            | 52%   |
+| `full-helper` | Covered with a task that a helper checks               | 217       | 4%    | 82               | 4%    |
+| `deepen`      | A course covers a part of it. Deepen the course        | 1,806     | 37%   | 149              | 7%    |
+| `state-adds`  | The course is complete, but this state asks for more   | 265       | 5%    | 375              | 18%   |
+| `both`        | The course covers a part, and this state asks for more | 281       | 6%    | 45               | 2%    |
+| `no-course`   | Linked, but no published course teaches it             | 588       | 12%   | 175              | 9%    |
+| `state-only`  | Read, and only this state asks for it                  | 614       | 13%   | 160              | 8%    |
+| All           |                                                        | 4,887     | 100%  | 2,051            | 100%  |
 
 ## The widest work
 
 Covering one of these shared standards in full closes the most state standards at once. The whole list is in [work.json](gaps/work.json).
 
-| Shared standard                        | Now       | Courses                                     | Closes | States |
-| -------------------------------------- | --------- | ------------------------------------------- | ------ | ------ |
-| ccss-math 2.MD.C.8                     | In part   | how-long-what-time                          | 106    | 49     |
-| ccss-ela L.2.4                         | In part   | crack-a-new-word                            | 63     | 48     |
-| ccss-ela SL.1.4                        | No course | None                                        | 58     | 39     |
-| ccss-ela L.6.1                         | In part   | write-it-so-it-works                        | 56     | 43     |
-| csta-2017 1A-AP-08                     | In part   | how-computers-follow-orders                 | 55     | 25     |
-| ccss-math 1.MD.B.3                     | In part   | how-long-what-time                          | 54     | 48     |
-| ccss-ela L.2.2.c                       | In part   | find-out-and-write                          | 53     | 43     |
-| ccss-ela RF.1.1.a                      | No course | None                                        | 52     | 43     |
-| ccss-ela L.1.1.c                       | No course | None                                        | 52     | 40     |
-| ccss-ela L.K.2.c                       | No course | None                                        | 52     | 36     |
-| ccss-math 2.MD.C.7                     | In part   | how-long-what-time                          | 51     | 44     |
-| ngss K-2-ETS1-3                        | In part   | light-warmth-and-a-push, what-is-it-made-of | 50     | 36     |
-| ccss-ela RI.2.6                        | No course | None                                        | 50     | 39     |
-| ccss-ela L.K.6                         | No course | None                                        | 49     | 44     |
-| ccss-ela SL.2.1                        | No course | None                                        | 49     | 39     |
-| ccss-ela L.1.1.d                       | No course | None                                        | 49     | 38     |
-| ccss-ela W.9-10.9                      | No course | None                                        | 49     | 27     |
-| ccss-ela L.2.2                         | No course | None                                        | 49     | 42     |
-| ccss-ela L.1.1.a                       | No course | None                                        | 48     | 38     |
-| ccss-math 2.MD.D.10                    | In part   | how-long-what-time, shapes-sorting-lengths  | 48     | 45     |
-| ccss-ela L.1.1                         | No course | None                                        | 48     | 38     |
-| ccss-math 1.MD.A.2                     | In part   | how-long-what-time                          | 48     | 46     |
-| ngss 1-PS4-4                           | No course | None                                        | 48     | 42     |
-| ccss-ela SL.K.2                        | No course | None                                        | 48     | 40     |
-| ccss-ela L.2.5.b                       | In part   | crack-a-new-word                            | 48     | 41     |
-| ccss-ela RL.2.4                        | No course | None                                        | 47     | 40     |
-| ccss-ela RI.K.7                        | No course | None                                        | 47     | 41     |
-| ccss-ela L.2.6                         | No course | None                                        | 47     | 40     |
-| ccss-math 2.MD.A.1                     | In part   | how-long-what-time, workshop-start          | 46     | 45     |
-| ccss-ela L.1.6                         | No course | None                                        | 46     | 43     |
-| ccss-ela RI.K.3                        | No course | None                                        | 46     | 38     |
-| ccss-ela SL.K.4                        | No course | None                                        | 45     | 36     |
-| ccss-ela L.1.1.b                       | No course | None                                        | 45     | 36     |
-| ccss-math 2.MD.A.2                     | In part   | how-long-what-time                          | 45     | 43     |
-| ccss-ela SL.K.6                        | No course | None                                        | 44     | 36     |
-| ccss-ela W.1.7                         | No course | None                                        | 44     | 40     |
-| ccss-ela L.1.4                         | No course | None                                        | 44     | 39     |
-| ccss-ela RI.2.9                        | No course | None                                        | 44     | 41     |
-| ccss-ela L.1.2.c                       | No course | None                                        | 44     | 40     |
-| target math/model-real-situations-9-12 | No course | None                                        | 44     | 5      |
+| Shared standard                        | Now       | Courses                                                                     | Closes | States |
+| -------------------------------------- | --------- | --------------------------------------------------------------------------- | ------ | ------ |
+| ccss-math 2.MD.C.8                     | In part   | how-long-what-time                                                          | 106    | 49     |
+| ccss-ela L.2.4                         | In part   | crack-a-new-word                                                            | 63     | 48     |
+| ccss-ela SL.1.4                        | No course | None                                                                        | 58     | 39     |
+| ccss-ela L.6.1                         | In part   | write-it-so-it-works                                                        | 56     | 43     |
+| ccss-math 1.MD.B.3                     | In part   | how-long-what-time                                                          | 54     | 48     |
+| ccss-ela L.2.2.c                       | In part   | find-out-and-write                                                          | 53     | 43     |
+| ccss-ela RF.1.1.a                      | No course | None                                                                        | 52     | 43     |
+| ccss-ela L.1.1.c                       | No course | None                                                                        | 52     | 40     |
+| ccss-ela L.K.2.c                       | No course | None                                                                        | 52     | 36     |
+| ccss-math 2.MD.C.7                     | In part   | how-long-what-time                                                          | 51     | 44     |
+| ngss K-2-ETS1-3                        | In part   | light-warmth-and-a-push, what-is-it-made-of                                 | 50     | 36     |
+| ccss-ela RI.2.6                        | No course | None                                                                        | 50     | 39     |
+| ccss-ela L.K.6                         | No course | None                                                                        | 49     | 44     |
+| ccss-ela SL.2.1                        | No course | None                                                                        | 49     | 39     |
+| ccss-ela L.1.1.d                       | No course | None                                                                        | 49     | 38     |
+| ccss-ela W.9-10.9                      | No course | None                                                                        | 49     | 27     |
+| ccss-ela L.2.2                         | No course | None                                                                        | 49     | 42     |
+| ccss-ela L.1.1.a                       | No course | None                                                                        | 48     | 38     |
+| ccss-math 2.MD.D.10                    | In part   | how-long-what-time, shapes-sorting-lengths                                  | 48     | 45     |
+| ccss-ela L.1.1                         | No course | None                                                                        | 48     | 38     |
+| ccss-math 1.MD.A.2                     | In part   | how-long-what-time                                                          | 48     | 46     |
+| ngss 1-PS4-4                           | No course | None                                                                        | 48     | 42     |
+| ccss-ela SL.K.2                        | No course | None                                                                        | 48     | 40     |
+| ccss-ela L.2.5.b                       | In part   | crack-a-new-word                                                            | 48     | 41     |
+| ccss-ela RL.2.4                        | No course | None                                                                        | 47     | 40     |
+| ccss-ela RI.K.7                        | No course | None                                                                        | 47     | 41     |
+| ccss-ela L.2.6                         | No course | None                                                                        | 47     | 40     |
+| ccss-math 2.MD.A.1                     | In part   | how-long-what-time, workshop-start                                          | 46     | 45     |
+| ccss-ela L.1.6                         | No course | None                                                                        | 46     | 43     |
+| ccss-ela RI.K.3                        | No course | None                                                                        | 46     | 38     |
+| ccss-ela SL.K.4                        | No course | None                                                                        | 45     | 36     |
+| ccss-ela L.1.1.b                       | No course | None                                                                        | 45     | 36     |
+| ccss-math 2.MD.A.2                     | In part   | how-long-what-time                                                          | 45     | 43     |
+| ccss-ela SL.K.6                        | No course | None                                                                        | 44     | 36     |
+| ccss-ela W.1.7                         | No course | None                                                                        | 44     | 40     |
+| ccss-ela L.1.4                         | No course | None                                                                        | 44     | 39     |
+| ccss-ela RI.2.9                        | No course | None                                                                        | 44     | 41     |
+| ccss-ela L.1.2.c                       | No course | None                                                                        | 44     | 40     |
+| target math/model-real-situations-9-12 | No course | None                                                                        | 44     | 5      |
+| csta-2017 2-AP-12                      | In part   | build-an-app, build-it-together, how-computers-follow-orders, start-to-code | 43     | 23     |
 
 ## Every state
 
@@ -142,34 +142,34 @@ We have no list for Arizona, Arkansas, Colorado, Delaware, District of Columbia,
 
 | State                          | Standards | Covered  | Course in part | State asks for more | Both | No course | Not read yet | Other |
 | ------------------------------ | --------- | -------- | -------------- | ------------------- | ---- | --------- | ------------ | ----- |
-| [Alabama](gaps/al.json)        | 244       | 30 (12%) | 88             | 22                  | 17   | 43        | 0            | 44    |
-| [Alaska](gaps/ak.json)         | 183       | 41 (22%) | 94             | 4                   | 6    | 34        | 0            | 4     |
-| [California](gaps/ca.json)     | 127       | 27 (21%) | 67             | 0                   | 2    | 29        | 0            | 2     |
-| [Connecticut](gaps/ct.json)    | 92        | 29 (32%) | 45             | 0                   | 0    | 18        | 0            | 0     |
-| [Hawaii](gaps/hi.json)         | 120       | 32 (27%) | 60             | 0                   | 0    | 28        | 0            | 0     |
-| [Idaho](gaps/id.json)          | 159       | 15 (9%)  | 46             | 18                  | 24   | 33        | 0            | 23    |
-| [Illinois](gaps/il.json)       | 149       | 31 (21%) | 66             | 3                   | 2    | 29        | 0            | 18    |
-| [Indiana](gaps/in.json)        | 56        | 19 (34%) | 23             | 0                   | 2    | 11        | 0            | 1     |
-| [Iowa](gaps/ia.json)           | 120       | 32 (27%) | 60             | 0                   | 0    | 28        | 0            | 0     |
-| [Kansas](gaps/ks.json)         | 223       | 32 (14%) | 111            | 5                   | 5    | 61        | 0            | 9     |
-| [Louisiana](gaps/la.json)      | 120       | 13 (11%) | 45             | 9                   | 21   | 11        | 0            | 21    |
-| [Maryland](gaps/md.json)       | 249       | 43 (17%) | 117            | 10                  | 20   | 56        | 0            | 3     |
-| [Massachusetts](gaps/ma.json)  | 247       | 22 (9%)  | 81             | 10                  | 17   | 51        | 0            | 66    |
-| [Michigan](gaps/mi.json)       | 120       | 32 (27%) | 60             | 0                   | 0    | 28        | 0            | 0     |
-| [Montana](gaps/mt.json)        | 156       | 37 (24%) | 78             | 2                   | 5    | 31        | 0            | 3     |
+| [Alabama](gaps/al.json)        | 244       | 46 (19%) | 83             | 26                  | 17   | 28        | 0            | 44    |
+| [Alaska](gaps/ak.json)         | 183       | 72 (39%) | 80             | 5                   | 5    | 17        | 0            | 4     |
+| [California](gaps/ca.json)     | 127       | 41 (32%) | 61             | 0                   | 2    | 21        | 0            | 2     |
+| [Connecticut](gaps/ct.json)    | 92        | 43 (47%) | 39             | 0                   | 0    | 10        | 0            | 0     |
+| [Hawaii](gaps/hi.json)         | 120       | 46 (38%) | 54             | 0                   | 0    | 20        | 0            | 0     |
+| [Idaho](gaps/id.json)          | 159       | 24 (15%) | 45             | 25                  | 22   | 20        | 0            | 23    |
+| [Illinois](gaps/il.json)       | 149       | 45 (30%) | 61             | 4                   | 2    | 19        | 0            | 18    |
+| [Indiana](gaps/in.json)        | 56        | 30 (54%) | 19             | 0                   | 2    | 4         | 0            | 1     |
+| [Iowa](gaps/ia.json)           | 120       | 46 (38%) | 54             | 0                   | 0    | 20        | 0            | 0     |
+| [Kansas](gaps/ks.json)         | 223       | 67 (30%) | 109            | 10                  | 2    | 26        | 0            | 9     |
+| [Louisiana](gaps/la.json)      | 120       | 16 (13%) | 45             | 12                  | 20   | 6         | 0            | 21    |
+| [Maryland](gaps/md.json)       | 249       | 79 (32%) | 108            | 10                  | 20   | 29        | 0            | 3     |
+| [Massachusetts](gaps/ma.json)  | 247       | 39 (16%) | 77             | 14                  | 15   | 36        | 0            | 66    |
+| [Michigan](gaps/mi.json)       | 120       | 46 (38%) | 54             | 0                   | 0    | 20        | 0            | 0     |
+| [Montana](gaps/mt.json)        | 156       | 66 (42%) | 61             | 2                   | 5    | 19        | 0            | 3     |
 | [Nebraska](gaps/ne.json)       | 31        | 4 (13%)  | 13             | 2                   | 3    | 5         | 0            | 4     |
-| [New Jersey](gaps/nj.json)     | 163       | 23 (14%) | 47             | 20                  | 14   | 16        | 0            | 43    |
-| [North Dakota](gaps/nd.json)   | 290       | 34 (12%) | 98             | 16                  | 14   | 50        | 0            | 78    |
-| [Ohio](gaps/oh.json)           | 424       | 56 (13%) | 151            | 17                  | 28   | 63        | 0            | 109   |
-| [Oklahoma](gaps/ok.json)       | 243       | 48 (20%) | 130            | 2                   | 4    | 57        | 0            | 2     |
-| [Pennsylvania](gaps/pa.json)   | 120       | 32 (27%) | 60             | 0                   | 0    | 28        | 0            | 0     |
-| [South Carolina](gaps/sc.json) | 423       | 49 (12%) | 135            | 17                  | 44   | 102       | 0            | 76    |
-| [South Dakota](gaps/sd.json)   | 53        | 17 (32%) | 23             | 1                   | 4    | 8         | 0            | 0     |
-| [Texas](gaps/tx.json)          | 259       | 16 (6%)  | 89             | 11                  | 25   | 81        | 0            | 37    |
-| [Utah](gaps/ut.json)           | 119       | 27 (23%) | 63             | 3                   | 3    | 21        | 0            | 2     |
-| [Washington](gaps/wa.json)     | 120       | 32 (27%) | 60             | 0                   | 0    | 28        | 0            | 0     |
-| [Wisconsin](gaps/wi.json)      | 244       | 19 (8%)  | 57             | 22                  | 54   | 24        | 0            | 68    |
-| [Wyoming](gaps/wy.json)        | 33        | 8 (24%)  | 16             | 0                   | 3    | 5         | 0            | 1     |
+| [New Jersey](gaps/nj.json)     | 163       | 35 (21%) | 40             | 22                  | 13   | 10        | 0            | 43    |
+| [North Dakota](gaps/nd.json)   | 290       | 69 (24%) | 83             | 28                  | 6    | 26        | 0            | 78    |
+| [Ohio](gaps/oh.json)           | 424       | 97 (23%) | 138            | 20                  | 27   | 33        | 0            | 109   |
+| [Oklahoma](gaps/ok.json)       | 243       | 85 (35%) | 121            | 3                   | 4    | 28        | 0            | 2     |
+| [Pennsylvania](gaps/pa.json)   | 120       | 46 (38%) | 54             | 0                   | 0    | 20        | 0            | 0     |
+| [South Carolina](gaps/sc.json) | 423       | 98 (23%) | 117            | 27                  | 36   | 69        | 0            | 76    |
+| [South Dakota](gaps/sd.json)   | 53        | 22 (42%) | 21             | 3                   | 3    | 4         | 0            | 0     |
+| [Texas](gaps/tx.json)          | 259       | 49 (19%) | 87             | 16                  | 22   | 48        | 0            | 37    |
+| [Utah](gaps/ut.json)           | 119       | 41 (34%) | 59             | 3                   | 3    | 11        | 0            | 2     |
+| [Washington](gaps/wa.json)     | 120       | 46 (38%) | 54             | 0                   | 0    | 20        | 0            | 0     |
+| [Wisconsin](gaps/wi.json)      | 244       | 25 (10%) | 54             | 32                  | 50   | 15        | 0            | 68    |
+| [Wyoming](gaps/wy.json)        | 33        | 10 (30%) | 15             | 1                   | 2    | 4         | 0            | 1     |
 
 ### Personal finance
 
