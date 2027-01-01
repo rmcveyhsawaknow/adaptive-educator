@@ -141,31 +141,31 @@
           "id": "try-abstract-easy",
           "type": "choice",
           "skills": ["computing.programming.patterns-at-scale"],
-          "prompt": "What is **abstraction**?",
+          "prompt": "You write `print(level)`. Which detail does the name `print` hide from you?",
           "options": [
             {
               "id": "a",
-              "text": "hiding details, so that you can work with a simpler idea"
+              "text": "how each letter gets onto the screen"
             },
             {
               "id": "b",
-              "text": "writing code that no one else can read",
-              "feedback": "It makes code easier to read."
+              "text": "which value is printed",
+              "feedback": "You say that yourself: `level`."
             },
             {
               "id": "c",
               "text": "drawing a picture of the program in the style of modern art",
-              "feedback": "The word is the same, but the idea is another one."
+              "feedback": "That is just what the name tells you."
             }
           ],
           "answer": "a",
           "hints": [
             {
-              "text": "What do you not need to know to drive a car?",
+              "text": "What happens inside that you never think of?",
               "cost": 0.25
             }
           ],
-          "explanation": "You use the wheel and forget the engine.",
+          "explanation": "You know *what* it does, and you need not know *how*.",
           "difficulty": 1.5,
           "sources": ["illinois-abstraction"]
         },
@@ -236,6 +236,43 @@
           }
         ],
         "explanation": "What differs becomes a parameter. Then it works for other states, too.",
+        "difficulty": 2,
+        "sources": ["illinois-abstraction"]
+      }
+    },
+    {
+      "id": "also-define",
+      "type": "check",
+      "title": "In your own words",
+      "item": {
+        "id": "define-abstract",
+        "type": "choice",
+        "skills": ["computing.programming.patterns-at-scale"],
+        "prompt": "A new member asks, “What do you mean by *abstraction*?” Which answer is right?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“We write code that no one outside the team can understand.”",
+            "feedback": "It is there to make things easier to understand."
+          },
+          {
+            "id": "b",
+            "text": "“We hide the details behind a simple name, and then think only of what it does.”"
+          },
+          {
+            "id": "c",
+            "text": "“We leave out the hard parts of the problem, and solve the rest.”",
+            "feedback": "The hard parts are still solved, inside."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do you still see, and what not?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "What it does stays in view, and how it does it is hidden. So one head can hold a large system.",
         "difficulty": 2,
         "sources": ["illinois-abstraction"]
       }

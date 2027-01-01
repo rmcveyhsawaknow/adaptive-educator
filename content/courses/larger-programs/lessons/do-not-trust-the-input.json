@@ -252,6 +252,48 @@
       }
     },
     {
+      "id": "also-write",
+      "type": "check",
+      "title": "Write the check",
+      "item": {
+        "id": "build-check",
+        "type": "order",
+        "skills": ["computing.programming.secure-code"],
+        "prompt": "Write the check for the form “How many days back?” Text such as “abc” must not stop the program, and only 1 to 30 is allowed. Put the lines in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "`def days_ok(text):`"
+          },
+          {
+            "id": "b",
+            "text": "`if not is_number(text):`"
+          },
+          {
+            "id": "c",
+            "text": "`return False`"
+          },
+          {
+            "id": "d",
+            "text": "`days = to_number(text)`"
+          },
+          {
+            "id": "e",
+            "text": "`return days >= 1 and days <= 30`"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What must be sure before the text is turned into a number?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First the kind, then the range. If you turned “abc” into a number before the check, the program would stop.",
+        "difficulty": 2,
+        "sources": ["owasp-input"]
+      }
+    },
+    {
       "id": "why",
       "type": "example",
       "title": "Nice users",

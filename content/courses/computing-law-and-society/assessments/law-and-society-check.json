@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "law-and-society-check",
-  "minutes": 50,
+  "minutes": 60,
   "title": "Advise the county board",
-  "summary": "Thirty-six questions on methods, access, the planet, laws, trends, feeds and teamwork.",
+  "summary": "Forty-three questions on methods, access, the planet, laws, trends, feeds and teamwork.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -178,6 +178,37 @@
       "sources": ["stanford-edit", "food-webs"]
     },
     {
+      "id": "t-careers",
+      "type": "choice",
+      "skills": ["computing.design.one-idea-many-fields"],
+      "prompt": "Drones now take photos of 900 fields each week. What does this change in farming, and in the work of people?",
+      "options": [
+        {
+          "id": "a",
+          "text": "nothing but the speed, and in the end the drones will replace all of the farmers and their helpers",
+          "feedback": "Someone has to know what a sick leaf looks like."
+        },
+        {
+          "id": "b",
+          "text": "only the cameras, since plants grow as they always did",
+          "feedback": "They do, but people can now see much earlier what is wrong."
+        },
+        {
+          "id": "c",
+          "text": "Sick spots are found early, and people are needed who know both plants and programs."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What was not possible by eye? Who can read the photos?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A method from computing moves the field ahead, and a new kind of job comes up between the two.",
+      "difficulty": 2
+    },
+    {
       "id": "t-causes",
       "type": "match",
       "skills": ["computing.design.access-worldwide"],
@@ -307,6 +338,40 @@
       ],
       "explanation": "Influence shapes who gets a tool. The firms serve large markets first.",
       "difficulty": 2
+    },
+    {
+      "id": "t-judge",
+      "type": "multi",
+      "skills": ["computing.design.access-worldwide"],
+      "prompt": "You have to judge how **fairly** health apps spread in the world. Which findings do you use? Choose **all**.",
+      "options": [
+        {
+          "id": "a",
+          "text": "In one country 8 of 10 people have a phone that can run them, and in another 2 of 10."
+        },
+        {
+          "id": "b",
+          "text": "The apps have round buttons.",
+          "feedback": "That says nothing on who can take part."
+        },
+        {
+          "id": "c",
+          "text": "People who cannot read are left out, and a voice would help them."
+        },
+        {
+          "id": "d",
+          "text": "Three firms decide in which languages the apps appear."
+        }
+      ],
+      "answers": ["a", "c", "d"],
+      "hints": [
+        {
+          "text": "Who can get it? Who needs more? Who decides?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Access, equity and influence. Together they give a judgment: it spreads, but not fairly.",
+      "difficulty": 2.5
     },
     {
       "id": "t-planet",
@@ -637,6 +702,38 @@
       "sources": ["law-computers"]
     },
     {
+      "id": "t-follows",
+      "type": "match",
+      "skills": ["computing.design.legal-and-ethical"],
+      "prompt": "What may follow in court, and who is wronged?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "A shop sells laptops with copied programs on them.",
+          "right": "a fine or a criminal case, and makers without their pay"
+        },
+        {
+          "id": "p2",
+          "left": "Someone reads the files of a clinic with a stolen password.",
+          "right": "a criminal case, and patients whose secrets are out"
+        },
+        {
+          "id": "p3",
+          "left": "A student shows ten seconds of a film in a review.",
+          "right": "most likely nothing, since it can be fair use"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Is it copied, broken into, or a short part with a comment?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each case has two sides: what a court can do, and who loses something.",
+      "difficulty": 2,
+      "sources": ["tulane-piracy", "law-computers", "law-fair-use"]
+    },
+    {
       "id": "t-harm",
       "type": "match",
       "skills": ["computing.design.legal-and-ethical"],
@@ -699,6 +796,38 @@
       "explanation": "Repairs, a ransom, and new protection are about money.",
       "difficulty": 1.5,
       "sources": ["georgetown-pipeline"]
+    },
+    {
+      "id": "t-harm-money",
+      "type": "match",
+      "skills": ["computing.design.legal-and-ethical"],
+      "prompt": "Harmful computing costs money, too. Which kind is behind each loss?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "piracy",
+          "right": "A small studio sells 200 copies of its game, while 5,000 people play copied ones. It has to let two people go."
+        },
+        {
+          "id": "p2",
+          "left": "hacking",
+          "right": "A bank must send new cards to 80,000 customers, since someone got in and took the numbers."
+        },
+        {
+          "id": "p3",
+          "left": "cyberterrorism",
+          "right": "To force a government to give in, a group shuts down a port for a week. Food rots on the ships."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Was something copied, taken, or used to put pressure on a government?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Lost sales, repairs, work that stands still: three ways to lose money.",
+      "difficulty": 2,
+      "sources": ["tulane-piracy", "westpoint"]
     },
     {
       "id": "t-policy",
@@ -804,7 +933,7 @@
       "id": "t-evidence",
       "type": "choice",
       "skills": ["computing.design.debate-rules"],
-      "prompt": "After the GDPR, 47% fewer new apps came out, and a third of the apps that wanted sensitive data left. How do you use this in a debate?",
+      "prompt": "After the GDPR, 47% fewer new apps came out, and apps that wanted sensitive data left about twice as often as others. How do you use this in a debate?",
       "options": [
         {
           "id": "a",
@@ -830,7 +959,7 @@
       ],
       "explanation": "A law can do good and harm at once. Whoever names both can say if it is worth it.",
       "difficulty": 2,
-      "sources": ["nber-gdpr"]
+      "sources": ["nber-gdpr", "nber-gdpr-paper"]
     },
     {
       "id": "t-moore",
@@ -914,6 +1043,70 @@
       "sources": ["pew-mobile", "ai-impacts"]
     },
     {
+      "id": "t-build-forecast",
+      "type": "order",
+      "skills": ["computing.design.trends-and-forecasts"],
+      "prompt": "Build a forecast on robots that bring parcels. Use this order: base rate, trend, reason against it, forecast.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "“In four years, they came to 3 of the 60 towns in our state.”"
+        },
+        {
+          "id": "b",
+          "text": "“Each year they get cheaper and need less help.”"
+        },
+        {
+          "id": "c",
+          "text": "“But two towns have forbidden them on the sidewalk.”"
+        },
+        {
+          "id": "d",
+          "text": "“So I say 30%: in 2033, at least 15 towns have them.”"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Start with what has been counted.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The number at the end rests on what was counted, what pushes and what holds back. In 2033, everyone can check it.",
+      "difficulty": 2,
+      "sources": ["ai-impacts", "tetlock"]
+    },
+    {
+      "id": "t-over-time",
+      "type": "choice",
+      "skills": ["computing.design.trends-and-forecasts"],
+      "prompt": "Small drones were first flown by armies and by a few film teams. Now anyone can buy one. How has their **effect** changed over time?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It has become smaller, since the drones are smaller and cheaper now.",
+          "feedback": "Cheaper means that there are many more of them."
+        },
+        {
+          "id": "b",
+          "text": "More people gain from them, such as farmers, and more people have a camera over their garden."
+        },
+        {
+          "id": "c",
+          "text": "It is the same, since a drone still does nothing but fly and film.",
+          "feedback": "Look at how many people use one, and where."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who used them first? Who can use them, or be filmed, now?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "As a technology gets cheap and common, its good and bad effects reach more people. That is why rules often come later.",
+      "difficulty": 2
+    },
+    {
       "id": "t-emerging",
       "type": "match",
       "skills": ["computing.design.trends-and-forecasts"],
@@ -958,7 +1151,7 @@
         {
           "id": "b",
           "text": "Nothing will change any more.",
-          "feedback": "It has changed three times so far."
+          "feedback": "It has changed again and again so far."
         },
         {
           "id": "c",
@@ -1076,6 +1269,38 @@
       "sources": ["berkeley-feeds"]
     },
     {
+      "id": "t-critique-loop",
+      "type": "choice",
+      "skills": ["computing.design.talk-and-feeds"],
+      "prompt": "Before a vote, Omar’s feed is full of posts for his side. He is amazed when the other side wins. Which critique of the feed is the best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It should have shown him even more posts of the same kind, so that he could be sure of the result.",
+          "feedback": "Then the loop would turn even faster."
+        },
+        {
+          "id": "b",
+          "text": "It is to blame for how the whole town voted.",
+          "feedback": "It decided only what he saw."
+        },
+        {
+          "id": "c",
+          "text": "It showed him what he liked, so he took his own side for the whole town."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What did he not see, and did he know that?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The loop narrowed his view without telling him. Sources that do not know him would have shown the rest.",
+      "difficulty": 2.5,
+      "sources": ["berkeley-feeds", "rochester"]
+    },
+    {
       "id": "t-ads",
       "type": "choice",
       "skills": ["computing.design.talk-and-feeds"],
@@ -1111,7 +1336,7 @@
       "id": "t-tool",
       "type": "choice",
       "skills": ["computing.design.work-across-borders"],
-      "prompt": "Two classes in the same town write a play with a theater in Mexico, one hour away. The net is good. In the chat, a quarrel about the ending has gone on for a week, and some feel hurt. Which plan can you defend best?",
+      "prompt": "Two classes in the same town write a play with a theater in Mexico. The clocks differ by one hour. The net is good. In the chat, a quarrel about the ending has gone on for a week, and some feel hurt. Which plan can you defend best?",
       "options": [
         {
           "id": "a",

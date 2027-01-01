@@ -71,8 +71,8 @@
       "id": "vr",
       "type": "text",
       "title": "Virtual reality",
-      "body": "*Virtual reality*, or VR: from heavy helmets in labs to light ones for games and training. In one small study, people who trained with VR got 38% more steps of an operation right. But look closely: only 20 people took part, and one researcher had shares in the VR firm. That does not make it false. It makes it *weak* evidence, and you say so.",
-      "sources": ["vr-surgery"]
+      "body": "*Virtual reality*, or VR: from heavy helmets in labs to light ones for games and training. In one small study, people who trained with VR got 63% of the steps of an operation right. Those who had only read a guide got 25%. But look closely: only 20 people took part, and one researcher had shares in the VR firm. That does not make it false. It makes it *weak* evidence, and you say so.",
+      "sources": ["vr-trial", "vr-surgery"]
     },
     {
       "id": "bio",
@@ -243,6 +243,117 @@
       }
     },
     {
+      "id": "also-then",
+      "type": "check",
+      "title": "Then and now",
+      "item": {
+        "id": "then-now",
+        "type": "match",
+        "skills": ["computing.design.trends-and-forecasts"],
+        "prompt": "How did the effect of each technology change over time?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "artificial intelligence",
+            "right": "First it beat people at chess. Now it writes texts, and some jobs change or vanish."
+          },
+          {
+            "id": "p2",
+            "left": "virtual reality",
+            "right": "First it stood in a few labs. Now people train for operations with it."
+          },
+          {
+            "id": "p3",
+            "left": "biometrics",
+            "right": "First it helped the police to find suspects. Now it checks everyone at the gate."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who used it first? Who is touched by it now?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each one began with a few people and came to touch many. So its effects grew, the good ones and the bad ones.",
+        "difficulty": 2,
+        "sources": ["berkeley-lab", "vr-surgery", "nist-faces"]
+      }
+    },
+    {
+      "id": "also-build",
+      "type": "check",
+      "title": "Build it",
+      "item": {
+        "id": "build-forecast",
+        "type": "order",
+        "skills": ["computing.design.trends-and-forecasts"],
+        "prompt": "Build a forecast on electric school buses. Put the parts in this order: base rate, trend, reason against it, forecast.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "“In the last five years, 2 of our 40 school buses became electric.”"
+          },
+          {
+            "id": "b",
+            "text": "“Batteries get cheaper each year, so more will come.”"
+          },
+          {
+            "id": "c",
+            "text": "“But the garage has too little power for 40 buses.”"
+          },
+          {
+            "id": "d",
+            "text": "“I say 60%: in 2032, at least ten of the 40 are electric.”"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What do you count before you guess?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First what has happened, then what pushes it on, then what holds it back. Only then the number and the date.",
+        "difficulty": 2,
+        "sources": ["ai-impacts", "tetlock"]
+      }
+    },
+    {
+      "id": "also-trust",
+      "type": "check",
+      "title": "Which one do you trust?",
+      "item": {
+        "id": "trust-source",
+        "type": "choice",
+        "skills": ["computing.design.trends-and-forecasts"],
+        "prompt": "You look for evidence on how many people will wear VR glasses in 2035. Which source can you trust most?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a survey that is done each year and says how many people were asked"
+          },
+          {
+            "id": "b",
+            "text": "a talk by the firm that makes the glasses",
+            "feedback": "It earns money if you believe it. Use it with care."
+          },
+          {
+            "id": "c",
+            "text": "a post that 90,000 people like",
+            "feedback": "Likes show that it pleases, and not that it is right."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Who gains something if you believe it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Ask of each source: who says it, how do they know, and what do they gain?",
+        "difficulty": 2
+      }
+    },
+    {
       "id": "why",
       "type": "example",
       "title": "In 2040",
@@ -254,7 +365,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "Next, you choose tools for a team that lives in four time zones."
+      "body": "Next, you choose tools for a team that lives in three time zones."
     }
   ]
 }
