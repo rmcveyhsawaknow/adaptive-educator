@@ -251,6 +251,7 @@ const SETTINGS: Record<string, Record<string, number>> = {
   'a-margin': { 'dial-a': 0.2 },
   // Simulation boards run after they are set: a lake that keeps its fish, and a house that keeps its heat.
   'own-share': { lose: 15 },
+  'own-numbers': { grow: 35 },
   'hold-old': { add: 2 },
   'hold-new': { add: 1 },
 }
