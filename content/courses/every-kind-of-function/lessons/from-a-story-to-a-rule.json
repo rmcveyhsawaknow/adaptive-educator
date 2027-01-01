@@ -1,0 +1,286 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "from-a-story-to-a-rule",
+  "title": "From a story to a rule",
+  "summary": "Write a rule step by step or at once, and join functions by adding and multiplying.",
+  "skills": ["math.functions.put-together"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-rate",
+        "type": "numeric",
+        "skills": ["math.functions.form-that-shows"],
+        "prompt": "A price is $90 \\cdot 0.7^t$. By how many percent does it fall in each step?",
+        "answer": 30,
+        "mistakes": [
+          {
+            "answer": 70,
+            "feedback": "This is how much is left."
+          }
+        ],
+        "hints": [
+          {
+            "text": "70% are left.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "100% − 70% = 30%.",
+        "difficulty": 1.9,
+        "unit": "%"
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two ways to tell it",
+      "body": "Chairs are stacked. One chair is 80 cm high, and each more adds 9 cm. You can say: “Take the last stack, and add 9.” Or: “For n chairs, it is 80 + 9(n − 1).” The first one is easy to see. The second one tells you the height of 30 chairs at once."
+    },
+    {
+      "id": "ways",
+      "type": "text",
+      "title": "Three ways to write a rule",
+      "body": "- **Step by step** (recursive): h(1) = 80, and h(n) = h(n − 1) + 9. It says how to get from one to the next. Never forget the start.\n- **At once** (explicit): h(n) = 80 + 9(n − 1) = 71 + 9n. It takes you straight to any n.\n- **As steps of a calculation**: take the number of chairs, multiply by 9, and add 71.",
+      "sources": ["im-nth"]
+    },
+    {
+      "id": "coffee",
+      "type": "image",
+      "title": "Add two functions",
+      "image": {
+        "src": "media/coffee.svg",
+        "alt": "A curve that starts at 84 °C and falls toward a dashed line at 20 °C. It goes through 52, 36 and 28 after one, two and three steps."
+      },
+      "body": "Coffee of 84 °C stands in a room of 20 °C. The coffee does not cool down to 0, but to 20. What halves every 10 minutes is the **difference** to the room: 64, 32, 16 … So join two functions:\n\n- D(t) = 64 · 0.5^t, the difference after t steps of 10 minutes\n- R(t) = 20, the room\n\nThe sum is T(t) = 20 + 64 · 0.5^t. Here a constant and a falling power work together. (The numbers are made up, but real drinks cool in this way.)",
+      "sources": ["im-combine"]
+    },
+    {
+      "id": "others",
+      "type": "text",
+      "title": "Subtract, multiply, divide",
+      "body": "- **Profit** = income − cost. With I(n) = 15n and C(n) = 200 + 6n, P(n) = 15n − (200 + 6n) = 9n − 200.\n- **Income** = price × number. When the price p lowers the number sold, as in 100 − 4p, the income is p(100 − 4p).\n- **For each person** = all ÷ people. Both can depend on time.\n\nCheck the units: dollars minus dollars, or dollars for each ticket times tickets.",
+      "sources": ["im-combine"]
+    },
+    {
+      "id": "pool",
+      "type": "example",
+      "title": "Build one from a story",
+      "problem": "A pool holds 500 liters. Each day 10% of the water is lost, and then a hose adds 40 liters. Write a rule step by step.",
+      "work": [
+        "What is left after a day: 0.9 times the amount before.",
+        "Then 40 more: W(n) = 0.9 · W(n − 1) + 40.",
+        "The start: W(0) = 500.",
+        "Test: W(1) = 450 + 40 = 490, and W(2) = 441 + 40 = 481."
+      ],
+      "answer": "W(0) = 500, and W(n) = 0.9 · W(n − 1) + 40. Here, a rule step by step is much easier to find than one at once."
+    },
+    {
+      "id": "try-explicit",
+      "type": "check",
+      "title": "At once",
+      "item": {
+        "id": "tiles-explicit",
+        "type": "numeric",
+        "skills": ["math.functions.put-together"],
+        "prompt": "A pattern has 7 tiles in figure 1, and each figure has 4 more than the one before. How many tiles has figure 25?",
+        "answer": 103,
+        "mistakes": [
+          {
+            "answer": 107,
+            "feedback": "From figure 1 to figure 25, there are 24 steps, and not 25."
+          },
+          {
+            "answer": 100,
+            "feedback": "Do not forget the start: 7."
+          }
+        ],
+        "hints": [
+          {
+            "text": "7 + 4 · (25 − 1)",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "7 + 96 = 103.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "tiles-easy",
+          "type": "numeric",
+          "skills": ["math.functions.put-together"],
+          "prompt": "f(1) = 10, and f(n) = f(n − 1) + 6. What is f(3)?",
+          "answer": 22,
+          "mistakes": [
+            {
+              "answer": 16,
+              "feedback": "That is f(2). Go one step further."
+            },
+            {
+              "answer": 28,
+              "feedback": "That is f(4)."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Go step by step: f(2), then f(3).",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "10, 16, 22.",
+          "difficulty": 1.7
+        },
+        {
+          "id": "tiles-hard",
+          "type": "numeric",
+          "skills": ["math.functions.put-together"],
+          "prompt": "A lake has 2,000 fish. Each year their number grows by 20%, and then 300 are caught. How many are there after **two** years?",
+          "answer": 2220,
+          "mistakes": [
+            {
+              "answer": 2100,
+              "feedback": "That is after one year."
+            },
+            {
+              "answer": 2280,
+              "feedback": "The fish are caught each year, and not only once at the end."
+            }
+          ],
+          "hints": [
+            {
+              "text": "2,000 · 1.2 − 300, and then the same again",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2,400 − 300 = 2,100. Then 2,520 − 300 = 2,220.",
+          "difficulty": 2.7
+        }
+      ]
+    },
+    {
+      "id": "try-recursive",
+      "type": "check",
+      "title": "Step by step",
+      "item": {
+        "id": "which-recursive",
+        "type": "choice",
+        "skills": ["math.functions.put-together"],
+        "prompt": "You borrow 900 dollars. Each month 1% is added, and then you pay back 50. Which rule fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "D(0) = 900, D(n) = 900 · 1.01 − 50n",
+            "feedback": "The 1% is always taken of what is still left, and not of 900."
+          },
+          {
+            "id": "b",
+            "text": "D(0) = 900, D(n) = 1.01 · D(n − 1) − 50"
+          },
+          {
+            "id": "c",
+            "text": "D(n) = 1.01 · D(n − 1) − 50",
+            "feedback": "Where does it start?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What happens to the debt of the month before?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First times 1.01, then minus 50, and it starts at 900.",
+        "difficulty": 2.2
+      }
+    },
+    {
+      "id": "try-sum",
+      "type": "check",
+      "title": "Join them",
+      "item": {
+        "id": "soup",
+        "type": "numeric",
+        "skills": ["math.functions.put-together"],
+        "prompt": "Soup of 90 °C stands in a room of 25 °C. The difference to the room falls to 80% every 5 minutes. How warm is the soup after 10 minutes, in °C? Round to a whole number.",
+        "answer": 67,
+        "mistakes": [
+          {
+            "answer": 58,
+            "feedback": "You took 80% of the whole temperature. Only the difference falls."
+          },
+          {
+            "answer": 42,
+            "feedback": "That is the difference. Add the room."
+          },
+          {
+            "answer": 77,
+            "feedback": "That is after 5 minutes."
+          }
+        ],
+        "hints": [
+          {
+            "text": "T = 25 + 65 · 0.8^n, and 10 minutes are two steps.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "65 · 0.64 = 41.6, and 25 + 41.6 ≈ 67.",
+        "difficulty": 2.3,
+        "tolerance": 0.5,
+        "unit": "°C"
+      }
+    },
+    {
+      "id": "try-product",
+      "type": "check",
+      "title": "Multiply them",
+      "item": {
+        "id": "income-rule",
+        "type": "choice",
+        "skills": ["math.functions.put-together"],
+        "prompt": "At a price of p dollars, a club sells 300 − 10p tickets. Hall and band cost 900 dollars. Which function gives the profit?",
+        "options": [
+          {
+            "id": "a",
+            "text": "300 − 10p − 900",
+            "feedback": "This takes dollars away from tickets."
+          },
+          {
+            "id": "b",
+            "text": "p · (300 − 10p − 900)",
+            "feedback": "The hall is paid once, and not for each dollar of the price."
+          },
+          {
+            "id": "c",
+            "text": "p(300 − 10p) − 900"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Price times number, and then the cost",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Income is p(300 − 10p). Then the 900 dollars are taken away.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "For the pool, the water settles at some amount, and hardly changes any more.\n\nHow could you find this amount without going on step by step?",
+      "work": ["What must be true when a day changes nothing?"],
+      "answer": "Then the amount W stays the same: W = 0.9W + 40. So 0.1W = 40, and W = 400 liters. Then 40 are lost each day, and 40 are added."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “One inside another”. The result of one function goes into the next."
+    }
+  ]
+}
