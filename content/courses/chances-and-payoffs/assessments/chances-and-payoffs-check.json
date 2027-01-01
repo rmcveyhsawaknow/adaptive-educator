@@ -1,7 +1,7 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "chances-and-payoffs-check",
-  "minutes": 40,
+  "minutes": 42,
   "title": "Show what you can do",
   "summary": "Twenty-two tasks about distributions, expected values, fair choices and decisions.",
   "passScore": 0.7,
@@ -139,43 +139,134 @@
     },
     {
       "id": "t-from-data",
-      "type": "numeric",
-      "skills": ["math.data.random-variables"],
-      "prompt": "A hotline counts the minutes that 80 callers wait: 0 minutes for 32, 5 minutes for 28, and 10 minutes for 20. What is the chance of waiting 10 minutes? Type a decimal.",
-      "answer": 0.25,
-      "mistakes": [
+      "type": "task",
+      "skills": ["math.data.random-variables", "math.data.expected-value"],
+      "prompt": "Make a distribution from counts.",
+      "explanation": "The chances are 20%, 40%, 25%, 10% and 5%, together 100%. The expected value is 0.4 + 0.5 + 0.3 + 0.2 = 1.4 flat tires a day.",
+      "difficulty": 2.35,
+      "points": 2,
+      "goal": "A bike shop counts the flat tires that it repairs on 40 days (made up): 0 on 8 days, 1 on 16 days, 2 on 10 days, 3 on 4 days, and 4 on 2 days. X is the number of flat tires on one day. On the chart, bar 1 stands for X = 0, bar 2 for 1, bar 3 for 2, bar 4 for 3, and bar 5 for 4. Set each bar to the chance of this number, in percent. Then show the expected value of X on the number line.",
+      "materials": [
         {
-          "answer": 0.2,
-          "feedback": "Divide by all 80 callers."
+          "id": "t-tires",
+          "name": "Bar chart “Chance in percent”",
+          "equipment": "bar-chart",
+          "values": {
+            "bars": 5,
+            "most": 50,
+            "step": 5
+          }
         },
         {
-          "answer": 0.6,
-          "feedback": "That is 5 or 10 minutes."
+          "id": "t-mean",
+          "name": "Number line “Expected value”",
+          "equipment": "number-line",
+          "values": {
+            "from": 0,
+            "to": 4,
+            "step": 0.1,
+            "start": 0,
+            "label-every": 1
+          }
         }
       ],
-      "hints": [
+      "stages": [
         {
-          "text": "20 of 80",
-          "cost": 0.25
+          "id": "t-tires-stage",
+          "title": "Build it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-tire-1",
+              "instruction": "Set bar 1: the chance of no flat tire, in percent.",
+              "action": "set",
+              "target": "t-tires",
+              "check": {
+                "type": "equals",
+                "property": "bar-1",
+                "value": 20
+              },
+              "feedback": "Days with no flat tire: 8 of 40. Divide by 40."
+            },
+            {
+              "id": "t-tire-2",
+              "instruction": "Set bar 2: the chance of 1 flat tire, in percent.",
+              "action": "set",
+              "target": "t-tires",
+              "check": {
+                "type": "equals",
+                "property": "bar-2",
+                "value": 40
+              },
+              "feedback": "16 of 40 days. Divide by 40."
+            },
+            {
+              "id": "t-tire-3",
+              "instruction": "Set bar 3: the chance of 2 flat tires, in percent.",
+              "action": "set",
+              "target": "t-tires",
+              "check": {
+                "type": "equals",
+                "property": "bar-3",
+                "value": 25
+              },
+              "feedback": "10 of 40 days. Divide by 40."
+            },
+            {
+              "id": "t-tire-4",
+              "instruction": "Set bar 4: the chance of 3 flat tires, in percent.",
+              "action": "set",
+              "target": "t-tires",
+              "check": {
+                "type": "equals",
+                "property": "bar-4",
+                "value": 10
+              },
+              "feedback": "4 of 40 days. Divide by 40."
+            },
+            {
+              "id": "t-tire-5",
+              "instruction": "Set bar 5: the chance of 4 flat tires, in percent.",
+              "action": "set",
+              "target": "t-tires",
+              "check": {
+                "type": "equals",
+                "property": "bar-5",
+                "value": 5
+              },
+              "feedback": "2 of 40 days. Divide by 40."
+            },
+            {
+              "id": "t-tire-mean",
+              "instruction": "Show the expected value of X.",
+              "action": "set",
+              "target": "t-mean",
+              "check": {
+                "type": "equals",
+                "property": "at",
+                "value": 1.4
+              },
+              "feedback": "Multiply each number of tires by its chance, and add.",
+              "stays": true
+            }
+          ]
         }
       ],
-      "explanation": "20 ÷ 80 = 0.25.",
-      "difficulty": 2.3,
-      "tolerance": 0.001
+      "hazards": []
     },
     {
       "id": "t-draw",
       "type": "task",
       "skills": ["math.data.random-variables"],
-      "prompt": "Draw a distribution.",
-      "explanation": "The heights are 1, 4, 6, 4 and 1. They add up to 16.",
+      "prompt": "Draw how likely each number is.",
+      "explanation": "The bars are 1, 4, 6, 4 and 1 sixteenths. Together they make 1.",
       "difficulty": 2.35,
       "points": 2,
-      "goal": "You flip a coin four times. X is the number of heads. There are 16 outcomes. On the bar chart, bar 1 stands for 0 heads, bar 2 for 1, bar 3 for 2, bar 4 for 3, and bar 5 for 4. Set each bar to how many of the 16 outcomes give this number.",
+      "goal": "You flip a coin four times. X is the number of heads. There are 16 outcomes. On the bar chart, bar 1 stands for 0 heads, bar 2 for 1, bar 3 for 2, bar 4 for 3, and bar 5 for 4. Each outcome has the chance one sixteenth. So set each bar to the chance in sixteenths: how many of the 16 outcomes give this number.",
       "materials": [
         {
           "id": "t-bars",
-          "name": "Bar chart “Heads in four flips”",
+          "name": "Bar chart “Chance in sixteenths”",
           "equipment": "bar-chart",
           "values": {
             "bars": 5,
@@ -273,7 +364,7 @@
       ],
       "hints": [
         {
-          "text": "3 × 0.5 + 5 × 0.3",
+          "text": "Multiply each value by its chance. What do you do with the products?",
           "cost": 0.25
         }
       ],
@@ -334,7 +425,7 @@
       ],
       "hints": [
         {
-          "text": "1 × 0.375 + 2 × 0.375 + 3 × 0.125",
+          "text": "Each number of right answers, times its chance",
           "cost": 0.25
         }
       ],
@@ -385,7 +476,7 @@
       ],
       "hints": [
         {
-          "text": "20 × 0.05 + 3 × 0.2 − 2",
+          "text": "First the mean prize. Then think of the price.",
           "cost": 0.25
         }
       ],

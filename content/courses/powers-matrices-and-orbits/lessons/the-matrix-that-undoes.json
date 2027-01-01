@@ -5,7 +5,7 @@
   "summary": "Find the inverse of a 2 × 2 matrix, test it, and see when there is none.",
   "skills": ["math.numbers.inverse-matrices"],
   "modalities": ["read", "interact"],
-  "minutes": 14,
+  "minutes": 16,
   "steps": [
     {
       "id": "recall",
@@ -73,7 +73,7 @@
         "5 and 3 change places, and 2 and 7 get a minus: $\\begin{bmatrix} 3 & -2 \\\\ -7 & 5 \\end{bmatrix}$. Dividing by 1 changes nothing.",
         "Test, row by column: 3 · 5 − 2 · 7 = 1, and 3 · 2 − 2 · 3 = 0. Then −7 · 5 + 5 · 7 = 0, and −7 · 2 + 5 · 3 = 1."
       ],
-      "answer": "$A^{-1} = \\begin{bmatrix} 3 & -2 \\\\ -7 & 5 \\end{bmatrix}$. The test gives I. Always do it: one wrong sign, and nothing fits.",
+      "answer": "$A^{-1} = \\begin{bmatrix} 3 & -2 \\\\ -7 & 5 \\end{bmatrix}$. The test gives I. Always do it: one wrong sign, and nothing fits. Here D was 1. When it is another number, divide all four entries by it at the end.",
       "sources": ["mit-inverse"]
     },
     {
@@ -196,6 +196,47 @@
           "difficulty": 2.9
         }
       ]
+    },
+    {
+      "id": "try-divide",
+      "type": "check",
+      "title": "When D is not 1",
+      "item": {
+        "id": "inverse-divide",
+        "type": "match",
+        "skills": ["math.numbers.inverse-matrices"],
+        "prompt": "Build the inverse of $\\begin{bmatrix} 4 & 3 \\\\ 2 & 2 \\end{bmatrix}$. Work out D first, and do not forget to divide. Match each place with its number.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "top left",
+            "right": "1"
+          },
+          {
+            "id": "b",
+            "left": "top right",
+            "right": "−1.5"
+          },
+          {
+            "id": "c",
+            "left": "bottom left",
+            "right": "−1"
+          },
+          {
+            "id": "d",
+            "left": "bottom right",
+            "right": "2"
+          }
+        ],
+        "hints": [
+          {
+            "text": "D = 4 · 2 − 3 · 2. Change places, change signs, and then divide all four by D.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "D = 2. From 2, −3, −2 and 4 you get 1, −1.5, −1 and 2. Test: 1 · 4 − 1.5 · 2 = 1.",
+        "difficulty": 2.45
+      }
     },
     {
       "id": "try-none",

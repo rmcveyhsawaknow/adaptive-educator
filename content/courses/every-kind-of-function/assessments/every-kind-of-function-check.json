@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "every-kind-of-function-check",
-  "minutes": 48,
+  "minutes": 44,
   "title": "Show what you can do",
-  "summary": "Twenty-six tasks about graphs, forms, joining and undoing functions.",
+  "summary": "Twenty-four tasks about graphs, forms, joining and undoing functions.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -36,87 +36,6 @@
   ],
   "items": [
     {
-      "id": "t-parabola",
-      "type": "numeric",
-      "skills": ["math.functions.graph-kinds"],
-      "prompt": "How high does the parabola y = −(x − 1)(x − 9) go?",
-      "answer": 16,
-      "mistakes": [
-        {
-          "answer": 5,
-          "feedback": "That is where the top is. Put 5 in."
-        },
-        {
-          "answer": 9,
-          "feedback": "That is a zero."
-        },
-        {
-          "answer": -16,
-          "feedback": "Mind the minus in front."
-        }
-      ],
-      "hints": [
-        {
-          "text": "The top lies halfway between the zeros.",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "x = 5: −(4)(−4) = 16.",
-      "difficulty": 1.7
-    },
-    {
-      "id": "t-piece",
-      "type": "numeric",
-      "skills": ["math.functions.graph-kinds"],
-      "prompt": "f(x) = x² for x ≤ 1, and f(x) = 6 − x for x > 1. What is f(1)?",
-      "answer": 1,
-      "mistakes": [
-        {
-          "answer": 5,
-          "feedback": "That rule holds only for x above 1."
-        }
-      ],
-      "hints": [
-        {
-          "text": "Which piece includes 1?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "1 belongs to the first piece: 1² = 1.",
-      "difficulty": 2.0
-    },
-    {
-      "id": "t-roots",
-      "type": "choice",
-      "skills": ["math.functions.graph-kinds"],
-      "prompt": "Which graph starts at (−3, 0) and rises more and more slowly?",
-      "options": [
-        {
-          "id": "a",
-          "text": "$y = \\sqrt{x - 3}$",
-          "feedback": "This one starts at x = 3."
-        },
-        {
-          "id": "b",
-          "text": "$y = \\sqrt{x + 3}$"
-        },
-        {
-          "id": "c",
-          "text": "$y = \\sqrt[3]{x + 3}$",
-          "feedback": "A cube root has no start. It goes on to the left."
-        }
-      ],
-      "answer": "b",
-      "hints": [
-        {
-          "text": "For which x is the inside 0?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "x + 3 = 0 at −3, and a square root has nothing to the left of it.",
-      "difficulty": 2.1
-    },
-    {
       "id": "t-cubic",
       "type": "choice",
       "skills": ["math.functions.graph-kinds"],
@@ -146,37 +65,6 @@
       ],
       "explanation": "Odd and negative: left up, right down.",
       "difficulty": 2.2
-    },
-    {
-      "id": "t-rational",
-      "type": "match",
-      "skills": ["math.functions.graph-kinds"],
-      "prompt": "For $y = \\frac{4x - 8}{x + 3}$, match each feature with its value.",
-      "pairs": [
-        {
-          "id": "a",
-          "left": "zero",
-          "right": "x = 2"
-        },
-        {
-          "id": "b",
-          "left": "vertical asymptote",
-          "right": "x = −3"
-        },
-        {
-          "id": "c",
-          "left": "level asymptote",
-          "right": "y = 4"
-        }
-      ],
-      "hints": [
-        {
-          "text": "Top 0, bottom 0, largest powers",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "4x − 8 = 0 at 2, x + 3 = 0 at −3, and 4x ÷ x = 4.",
-      "difficulty": 2.3
     },
     {
       "id": "t-mystery",
@@ -279,7 +167,7 @@
       "id": "t-form",
       "type": "match",
       "skills": ["math.functions.form-that-shows"],
-      "prompt": "You know four forms of the same function. Match each question with the form that answers it at once.",
+      "prompt": "You know three forms of the same function. Match each question with the form that answers it at once.",
       "pairs": [
         {
           "id": "a",
@@ -537,6 +425,151 @@
       "unit": "°C"
     },
     {
+      "id": "t-profit",
+      "type": "task",
+      "skills": ["math.functions.put-together"],
+      "prompt": "Build a rule for a profit.",
+      "explanation": "The profit is (p − 1.50)(200 − 10p) − 120: what each cup earns, times the number of cups, minus the cost of the stand.",
+      "difficulty": 2.5,
+      "points": 2,
+      "goal": "A stand sells lemonade (made up). At a price of p dollars, it sells 200 − 10p cups. Each cup costs 1.50 dollars to make. The stand itself costs 120 dollars a day. Build the profit of a day: “For each cup” times “Cups” minus “Each day”. Bring one card to each chart. Three cards are left over.",
+      "materials": [
+        {
+          "id": "t-each",
+          "name": "Chart “For each cup”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-cups",
+          "name": "Chart “Cups”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-day",
+          "name": "Chart “Each day”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-c-number",
+          "name": "Card: 200 − 10p",
+          "equipment": "card"
+        },
+        {
+          "id": "t-c-wrong",
+          "name": "Card: 200p − 10",
+          "equipment": "card"
+        },
+        {
+          "id": "t-c-fixed",
+          "name": "Card: 120",
+          "equipment": "card"
+        },
+        {
+          "id": "t-c-minus",
+          "name": "Card: p − 1.50",
+          "equipment": "card"
+        },
+        {
+          "id": "t-c-plus",
+          "name": "Card: p + 1.50",
+          "equipment": "card"
+        },
+        {
+          "id": "t-c-cost",
+          "name": "Card: 1.50",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-profit-stage",
+          "title": "Build the rule",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-p1",
+              "instruction": "Bring a card to the chart “For each cup”.",
+              "action": "place",
+              "target": "t-c-minus",
+              "to": "t-each",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "What is left of the price when the cup is paid?"
+            },
+            {
+              "id": "t-p2",
+              "instruction": "Bring a card to the chart “Cups”.",
+              "action": "place",
+              "target": "t-c-number",
+              "to": "t-cups",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "How many cups are sold at a price of p?"
+            },
+            {
+              "id": "t-p3",
+              "instruction": "Bring a card to the chart “Each day”.",
+              "action": "place",
+              "target": "t-c-fixed",
+              "to": "t-day",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "What is paid once a day, however many cups are sold?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-parts",
+      "type": "match",
+      "skills": ["math.functions.put-together"],
+      "prompt": "A club sells T-shirts. Its profit is (p − 8)(300 − 12p) − 250 dollars at a price of p dollars. What does each part stand for? Match.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "p − 8",
+          "right": "earned with each shirt"
+        },
+        {
+          "id": "b",
+          "left": "300 − 12p",
+          "right": "number of shirts sold"
+        },
+        {
+          "id": "c",
+          "left": "250",
+          "right": "paid once, in any case"
+        },
+        {
+          "id": "d",
+          "left": "(p − 8)(300 − 12p)",
+          "right": "earned with all shirts"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which part changes with the price, and which one stays the same?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One factor is money for each shirt, and the other one a number of shirts. Their product is all that they earn, and 250 dollars are taken away once.",
+      "difficulty": 2.4
+    },
+    {
       "id": "t-inside",
       "type": "numeric",
       "skills": ["math.functions.put-together"],
@@ -624,35 +657,61 @@
       "difficulty": 2.3
     },
     {
-      "id": "t-verify",
-      "type": "choice",
+      "id": "t-compose",
+      "type": "order",
       "skills": ["math.functions.undo-functions"],
-      "prompt": "Which work proves that $g(x) = \\frac{x - 1}{4}$ undoes f(x) = 4x + 1?",
-      "options": [
+      "prompt": "Show that $g(x) = \\frac{x + 2}{5}$ undoes f(x) = 5x − 2. Work out g(f(x)), and put the lines in order.",
+      "entries": [
         {
           "id": "a",
-          "text": "$g(f(x)) = \\frac{4x + 1 - 1}{4} = x$, and f(g(x)) = x as well"
+          "text": "g(f(x)) = g(5x − 2)"
         },
         {
           "id": "b",
-          "text": "f(2) = 9 and g(9) = 2, so it must be right for every number",
-          "feedback": "One number proves nothing about the others."
+          "text": "$= \\frac{(5x - 2) + 2}{5}$"
         },
         {
           "id": "c",
-          "text": "f and g use the same numbers, 4 and 1, so they belong together",
-          "feedback": "Then 4x − 1 would be as good."
+          "text": "$= \\frac{5x}{5}$"
+        },
+        {
+          "id": "d",
+          "text": "= x"
         }
       ],
-      "answer": "a",
       "hints": [
         {
-          "text": "What must come out for every x?",
+          "text": "Which rule goes into which?",
           "cost": 0.25
         }
       ],
-      "explanation": "Both compositions give back x.",
+      "explanation": "Put the whole rule of f into g. Then −2 and +2 cancel, and so do the two fives.",
       "difficulty": 2.4
+    },
+    {
+      "id": "t-wrong-pair",
+      "type": "numeric",
+      "skills": ["math.functions.undo-functions"],
+      "prompt": "Does $g(x) = \\frac{x}{3} + 9$ undo f(x) = 3x − 9? Test it: what is g(f(5))?",
+      "answer": 11,
+      "mistakes": [
+        {
+          "answer": 5,
+          "feedback": "That would come out if g undid f. Work it out step by step."
+        },
+        {
+          "answer": 6,
+          "feedback": "That is f(5). Now put it into g."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Work out f(5) first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "f(5) = 6, and 6 ÷ 3 + 9 = 11. It is not 5, so g does not undo f.",
+      "difficulty": 2.3
     },
     {
       "id": "t-read-back",
@@ -755,302 +814,6 @@
       ],
       "explanation": "log₂ x = 5, so x = 2⁵ = 32.",
       "difficulty": 2.5
-    },
-    {
-      "id": "t-draw",
-      "type": "task",
-      "skills": ["math.functions.graph-kinds"],
-      "prompt": "Draw two graphs.",
-      "explanation": "The V has its corner at (1, −2) and reaches 1 at both ends. The other curve starts at 6 and halves with each step.",
-      "difficulty": 2.6,
-      "points": 2,
-      "goal": "Draw both graphs, in any order. **Graph V**: y = |x − 1| − 2, from x = −2 to x = 4. Put A at the left end and B at the corner. Put C at the corner, too, and D at the right end. **Graph G**: $y = 6 \\cdot 0.5^x$. Set the height at 0 and the growth factor. Look closely at each graph when it is right.",
-      "materials": [
-        {
-          "id": "t-v",
-          "name": "Graph V",
-          "equipment": "graph-board",
-          "values": {
-            "x-from": -4,
-            "x-to": 6,
-            "y-from": -4,
-            "y-to": 5,
-            "points": 4,
-            "join": 4,
-            "join-2": 4
-          }
-        },
-        {
-          "id": "t-g",
-          "name": "Graph G",
-          "equipment": "graph-board",
-          "values": {
-            "x-from": -2,
-            "x-to": 6,
-            "y-from": 0,
-            "y-to": 12,
-            "curve": 2
-          }
-        }
-      ],
-      "stages": [
-        {
-          "id": "t-v-stage",
-          "title": "Draw both",
-          "ordered": false,
-          "steps": [
-            {
-              "id": "t-v-x1",
-              "instruction": "Set point A across.",
-              "action": "set",
-              "target": "t-v",
-              "check": {
-                "type": "equals",
-                "property": "x1",
-                "value": -2
-              },
-              "feedback": "The left end lies at x = −2."
-            },
-            {
-              "id": "t-v-y1",
-              "instruction": "Set point A up.",
-              "action": "set",
-              "target": "t-v",
-              "check": {
-                "type": "equals",
-                "property": "y1",
-                "value": 1
-              },
-              "feedback": "|−3| − 2 = 1"
-            },
-            {
-              "id": "t-v-x2",
-              "instruction": "Set point B across.",
-              "action": "set",
-              "target": "t-v",
-              "check": {
-                "type": "equals",
-                "property": "x2",
-                "value": 1
-              },
-              "feedback": "The corner lies where x − 1 is 0."
-            },
-            {
-              "id": "t-v-y2",
-              "instruction": "Set point B up.",
-              "action": "set",
-              "target": "t-v",
-              "check": {
-                "type": "equals",
-                "property": "y2",
-                "value": -2
-              },
-              "feedback": "At the corner, only −2 is left."
-            },
-            {
-              "id": "t-v-x3",
-              "instruction": "Set point C across.",
-              "action": "set",
-              "target": "t-v",
-              "check": {
-                "type": "equals",
-                "property": "x3",
-                "value": 1
-              },
-              "feedback": "The corner lies where x − 1 is 0."
-            },
-            {
-              "id": "t-v-y3",
-              "instruction": "Set point C up.",
-              "action": "set",
-              "target": "t-v",
-              "check": {
-                "type": "equals",
-                "property": "y3",
-                "value": -2
-              },
-              "feedback": "At the corner, only −2 is left."
-            },
-            {
-              "id": "t-v-x4",
-              "instruction": "Set point D across.",
-              "action": "set",
-              "target": "t-v",
-              "check": {
-                "type": "equals",
-                "property": "x4",
-                "value": 4
-              },
-              "feedback": "The right end lies at x = 4."
-            },
-            {
-              "id": "t-v-y4",
-              "instruction": "Set point D up.",
-              "action": "set",
-              "target": "t-v",
-              "check": {
-                "type": "equals",
-                "property": "y4",
-                "value": 1
-              },
-              "feedback": "|3| − 2 = 1"
-            },
-            {
-              "id": "t-v-look",
-              "instruction": "Look closely at graph V.",
-              "action": "inspect",
-              "target": "t-v",
-              "check": {
-                "type": "done"
-              },
-              "feedback": "Look when all four points are at their places.",
-              "given": [
-                {
-                  "target": "t-v",
-                  "check": {
-                    "type": "range",
-                    "property": "x1",
-                    "min": -2,
-                    "max": -2
-                  },
-                  "feedback": "A point has moved away. Put it back at its place, and look again."
-                },
-                {
-                  "target": "t-v",
-                  "check": {
-                    "type": "range",
-                    "property": "y1",
-                    "min": 1,
-                    "max": 1
-                  },
-                  "feedback": "A point has moved away. Put it back at its place, and look again."
-                },
-                {
-                  "target": "t-v",
-                  "check": {
-                    "type": "range",
-                    "property": "x2",
-                    "min": 1,
-                    "max": 1
-                  },
-                  "feedback": "A point has moved away. Put it back at its place, and look again."
-                },
-                {
-                  "target": "t-v",
-                  "check": {
-                    "type": "range",
-                    "property": "y2",
-                    "min": -2,
-                    "max": -2
-                  },
-                  "feedback": "A point has moved away. Put it back at its place, and look again."
-                },
-                {
-                  "target": "t-v",
-                  "check": {
-                    "type": "range",
-                    "property": "x3",
-                    "min": 1,
-                    "max": 1
-                  },
-                  "feedback": "A point has moved away. Put it back at its place, and look again."
-                },
-                {
-                  "target": "t-v",
-                  "check": {
-                    "type": "range",
-                    "property": "y3",
-                    "min": -2,
-                    "max": -2
-                  },
-                  "feedback": "A point has moved away. Put it back at its place, and look again."
-                },
-                {
-                  "target": "t-v",
-                  "check": {
-                    "type": "range",
-                    "property": "x4",
-                    "min": 4,
-                    "max": 4
-                  },
-                  "feedback": "A point has moved away. Put it back at its place, and look again."
-                },
-                {
-                  "target": "t-v",
-                  "check": {
-                    "type": "range",
-                    "property": "y4",
-                    "min": 1,
-                    "max": 1
-                  },
-                  "feedback": "A point has moved away. Put it back at its place, and look again."
-                }
-              ],
-              "until": ["t-v"],
-              "stays": true
-            },
-            {
-              "id": "t-g-first",
-              "instruction": "Set the height at 0.",
-              "action": "set",
-              "target": "t-g",
-              "check": {
-                "type": "equals",
-                "property": "first",
-                "value": 6
-              },
-              "feedback": "0.5 to the power of 0 is 1."
-            },
-            {
-              "id": "t-g-factor",
-              "instruction": "Set the growth factor.",
-              "action": "set",
-              "target": "t-g",
-              "check": {
-                "type": "equals",
-                "property": "factor",
-                "value": 0.5
-              },
-              "feedback": "The factor is what stands under the exponent."
-            },
-            {
-              "id": "t-g-look",
-              "instruction": "Look closely at graph G. It falls toward 0.",
-              "action": "inspect",
-              "target": "t-g",
-              "check": {
-                "type": "done"
-              },
-              "feedback": "Look when both settings are right.",
-              "given": [
-                {
-                  "target": "t-g",
-                  "check": {
-                    "type": "range",
-                    "property": "first",
-                    "min": 6,
-                    "max": 6
-                  },
-                  "feedback": "The height at 0 is not right."
-                },
-                {
-                  "target": "t-g",
-                  "check": {
-                    "type": "range",
-                    "property": "factor",
-                    "min": 0.5,
-                    "max": 0.5
-                  },
-                  "feedback": "The growth factor is not right."
-                }
-              ],
-              "until": ["t-g"],
-              "stays": true
-            }
-          ]
-        }
-      ],
-      "hazards": []
     }
   ]
 }

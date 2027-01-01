@@ -275,7 +275,7 @@
       "explanation": "12.5 ÷ 5 = 2.5. So K is about 250 hares.",
       "difficulty": 2.7,
       "points": 1,
-      "goal": "The dots are yearly counts of hares, in hundreds. From year 4 on, they have leveled off: 3, 2, 2.5, 3 and 2. Keep the slope of the line at 0, and set its height to the mean of these five counts.",
+      "goal": "The dots are yearly counts of hares, in hundreds. From year 4 on, they have leveled off: 3, 2, 2.5, 3 and 2. Keep the slope of the line at 0, and set its height to the mean of these five counts. Then look closely at the graph.",
       "materials": [
         {
           "id": "hares",
@@ -304,7 +304,8 @@
             "dot-7-x": 7,
             "dot-7-y": 3,
             "dot-8-x": 8,
-            "dot-8-y": 2
+            "dot-8-y": 2,
+            "start-slope": 0
           }
         }
       ],
@@ -325,6 +326,38 @@
                 "value": 2.5
               },
               "feedback": "Take only years 4 to 8: their sum is 12.5."
+            },
+            {
+              "id": "look-hares",
+              "instruction": "Look closely at the graph. Is the line level, and at the right height?",
+              "action": "inspect",
+              "target": "hares",
+              "check": {
+                "type": "done"
+              },
+              "given": [
+                {
+                  "target": "hares",
+                  "check": {
+                    "type": "equals",
+                    "property": "slope",
+                    "value": 0
+                  },
+                  "feedback": "The line has to be level: its slope is 0."
+                },
+                {
+                  "target": "hares",
+                  "check": {
+                    "type": "equals",
+                    "property": "start",
+                    "value": 2.5
+                  },
+                  "feedback": "The height is the mean of years 4 to 8: 12.5 ÷ 5."
+                }
+              ],
+              "until": ["hares"],
+              "stays": true,
+              "feedback": "A limit is a level line at the mean of the counts."
             }
           ]
         }

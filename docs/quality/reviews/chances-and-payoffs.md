@@ -1,7 +1,7 @@
 # Review of Chances and payoffs
 
 - Verdict: passed
-- Fingerprint: 0734697ff9179482
+- Fingerprint: fb972106f19e651d
 - Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -31,3 +31,4 @@
 
 - No teacher has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+- 2027-01-01, [#1767](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1767), rechecked by the Quality team, not the author. After the state evaluation (#1556), the test asks the learner to build a distribution in percent from counts and to find its expected value. Every change was read, every new number, answer and reply to a wrong answer was worked out again, the new pictures were looked at, and every changed lesson, lab and test was played.
