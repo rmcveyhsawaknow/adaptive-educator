@@ -6,7 +6,7 @@
   "summary": "Watch a machine read holes, write a number in bits and hex, mix a color, and choose the code for each job.",
   "skills": ["computing.data.number-bases", "computing.data.many-codes"],
   "difficulty": 1,
-  "goal": "You found the parts of the census machine that turn a hole into a count. Tree 90 stands on the rack “Bits” with eight bits, and on the rack “Hex” with two signs. The chart shows the color #1EC832 as three numbers. On each tray lies the code that fits its job.",
+  "goal": "You found the parts of the census machine that turn a hole into a count. Tree 92 stands on the rack “Bits” with eight bits, and on the rack “Hex” with two signs. The chart shows the color #1EC832 as three numbers. On each tray lies the code that fits its job.",
   "materials": [
     {
       "id": "demo",
@@ -47,13 +47,13 @@
       "equipment": "word-card"
     },
     {
-      "id": "ha",
-      "name": "Sign “A”",
+      "id": "hb",
+      "name": "Sign “B”",
       "equipment": "word-card"
     },
     {
-      "id": "hb",
-      "name": "Sign “B”",
+      "id": "hc",
+      "name": "Sign “C”",
       "equipment": "word-card"
     },
     {
@@ -91,7 +91,7 @@
     },
     {
       "id": "twonumbers",
-      "name": "Code “41.50 and –72.10”",
+      "name": "Code “41.50213 and –72.10467”",
       "equipment": "word-card"
     },
     {
@@ -153,21 +153,21 @@
     },
     {
       "id": "bits",
-      "title": "Tree 90",
+      "title": "Tree 92",
       "ordered": true,
       "steps": [
         {
           "id": "lay-bits",
-          "instruction": "Tree 90 gets a tag. The place values are 128, 64, 32, 16, 8, 4, 2, 1. Lay eight bits for 90 on the rack “Bits.”",
+          "instruction": "Tree 92 gets a tag. The place values are 128, 64, 32, 16, 8, 4, 2, 1. Lay eight bits for 92 on the rack “Bits.”",
           "action": "set",
           "target": "bit-rack",
           "check": {
             "type": "equals",
             "property": "order",
-            "value": "zero-one-zero-one-one-zero-one-zero"
+            "value": "zero-one-zero-one-one-one-zero-zero"
           },
-          "hint": "128 does not fit into 90, but 64 does. How much is left?",
-          "feedback": "Add up the place values of your ones. Do they make 90? You need eight cards."
+          "hint": "128 does not fit into 92, but 64 does. How much is left?",
+          "feedback": "Add up the place values of your ones. Do they make 92? You need eight cards."
         },
         {
           "id": "lay-hex",
@@ -177,10 +177,10 @@
           "check": {
             "type": "equals",
             "property": "order",
-            "value": "hfive-ha"
+            "value": "hfive-hc"
           },
-          "hint": "10 is A, 11 is B.",
-          "feedback": "0101 is one sign, and 1010 is the other one. What are they worth?"
+          "hint": "11 is B, 12 is C.",
+          "feedback": "0101 is one sign, and 1100 is the other one. What are they worth?"
         }
       ]
     },
@@ -240,7 +240,7 @@
       "steps": [
         {
           "id": "put-blackdots",
-          "instruction": "A camera should read the number of the tree from a small tag, fast and without mistakes. Which code fits? Place it on the tray “A camera reads the tag.”",
+          "instruction": "A camera should read from a small tag which of 80 kinds a tree is, fast and without mistakes. Which code fits? Place it on the tray “A camera reads the tag.”",
           "action": "place",
           "target": "blackdots",
           "to": "camera",
@@ -251,7 +251,7 @@
             "max": 1
           },
           "hint": "Two states are the easiest to tell apart.",
-          "feedback": "The camera needs something that it can tell apart at once.",
+          "feedback": "A camera can tell black from white at once. People cannot read such dots, and a map needs a place.",
           "stays": true
         },
         {
@@ -267,12 +267,12 @@
             "max": 1
           },
           "hint": "Which one is exact and works everywhere?",
-          "feedback": "In a park there are no street numbers.",
+          "feedback": "Two such numbers tell a program the exact place, also in a park. A street and a house number do not.",
           "stays": true
         },
         {
           "id": "put-street",
-          "instruction": "Grandpa wants to go and see tree 90, with no phone. Which code fits? Place it on the tray “A visitor walks there.”",
+          "instruction": "Grandpa wants to go and see tree 92, with no phone. Which code fits? Place it on the tray “A visitor walks there.”",
           "action": "place",
           "target": "street",
           "to": "visitor",
@@ -283,7 +283,7 @@
             "max": 1
           },
           "hint": "What would you tell him?",
-          "feedback": "He has no phone to look up numbers, and “near the shop” is not exact.",
+          "feedback": "A street and a house number help a person on foot. Other codes need a machine, or are not exact.",
           "stays": true
         }
       ]

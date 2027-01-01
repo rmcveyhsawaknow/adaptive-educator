@@ -13,6 +13,7 @@ it.each([
   ['run-the-tank', 'power-1'],
   ['the-tank-that-runs-over', 'guard-100'],
   ['the-tank-that-runs-over', 'line-2-above'],
+  ['the-tank-that-runs-over', 'join-a'],
 ])('%s does not pass when %s is changed later', async (id, step) => {
   const lab = labs.get(id)!
   const { noticed } = await play(course, lab, lab.place, 'shared', step)
@@ -24,6 +25,7 @@ it.each([
   ['run-the-tank', 'line-2', 'value', 255],
   ['the-tank-that-runs-over', 'line-3', 'value', 255],
   ['the-tank-that-runs-over', 'line-2', 'reading', 1000],
+  ['the-tank-that-runs-over', 'line-1', 'value', 0],
 ])(
   '%s looks at the trial again when %s gets another %s, until the end',
   async (id, line, property, wrong) => {

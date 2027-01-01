@@ -251,7 +251,8 @@
             "value": "microcontroller"
           },
           "hint": "“Controlled by” is a setting of the tank.",
-          "feedback": "Choose the microcontroller."
+          "feedback": "Choose the microcontroller.",
+          "stays": true
         },
         {
           "id": "run-a",
@@ -341,22 +342,23 @@
             "value": false
           },
           "hint": "Read what the page says about the tank.",
-          "feedback": "All three lines must be on the microcontroller, with line 3 at 100.",
+          "feedback": "Line 3 must say: below 100, pump off. Check its side, its number and its value of 0. It lies last, below lines 1 and 2.",
           "until": ["brain", "line-1", "line-2", "line-3", "tank-b"],
           "stays": true
         },
         {
           "id": "see-a-still",
-          "instruction": "The new line must not spoil the other tank. Take a close look at tank A, too. Is it still all right?",
+          "instruction": "The new line must not spoil the other tank. Take a close look at tank A, too. Does it fill up, and stop in time?",
           "action": "inspect",
           "target": "tank-a",
           "check": {
-            "type": "equals",
-            "property": "overflows",
-            "value": false
+            "type": "range",
+            "property": "highest",
+            "min": 60,
+            "max": 95
           },
           "hint": "Read what the page says about the tank.",
-          "feedback": "Check the numbers of the three lines: 450, 859 and 100.",
+          "feedback": "Tank A should fill up and not run over. Check the numbers of the three lines: 450, 859 and 100.",
           "until": ["brain", "line-1", "line-2", "line-3", "tank-a"],
           "stays": true
         }
