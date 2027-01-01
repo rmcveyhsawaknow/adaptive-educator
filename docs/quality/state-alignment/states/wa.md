@@ -6,18 +6,18 @@ Department of education: [Office of Superintendent of Public Instruction](https:
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 234 published courses. "With all courses" counts the 244 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 220 published courses. "With all courses" counts the 230 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                  | With all courses                       |
 | ---------------- | ------------------ | -------------------------------------- | -------------------------------------- |
 | Math             | K-2                | 59 + 9 of 77, and 9 with a helper      | 59 + 9 of 77, and 9 with a helper      |
 | Math             | 3-5                | 114 + 0 of 114                         | 114 + 0 of 114                         |
 | Math             | 6-8                | 126 + 0 of 126                         | 126 + 0 of 126                         |
-| Math             | 9-12               | 188 + 1 of 192, and 3 with a helper    | 188 + 1 of 192, and 3 with a helper    |
-| English          | K-2                | 100 + 5 of 224, and 39 with a helper   | 100 + 5 of 224, and 39 with a helper   |
-| English          | 3-5                | 155 + 4 of 262, and 103 with a helper  | 155 + 4 of 262, and 103 with a helper  |
+| Math             | 9-12               | 175 + 6 of 192, and 3 with a helper    | 175 + 6 of 192, and 3 with a helper    |
+| English          | K-2                | 100 + 6 of 224, and 39 with a helper   | 100 + 6 of 224, and 39 with a helper   |
+| English          | 3-5                | 158 + 0 of 262, and 104 with a helper  | 158 + 0 of 262, and 104 with a helper  |
 | English          | 6-8                | 160 + 11 of 273, and 102 with a helper | 160 + 11 of 273, and 102 with a helper |
-| English          | 9-12               | 113 + 1 of 228, and 110 with a helper  | 113 + 1 of 228, and 110 with a helper  |
+| English          | 9-12               | 60 + 6 of 228, and 42 with a helper    | 60 + 6 of 228, and 42 with a helper    |
 | English          | More than one band | 0 + 0 of 1                             | 0 + 0 of 1                             |
 | Science          | K-2                | 23 + 2 of 33, and 7 with a helper      | 23 + 2 of 33, and 7 with a helper      |
 | Science          | 3-5                | 44 + 0 of 45, and 1 with a helper      | 44 + 0 of 45, and 1 with a helper      |
@@ -25,8 +25,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Science          | 9-12               | 62 + 0 of 71, and 9 with a helper      | 62 + 0 of 71, and 9 with a helper      |
 | Social studies   | K-2                | 47 + 52 of 141, and 1 with a helper    | 47 + 52 of 141, and 1 with a helper    |
 | Social studies   | 3-5                | 76 + 61 of 194, and 12 with a helper   | 76 + 61 of 194, and 12 with a helper   |
-| Social studies   | 6-8                | 9 + 37 of 72, and 3 with a helper      | 9 + 37 of 72, and 3 with a helper      |
-| Social studies   | 9-12               | 53 + 46 of 132, and 7 with a helper    | 53 + 46 of 132, and 7 with a helper    |
+| Social studies   | 6-8                | 8 + 38 of 72, and 3 with a helper      | 8 + 38 of 72, and 3 with a helper      |
+| Social studies   | 9-12               | 25 + 58 of 132, and 1 with a helper    | 25 + 58 of 132, and 1 with a helper    |
 | Computing        | K-2                | 4 + 6 of 18                            | 13 + 0 of 18, and 5 with a helper      |
 | Computing        | 3-5                | 9 + 12 of 21                           | 11 + 10 of 21                          |
 | Computing        | 6-8                | 10 + 9 of 23                           | 13 + 10 of 23                          |

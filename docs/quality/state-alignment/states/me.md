@@ -6,18 +6,18 @@ Department of education: [Maine Department of Education](https://www.maine.gov/d
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 234 published courses. "With all courses" counts the 244 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 220 published courses. "With all courses" counts the 230 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                 | With all courses                      |
 | -------------- | ------ | ------------------------------------- | ------------------------------------- |
 | Math           | K-2    | 59 + 10 of 78, and 9 with a helper    | 59 + 10 of 78, and 9 with a helper    |
 | Math           | 3-5    | 114 + 0 of 114                        | 114 + 0 of 114                        |
 | Math           | 6-8    | 125 + 1 of 126                        | 125 + 1 of 126                        |
-| Math           | 9-12   | 192 + 2 of 197, and 3 with a helper   | 192 + 2 of 197, and 3 with a helper   |
-| English        | K-2    | 93 + 8 of 186, and 24 with a helper   | 93 + 8 of 186, and 24 with a helper   |
+| Math           | 9-12   | 179 + 7 of 197, and 3 with a helper   | 179 + 7 of 197, and 3 with a helper   |
+| English        | K-2    | 93 + 9 of 186, and 24 with a helper   | 93 + 9 of 186, and 24 with a helper   |
 | English        | 3-5    | 126 + 12 of 191, and 53 with a helper | 126 + 12 of 191, and 53 with a helper |
 | English        | 6-8    | 42 + 7 of 68, and 19 with a helper    | 42 + 7 of 68, and 19 with a helper    |
-| English        | 9-12   | 25 + 5 of 55, and 20 with a helper    | 25 + 5 of 55, and 20 with a helper    |
+| English        | 9-12   | 17 + 5 of 55, and 9 with a helper     | 17 + 5 of 55, and 9 with a helper     |
 | Science        | K-2    | 23 + 2 of 33, and 7 with a helper     | 23 + 2 of 33, and 7 with a helper     |
 | Science        | 3-5    | 44 + 0 of 45, and 1 with a helper     | 44 + 0 of 45, and 1 with a helper     |
 | Science        | 6-8    | 59 + 0 of 59                          | 59 + 0 of 59                          |
@@ -25,7 +25,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | K-2    | 3 + 12 of 36, and 1 with a helper     | 3 + 12 of 36, and 1 with a helper     |
 | Social studies | 3-5    | 1 + 13 of 39                          | 1 + 13 of 39                          |
 | Social studies | 6-8    | 0 + 16 of 43                          | 0 + 16 of 43                          |
-| Social studies | 9-12   | 1 + 8 of 46                           | 1 + 8 of 46                           |
+| Social studies | 9-12   | 1 + 5 of 46                           | 1 + 5 of 46                           |
 
 Not compared: Arts, Computing, Personal finance and Career and technical education. No course was compared with a test of Maine itself.
 
