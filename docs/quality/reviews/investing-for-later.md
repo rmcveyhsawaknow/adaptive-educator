@@ -1,7 +1,7 @@
 # Review of Investing for later
 
 - Verdict: passed
-- Fingerprint: d1e836faab0bd325
+- Fingerprint: ed717daff290a8a0
 - Reviewed: 2027-01-01
 - Reviewer: [Money skills review](https://claude.ai/code/session_012bX6k6hFErTq93MFn3LmED). Not the author
 - Owner sign-off: Ryan approved the sentence on how to find help with a gambling problem on a card in the project thread, 2026-12-31, 23:46 UTC, recorded in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1674#issuecomment-8268313756)
@@ -39,3 +39,4 @@
 
 - 2026-12-31, [#1755](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1755): corrections and new parts after the state evaluation ([#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465)). The form for risk, plans of states and towns, corporate and Treasury bonds, and debt before investing were corrected or added. Two tests are new. `too-good-to-be-true#gamble` has one new sentence on how to find help. Every change was read, every key and number was worked out again, every new source was opened, and every lab piece was tried on every wrong place. Nothing had to be corrected.
 - 2027-01-01, [#1790](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1790): corrections and new parts after the second state evaluation. About fifteen questions, a test (`tax-and-save-check`) and a source on accounts for people under 18 are new. The text on the IRA was made more exact. Every change was read, every new key and number was worked out, and every new source was opened. The points of this recheck are in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1675#issuecomment-8271119365), and all are settled. No approved safety sentence changed.
+- 2027-01-01, [#1813](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1813): corrections after the third state evaluation ([list](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465#issuecomment-8272211273)). The question `u-check` has one more pair, on training, and `u-zero` moved to `later-check`. Every change was read and compared with its source, and the whole course was played again in flat view. Nothing more had to be corrected. No approved safety sentence changed.
