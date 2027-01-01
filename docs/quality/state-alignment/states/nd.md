@@ -6,7 +6,7 @@ Department of education: [North Dakota Department of Public Instruction](https:/
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 204 published courses. "With all courses" counts the 217 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 210 published courses. "With all courses" counts the 218 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                | With all courses                     |
 | ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
@@ -29,10 +29,10 @@ The first number counts codes that are fully covered, the second counts codes th
 | Computing        | 3-5                | 14 + 37 of 79                        | 35 + 23 of 79, and 2 with a helper   |
 | Computing        | 6-8                | 9 + 45 of 82                         | 15 + 51 of 82                        |
 | Computing        | 9-12               | 2 + 21 of 50                         | 3 + 22 of 50                         |
-| Personal finance | K-2                | 6 + 23 of 48                         | 10 + 27 of 48                        |
-| Personal finance | 3-5                | 1 + 30 of 57                         | 1 + 42 of 57                         |
-| Personal finance | 6-8                | 4 + 47 of 69                         | 5 + 55 of 69                         |
-| Personal finance | 9-12               | 0 + 17 of 44                         | 2 + 18 of 44                         |
+| Personal finance | K-2                | 6 + 23 of 48                         | 6 + 23 of 48                         |
+| Personal finance | 3-5                | 1 + 30 of 57                         | 1 + 30 of 57                         |
+| Personal finance | 6-8                | 10 + 47 of 69                        | 10 + 47 of 69                        |
+| Personal finance | 9-12               | 16 + 8 of 44                         | 16 + 8 of 44                         |
 
 Not compared: Arts and Career and technical education. No course was compared with a test of North Dakota itself.
 

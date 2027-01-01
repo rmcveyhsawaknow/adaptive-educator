@@ -1,0 +1,281 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "write-about-a-story",
+  "title": "Write about a story",
+  "summary": "Compare a story with a poem, with history and with an old myth, and prove it from the text.",
+  "skills": ["ela.writing.write-from-reading"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From last time",
+      "item": {
+        "id": "recall-objective",
+        "type": "choice",
+        "skills": ["ela.writing.explain-in-a-subject"],
+        "prompt": "Which sentence fits an explanation?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“You won’t believe how cool volcanoes are!”",
+            "feedback": "Is this calm and exact?"
+          },
+          {
+            "id": "b",
+            "text": "“A volcano gives off several gases.”"
+          },
+          {
+            "id": "c",
+            "text": "“I love volcanoes, and you should, too.”",
+            "feedback": "That is about the writer."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Calm, exact, and about the thing?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It states a fact, with no feeling of the writer.",
+        "difficulty": 0.9
+      }
+    },
+    {
+      "id": "story",
+      "type": "narrated",
+      "title": "Snow on the corn",
+      "transcript": "Listen to the beginning of a story. (It was written for this course.) Ruth woke up because it was too quiet. No birds. She pushed the door open, and the world was white. It was June, and the year was 1816. Her father stood between the rows of corn. He did not shout. He picked one small leaf, black from the frost, and put it into his pocket, as if someone might ask for it. “We plant again,” he said. “For the third time?” asked Ruth. He looked at the sky, the way you look at a guest who has stayed too long."
+    },
+    {
+      "id": "poem",
+      "type": "text",
+      "title": "A poem from that summer",
+      "body": "In the same year, 1816, the English poet Lord Byron wrote a poem. It is called “Darkness” and begins:\n\n*I had a dream, which was not all a dream.*\n\n*The bright sun was extinguish’d …*\n\nStory and poem have the same **theme**: what happens to people when the light goes. But they go other ways. Byron shows the **whole world** in a dark dream. The story shows **one** farm, one leaf, one pocket.",
+      "sources": ["byron"]
+    },
+    {
+      "id": "two-ways",
+      "type": "image",
+      "title": "Side by side",
+      "image": {
+        "src": "media/story-poem.svg",
+        "alt": "A table with three columns. What: poem, story. Who: the whole world; one family. Picture: the sun goes out; a black leaf. Feeling: terror; quiet worry."
+      },
+      "body": "To write about **two texts**, first find what is the same, here the theme. Then say how each one does it, with a **quote** from each."
+    },
+    {
+      "id": "history",
+      "type": "text",
+      "title": "What is true, what is made up?",
+      "body": "A writer of a historical story keeps some facts and invents the rest.\n\n- **Kept:** June frost and snow in 1816, and crops that were killed.\n\n- **Invented:** Ruth, her father, and the leaf in the pocket.\n\nAsk **why**. The leaf is no fact. But it lets you feel what the sentence “most crops were killed” does not say. So fiction can change history in order to show something true.",
+      "sources": ["nps-1816"]
+    },
+    {
+      "id": "myth",
+      "type": "text",
+      "title": "An old story in new clothes",
+      "body": "In an old Greek poem, the goddess Demeter loses her daughter, who is taken to the land of the dead. In her grief, Demeter lets no seed grow, and people go hungry. Her daughter comes back, but for a third of each year she has to return below.\n\nMany new stories use this **pattern**: someone is missed, and everything stops growing. If you find the old pattern in a new story, show what is the same, and what the writer made **new**.",
+      "sources": ["hymn"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Write two or three sentences: How does the story of Ruth show that the father is worried, although he does not say so?",
+      "work": [
+        "**Point:** The father hides his worry, but his hands show it.",
+        "**Quote:** he puts the black leaf “into his pocket, as if someone might ask for it”.",
+        "**Explain:** You keep what you can’t believe or what you will have to prove. So the loss is serious for him."
+      ],
+      "answer": "“The father hides his worry, but the story lets us see it. He does not shout. He puts the dead leaf ‘into his pocket, as if someone might ask for it.’ It is as if he needed proof of what has happened to them.” **Point, quote, explain**: this is how you draw evidence from a story."
+    },
+    {
+      "id": "try-evidence",
+      "type": "check",
+      "title": "Which quote proves it?",
+      "item": {
+        "id": "story-proof",
+        "type": "choice",
+        "skills": ["ela.writing.write-from-reading"],
+        "prompt": "You write: “In the story, the cold is shown as something that should have left long ago.” Which quote is the best **evidence**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Ruth woke up because it was too quiet.”",
+            "feedback": "Does this speak about the cold that will not leave?"
+          },
+          {
+            "id": "b",
+            "text": "“He picked one small leaf, black from the frost, and put it into his pocket”",
+            "feedback": "Does this speak about the cold that will not leave?"
+          },
+          {
+            "id": "c",
+            "text": "“the way you look at a guest who has stayed too long”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one compares the cold with someone who does not go?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The guest who stays too long is the winter. The quote carries just the point that you make.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "proof-easy",
+          "type": "choice",
+          "skills": ["ela.writing.write-from-reading"],
+          "prompt": "You write that a girl in a story is brave. What do you need?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a place in the text that shows it"
+            },
+            {
+              "id": "b",
+              "text": "a picture of a lion",
+              "feedback": "What does the text say?"
+            },
+            {
+              "id": "c",
+              "text": "a longer and better word for *brave*",
+              "feedback": "Would that prove it?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How can your reader check it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A quote or a scene from the text shows that you did not make it up.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "proof-hard",
+          "type": "choice",
+          "skills": ["ela.writing.write-from-reading"],
+          "prompt": "Poem: “The river took the bridge, the boat, the bell, / and left the sky to look into the well.” Story: “‘At least the cow can swim,’ said Aunt Jo, and she climbed onto the roof with a pot of tea.” (Both are made up.) Which sentence **compares** them best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Both are about a flood, and they both have words and sentences in them.”",
+              "feedback": "True of each text. How do they differ?"
+            },
+            {
+              "id": "b",
+              "text": "“Both tell of a flood, but the poem lists what is lost, and the story meets it with a joke.”"
+            },
+            {
+              "id": "c",
+              "text": "“The story is better, since it has a cow, a roof and a pot of tea in it, and the poem has none.”",
+              "feedback": "That is taste. What do both speak about, and how?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Same theme, other ways: who says both?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It names the theme first, and then how each text treats it. You could add a quote from each.",
+          "difficulty": 1.4
+        }
+      ]
+    },
+    {
+      "id": "try-history",
+      "type": "check",
+      "title": "Kept or invented?",
+      "item": {
+        "id": "kept-invented",
+        "type": "match",
+        "skills": ["ela.writing.write-from-reading"],
+        "prompt": "Look at “Snow on the corn” again. What did the writer do? Match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "There was frost and snow in June 1816.",
+            "right": "kept from history"
+          },
+          {
+            "id": "p2",
+            "left": "A girl named Ruth pushed the door open.",
+            "right": "invented, so that we see it through a person"
+          },
+          {
+            "id": "p3",
+            "left": "The sky is like a guest who has stayed too long.",
+            "right": "a comparison, so that we feel it"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Could you find it in a history book? Is it a person, or a picture in words?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The fact gives the frame. The girl and the comparison make it a story.",
+        "difficulty": 0.95,
+        "sources": ["nps-1816"]
+      }
+    },
+    {
+      "id": "try-myth",
+      "type": "check",
+      "title": "The old pattern",
+      "item": {
+        "id": "old-pattern",
+        "type": "choice",
+        "skills": ["ela.writing.write-from-reading"],
+        "prompt": "In a new story, a gardener’s daughter moves to the city. He locks the greenhouse, and the town has no flowers for months. In May she visits, and he opens the door. (Made up.) How would you write about the **old pattern**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“The story copies the Greek myth from start to end, so it is not worth reading for anybody.”",
+            "feedback": "What is new in it?"
+          },
+          {
+            "id": "b",
+            "text": "“It uses the pattern of Demeter, but here a father grieves, and a visit is enough to end it.”"
+          },
+          {
+            "id": "c",
+            "text": "“The story is about flowers, and there are flowers in Greece, too.”",
+            "feedback": "Is it the flowers that are the same, or what happens?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is the same: who is missed, and what stops growing? What is new?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It names the old pattern and says what the writer changed. That is what makes it an analysis.",
+        "difficulty": 1.1,
+        "sources": ["hymn"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Which film or book that you know tells an old story in a new way? What was changed, and why?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Not every text tells a story. Some want to convince you. Can you show in writing where they fail?"
+    }
+  ]
+}

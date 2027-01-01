@@ -1,0 +1,277 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "judge-it-in-writing",
+  "title": "Judge it in writing",
+  "summary": "Trace an argument, test it, and write down what holds and what does not.",
+  "skills": ["ela.writing.write-from-reading"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From last time",
+      "item": {
+        "id": "recall-proof",
+        "type": "choice",
+        "skills": ["ela.writing.write-from-reading"],
+        "prompt": "What are the three parts when you write about a text?",
+        "options": [
+          {
+            "id": "a",
+            "text": "title, author, and date",
+            "feedback": "That is the head of the page."
+          },
+          {
+            "id": "b",
+            "text": "point, quote, explain"
+          },
+          {
+            "id": "c",
+            "text": "start, middle, more",
+            "feedback": "What do you do with the text?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do you say, what proves it, and what does it mean?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You make a point, prove it with a place in the text, and say how the quote proves it.",
+        "difficulty": 0.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A letter to the museum",
+      "body": "A reader of the booklet sends a letter. (It is made up.) “Dear museum: The volcano emptied our hills. **First**, after 1816, eleven families left Harrow Hill. **Second**, a friend of mine lives near a volcano, and she moved, too. **Third**, volcanoes are on the cover of many books. So without Tambora, this would be a big city today.” The museum asks the four to write a **short answer**."
+    },
+    {
+      "id": "trace",
+      "type": "text",
+      "title": "First trace it",
+      "body": "Before you judge, show that you have understood. Write down:\n\n- the **claim**: without the volcano, Harrow Hill would be a big city\n\n- the **reasons**: families left; a friend moved; books on volcanoes\n\n- how they are **linked**: the writer thinks that each one leads to the claim"
+    },
+    {
+      "id": "test",
+      "type": "image",
+      "title": "Then test each part",
+      "image": {
+        "src": "media/judge-table.svg",
+        "alt": "A table with two columns. Eleven families left: fits, but why did they leave? A friend moved: one case, another place. Books: does not belong."
+      },
+      "body": "Ask of each reason: Is it **true**? Does it **belong** to the claim? Is it **enough**? And does the claim really **follow** from it?"
+    },
+    {
+      "id": "write",
+      "type": "text",
+      "title": "Then write it",
+      "body": "A judgment in writing has four parts:\n\n1. **What the text claims**, said fairly: *The writer claims that …*\n\n2. **What holds**: *The strongest point is …*\n\n3. **What does not**, with the place: *The second reason rests on one friend …*\n\n4. **Your result**: *So the letter shows that … but not that …*\n\nWrite about the **argument**, and not about the person. “This does not follow” is fair. “You are silly” is not."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Write the judgment on the letter in four sentences.",
+      "work": [
+        "The claim: “The writer claims that Harrow Hill would be a big city today if Tambora had not erupted.”",
+        "What holds: “That eleven families left after 1816 is a good start, since it is a fact about this place.”",
+        "What does not: “But the letter does not show why they left. And books with volcanoes on the cover have nothing to do with it.”",
+        "The result: “So the eruption may have been one reason to leave, but that a city would have grown here does not follow.”"
+      ],
+      "answer": "Four sentences: claim, what holds, what does not, result. Each one points to a place in the letter."
+    },
+    {
+      "id": "try-part",
+      "type": "check",
+      "title": "Which part is it?",
+      "item": {
+        "id": "judge-parts",
+        "type": "match",
+        "skills": ["ela.writing.write-from-reading"],
+        "prompt": "A student judges a made-up article on school gardens. Which part of the judgment is each sentence? Match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "“The author wants a garden at every school.”",
+            "right": "what the text claims"
+          },
+          {
+            "id": "p2",
+            "left": "“The numbers from 40 schools support this well.”",
+            "right": "what holds"
+          },
+          {
+            "id": "p3",
+            "left": "“That her own garden is pretty does not belong here.”",
+            "right": "what does not hold"
+          },
+          {
+            "id": "p4",
+            "left": "“So gardens seem useful, but the cost is left open.”",
+            "right": "the result"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who speaks: the author, or the one who judges? Is it praise, a doubt or a sum?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First be fair, then name the strong part, then the weak one, and then say what is left.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "try-weak",
+      "type": "check",
+      "title": "Name the weak point",
+      "item": {
+        "id": "weak-point",
+        "type": "choice",
+        "skills": ["ela.writing.write-from-reading"],
+        "prompt": "An article claims: “Cold summers make people creative. In 1816, Mary Shelley began *Frankenstein* when bad weather kept her indoors.” Which sentence **judges** the argument best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“One writer is not enough to show that cold summers make people creative.”"
+          },
+          {
+            "id": "b",
+            "text": "“Frankenstein is a scary book, and I do not like scary books.”",
+            "feedback": "Is that about the argument?"
+          },
+          {
+            "id": "c",
+            "text": "“Mary Shelley did not write Frankenstein, so the article is wrong.”",
+            "feedback": "She did. What is weak about the reason?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Is the fact wrong, or is it too little?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The example is true. But one case does not carry a claim about all people.",
+        "difficulty": 1.0,
+        "sources": ["ucar-tambora"]
+      },
+      "others": [
+        {
+          "id": "judge-easy",
+          "type": "choice",
+          "skills": ["ela.writing.write-from-reading"],
+          "prompt": "Which sentence is **fair** in a judgment?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“The second reason has no evidence.”"
+            },
+            {
+              "id": "b",
+              "text": "“The author must be a very lazy person.”",
+              "feedback": "That is about the person."
+            },
+            {
+              "id": "c",
+              "text": "“What a stupid text!”",
+              "feedback": "What exactly does not hold?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one speaks about the argument?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It names a part of the argument and says what is missing.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "judge-hard",
+          "type": "choice",
+          "skills": ["ela.writing.write-from-reading"],
+          "prompt": "A text claims: “We need a wall at the river. Floods came in 1936, 1955 and 1978. Each time, more than 50 houses were hit. And the river is home to a rare fish.” Which judgment is **best**?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“All of it holds, since there are years and numbers in the text, and numbers are always facts.”",
+              "feedback": "What does the fish do for the claim?"
+            },
+            {
+              "id": "b",
+              "text": "“The three floods support the claim well. The fish does not, and it may even speak against a wall.”"
+            },
+            {
+              "id": "c",
+              "text": "“Nothing holds, since the last flood was in 1978, and that was a very long time ago, before we were born.”",
+              "feedback": "Are three floods of no weight?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Test each piece of evidence on its own.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It says what holds, what is irrelevant, and thinks one step further. (The case is made up.)",
+          "difficulty": 1.4
+        }
+      ]
+    },
+    {
+      "id": "try-follow",
+      "type": "check",
+      "title": "Does it follow?",
+      "item": {
+        "id": "does-follow",
+        "type": "choice",
+        "skills": ["ela.writing.write-from-reading"],
+        "prompt": "“Eleven families left after 1816.” Which conclusion can you draw from this **alone**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They left because of the cold, since the cold came first, in 1816, and then they went.",
+            "feedback": "Does the sentence say why?"
+          },
+          {
+            "id": "b",
+            "text": "They were all farmers.",
+            "feedback": "Does the sentence say what they did?"
+          },
+          {
+            "id": "c",
+            "text": "Eleven families left after 1816, for reasons that we still have to find out."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does the sentence say, and what does it not say?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "*After* is not *because of*. To know why, you would need letters, or lists of sold farms.",
+        "difficulty": 1.0
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Is it easier to judge a text that you agree with, or one that you don’t? Where do you have to be more careful?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "After a test, you look at your own writing with the same sharp eye."
+    }
+  ]
+}

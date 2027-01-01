@@ -1,0 +1,250 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "four-stores-one-model",
+  "title": "Four stores, one model",
+  "summary": "You build a model of the carbon cycle with rock, air, land and sea, and check that nothing gets lost.",
+  "skills": ["science.earth.carbon-model"],
+  "modalities": ["read", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-tap",
+        "type": "choice",
+        "skills": ["science.earth.carbon-model"],
+        "prompt": "In the bathtub model, people put in 10 a year, and 6 a year are taken up. What happens to the carbon in the air?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It falls by 6 each year, because the sea and the land take it up.",
+            "feedback": "10 come in at the same time."
+          },
+          {
+            "id": "b",
+            "text": "It rises by 4 each year."
+          },
+          {
+            "id": "c",
+            "text": "It stays the same, because part of it is taken up.",
+            "feedback": "More comes in than goes out."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "In minus out.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "10 − 6 = 4. As long as more comes in than goes out, it rises.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One box is not enough",
+      "body": "“Let it run” had one box: the air. Everything that left it was simply gone. But where did it go? The sea turns sour because the carbon is *in* the sea. A forest grows because the carbon is in its wood. So we build a better model, with a box for each store."
+    },
+    {
+      "id": "boxes",
+      "type": "text",
+      "title": "Boxes and arrows",
+      "body": "A **box** stands for a store: how much is there? An **arrow** stands for a flow: how much moves in a year, and what makes it move?\n\n- Rock to air: people burn coal, oil and gas. Volcanoes add a little.\n- Air to land: plants take in more than fires and rot give back.\n- Air to sea: carbon dioxide dissolves in the water.\n- Sea to rock: shells sink and slowly turn into limestone.\n\nEach arrow has two ends. What leaves one box arrives in another. That is the rule that keeps the model honest.",
+      "sources": ["carbon-cycle", "ocean-carbon"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "One year in four boxes",
+      "problem": "Here is a small model, with rounded numbers near the real ones, in billion tons of carbon a year. Rock to air: 10 from burning, 0.1 from volcanoes. Air to land: 2. Air to sea: 2.5. Sea to rock: 0.1. By how much does each box change in a year?",
+      "work": [
+        "Rock: 10.1 leave, and 0.1 arrive. That is −10.",
+        "Air: 10.1 arrive, and 2 + 2.5 leave. That is +5.6.",
+        "Land: +2. Sea: 2.5 arrive, and 0.1 leave. That is +2.4.",
+        "Check: −10 + 5.6 + 2 + 2.4 = 0."
+      ],
+      "answer": "All changes together must be zero. If they are not, an arrow has only one end. The box of the air grows by more than half of what people burn.",
+      "sources": ["carbon-budget", "carbon-cycle"]
+    },
+    {
+      "id": "try-box",
+      "type": "check",
+      "title": "Work out a box",
+      "item": {
+        "id": "box-air-change",
+        "type": "numeric",
+        "skills": ["science.earth.carbon-model"],
+        "prompt": "In a model of a made-up planet, these amounts move each year. Rock to air: 8. Land to air: 3, because forests are cleared. Air to land: 4. Air to sea: 2. By how much does the **air** change in a year?",
+        "answer": 5,
+        "mistakes": [
+          {
+            "answer": 2,
+            "feedback": "The cleared forests put 3 into the air, too."
+          },
+          {
+            "answer": 11,
+            "feedback": "That is only what arrives. What leaves?"
+          },
+          {
+            "answer": 9,
+            "feedback": "4 go to the land. Take them away as well."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Add all arrows that end at the air. Then take away all that start there.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "8 + 3 arrive, and 4 + 2 leave. 11 − 6 = 5.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "box-lost",
+          "type": "numeric",
+          "skills": ["science.earth.carbon-model"],
+          "prompt": "A student’s model has three boxes. In a year, the air grows by 5, the sea by 2, and the rock shrinks by 10. How much must the **land** grow, so that nothing gets lost?",
+          "answer": 3,
+          "mistakes": [
+            {
+              "answer": 7,
+              "feedback": "That is what air and sea take in."
+            },
+            {
+              "answer": 17,
+              "feedback": "The rock gives 10. Air and sea get 7 of it."
+            }
+          ],
+          "hints": [
+            {
+              "text": "All changes together have to be zero.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "−10 + 5 + 2 + 3 = 0.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "box-ten-years",
+          "type": "numeric",
+          "skills": ["science.earth.carbon-model"],
+          "prompt": "A model planet has 300 in the sea. Each year, 6 go from the air to the sea, and 1 goes from the sea to the rock. After 4 years, a change of the wind lets only 3 a year go into the sea. How much is in the sea after 10 years?",
+          "answer": 332,
+          "mistakes": [
+            {
+              "answer": 350,
+              "feedback": "The flow is smaller after year 4."
+            },
+            {
+              "answer": 342,
+              "feedback": "1 a year goes to the rock."
+            },
+            {
+              "answer": 318,
+              "feedback": "Count the first four years as well."
+            }
+          ],
+          "hints": [
+            {
+              "text": "4 years with 6 − 1, and then 6 years with 3 − 1.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "300 + 4 × 5 + 6 × 2 = 300 + 20 + 12 = 332.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "try-arrow",
+      "type": "check",
+      "title": "Which arrow is missing?",
+      "item": {
+        "id": "missing-arrow",
+        "type": "choice",
+        "skills": ["science.earth.carbon-model"],
+        "prompt": "A model has the arrows rock → air, air → sea and air → land. After a thousand model years, all carbon that was ever burned is still in air, sea and land. In the real world, a small part is back in the rock. Which arrow is missing?",
+        "options": [
+          {
+            "id": "a",
+            "text": "air → rock, because rain falls on stones and washes the carbon straight down into them",
+            "feedback": "Rain does take part. But most of the carbon that ends in new rock lies on the sea floor first."
+          },
+          {
+            "id": "b",
+            "text": "sea → rock, because shells sink and turn into limestone"
+          },
+          {
+            "id": "c",
+            "text": "rock → sea, because coal lies under the sea",
+            "feedback": "That would take carbon out of the rock."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where is limestone made?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Without a way back into the rock, the model can never empty the fast part. The real way back is very slow.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "try-use",
+      "type": "check",
+      "title": "Use the model",
+      "item": {
+        "id": "model-predict",
+        "type": "choice",
+        "skills": ["science.earth.carbon-model"],
+        "prompt": "In the worked example, burning drops from 10 to 4.5 a year. For the first year, all other arrows stay as they are. What does the model say about the four boxes?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Air shrinks, and the sea and the land grow no more.",
+            "feedback": "Their arrows still bring 2 and 2.5 a year."
+          },
+          {
+            "id": "b",
+            "text": "All four boxes stay as they are, because in and out are now equal.",
+            "feedback": "That is true only for the air."
+          },
+          {
+            "id": "c",
+            "text": "The air hardly changes, but land and sea still grow, so the sea keeps getting more acidic."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Go box by box: what arrives, and what leaves?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Air: 4.6 in and 4.5 out. Land +2, sea +2.4, rock −4.5. A stop in the air is not yet a stop in the sea.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Draw your own",
+      "problem": "Draw the four boxes on paper. Add an arrow for one thing that the model leaves out, for example frozen ground that thaws and gives off carbon. Between which boxes does it go? Run your model for one year with a number of your choice. Think first. Then open the answer and compare.",
+      "work": ["Does your arrow have two ends?", "Are all changes together still zero?"],
+      "answer": "Thawing ground: an arrow from land to air, for example 0.5. Then the land grows by 1.5 and not by 2, and the air by 6.1 and not by 5.6. The sum is still zero. In the real world, this arrow gets larger as it gets warmer. So your model would need a rule for it, and not a fixed number."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Build such a model on the table, box by box."
+    }
+  ]
+}

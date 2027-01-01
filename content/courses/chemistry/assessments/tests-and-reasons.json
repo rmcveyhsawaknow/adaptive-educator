@@ -1,0 +1,301 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "tests-and-reasons",
+  "minutes": 15,
+  "title": "Tests and reasons",
+  "summary": "Eight tasks: plan a fair test, judge data, and explain what a material does.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "t-plan",
+      "type": "task",
+      "skills": ["science.matter.bonding"],
+      "prompt": "Plan a test, with no hints.",
+      "explanation": "One change, everything else the same, and a number from several tries.",
+      "difficulty": 2.3,
+      "points": 2,
+      "goal": "The question: **Do molecules of dish soap make the pull between water molecules weaker?** You count drops on a coin. Put one card on each of the three charts. Three cards are left over.",
+      "materials": [
+        {
+          "id": "t-change",
+          "name": "Chart “I change”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-same",
+          "name": "Chart “I keep the same”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-measure",
+          "name": "Chart “I measure”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-soap",
+          "name": "Card: Water with soap, or water without soap",
+          "equipment": "card"
+        },
+        {
+          "id": "t-coin",
+          "name": "Card: The coin, the dropper and the temperature",
+          "equipment": "card"
+        },
+        {
+          "id": "t-count",
+          "name": "Card: How many drops stay on the coin, three times",
+          "equipment": "card"
+        },
+        {
+          "id": "t-both",
+          "name": "Card: The soap and the coin at once",
+          "equipment": "card"
+        },
+        {
+          "id": "t-look",
+          "name": "Card: Which drop looks nicer",
+          "equipment": "card"
+        },
+        {
+          "id": "t-once",
+          "name": "Card: How many drops stay, in a single try",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-plan-stage",
+          "title": "My plan",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-put-change",
+              "instruction": "What do you change? Put a card on the chart “I change”.",
+              "action": "place",
+              "target": "t-soap",
+              "to": "t-change",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Change only what the question asks about: the soap."
+            },
+            {
+              "id": "t-put-same",
+              "instruction": "What do you keep the same? Put a card on the chart “I keep the same”.",
+              "action": "place",
+              "target": "t-coin",
+              "to": "t-same",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Coin, dropper and temperature change the count, too."
+            },
+            {
+              "id": "t-put-measure",
+              "instruction": "What do you measure? Put a card on the chart “I measure”.",
+              "action": "place",
+              "target": "t-count",
+              "to": "t-measure",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "A number, and more than one try."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-soap-result",
+      "type": "choice",
+      "skills": ["science.matter.bonding"],
+      "prompt": "Water holds 33 drops on a coin, and soapy water holds 14. Equal tries differ by at most 3. What do you infer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Soap makes each of the drops much smaller than before, so fewer of the small drops fit onto the same coin.",
+          "feedback": "Smaller drops would mean that more of them fit."
+        },
+        {
+          "id": "b",
+          "text": "Nothing, because soap and water are both liquids.",
+          "feedback": "The gap is far larger than the spread."
+        },
+        {
+          "id": "c",
+          "text": "With soap between them, water molecules at the surface pull each other together less strongly."
+        }
+      ],
+      "answer": "c",
+      "explanation": "The hill runs over sooner, so the skin of the water is weaker. 19 drops of difference are far more than 3.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-boil-infer",
+      "type": "choice",
+      "skills": ["science.matter.bonding"],
+      "prompt": "Two liquids have molecules of about the same size. One boils at −42 °C, and the other at 78 °C. What follows?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The molecules of the second one attract each other more strongly."
+        },
+        {
+          "id": "b",
+          "text": "The atoms inside its molecules are bound more strongly.",
+          "feedback": "When a liquid boils, the molecules stay whole."
+        },
+        {
+          "id": "c",
+          "text": "The second one was heated for a longer time.",
+          "feedback": "The boiling point does not depend on the time."
+        }
+      ],
+      "answer": "a",
+      "explanation": "To boil, molecules have to leave each other. A stronger attraction needs a higher temperature.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "t-more-tries",
+      "type": "choice",
+      "skills": ["science.matter.bonding"],
+      "prompt": "Liquid A: 18, 19 and 18 drops. Liquid B: 20, 28 and 15 drops. What should be done before anyone compares A and B?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Leave out the 15 and the 28, because they do not fit to the 20.",
+          "feedback": "Without a reason, no try may be thrown away."
+        },
+        {
+          "id": "b",
+          "text": "Compare the two highest numbers, since they show what each liquid can do.",
+          "feedback": "One lucky try says little."
+        },
+        {
+          "id": "c",
+          "text": "Repeat the tests of B more carefully, since its tries lie far apart."
+        }
+      ],
+      "answer": "c",
+      "explanation": "From 15 to 28 is a wide spread. Something has changed from try to try, for example the height of the dropper or a wet coin.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "t-large-to-small",
+      "type": "multi",
+      "skills": ["science.matter.bonding"],
+      "prompt": "Which tests on a large sample tell you how strongly its particles attract each other? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "the temperature at which it melts"
+        },
+        {
+          "id": "b",
+          "text": "its color",
+          "feedback": "Color comes from how it takes in light."
+        },
+        {
+          "id": "c",
+          "text": "how fast it dries at room temperature"
+        },
+        {
+          "id": "d",
+          "text": "how much of it there is",
+          "feedback": "The amount does not change the attraction."
+        }
+      ],
+      "answers": ["a", "c"],
+      "explanation": "In melting and drying, particles have to get away from their neighbors.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-complete",
+      "type": "choice",
+      "skills": ["science.matter.bonding"],
+      "prompt": "Which explanation of a non-stick pan has all links: job, what you see, particles, and “because”?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Eggs slide off this pan, and it is easy to clean, so it is the best pan for a kitchen with little time.”",
+          "feedback": "Where are the particles?"
+        },
+        {
+          "id": "b",
+          "text": "“The coating is made of long chains of carbon atoms with atoms of fluorine all around them, and it lies on top of the metal.”",
+          "feedback": "And what does this do for the egg?"
+        },
+        {
+          "id": "c",
+          "text": "“Food must not stick. It slides off because the fluorine on the outside of the long molecules hardly attracts anything.”"
+        }
+      ],
+      "answer": "c",
+      "explanation": "It names the job, what you see, and how the particles cause it.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-limit",
+      "type": "choice",
+      "skills": ["science.matter.bonding"],
+      "prompt": "You explain to a hospital why a plastic is good for tubes: it bends and does not react. Which sentence makes your explanation more **honest**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“It gets soft above 60 °C, so it can’t be cleaned in boiling water.”"
+        },
+        {
+          "id": "b",
+          "text": "“It is used in more than fifty countries, and nobody has complained about it.”",
+          "feedback": "This praises it. What can it not do?"
+        },
+        {
+          "id": "c",
+          "text": "“Everybody will be happy with it.”",
+          "feedback": "How would you know?"
+        }
+      ],
+      "answer": "a",
+      "explanation": "A user has to know the limit before the material is chosen. This one decides how the tubes can be cleaned.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "t-for-parents",
+      "type": "choice",
+      "skills": ["science.matter.bonding"],
+      "prompt": "You explain to parents why a helmet has to be replaced after a crash. Which sentence is right, and easy to follow?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“The expanded polystyrene has undergone irreversible plastic deformation.”",
+          "feedback": "Who would follow this?"
+        },
+        {
+          "id": "b",
+          "text": "“It is full of tiny bubbles. In a crash they burst and take the hit. Burst bubbles can’t do it twice.”"
+        },
+        {
+          "id": "c",
+          "text": "“The helmet gets tired, just like a person who has run for a long time and needs a rest.”",
+          "feedback": "It never recovers. The picture is wrong."
+        }
+      ],
+      "answer": "b",
+      "explanation": "The bubbles give a true picture of what the material does, in words that everybody knows.",
+      "difficulty": 2.3
+    }
+  ]
+}
