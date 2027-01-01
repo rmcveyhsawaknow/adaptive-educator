@@ -5,7 +5,7 @@
   "summary": "You build a complete argument and a complete explanation, piece by piece.",
   "skills": ["social-studies.inquiry.argue-in-public"],
   "modalities": ["read", "interact"],
-  "minutes": 16,
+  "minutes": 21,
   "steps": [
     {
       "id": "recall",
@@ -208,6 +208,191 @@
           "difficulty": 2.8
         }
       ]
+    },
+    {
+      "id": "try-exact-claim",
+      "type": "check",
+      "title": "Make the claim exact",
+      "item": {
+        "id": "claim-parts",
+        "type": "task",
+        "skills": ["social-studies.inquiry.argue-in-public"],
+        "prompt": "Build an exact claim.",
+        "explanation": "“The town puts shades on the south windows in all three schools before June 1.” Now everybody can check later whether it was done.",
+        "difficulty": 2.4,
+        "points": 2,
+        "goal": "You are worried about the heat in your school. A claim for the council should say **who** does **what**, **where** and **by when**. Put one card on each chart. Three cards are left over.",
+        "materials": [
+          {
+            "id": "claim-parts-c1",
+            "name": "Chart “Who”",
+            "equipment": "chart",
+            "only": true
+          },
+          {
+            "id": "claim-parts-c2",
+            "name": "Chart “Does what”",
+            "equipment": "chart",
+            "only": true
+          },
+          {
+            "id": "claim-parts-c3",
+            "name": "Chart “Where”",
+            "equipment": "chart",
+            "only": true
+          },
+          {
+            "id": "claim-parts-c4",
+            "name": "Chart “By when”",
+            "equipment": "chart",
+            "only": true
+          },
+          {
+            "id": "claim-parts-k2",
+            "name": "Card: puts shades on the south windows",
+            "equipment": "card"
+          },
+          {
+            "id": "claim-parts-k4",
+            "name": "Card: before June 1",
+            "equipment": "card"
+          },
+          {
+            "id": "claim-parts-x2",
+            "name": "Card: makes it nicer",
+            "equipment": "card"
+          },
+          {
+            "id": "claim-parts-k1",
+            "name": "Card: the town",
+            "equipment": "card"
+          },
+          {
+            "id": "claim-parts-k3",
+            "name": "Card: in all three schools",
+            "equipment": "card"
+          },
+          {
+            "id": "claim-parts-x1",
+            "name": "Card: somebody",
+            "equipment": "card"
+          },
+          {
+            "id": "claim-parts-x3",
+            "name": "Card: soon",
+            "equipment": "card"
+          }
+        ],
+        "stages": [
+          {
+            "id": "claim-parts-stage",
+            "title": "Put it together",
+            "ordered": false,
+            "steps": [
+              {
+                "id": "claim-parts-p1",
+                "instruction": "Put the card that fits on the chart “Who”.",
+                "action": "place",
+                "target": "claim-parts-k1",
+                "to": "claim-parts-c1",
+                "check": {
+                  "type": "equals",
+                  "property": "placed",
+                  "value": 1
+                },
+                "feedback": "Who decides on school buildings?"
+              },
+              {
+                "id": "claim-parts-p2",
+                "instruction": "Put the card that fits on the chart “Does what”.",
+                "action": "place",
+                "target": "claim-parts-k2",
+                "to": "claim-parts-c2",
+                "check": {
+                  "type": "equals",
+                  "property": "placed",
+                  "value": 1
+                },
+                "feedback": "It must be something that one can do and check."
+              },
+              {
+                "id": "claim-parts-p3",
+                "instruction": "Put the card that fits on the chart “Where”.",
+                "action": "place",
+                "target": "claim-parts-k3",
+                "to": "claim-parts-c3",
+                "check": {
+                  "type": "equals",
+                  "property": "placed",
+                  "value": 1
+                },
+                "feedback": "Name the places."
+              },
+              {
+                "id": "claim-parts-p4",
+                "instruction": "Put the card that fits on the chart “By when”.",
+                "action": "place",
+                "target": "claim-parts-k4",
+                "to": "claim-parts-c4",
+                "check": {
+                  "type": "equals",
+                  "property": "placed",
+                  "value": 1
+                },
+                "feedback": "A date, and not a wish."
+              }
+            ]
+          }
+        ],
+        "hazards": [],
+        "hints": [
+          {
+            "text": "Could somebody check later whether it was done?",
+            "cost": 0.25
+          }
+        ]
+      }
+    },
+    {
+      "id": "try-whole-argument",
+      "type": "check",
+      "title": "Build the whole argument",
+      "item": {
+        "id": "argument-whole",
+        "type": "order",
+        "skills": ["social-studies.inquiry.argue-in-public"],
+        "prompt": "Put the argument for the shades together.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Claim: “Put shades on the south windows of all three schools before June 1.”"
+          },
+          {
+            "id": "b",
+            "text": "Evidence: our class measured 91 °F on nine days in May, and the nurse’s list names 14 students who felt ill."
+          },
+          {
+            "id": "c",
+            "text": "Because: in such heat, people get tired and sick, and shades keep the sun out."
+          },
+          {
+            "id": "d",
+            "text": "Counterclaim: “It costs \\$12,000.” True, but fans for all rooms cost more each year."
+          },
+          {
+            "id": "e",
+            "text": "Weak spot: we measured in one school only, so we ask the two others to measure, too."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Claim, two sources, because, the other side, weak spot.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "All five moves are there, and the two sources do not depend on each other.",
+        "difficulty": 2.7
+      }
     },
     {
       "id": "try-order-steps",

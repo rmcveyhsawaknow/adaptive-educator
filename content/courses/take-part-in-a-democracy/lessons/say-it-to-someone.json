@@ -1,0 +1,215 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "say-it-to-someone",
+  "title": "Say it to someone",
+  "summary": "Give an argument and an explanation of your own to a real listener, and have both checked.",
+  "skills": ["social-studies.inquiry.argue-in-public"],
+  "modalities": ["read", "hands-on"],
+  "minutes": 45,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-rule-first",
+        "type": "choice",
+        "skills": ["social-studies.civics.weigh-procedures"],
+        "prompt": "When should a group agree on **how** it will decide?",
+        "options": [
+          {
+            "id": "a",
+            "text": "before anyone knows which idea is ahead"
+          },
+          {
+            "id": "b",
+            "text": "after the first vote, when everybody has seen the ideas",
+            "feedback": "Then each side wants the rule that helps it."
+          },
+          {
+            "id": "c",
+            "text": "only if there is a quarrel",
+            "feedback": "Then it is too late."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Think of a game: when do you agree on its rules?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Before, everybody wants a fair rule. Later, everybody wants to win.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "two-jobs",
+      "type": "text",
+      "title": "Two jobs, two texts",
+      "body": "You will now make two things about **one** problem near you:\n\n- An **explanation**: how does the problem come about? Steps in order, only the details that matter, and what is not known. It takes *no side*.\n- An **argument**: what should be done? Claim, evidence, because, counterclaim, weak spot. It *takes* a side, and is fair to the other one.\n\nWrite the explanation first. Whoever does not understand a problem will ask for the wrong thing."
+    },
+    {
+      "id": "sample",
+      "type": "example",
+      "title": "Both on one page",
+      "problem": "How could it sound? (Made up.) The problem: the bus to school is full, and some are left at the stop.",
+      "work": [
+        "*Explanation:* “Since fall, two villages share one bus, as one driver has retired. It has 50 seats. On days with sports, 61 students wait, since bags take up seats as well. So the last stop is skipped. We don’t know how many will ride in winter.”",
+        "*Argument:* “The county should send a second bus on Tuesdays and Thursdays from November on. We counted 61 riders on six such days. The driver’s own list says 58 to 63.”",
+        "“With 50 seats, somebody has to stay behind, and these are always the same ones.”",
+        "“It costs \\$90 a day. That is true. But parents now drive eleven cars instead.”",
+        "“A weak spot: we counted only in fall.”"
+      ],
+      "answer": "The explanation blames nobody. The argument has an exact claim, two sources that do not depend on each other, the strongest counterclaim, and a weak spot."
+    },
+    {
+      "id": "check-detail",
+      "type": "check",
+      "title": "Which detail matters?",
+      "item": {
+        "id": "detail-bus",
+        "type": "choice",
+        "skills": ["social-studies.inquiry.argue-in-public"],
+        "prompt": "Which detail belongs in the **explanation** of the full bus?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The county has wasted money for years, and it should be ashamed of this.",
+            "feedback": "This takes a side."
+          },
+          {
+            "id": "b",
+            "text": "The bus is yellow and was built in Ohio.",
+            "feedback": "True, but what does it explain?"
+          },
+          {
+            "id": "c",
+            "text": "On days with sports, each bag takes up half a seat."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one answers: how does it come about?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Without the bags, nobody would see why 61 riders and 50 seats are even worse than they sound.",
+        "difficulty": 2.4
+      },
+      "others": [
+        {
+          "id": "detail-easy",
+          "type": "choice",
+          "skills": ["social-studies.inquiry.argue-in-public"],
+          "prompt": "Which sentence belongs in an **argument**, and not in an explanation?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The well is 40 meters deep.",
+              "feedback": "This is a fact that can stand in both."
+            },
+            {
+              "id": "b",
+              "text": "The town should dig a second well this year."
+            },
+            {
+              "id": "c",
+              "text": "In summer, more water is used than flows in.",
+              "feedback": "This explains."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one asks for something?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Should” asks for something. An explanation only says how things are linked.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "detail-hard",
+          "type": "choice",
+          "skills": ["social-studies.inquiry.argue-in-public"],
+          "prompt": "You explain why a lake turned green. Your own guess is that one farm is to blame, but nobody has measured at the farm. What do you write?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“The farm at the north end has ruined the lake.”",
+              "feedback": "Nobody has measured this."
+            },
+            {
+              "id": "b",
+              "text": "Nothing about the farms, as somebody could get angry, and the lake is green in any case.",
+              "feedback": "The fertilizer is a part of the explanation."
+            },
+            {
+              "id": "c",
+              "text": "“Fertilizer from fields feeds the algae. From which fields it comes has not been measured yet.”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is known, and what is not?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It keeps the step that is known, and says openly what is missing.",
+          "difficulty": 2.9
+        }
+      ]
+    },
+    {
+      "id": "tell-both",
+      "title": "Explain it, and argue for it",
+      "type": "helper",
+      "skills": ["social-studies.inquiry.argue-in-public"],
+      "difficulty": 2.5,
+      "body": "1. Choose a problem near you, at home, at school or in town. Find two sources on it that do not depend on each other, such as a count of your own and a list or a report.\n2. Write or sketch an explanation with at least four steps.\n3. Write an argument in five moves.\n4. Tell your helper the **explanation** first. They say it back in their own words. Mend the place where they got lost.\n5. Then give the **argument**. Your helper plays somebody who is against it, and asks one hard question. Answer it with a fact, or say what you do not know.",
+      "minutes": 35,
+      "things": ["paper and a pencil", "two sources on your problem", "someone who listens and asks"],
+      "lookFor": [
+        {
+          "id": "steps",
+          "text": "The explanation has at least four steps in the right order, and takes no side",
+          "must": true,
+          "back": "two-jobs"
+        },
+        {
+          "id": "matters",
+          "text": "Each detail helps to understand the problem, and one thing that is not known is named",
+          "must": true,
+          "back": "check-detail"
+        },
+        {
+          "id": "claim",
+          "text": "The claim says who should do what, where and by when",
+          "must": true,
+          "back": "sample"
+        },
+        {
+          "id": "sources",
+          "text": "Two sources that do not depend on each other are named, and a sentence says how they lead to the claim",
+          "must": true,
+          "back": "sample"
+        },
+        {
+          "id": "counter",
+          "text": "The strongest point of the other side is told fairly, and answered",
+          "must": true,
+          "back": "sample"
+        },
+        {
+          "id": "weak",
+          "text": "Names a weak spot of the own argument",
+          "must": true,
+          "back": "sample"
+        }
+      ]
+    }
+  ]
+}

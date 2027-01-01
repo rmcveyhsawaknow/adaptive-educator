@@ -1,0 +1,283 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-may-come-next",
+  "title": "What may come next",
+  "summary": "Read from early signs where an economy is likely to go, and say how sure that is.",
+  "skills": ["social-studies.economics.business-cycles"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-old-age",
+        "type": "choice",
+        "skills": ["social-studies.economics.business-cycles"],
+        "prompt": "“This boom is ten years old, so it ends next year.” What is wrong with this?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Booms last exactly twelve years.",
+            "feedback": "No number is fixed."
+          },
+          {
+            "id": "b",
+            "text": "Age alone ends no boom. Shocks do."
+          },
+          {
+            "id": "c",
+            "text": "Booms never end as long as people believe in them.",
+            "feedback": "All of them have ended so far."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "No clock is running.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "So you need other signs than its age.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The carpenter knows first",
+      "body": "Ask a carpenter how the economy is doing. A family that is worried about next year does not order a house today. So the carpenter’s phone gets quiet *months* before the shops get empty. Some numbers are like this phone. They turn before the rest."
+    },
+    {
+      "id": "early-late",
+      "type": "image",
+      "title": "Early, with it, late",
+      "image": {
+        "src": "media/early-late.svg",
+        "alt": "Turning early: permits for new homes, orders for machines, short loans that cost more than long ones. With it: income, output, sales. Late: unemployment."
+      },
+      "body": "A **leading indicator** turns before the economy does, a *coincident* one turns with it, and a **lagging** one after it. Permits for new homes lead: whoever builds looks far ahead. Unemployment lags: firms wait before they let people go, and before they hire again. So low unemployment today says little about next year.",
+      "sources": ["chi-lead"]
+    },
+    {
+      "id": "curve",
+      "type": "text",
+      "title": "A strange sign from the banks",
+      "body": "As a rule, you get more interest when you lend money for ten years than for three months. Sometimes it is the other way around. This is called an **inversion of the yield curve**. It means: many people who lend money expect lower rates later, and rates fall mostly when the economy is weak. In the United States, such an inversion came within two years before every recession since at least 1960.",
+      "sources": ["fed-curve"]
+    },
+    {
+      "id": "how-sure",
+      "type": "text",
+      "title": "How sure is it?",
+      "body": "An early sign is no clock.\n\n- **When?** “Within two years” may mean in four months or in twenty-three.\n- **False alarms.** One study of 17 signs set a strict limit, and caught 88% of the months that lay a year before a recession. But the same limit also rang in 19% of the quiet months. With a looser one, there were few false alarms, and many recessions were missed.\n- **Shocks.** No indicator saw a virus or a war coming.\n\nSo a good forecast names a **direction**, a **time**, and **how sure** it is: “likely,” “more likely than not,” and what would change your mind.",
+      "sources": ["chi-lead", "fed-curve"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "A forecast for Norland",
+      "problem": "Norland (made up): output grows by 3%, and unemployment is 4%, the lowest in years. Permits for new homes have fallen by 30% in six months. Orders for machines fall, too. Short loans cost more than long ones. Where is it going?",
+      "work": [
+        "*Today:* good. But output and unemployment tell of now and of yesterday.",
+        "*Early signs:* three of three point down.",
+        "*Direction and time:* growth will likely get weaker within a year or two.",
+        "*How sure?* Three signs together are more than one. Still, there are false alarms.",
+        "*What would change my mind?* Permits that rise again for some months."
+      ],
+      "answer": "“Norland is doing well today. Within the next two years, a downturn is more likely than usual. I would not start to save in panic, but I would put off building a second factory.”"
+    },
+    {
+      "id": "try-sort-signs",
+      "type": "check",
+      "title": "Early or late?",
+      "item": {
+        "id": "sort-signs",
+        "type": "match",
+        "skills": ["social-studies.economics.business-cycles"],
+        "prompt": "The economy of a country begins to fall in June. When does each number turn?",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "permits for new homes",
+            "right": "months before"
+          },
+          {
+            "id": "b",
+            "left": "output of the factories",
+            "right": "in June"
+          },
+          {
+            "id": "c",
+            "left": "unemployment",
+            "right": "months after"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who looks ahead, and who waits?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Builders look ahead. Output is the fall itself. Firms wait before they let people go.",
+        "difficulty": 2.5
+      }
+    },
+    {
+      "id": "try-read-signs",
+      "type": "check",
+      "title": "Where is it going?",
+      "item": {
+        "id": "read-signs",
+        "type": "choice",
+        "skills": ["social-studies.economics.business-cycles"],
+        "prompt": "Sudmark (made up): output fell by 2% last year, and unemployment is 9% and still rising. But permits for new homes have risen for five months, and orders for machines are up by 12%. Which forecast fits best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It will get worse, since unemployment is still rising, and nobody hires people in such times.",
+            "feedback": "Unemployment turns late."
+          },
+          {
+            "id": "b",
+            "text": "It will likely grow again within a year, though unemployment may stay high for some time."
+          },
+          {
+            "id": "c",
+            "text": "It is certain that the country will grow by 12% next year.",
+            "feedback": "Orders are not output, and nothing is certain."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which of the four numbers turn early?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both early signs point up. Output and unemployment tell of the past. “Likely” and “within a year” say how sure it is, and when.",
+        "difficulty": 2.8
+      },
+      "others": [
+        {
+          "id": "signs-easy",
+          "type": "choice",
+          "skills": ["social-studies.economics.business-cycles"],
+          "prompt": "You want to know how the next year will be. Which number helps you least?",
+          "options": [
+            {
+              "id": "a",
+              "text": "new permits for homes",
+              "feedback": "They turn early."
+            },
+            {
+              "id": "b",
+              "text": "the unemployment rate of last month"
+            },
+            {
+              "id": "c",
+              "text": "orders for machines",
+              "feedback": "These will be built later."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one turns last?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It lags behind. It tells you how things were some months ago.",
+          "difficulty": 2.1
+        },
+        {
+          "id": "signs-hard",
+          "type": "choice",
+          "skills": ["social-studies.economics.business-cycles"],
+          "prompt": "A sign has rung before all of the last eight recessions. It has also rung five times when none came. Today it rings. What is the best statement?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A recession will come, since the sign has never missed one.",
+              "feedback": "And the five other times?"
+            },
+            {
+              "id": "b",
+              "text": "In the past, a recession followed in 8 of 13 cases, so it is more likely than not."
+            },
+            {
+              "id": "c",
+              "text": "The sign is useless, since it was wrong five times.",
+              "feedback": "Is 8 of 13 nothing?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How often did it ring in all?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "8 + 5 = 13. That is about 62%: far from sure, and far more than in usual times.",
+          "difficulty": 3.2
+        }
+      ]
+    },
+    {
+      "id": "try-build-forecast",
+      "type": "check",
+      "title": "Build a forecast",
+      "item": {
+        "id": "build-forecast",
+        "type": "order",
+        "skills": ["social-studies.economics.business-cycles"],
+        "prompt": "Build a forecast for Westland (made up) from its numbers.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Today, output grows by 4%, and hardly anyone is out of work."
+          },
+          {
+            "id": "b",
+            "text": "But permits have fallen by a quarter, and short loans cost more than long ones."
+          },
+          {
+            "id": "c",
+            "text": "Both signs turn early, so growth will likely slow within two years."
+          },
+          {
+            "id": "d",
+            "text": "I am not sure, since such signs have given false alarms before."
+          },
+          {
+            "id": "e",
+            "text": "If permits rise again by spring, I will change my forecast."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Today, the early signs, direction and time, how sure, and what would change it.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A forecast that names its own weak point is worth more than one that sounds certain.",
+        "difficulty": 2.9
+      }
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your turn",
+      "problem": "Write a forecast in four sentences for something that you know: the number of guests at a café, the members of your club, or the traffic on your street. Name one early sign, a direction with a time, how sure you are, and what would change your mind.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Which sign turns **before** the thing itself?"],
+      "answer": "One example: “Our club has 40 members today. But this fall, only two new ones came to the first evening, and not ten as usual. So next year, we will likely be fewer than 35. I am fairly sure, since most leave after school. If the new coach brings friends along, I was wrong.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “What a budget can do”. If a downturn is likely, what can a government prepare?"
+    }
+  ]
+}

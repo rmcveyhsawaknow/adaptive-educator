@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "maps-gains-and-scales",
-  "minutes": 30,
+  "minutes": 35,
   "title": "Maps, gains and scales",
-  "summary": "Eleven questions and one task: a map of your own, traces of culture and money, who gains and who pays, and causes at every scale.",
+  "summary": "Twelve questions and two tasks: maps of your own, traces of culture and money, who gains and who pays, and causes at every scale.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -289,6 +289,275 @@
       "hazards": []
     },
     {
+      "id": "t-map-nature",
+      "type": "task",
+      "skills": ["geography.maps.explain-region"],
+      "prompt": "Make a map of a pattern in nature, with no hints.",
+      "explanation": "The salty wells lie on one side, toward the sea. Where more is pumped out than the rain brings, sea water moves in. So the pattern joins nature and a decision of people.",
+      "difficulty": 2.8,
+      "points": 2,
+      "goal": "Question: **which wells by the sea have turned salty?** On the map “Wells”, one step is a kilometer: across is east, and up is north. The five dots are wells with fresh water. In any order, set the salty ones: A at (1, 6), B at (4, 7) and C at (7, 8). The edge of the salt water goes through (0, 3) and (8, 7): set the line. Look closely at the map when everything is at its place. Then put the card that explains the pattern on the chart “Why”. You know: the sea is in the north, and hotels on the beach pump more water than the rain brings.",
+      "materials": [
+        {
+          "id": "well-map",
+          "name": "Map “Wells”",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": 0,
+            "x-to": 8,
+            "y-from": 0,
+            "y-to": 8,
+            "points": 3,
+            "lines": 1,
+            "start-x1": 0,
+            "start-y1": 0,
+            "start-x2": 1,
+            "start-y2": 0,
+            "start-x3": 2,
+            "start-y3": 0,
+            "start-slope": -1,
+            "start-start": 8,
+            "dot-1-x": 1,
+            "dot-1-y": 1,
+            "dot-2-x": 3,
+            "dot-2-y": 2,
+            "dot-3-x": 6,
+            "dot-3-y": 5,
+            "dot-4-x": 2,
+            "dot-4-y": 0,
+            "dot-5-x": 7,
+            "dot-5-y": 2
+          }
+        },
+        {
+          "id": "well-why",
+          "name": "Chart “Why”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "w-pump",
+          "name": "Card: pumps draw the sea into the ground",
+          "equipment": "card"
+        },
+        {
+          "id": "w-old",
+          "name": "Card: old wells always turn salty",
+          "equipment": "card"
+        },
+        {
+          "id": "w-rain",
+          "name": "Card: salty rain falls in the north",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "well-stage",
+          "title": "A map of the wells",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "well-x1",
+              "instruction": "Point A: set it across to 1.",
+              "action": "set",
+              "target": "well-map",
+              "check": {
+                "type": "equals",
+                "property": "x1",
+                "value": 1
+              },
+              "feedback": "Point A is the well at (1, 6). First comes how far east."
+            },
+            {
+              "id": "well-y1",
+              "instruction": "Point A: set it up to 6.",
+              "action": "set",
+              "target": "well-map",
+              "check": {
+                "type": "equals",
+                "property": "y1",
+                "value": 6
+              },
+              "feedback": "Point A is the well at (1, 6). The second number is how far north."
+            },
+            {
+              "id": "well-x2",
+              "instruction": "Point B: set it across to 4.",
+              "action": "set",
+              "target": "well-map",
+              "check": {
+                "type": "equals",
+                "property": "x2",
+                "value": 4
+              },
+              "feedback": "Point B is the well at (4, 7). First comes how far east."
+            },
+            {
+              "id": "well-y2",
+              "instruction": "Point B: set it up to 7.",
+              "action": "set",
+              "target": "well-map",
+              "check": {
+                "type": "equals",
+                "property": "y2",
+                "value": 7
+              },
+              "feedback": "Point B is the well at (4, 7). The second number is how far north."
+            },
+            {
+              "id": "well-x3",
+              "instruction": "Point C: set it across to 7.",
+              "action": "set",
+              "target": "well-map",
+              "check": {
+                "type": "equals",
+                "property": "x3",
+                "value": 7
+              },
+              "feedback": "Point C is the well at (7, 8). First comes how far east."
+            },
+            {
+              "id": "well-y3",
+              "instruction": "Point C: set it up to 8.",
+              "action": "set",
+              "target": "well-map",
+              "check": {
+                "type": "equals",
+                "property": "y3",
+                "value": 8
+              },
+              "feedback": "Point C is the well at (7, 8). The second number is how far north."
+            },
+            {
+              "id": "well-start",
+              "instruction": "Set the height of the line at 0.",
+              "action": "set",
+              "target": "well-map",
+              "check": {
+                "type": "equals",
+                "property": "start",
+                "value": 3
+              },
+              "feedback": "The line goes through (0, 3)."
+            },
+            {
+              "id": "well-slope",
+              "instruction": "Set the slope of the line.",
+              "action": "set",
+              "target": "well-map",
+              "check": {
+                "type": "equals",
+                "property": "slope",
+                "value": 0.5
+              },
+              "feedback": "From (0, 3) to (8, 7): 4 up on 8 across."
+            },
+            {
+              "id": "see-wells",
+              "instruction": "Look closely at the map when everything is at its place.",
+              "action": "inspect",
+              "target": "well-map",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "All three salty wells lie on the side of the sea.",
+              "given": [
+                {
+                  "target": "well-map",
+                  "check": {
+                    "type": "equals",
+                    "property": "x1",
+                    "value": 1
+                  },
+                  "feedback": "Point A has to lie at (1, 6)."
+                },
+                {
+                  "target": "well-map",
+                  "check": {
+                    "type": "equals",
+                    "property": "y1",
+                    "value": 6
+                  },
+                  "feedback": "Point A has to lie at (1, 6)."
+                },
+                {
+                  "target": "well-map",
+                  "check": {
+                    "type": "equals",
+                    "property": "x2",
+                    "value": 4
+                  },
+                  "feedback": "Point B has to lie at (4, 7)."
+                },
+                {
+                  "target": "well-map",
+                  "check": {
+                    "type": "equals",
+                    "property": "y2",
+                    "value": 7
+                  },
+                  "feedback": "Point B has to lie at (4, 7)."
+                },
+                {
+                  "target": "well-map",
+                  "check": {
+                    "type": "equals",
+                    "property": "x3",
+                    "value": 7
+                  },
+                  "feedback": "Point C has to lie at (7, 8)."
+                },
+                {
+                  "target": "well-map",
+                  "check": {
+                    "type": "equals",
+                    "property": "y3",
+                    "value": 8
+                  },
+                  "feedback": "Point C has to lie at (7, 8)."
+                },
+                {
+                  "target": "well-map",
+                  "check": {
+                    "type": "equals",
+                    "property": "start",
+                    "value": 3
+                  },
+                  "feedback": "The line has to begin at (0, 3)."
+                },
+                {
+                  "target": "well-map",
+                  "check": {
+                    "type": "equals",
+                    "property": "slope",
+                    "value": 0.5
+                  },
+                  "feedback": "The line has to go through both places with the same value."
+                }
+              ],
+              "until": ["well-map"],
+              "stays": true
+            },
+            {
+              "id": "put-well-why",
+              "instruction": "Put the card that explains the pattern on the chart “Why”.",
+              "action": "place",
+              "target": "w-pump",
+              "to": "well-why",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Who takes out more than comes back, and what lies behind the beach?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
       "id": "t-strips",
       "type": "choice",
       "skills": ["geography.maps.explain-region"],
@@ -567,6 +836,32 @@
       "answer": "b",
       "explanation": "It could have been prevented. That is why such catastrophes often change governments and laws.",
       "difficulty": 2.6
+    },
+    {
+      "id": "t-climate-scales",
+      "type": "order",
+      "skills": ["geography.environment.two-way-change"],
+      "prompt": "A region by the sea gets hotter for decades. Order the effects from the smallest scale to the largest.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "A family plants a tree for shade."
+        },
+        {
+          "id": "b",
+          "text": "A town opens its streets to the sea wind."
+        },
+        {
+          "id": "c",
+          "text": "A country moves its harvest to an earlier month."
+        },
+        {
+          "id": "d",
+          "text": "Fruit grows farther north around the whole world."
+        }
+      ],
+      "explanation": "Family, town, country, world. The same change of climate asks for something else at each scale.",
+      "difficulty": 2.7
     }
   ],
   "parts": [
