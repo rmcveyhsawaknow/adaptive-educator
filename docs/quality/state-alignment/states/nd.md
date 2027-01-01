@@ -6,7 +6,7 @@ Department of education: [North Dakota Department of Public Instruction](https:/
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 239 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades             | Today                                | With all courses                     |
 | ---------------- | ------------------ | ------------------------------------ | ------------------------------------ |
@@ -25,8 +25,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies   | K-2                | 2 + 2 of 19                          | 2 + 2 of 19                          |
 | Social studies   | 3-5                | 4 + 12 of 33, and 1 with a helper    | 4 + 12 of 33, and 1 with a helper    |
 | Social studies   | More than one band | 8 + 42 of 147, and 1 with a helper   | 8 + 42 of 147, and 1 with a helper   |
-| Computing        | K-2                | 9 + 25 of 79                         | 38 + 13 of 79, and 4 with a helper   |
-| Computing        | 3-5                | 14 + 37 of 79                        | 35 + 23 of 79, and 2 with a helper   |
+| Computing        | K-2                | 34 + 14 of 79, and 7 with a helper   | 38 + 13 of 79, and 4 with a helper   |
+| Computing        | 3-5                | 15 + 37 of 79, and 2 with a helper   | 35 + 23 of 79, and 2 with a helper   |
 | Computing        | 6-8                | 9 + 45 of 82                         | 24 + 39 of 82, and 3 with a helper   |
 | Computing        | 9-12               | 2 + 21 of 50                         | 5 + 23 of 50                         |
 | Personal finance | K-2                | 24 + 9 of 48, and 4 with a helper    | 24 + 9 of 48, and 4 with a helper    |

@@ -6,7 +6,7 @@ Department of education: [Alabama State Department of Education](https://www.ala
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 235 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 239 published courses. "With all courses" counts the 245 evaluated courses, drafts included, as if they were published.
 
 | Subject          | Grades | Today                                  | With all courses                       |
 | ---------------- | ------ | -------------------------------------- | -------------------------------------- |
@@ -26,8 +26,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies   | 3-5    | 1 + 37 of 129                          | 1 + 37 of 129                          |
 | Social studies   | 6-8    | 4 + 70 of 202                          | 4 + 70 of 202                          |
 | Social studies   | 9-12   | 11 + 161 of 611                        | 11 + 161 of 611                        |
-| Computing        | K-2    | 1 + 13 of 35                           | 11 + 7 of 35, and 5 with a helper      |
-| Computing        | 3-5    | 13 + 27 of 67                          | 27 + 28 of 67, and 2 with a helper     |
+| Computing        | K-2    | 8 + 9 of 35, and 6 with a helper       | 11 + 7 of 35, and 5 with a helper      |
+| Computing        | 3-5    | 16 + 30 of 67                          | 27 + 28 of 67, and 2 with a helper     |
 | Computing        | 6-8    | 11 + 57 of 97, and 1 with a helper     | 20 + 52 of 97, and 3 with a helper     |
 | Computing        | 9-12   | 4 + 30 of 45                           | 5 + 32 of 45                           |
 | Personal finance | 9-12   | 7 + 21 of 32, and 1 with a helper      | 7 + 21 of 32, and 1 with a helper      |
