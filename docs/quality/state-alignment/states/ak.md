@@ -6,7 +6,7 @@ Department of education: [Alaska Department of Education & Early Development](ht
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 234 published courses. "With all courses" counts the 242 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 234 published courses. "With all courses" counts the 244 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today                                  | With all courses                       |
 | -------------- | ------ | -------------------------------------- | -------------------------------------- |
@@ -29,7 +29,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Computing      | K-2    | 13 + 17 of 47                          | 29 + 4 of 47, and 13 with a helper     |
 | Computing      | 3-5    | 12 + 21 of 38                          | 19 + 18 of 38                          |
 | Computing      | 6-8    | 10 + 34 of 50                          | 17 + 33 of 50                          |
-| Computing      | 9-12   | 6 + 32 of 48                           | 6 + 33 of 48                           |
+| Computing      | 9-12   | 6 + 32 of 48                           | 11 + 32 of 48, and 1 with a helper     |
 
 Not compared: Arts, Personal finance and Career and technical education. The reviewers compared 4 of our courses with tests or program standards of Alaska. What they found stands in the result of each course.
 
