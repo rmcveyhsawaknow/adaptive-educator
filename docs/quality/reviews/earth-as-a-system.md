@@ -1,7 +1,7 @@
 # Review of Earth as a system
 
 - Verdict: passed
-- Fingerprint: 0b8de615d953739b
+- Fingerprint: d9dd0772964e3216
 - Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -37,3 +37,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The final task no longer asks for a number that the model tells. Every change was read. The changed activities were played in 3D and in flat view with the keyboard on a desktop, and the pictures were looked at.
 - 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. Every change was read. One right answer of seven no longer reaches the goal of the part “Stars” (floor 0.15). The points were worked out again. The test was played in 3D and in flat view with the keyboard on a desktop.
 - 2027-01-01, [#1547](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1547), rechecked by the Quality team, not the author. New: the lessons “The story of an atom” and “What has no price”, the lab “Build a model of the Sun” and a second test. The points of the first round are corrected. Everything was played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and all numbers, answers and replies to wrong answers were checked. No person has tried the helper tasks yet.
+- 2027-01-01, [#1547](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1547), rechecked by the Quality team, not the author. Carbon now belongs to the core of a star like the Sun, so each atom has one right place. Every change was read. The changed lessons, labs and tests play to the end, in flat view and in 3D.
