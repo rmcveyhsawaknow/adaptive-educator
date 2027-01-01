@@ -1,8 +1,8 @@
 # Review of Heat, fields and pull at a distance
 
 - Verdict: passed
-- Fingerprint: 319cb0958944ef08
-- Reviewed: 2026-12-30
+- Fingerprint: 689f05a163f6b8a8
+- Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -34,3 +34,4 @@ Nothing had to be corrected. The point that can wait is in the [comment](https:/
 
 - 2026-12-30, [#1392](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1392), rechecked by the Quality team, not the author. Joule’s paddles are dated “in the 1840s”. In the lesson `weigh-a-push`, the example about gravity and electric force comes before the question. In the lab `warmth-and-a-push`, the second step of the balance no longer has to stay set, because it is only a means to read two values. Both lessons and the lab were played again in 3D and in flat view.
 - 2026-12-30, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The task with the model counts 1 point, so it cannot fill the part of its skill alone. The floor is 0.2. No question or text changed, so nothing had to be played.
+- 2027-01-01, [#1547](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1547), rechecked by the Quality team, not the author. New: three lessons (bars for hidden energy, a plan for a test, forces with real numbers), two labs and a second test. The lab with amounts of the learner’s own choice was tried in code with 50 to 90 mL and 200 to 250 mL, and every reading fits. Everything was played with the keyboard, in 3D and in flat view on a desktop. Can wait: one expected mistake, 998, should be 996. Every change was read, and all numbers, answers and replies to wrong answers were checked. No person has tried the helper tasks yet.
