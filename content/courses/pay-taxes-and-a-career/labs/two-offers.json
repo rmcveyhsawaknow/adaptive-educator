@@ -1,13 +1,13 @@
 {
   "$schema": "../../../../src/schema/json/lab.schema.json",
   "id": "two-offers",
-  "minutes": 20,
+  "minutes": 15,
   "title": "Two offers on the table",
   "summary": "Work out what two jobs are worth, sort their benefits, and check a first pay stub.",
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["social-studies.economics.pay-package", "social-studies.economics.income-taxes"],
   "difficulty": 2.0,
-  "goal": "Jonas has two job offers. All numbers are made up. Do parts 1 and 2 in order.\n\n1. *What is it worth?* The warehouse pays \\$20 an hour, 2,000 hours a year, and nothing else. The hospital kitchen pays \\$18 an hour, 2,000 hours a year. It also pays \\$300 a month for his health plan, and adds 5% of his pay to a retirement plan. On the chart “Worth in a year”, set bar 1 to the warehouse and bar 2 to the hospital kitchen, in thousands of dollars.\n2. *The better package.* Bring the thing of the job with the higher bar to the target “Worth more”.\n3. *What kind?* Five things stand for benefits. Bring each to “He pays a share” if something comes off his check, to “The employer pays all” if nothing does. If it can’t be counted in dollars, bring it to “No price tag”.\n4. *Take-home pay.* In his first week he earns \\$700 gross. \\$53 come off for Social Security and Medicare, \\$47 for income taxes, and \\$50 for the health plan. Set the line “Net pay”.",
+  "goal": "Jonas has two job offers. All numbers are made up. Do the parts in order.\n\n1. *What is it worth?* The warehouse pays \\$20 an hour, 2,000 hours a year, and nothing else. The hospital kitchen pays \\$18 an hour, 2,000 hours a year. It also pays \\$300 a month for his health plan, and adds 5% of his pay to a retirement plan. On the chart “Worth in a year”, set bar 1 to the warehouse and bar 2 to the hospital kitchen, in thousands of dollars.\n2. *The better package.* Bring the thing of the job with the higher bar to the target “Worth more”.\n3. *What kind?* Five things stand for benefits. Bring each to “He pays a share” if something comes off his check, to “The employer pays all” if nothing does. If it can’t be counted in dollars, bring it to “No price tag”.\n4. *Take-home pay.* In his first week he earns \\$700 gross. \\$53 come off for Social Security and Medicare, \\$47 for income taxes, \\$50 for the health plan, and \\$35 for his own part of the retirement plan. Set the line “Net pay”.",
   "materials": [
     {
       "id": "worth",
@@ -75,7 +75,7 @@
     },
     {
       "id": "b-near",
-      "name": "Bicycle frame “The way to work is short”",
+      "name": "Bicycle frame “Colleagues who go cycling together”",
       "equipment": "thing-bike-frame"
     },
     {
@@ -85,9 +85,9 @@
       "values": {
         "from": 400,
         "to": 800,
-        "step": 10,
+        "step": 5,
         "start": 400,
-        "label-every": 5
+        "label-every": 10
       }
     }
   ],
@@ -210,7 +210,7 @@
         },
         {
           "id": "put-near",
-          "instruction": "“The way to work is short”. Bring it to “He pays a share”, “The employer pays all” or “No price tag”.",
+          "instruction": "“Colleagues who go cycling together”. Bring it to “He pays a share”, “The employer pays all” or “No price tag”.",
           "action": "place",
           "target": "b-near",
           "to": "none",
@@ -220,7 +220,7 @@
             "value": 1
           },
           "hint": "Does something come off his check? Can you count it in dollars?",
-          "feedback": "Time and rest have no line on a pay stub."
+          "feedback": "Friends at work are worth a lot, but they have no line on a pay stub."
         }
       ]
     },
@@ -231,16 +231,16 @@
       "steps": [
         {
           "id": "set-net",
-          "instruction": "He earns \\$700 gross. \\$53, \\$47 and \\$50 come off. Set the line “Net pay”.",
+          "instruction": "He earns \\$700 gross. \\$53, \\$47, \\$50 and \\$35 come off. Set the line “Net pay”.",
           "action": "set",
           "target": "net",
           "check": {
             "type": "equals",
             "property": "at",
-            "value": 550
+            "value": 515
           },
           "hint": "Add what comes off. Then take it from the gross pay.",
-          "feedback": "53 + 47 + 50 is 150.",
+          "feedback": "53 + 47 + 50 + 35 is 185.",
           "stays": true
         }
       ]
@@ -254,7 +254,7 @@
       "safety": 0,
       "time": 0
     },
-    "targetMinutes": 20,
+    "targetMinutes": 15,
     "passScore": 0.7
   },
   "sources": ["benefits"]

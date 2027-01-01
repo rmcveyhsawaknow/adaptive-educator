@@ -1,0 +1,445 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "record-check",
+  "minutes": 23,
+  "title": "Show what you know: your record",
+  "summary": "Thirteen questions about applying for credit, reports and scores.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "t-papers",
+      "type": "multi",
+      "skills": ["social-studies.economics.credit-record"],
+      "prompt": "What does a lender usually ask for in a loan application? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "proof of income"
+        },
+        {
+          "id": "b",
+          "text": "your bank password",
+          "feedback": "No honest lender needs it."
+        },
+        {
+          "id": "c",
+          "text": "photo ID"
+        },
+        {
+          "id": "d",
+          "text": "what you owe already"
+        }
+      ],
+      "answers": ["a", "c", "d"],
+      "hints": [
+        {
+          "text": "What tells the lender who you are and whether you can pay?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A lender needs to know who you are, what you earn and what you owe. A password is never needed.",
+      "difficulty": 1.55,
+      "sources": ["basics"]
+    },
+    {
+      "id": "t-apply",
+      "type": "order",
+      "skills": ["social-studies.economics.credit-record"],
+      "prompt": "Kim needs a car loan. Put the steps in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Compare the APR of three lenders."
+        },
+        {
+          "id": "b",
+          "text": "Hand in the form with pay stubs and ID."
+        },
+        {
+          "id": "c",
+          "text": "The lender reads Kim’s credit report."
+        },
+        {
+          "id": "d",
+          "text": "The lender approves the loan."
+        },
+        {
+          "id": "e",
+          "text": "Read the contract, and sign."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What happens before the lender can answer?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Compare, apply, be checked, get the answer, and sign last.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-cosign",
+      "type": "choice",
+      "skills": ["social-studies.economics.credit-record"],
+      "prompt": "Before Mr. Osei cosigns a loan for his niece, he has to get a written notice. What does it tell him?",
+      "options": [
+        {
+          "id": "a",
+          "text": "that he pays if she does not"
+        },
+        {
+          "id": "b",
+          "text": "that he will own half of the car",
+          "feedback": "Signing for a debt does not make him an owner."
+        },
+        {
+          "id": "c",
+          "text": "that he can leave the loan at any time",
+          "feedback": "His promise lasts as long as the debt."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does a cosigner promise?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "He guarantees the debt, so he should be able to pay all of it.",
+      "difficulty": 2.0,
+      "sources": ["cosign"]
+    },
+    {
+      "id": "t-free",
+      "type": "choice",
+      "skills": ["social-studies.economics.credit-record"],
+      "prompt": "How do you get your credit report from the three bureaus for free?",
+      "options": [
+        {
+          "id": "a",
+          "text": "You pay a credit repair company, and the price is refunded later.",
+          "feedback": "You do not need such a company."
+        },
+        {
+          "id": "b",
+          "text": "Ask at the shared official website."
+        },
+        {
+          "id": "c",
+          "text": "You can’t. It always costs money.",
+          "feedback": "The law gives you a free one from each bureau every 12 months."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the law give you every 12 months?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each bureau owes you a free report once every 12 months, if you ask.",
+      "difficulty": 1.55,
+      "sources": ["free-report", "ct-report"]
+    },
+    {
+      "id": "t-check",
+      "type": "multi",
+      "skills": ["social-studies.economics.credit-record"],
+      "prompt": "Hana’s own papers say: card limit \\$1,500, owed \\$300, never late. Student loan paid off in 2024. Which lines of her report should she dispute? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "student loan: \\$900 still owed"
+        },
+        {
+          "id": "b",
+          "text": "card: limit \\$1,500, owed \\$300",
+          "feedback": "This matches her papers."
+        },
+        {
+          "id": "c",
+          "text": "card: 1 payment late in 2025"
+        },
+        {
+          "id": "d",
+          "text": "student loan: paid off in 2024",
+          "feedback": "This matches her papers."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Compare each line with her papers.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Two lines do not match her papers: the loan is paid, and she was never late.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "t-dispute",
+      "type": "choice",
+      "skills": ["social-studies.economics.credit-record"],
+      "prompt": "Hana writes to the bureau. What makes her letter strong?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She asks for all bad lines to be deleted, whatever they are.",
+          "feedback": "True lines stay. She has to name what is wrong."
+        },
+        {
+          "id": "b",
+          "text": "She sends her only original papers.",
+          "feedback": "She should keep the originals."
+        },
+        {
+          "id": "c",
+          "text": "She names the account, says what is wrong and adds copies."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the bureau need to check it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An exact claim with proof can be checked. The bureau then usually has 30 days.",
+      "difficulty": 2.0,
+      "sources": ["dispute"]
+    },
+    {
+      "id": "t-score",
+      "type": "choice",
+      "skills": ["social-studies.economics.credit-record"],
+      "prompt": "Which change is most likely to *raise* a credit score within a year?",
+      "options": [
+        {
+          "id": "a",
+          "text": "asking for a higher income at work",
+          "feedback": "Income is not in the score."
+        },
+        {
+          "id": "b",
+          "text": "paying on time and owing less"
+        },
+        {
+          "id": "c",
+          "text": "applying for several cards",
+          "feedback": "Each request can lower it a little."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What are the two largest parts of the score?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Payment history and amounts owed make up about two thirds of it.",
+      "difficulty": 2.0,
+      "sources": ["to-your-credit"]
+    },
+    {
+      "id": "t-users",
+      "type": "match",
+      "skills": ["social-studies.economics.credit-record"],
+      "prompt": "Match each person with the way a credit report or score touches them.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "someone who rents an apartment",
+          "right": "the landlord asks if the rent will come on time"
+        },
+        {
+          "id": "b",
+          "left": "someone who applies for a job",
+          "right": "the employer needs a written yes before it looks"
+        },
+        {
+          "id": "c",
+          "left": "someone who buys car insurance",
+          "right": "the price may depend on it, where the state allows it"
+        },
+        {
+          "id": "d",
+          "left": "someone who reads their own report",
+          "right": "the score does not change"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who needs permission? Who sets a price?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Landlords, employers and insurers may all look. Reading your own report is a soft inquiry.",
+      "difficulty": 2.45,
+      "sources": ["ct-report", "who-may", "to-your-credit"]
+    },
+    {
+      "id": "t-bureaus",
+      "type": "choice",
+      "skills": ["social-studies.economics.credit-record"],
+      "prompt": "Which three companies keep the credit reports of most people in the US?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Visa, Mastercard and Discover",
+          "feedback": "These run card networks."
+        },
+        {
+          "id": "b",
+          "text": "Equifax, Experian and TransUnion"
+        },
+        {
+          "id": "c",
+          "text": "FDIC, NCUA and the Federal Reserve",
+          "feedback": "These are public offices for banks."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "They are called credit bureaus.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They collect the news that lenders send, and sell reports. You get yours for free.",
+      "difficulty": 1.55,
+      "sources": ["ct-report"]
+    },
+    {
+      "id": "t-look",
+      "type": "multi",
+      "skills": ["social-studies.economics.credit-record"],
+      "prompt": "Why is it wise to read your own report each year? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "You may find an account that a thief opened."
+        },
+        {
+          "id": "b",
+          "text": "It raises your score by some points.",
+          "feedback": "Your own look changes nothing."
+        },
+        {
+          "id": "c",
+          "text": "You can correct a mistake before you ask for a loan."
+        },
+        {
+          "id": "d",
+          "text": "Lenders can’t see the report after that.",
+          "feedback": "Only a freeze keeps new lenders out."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "What could you find, and when is the best time to find it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Mistakes and theft cost less when they are found early. Correcting them takes weeks.",
+      "difficulty": 2.0,
+      "sources": ["free-report", "dispute"]
+    },
+    {
+      "id": "t-lender-view",
+      "type": "choice",
+      "skills": ["social-studies.economics.credit-record"],
+      "prompt": "A stranger asks a bank for \\$8,000. What can the bank learn from the credit report, but *not* from the form that the stranger filled in?",
+      "options": [
+        {
+          "id": "a",
+          "text": "if earlier debts were really paid on time"
+        },
+        {
+          "id": "b",
+          "text": "how much the stranger claims to earn",
+          "feedback": "This stands on the form."
+        },
+        {
+          "id": "c",
+          "text": "what the money is meant for",
+          "feedback": "This stands on the form."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which facts come from other lenders?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The report comes from people who have lent to the stranger before. So it can also show debts that are missing on the form.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "t-score-does",
+      "type": "choice",
+      "skills": ["social-studies.economics.credit-record"],
+      "prompt": "Two sisters with the same income ask for the same loan. One gets it at 7%. The other one is offered 15%, and at a second bank she gets a no. What explains both answers best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The banks may choose a rate by the first name.",
+          "feedback": "They look at the risk."
+        },
+        {
+          "id": "b",
+          "text": "A lower score raises the price and can close the door."
+        },
+        {
+          "id": "c",
+          "text": "The second sister asked for a longer loan.",
+          "feedback": "It is the same loan."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does a score tell a lender about the risk?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With more risk, some lenders ask for more interest, and others do not lend at all.",
+      "difficulty": 2.45,
+      "sources": ["to-your-credit"]
+    },
+    {
+      "id": "t-form-debts",
+      "type": "numeric",
+      "skills": ["social-studies.economics.credit-record"],
+      "prompt": "An application asks for “debt payments a month”, without rent. Kai pays \\$210 for a car and \\$45 for a card. He pays \\$780 a year on a student loan. His rent is \\$900. What does he write, in dollars?",
+      "answer": 320,
+      "mistakes": [
+        {
+          "answer": 1220,
+          "feedback": "The form says: without rent."
+        },
+        {
+          "answer": 1035,
+          "feedback": "The student loan is a sum for a *year*."
+        },
+        {
+          "answer": 255,
+          "feedback": "The student loan is a debt, too."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Turn the yearly sum into a monthly one first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "780 ÷ 12 = 65, and 210 + 45 + 65 = 320. A debt that is left out would be a false statement.",
+      "difficulty": 2.0,
+      "unit": "dollars"
+    }
+  ]
+}

@@ -5,7 +5,7 @@
   "summary": "Turn wishes into goals with a date, and give every dollar a job.",
   "skills": ["social-studies.economics.savings-plan"],
   "modalities": ["read", "interact"],
-  "minutes": 16,
+  "minutes": 20,
   "steps": [
     {
       "id": "hook",
@@ -18,6 +18,78 @@
       "type": "text",
       "title": "From wish to goal",
       "body": "“Some day” is a wish. A **goal** says what, how much and when: “I want \\$1,800 for a trip to Peru by next July.” A *short-term* goal comes within about a year. A *long-term* goal, such as a home or a new start in another town, takes many years.\n\nYou can’t do all at once. Money for the trip can’t go into a car. What you give up is the **opportunity cost** of your choice."
+    },
+    {
+      "id": "try-near",
+      "type": "check",
+      "title": "Near or far?",
+      "item": {
+        "id": "near-far",
+        "type": "match",
+        "skills": ["social-studies.economics.savings-plan"],
+        "prompt": "Match each goal with its kind.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "\\$90 for a jacket by next month",
+            "right": "short-term goal"
+          },
+          {
+            "id": "b",
+            "left": "a home of my own in twelve years",
+            "right": "long-term goal"
+          },
+          {
+            "id": "c",
+            "left": "“I want to be rich some day”",
+            "right": "a wish, and not a goal yet"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is there a sum and a date? How far away is the date?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A short-term goal comes within about a year. A long-term goal takes many years. Without a sum and a date, you can’t plan for it.",
+        "difficulty": 1.55
+      }
+    },
+    {
+      "id": "try-compete",
+      "type": "check",
+      "title": "Two goals, one sum",
+      "item": {
+        "id": "goals-compete",
+        "type": "choice",
+        "skills": ["social-studies.economics.savings-plan"],
+        "prompt": "Nia can save \\$200 a month. She wants a laptop for \\$1,000 this year, and \\$12,000 for training in five years, which is \\$200 a month. What is the opportunity cost if she buys the laptop first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "\\$1,000, and nothing else",
+            "feedback": "This is the price. What can’t she do in these months?"
+          },
+          {
+            "id": "b",
+            "text": "five months later with the training money"
+          },
+          {
+            "id": "c",
+            "text": "none, because both goals are good ones",
+            "feedback": "Good goals compete, too."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How many months of saving go into the laptop?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1,000 ÷ 200 = 5 months. The near goal costs her time on the far one. She can also split the sum, and then both come later.",
+        "difficulty": 2.0
+      }
     },
     {
       "id": "try-goal",
@@ -117,7 +189,7 @@
         "src": "media/budget.svg",
         "alt": "Budget of 2,000 dollars. Rent 850, phone and bus 120, food 360, power 110, clothes and fun 220, saving 200, giving 40, not planned 100."
       },
-      "body": "Ivo takes home \\$2,000 a month. **Fixed** costs are the same each month. **Variable** costs go up and down, so he looks at the last three months and takes the middle. Saving and giving stand *in* the plan. They are not what happens to be left at the end. (The numbers are made up.)",
+      "body": "Ivo takes home \\$2,000 a month. **Fixed** costs are the same each month. **Variable** costs go up and down, so he looks at the last three months and works out the average. Saving and giving stand *in* the plan. They are not what happens to be left at the end. (The numbers are made up.)",
       "sources": ["matters"]
     },
     {
@@ -167,7 +239,88 @@
       "id": "worth",
       "type": "text",
       "title": "What is it all for?",
-      "body": "People mean different things by **wealth**. For one it is a house, for another time with children, for a third a full table for guests. In some families, everyone puts money in one pot. In others, each person keeps their own. Some send money to relatives in another country every month. In many places, neighbors save together: each month, one of them gets the whole pot.\n\nNone of these is wrong. A plan works when it fits what *you* value."
+      "body": "People mean different things by **wealth**. For one it is a house, for another time with children, for a third a full table for guests. In some families, everyone puts money in one pot. In others, each person keeps their own. Some send money to relatives in another country every month. In many places, neighbors save together: each month, one of them gets the whole pot.\n\nPeople also see *work* and *investing* in different ways. For some, a job is there to pay for life. For others, it is a calling. Some trust land or gold, some a business in the family, and some funds. Some avoid interest because of their faith. Often these attitudes hang together: whoever sees money as something for the whole family saves for the family, works in its shop, and lends to a cousin before buying a fund.\n\nNone of these is wrong. A plan works when it fits what *you* value."
+    },
+    {
+      "id": "try-wealth",
+      "type": "check",
+      "title": "What is it for?",
+      "item": {
+        "id": "wealth-plans",
+        "type": "match",
+        "skills": ["social-studies.economics.savings-plan"],
+        "prompt": "Four people say what wealth means to them. Match each one with a long-term plan that fits.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "“Time with my children.”",
+            "right": "work less from 45 on, and need less"
+          },
+          {
+            "id": "b",
+            "left": "“That nobody in the family goes without.”",
+            "right": "a family pot, and a sum for emergencies at home"
+          },
+          {
+            "id": "c",
+            "left": "“To own land, as my grandparents did.”",
+            "right": "save for a down payment on a farm"
+          },
+          {
+            "id": "d",
+            "left": "“To give back.”",
+            "right": "a fund for a school in my old town"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does each one want the money to do?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A plan starts with what you value. Write one sentence for yourself: “For me, wealth is …” Then look if your own plan leads there.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "try-attitudes",
+      "type": "check",
+      "title": "How people see money",
+      "item": {
+        "id": "attitudes",
+        "type": "multi",
+        "skills": ["social-studies.economics.savings-plan"],
+        "prompt": "Mei’s family lends money to each other without interest. Tom’s parents say: “Never lend, never borrow, buy funds.” They want to plan together. Which sentences are fair? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "One of the families must be wrong.",
+            "feedback": "Both ways have worked for many people."
+          },
+          {
+            "id": "b",
+            "text": "What we learned at home shapes how we save, invest and work."
+          },
+          {
+            "id": "c",
+            "text": "They need to talk about how much goes to the family and how much into funds."
+          },
+          {
+            "id": "d",
+            "text": "Mei can’t invest, because her family shares its money.",
+            "feedback": "She can do both."
+          }
+        ],
+        "answers": ["b", "c"],
+        "hints": [
+          {
+            "text": "Is there one right attitude to money?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Views on saving, investing and work often come as one bundle from home. Two people can build a plan from both, if they name them.",
+        "difficulty": 2.45
+      }
     },
     {
       "id": "try-values",

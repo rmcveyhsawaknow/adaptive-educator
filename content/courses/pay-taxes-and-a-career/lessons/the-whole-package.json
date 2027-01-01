@@ -5,7 +5,7 @@
   "summary": "Add wages and benefits, and see who pays for which benefit.",
   "skills": ["social-studies.economics.pay-package"],
   "modalities": ["read", "interact"],
-  "minutes": 16,
+  "minutes": 17,
   "steps": [
     {
       "id": "hook",
@@ -144,7 +144,7 @@
       "id": "who-pays",
       "type": "text",
       "title": "Who pays for it?",
-      "body": "Some benefits cost you nothing. The employer pays all, such as paid holidays or a small life insurance. They are **non-contributory**. For others, you pay a share out of your check, such as a health plan with \\$45 a week. They are **contributory**. So ask two questions: “What do I get?” and “What do I pay?”"
+      "body": "Some benefits cost you nothing. The employer pays all, such as paid holidays or a small life insurance. They are **non-contributory**. For others, you pay a share out of your check, such as a health plan with \\$45 a week. They are **contributory**. So ask two questions: “What do I get?” and “What do I pay?”\n\nWhere do you find out? Many ads name the benefits. Large employers, public offices and nonprofits often have a page about them on their own site. If not, ask the person who hires for a list."
     },
     {
       "id": "try-contrib",
@@ -186,8 +186,45 @@
       "id": "accounts",
       "type": "text",
       "title": "Two accounts worth asking for",
-      "body": "In a **401(k)**, money goes from your paycheck into a retirement plan before income tax. Many employers add a match. If you do not pay in, you lose the match.\n\nA **health savings account** goes with some health plans that have a high deductible. You put in money before tax, and take it out free of tax for medical bills. What you do not use stays yours.",
+      "body": "In a **401(k)**, money goes from your paycheck into a retirement plan before income tax. Many employers add a match. If you do not pay in, you lose the match.\n\nA **health savings account** goes with some health plans that have a high deductible. You put in money before tax, and take it out free of tax for medical bills. What you do not use stays yours, also when you change jobs. Some employers put money in, too.",
       "sources": ["k401", "hsa"]
+    },
+    {
+      "id": "try-hsa",
+      "type": "check",
+      "title": "A plan with an account",
+      "item": {
+        "id": "hsa-why",
+        "type": "choice",
+        "skills": ["social-studies.economics.pay-package"],
+        "prompt": "Rosa is healthy and rarely sees a doctor. Her new job offers a health plan with a high deductible and a health savings account. The employer puts \\$600 a year into the account. What is the *advantage* for her?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The money can grow for later bills, free of tax."
+          },
+          {
+            "id": "b",
+            "text": "She pays no part of any doctor’s bill.",
+            "feedback": "With a high deductible, she pays the first bills herself."
+          },
+          {
+            "id": "c",
+            "text": "She has to spend the \\$600 by the end of the year.",
+            "feedback": "What she does not use stays hers."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What happens to money that she does not use?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The account is hers. The money goes in before tax, can grow, and pays medical bills later, free of tax. But in a bad year, she pays a lot before the plan does.",
+        "difficulty": 2.0,
+        "sources": ["hsa"]
+      }
     },
     {
       "id": "try-research",

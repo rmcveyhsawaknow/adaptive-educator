@@ -5,7 +5,7 @@
   "summary": "Find taxable income, use tax brackets, and see how different kinds of income are taxed.",
   "skills": ["social-studies.economics.income-taxes"],
   "modalities": ["read", "interact"],
-  "minutes": 17,
+  "minutes": 19,
   "steps": [
     {
       "id": "hook",
@@ -181,8 +181,44 @@
       "id": "kinds",
       "type": "text",
       "title": "Income that you did not work for",
-      "body": "Wages are **earned income**. Interest, dividends and gains from selling something are **unearned**. The rules differ:\n\n- *Wages*: income tax by the steps, *plus* 7.65% for Social Security and Medicare\n- *Interest*: income tax by the same steps, but no payroll tax\n- *Long-term capital gains*, from things held more than a year: own rates of 0%, 15% or 20%. For many people they are lower than the rate on wages\n\nStates have their own rules. Some tax wages, some do not.",
-      "sources": ["unearned", "gains", "fica"]
+      "body": "Wages are **earned income**. Interest, dividends and gains from selling something are **unearned**. The rules differ:\n\n- *Wages*: income tax by the steps, *plus* 7.65% for Social Security and Medicare\n- *Interest*: income tax by the same steps, but no payroll tax\n- *Long-term capital gains*, from things held more than a year: own rates of 0%, 15% or 20%. For many people they are lower than the rate on wages\n\nStates have their own rules. Pennsylvania takes 3.07% of wages, interest, dividends and gains alike. Other states have steps, as the US does. A few tax no wages at all. So the same raise can leave more in one state than in another.",
+      "sources": ["unearned", "gains", "fica", "pa-income"]
+    },
+    {
+      "id": "try-state",
+      "type": "check",
+      "title": "What does the state take?",
+      "item": {
+        "id": "state-tax",
+        "type": "numeric",
+        "skills": ["social-studies.economics.income-taxes"],
+        "prompt": "Ed lives in Pennsylvania. In a year, he earns \\$40,000 in wages and gets \\$1,000 in interest. The state takes 3.07% of both. How many dollars is this?",
+        "answer": 1258.7,
+        "mistakes": [
+          {
+            "answer": 1228,
+            "feedback": "The state taxes the interest, too."
+          },
+          {
+            "answer": 30.7,
+            "feedback": "This is the tax on the interest alone."
+          },
+          {
+            "answer": 1259,
+            "feedback": "Give the cents as well."
+          }
+        ],
+        "hints": [
+          {
+            "text": "3.07% of 41,000.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.0307 × 41,000 = 1,258.70. In a state without an income tax it would be 0, but other taxes may be higher there.",
+        "difficulty": 2.3,
+        "unit": "dollars",
+        "sources": ["pa-income"]
+      }
     },
     {
       "id": "try-kinds",
@@ -225,7 +261,50 @@
       "id": "active",
       "type": "text",
       "title": "Active, passive and more",
-      "body": "People also speak of **active** income, from work, and **passive** income, such as rent or a share in a business that others run. Prizes, tips and profits from an online shop are income, too. A gift from your aunt usually is not taxed as income for you."
+      "body": "People also speak of **active** income, from work, and **passive** income, such as rent or a share in a business that others run. Prizes, tips and profits from an online shop are income, too. A gift from your aunt usually is not taxed as income for you.\n\nMoney from the *government* can count, too. Pay for people who lost their job is taxed like wages by the US, but without payroll tax. A part of Social Security can be taxed, too.",
+      "sources": ["jobless-pay"]
+    },
+    {
+      "id": "try-names",
+      "type": "check",
+      "title": "Name the income",
+      "item": {
+        "id": "income-names",
+        "type": "match",
+        "skills": ["social-studies.economics.income-taxes"],
+        "prompt": "Match each sum with the kind of income.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "wages from a hospital",
+            "right": "earned, or active"
+          },
+          {
+            "id": "b",
+            "left": "rent from an apartment that others look after",
+            "right": "passive"
+          },
+          {
+            "id": "c",
+            "left": "what is left of an online shop after all costs",
+            "right": "business profit"
+          },
+          {
+            "id": "d",
+            "left": "weekly money after losing a job",
+            "right": "government payment"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who pays it, and what for?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "All four can count for income tax. Payroll tax falls only on work, for an employer or for yourself.",
+        "difficulty": 2.3,
+        "sources": ["unearned", "own-work", "jobless-pay"]
+      }
     },
     {
       "id": "try-passive",

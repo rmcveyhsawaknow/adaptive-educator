@@ -5,7 +5,7 @@
   "summary": "Match taxes with the government that gets them, and work out sales, fuel and property tax.",
   "skills": ["social-studies.economics.income-taxes"],
   "modalities": ["read", "interact"],
-  "minutes": 16,
+  "minutes": 19,
   "steps": [
     {
       "id": "hook",
@@ -28,8 +28,45 @@
       "id": "back",
       "type": "text",
       "title": "What comes back",
-      "body": "You have used tax money today: a road, a school, clean water, a weather report. Later there may be more: Social Security when you are old, or if you can no longer work, Medicare, or help when you lose a job. If a working parent dies, the children can get payments, too. Payments to people like these are called **transfer payments**.",
+      "body": "The *federal* income tax goes to the US. Most states take an income tax of their own, and a few cities do, too.\n\nYou have used tax money today: a road, a school, clean water, a weather report. Later there may be more: Social Security when you are old, or if you can no longer work, Medicare, or help when you lose a job. If a working parent dies, the children can get payments, too. Payments to people like these are called **transfer payments**.",
       "sources": ["oasdi"]
+    },
+    {
+      "id": "try-back",
+      "type": "check",
+      "title": "What do I get?",
+      "item": {
+        "id": "back-when",
+        "type": "match",
+        "skills": ["social-studies.economics.income-taxes"],
+        "prompt": "Taxes come back in many ways. Match each service with the tax that mostly pays for it.",
+        "pairs": [
+          {
+            "id": "a",
+            "left": "the teacher at the public school in town",
+            "right": "property tax, and state taxes"
+          },
+          {
+            "id": "b",
+            "left": "a monthly payment after an accident at 30",
+            "right": "payroll tax"
+          },
+          {
+            "id": "c",
+            "left": "the weather satellite and the army",
+            "right": "federal income tax"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which government runs it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Some things come back at once, such as a school. Others come years later, such as Social Security.",
+        "difficulty": 1.8,
+        "sources": ["oasdi", "property"]
+      }
     },
     {
       "id": "try-levels",
@@ -151,6 +188,74 @@
         "8% of 160 = \\$12.80."
       ],
       "answer": "She pays \\$12.80 in tax, and \\$262.80 in all."
+    },
+    {
+      "id": "try-online",
+      "type": "check",
+      "title": "The shop without tax",
+      "item": {
+        "id": "use-tax",
+        "type": "numeric",
+        "skills": ["social-studies.economics.income-taxes"],
+        "prompt": "Nell lives in Pennsylvania, where the sales tax is 6%. She buys a \\$250 guitar on a website that adds no tax. How many dollars does she owe the state as use tax?",
+        "answer": 15,
+        "mistakes": [
+          {
+            "answer": 0,
+            "feedback": "Without tax at the shop, she still owes it to the state."
+          },
+          {
+            "answer": 265,
+            "feedback": "This is the price with the tax."
+          }
+        ],
+        "hints": [
+          {
+            "text": "6% of 250.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6% of 250 is 15. The use tax is as high as the sales tax, so buying from far away saves nothing.",
+        "difficulty": 1.8,
+        "unit": "dollars",
+        "sources": ["pa-use"]
+      }
+    },
+    {
+      "id": "try-gas",
+      "type": "check",
+      "title": "Tax inside the price",
+      "item": {
+        "id": "gas-tax",
+        "type": "numeric",
+        "skills": ["social-studies.economics.income-taxes"],
+        "prompt": "In a state, the excise taxes on gas are 18 cents a gallon for the US and 32 cents for the state. Car A uses 300 gallons a year, and car B uses 700. How many dollars more tax does the owner of car B pay each year? (The state’s number is made up.)",
+        "answer": 200,
+        "mistakes": [
+          {
+            "answer": 350,
+            "feedback": "This is the whole tax of car B."
+          },
+          {
+            "answer": 150,
+            "feedback": "This is the tax of car A."
+          },
+          {
+            "answer": 72,
+            "feedback": "Count the tax of the state as well."
+          }
+        ],
+        "hints": [
+          {
+            "text": "How many gallons more? 50 cents for each.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "700 − 300 = 400 gallons, and 400 × \\$0.50 = \\$200. You never see this tax on a bill, but it belongs in the choice of a car.",
+        "difficulty": 2.3,
+        "unit": "dollars",
+        "sources": ["fuel"]
+      }
     },
     {
       "id": "try-sales",
