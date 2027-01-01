@@ -1,7 +1,7 @@
 # Review of The whole economy
 
 - Verdict: passed
-- Fingerprint: 752e4159f742a389
+- Fingerprint: 2078bc1628526a8f
 - Reviewed: 2027-01-01
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -36,3 +36,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - 2026-12-31, [#1465](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1465), rechecked by the Quality team, not the author. The goal of the lab “Date the Great Recession” now names all five parts, and says “check” after each setting of parts 1 and 2. The answers and the checks stayed the same. The settings of parts 1 to 3 were done from the goal alone in code, and the lab was finished with the keyboard, in 3D and in flat view on a desktop. No other words changed.
 - 2026-12-31, [#1551](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1551), rechecked by the Quality team, not the author. New: a lesson on choosing a policy for a slump, a boom or a shortage, and a test. All rates were worked out again. The lesson and the test were played with the keyboard, in 3D and in flat view on a desktop. Every change was read, and every answer and reply to a wrong answer was checked.
 - 2027-01-01, [#1551](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1551), rechecked by the Quality team, not the author. Corrected after the evaluation: each step of policy in the matching question has one right partner, because it now says federal income tax and a street in town. An expected mistake of 600 takes the place of 520, which no mistake leads to. The changed lessons were played with the keyboard in flat view on a desktop. Every change was read, and every changed number, answer and reply to a wrong answer was worked out again.
+- 2027-01-01, [#1557](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1557), rechecked by the Quality team, not the author. The lesson "What may come next" is new: early and late signs, and a forecast that says how sure it is. The test has three new tasks. The numbers on recessions were compared with the letter of the Federal Reserve Bank of Chicago, and the movement of the unemployment rate with the questions and answers of the NBER. The review found faults, which the author corrected. Every change was read, each new number, answer and reply was worked out again, and the changed lessons, labs and tests were played.
