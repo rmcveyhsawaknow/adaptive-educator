@@ -314,6 +314,11 @@ export function createLessonView(options: LessonViewOptions): LessonView {
         end(line)
         if (narrate) narrator.play({ words: `${line} ${speakable(session.lesson.summary)}` })
       },
+      // The summary says what the learner did in the task, so it is left out too.
+      onLeaveOut(line) {
+        end(line, false)
+        if (narrate) narrator.play({ words: line })
+      },
       say(line) {
         narrator.stop()
         if (narrate) narrator.play({ words: line })
@@ -525,7 +530,7 @@ export function createLessonView(options: LessonViewOptions): LessonView {
     return [box]
   }
 
-  const end = (line?: string) => {
+  const end = (line?: string, summary = true) => {
     clear()
     onCue?.([])
     onBoard?.(null)
@@ -533,7 +538,7 @@ export function createLessonView(options: LessonViewOptions): LessonView {
     element.replaceChildren(
       title,
       ...(line ? [note('good', line)] : []),
-      ...markdown(session.lesson.summary),
+      ...(summary ? markdown(session.lesson.summary) : []),
       actions(
         button(exit, { kind: nextUp ? 'plain' : 'main', onPress: onExit }),
         nextUp && el('a', { class: 'button main', href: nextUp.href }, `Next: ${nextUp.title}`),

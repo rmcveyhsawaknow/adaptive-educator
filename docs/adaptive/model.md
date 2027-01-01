@@ -167,7 +167,7 @@ These describe how the learner works. They are never mixed into a strength score
 
 | Signal | Measure | Used for |
 | --- | --- | --- |
-| Persistence | Misses tried again plus activities finished, as a share of misses plus activities finished or left. Assessments offer no second try, so misses there do not count. Leaving a lesson that only waits for a helper does not count either | How soon a scaffold is offered |
+| Persistence | Misses tried again plus activities finished, as a share of misses plus activities finished or left. Assessments offer no second try, so misses there do not count. Leaving a lesson that only waits for a helper does not count either, nor does one whose task was left out | How soon a scaffold is offered |
 | Pace | Typical seconds for a right answer: the mean of the logarithm, so a few slow answers change little. Over 10 minutes counts as a break | How many items fit in a session |
 | Hint use | Hints per item, and success after a hint | Scaffold choice |
 | Modality | Success minus predicted success for each form, on first tries without hints. Each form's average is drawn toward zero as if forms differ by about 0.1. A form is named only when there is a 90 percent chance that it is ahead of the next one. With two equal forms, that names one for about 1 learner in 10 | Which form is offered first |

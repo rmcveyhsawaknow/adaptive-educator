@@ -1,5 +1,5 @@
 // What Today and Strengths both need: the engine, and what it has saved about the learner.
-import type { EngineChanges, EngineState } from '../../../engine/records.ts'
+import type { EngineChanges, EngineRecords, EngineState } from '../../../engine/records.ts'
 import type { CourseCard } from '../../../schema/content-index.ts'
 import { avatar, el, type Child, type IconName } from '../../../ui'
 import { openEngine } from '../../engine.ts'
@@ -39,6 +39,10 @@ export async function loadDashboard({ store, content, saved }: AppContext, { pro
   }
 }
 export type Dashboard = Awaited<ReturnType<typeof loadDashboard>>
+
+/** What the learner did, by "course.activity", with the time. Without lessons whose task was left out. */
+export const thingsDoneIn = ({ finished = {}, leftOut = [] }: Partial<EngineRecords>) =>
+  Object.entries(finished).filter(([key]) => !leftOut.includes(key))
 
 export const bandOf = ({ profile, preferences }: Learner): NonNullable<Preferences['look']> =>
   preferences.look ?? profile.ageBand

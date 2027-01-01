@@ -29,6 +29,8 @@ export interface CourseCard extends Pick<
     passScore?: number
     /** It ends with a task that a person beside the learner checks. */
     helper?: true
+    /** The family may leave that task out. */
+    optional?: true
   }[]
   /** Fields of study that list it. */
   fields?: string[]

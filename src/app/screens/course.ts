@@ -79,7 +79,7 @@ export const course: ShowScreen<{ name: 'course'; course?: string }> = async (co
         ),
       ),
     )
-  const waiting = await helperTasks(context, card)
+  const { needed, free } = await helperTasks(context, card)
   const narrator = new Narrator(people.length ? await findSpeaker() : undefined)
   const listen = narrator.can()
     ? narrator.button(() => ({ words: people.map(({ who, does }) => `${who}. ${does}`).join(' ') }))
@@ -109,20 +109,26 @@ export const course: ShowScreen<{ name: 'course'; course?: string }> = async (co
       el(
         'ol',
         { class: 'link-list' },
-        ...card.activities.map(({ type, id, title, minutes, helper }) =>
+        ...card.activities.map(({ type, id, title, minutes, helper, optional }) =>
           row(
             { name: type, course: card.id, id },
             ICONS[type],
             title,
-            `${type[0].toUpperCase()}${type.slice(1)}, ${minutes} min${helper ? '. You need a helper' : ''}`,
+            `${type[0].toUpperCase()}${type.slice(1)}, ${minutes} min${helper ? (optional ? '. With a helper, or leave it out' : '. You need a helper') : ''}`,
           ),
         ),
       ),
-      waiting.size > 0 &&
+      needed > 0 &&
         el(
           'p',
           {},
-          `Someone beside you checks ${waiting.size === 1 ? 'one task' : `${waiting.size} tasks`} of this course. The course is not finished before that. You can do everything else first.`,
+          `Someone beside you checks ${needed === 1 ? 'one task' : `${needed} tasks`} of this course. The course is not finished before that. You can do everything else first.`,
+        ),
+      free > 0 &&
+        el(
+          'p',
+          {},
+          `${free === 1 ? 'One task' : `${free} tasks`} with a helper may be left out if your family says no. The course can be finished without ${free === 1 ? 'it' : 'them'}.`,
         ),
       el('p', {}, 'Already know this? Take the assessment first.'),
       atWork && el('h2', {}, 'Where people use this'),
@@ -143,16 +149,22 @@ export const course: ShowScreen<{ name: 'course'; course?: string }> = async (co
   }
 }
 
-/** Lessons that end with a task for a helper and are not finished yet. */
-async function helperTasks({ store, learner }: AppContext, { id: course, activities }: CourseCard) {
-  const tasks = activities.filter(({ helper }) => helper).map(({ id }) => id)
-  if (!tasks.length || !learner) return new Set(tasks)
+/** How many lessons that end with a task for a helper are not finished yet: those needed, and those a family may leave out. */
+async function helperTasks({ store, learner, saved }: AppContext, { id: course, activities }: CourseCard) {
+  const tasks = activities.filter(({ helper }) => helper)
+  const count = (open: typeof tasks) => {
+    const free = open.filter(({ optional }) => optional).length
+    return { needed: open.length - free, free }
+  }
+  if (!tasks.length || !learner) return count(tasks)
   try {
+    // A learner who comes straight from the lesson sees it finished.
+    await saved()
     const { finished = {} } = await store.records(learner.profile.id)
-    return new Set(tasks.filter((id) => !finished[`${course}.${id}`]))
+    return count(tasks.filter(({ id }) => !finished[`${course}.${id}`]))
   } catch (error) {
     console.warn('What is finished did not load, so every task for a helper is named.', error)
-    return new Set(tasks)
+    return count(tasks)
   }
 }
 
